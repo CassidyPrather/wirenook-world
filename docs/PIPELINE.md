@@ -475,3 +475,121 @@ is gone.
   an avatar module. Unity and the SDK rewrote what they cared about; the
   rest (quality levels, graphics settings) is still an avatar project's and
   has not been compared with VRChat's world template.
+
+# Second pass: a whole world, and a library under it
+
+What was learned building the world proper and `net.wirenook.skill-checks`
+on this pipeline, the same day.
+
+## Timings now
+
+| Step | Time |
+| --- | --- |
+| `scripts/world.sh rebuild` (1222 objects, 14 UdonSharp programs, art) | 25 to 31 s |
+| `scripts/world.sh validate` (327 checks) | 22 s |
+| `scripts/test-playmode.sh` (295 plain tests, 16 in play mode) | about 3.5 min; a play test is 8 to 20 s |
+| `scripts/world.sh build` (`.vrcw` of 284 KB) | 43 s |
+| `scripts/world.sh review` (24 stills at 1600x900) | 26 s |
+| `scripts/world.sh bake` | 31 s, of which the bake is 14 |
+| `scripts/world.sh all` | under 5 min |
+
+## More errors met, and what fixed them
+
+17. **Every test failed with a NullReferenceException on the line after
+    entering play mode.** `yield return new EnterPlayMode()` reloads the
+    domain and the Test Framework resumes the test method by setting its
+    position, with every local reset. That includes the hidden object the
+    compiler makes to hold what lambdas capture, which is created when the
+    method starts. Any `Until(() => State(check) == ...)` then dereferenced
+    null. Fix: each test enters play mode and hands over to a second
+    iterator method, created after the reload.
+
+18. **`GameObject.Find("A/B/C")` returns objects that are switched off.**
+    Only a bare name is restricted to active objects; a path is walked.
+    Five tests "saw" lamps and flames that were hidden. Fix: the tests ask
+    `Shown(path)`, which walks from the scene's roots and reads
+    `activeInHierarchy`.
+
+19. **A reset door started filling again.** The lever resets every check in
+    one frame, the puzzles and then the door that waits for them; the door
+    worked out its new rate from the signals it had read the frame before.
+    Fix: `SkillCheck` reads its signals again before a reset or a complete.
+
+20. **`scripts/world.sh check` died without a word** (`xargs` exit 123):
+    files deleted from the working tree but still in git's index were
+    listed and could not be hashed. Fix: the snapshot skips what it cannot
+    read.
+
+21. **`LightingData.asset` is binary, and `.gitattributes` called every
+    `.asset` text.** Git warned it would rewrite its line endings. Fix: a
+    later rule marks it binary, with `*.exr`.
+
+22. **Unity's own font material draws 3D text through walls.** Fix: a text
+    shader of ours that tests depth (`Shaders/WirenookText.shader`), fed
+    the built-in dynamic font's texture. In batch-mode renders the first
+    render of a view has no letters in it yet; `WorldReview` renders each
+    camera twice.
+
+23. **Signs facing away from the moon were unreadable.** Fix: sign faces
+    are unlit.
+
+## What turned out to work
+
+- **UdonSharp across assemblies.** The behaviours in
+  `Wirenook.SkillChecks.World` call static methods in the engine-free
+  `Wirenook.SkillChecks.Core`. It compiles as long as both assemblies have
+  a UdonSharp assembly definition asset; the one for Core sits in the World
+  folder. Core also holds ordinary C# (lists, lambdas, local functions) in
+  other files; UdonSharp does not mind what it is not asked to compile.
+- **An assembly that exists only with the Worlds SDK**: `versionDefines`
+  on `com.vrchat.worlds` plus `defineConstraints`. Embedded packages count
+  for version defines.
+- **Server time in ClientSim**: `Networking.GetServerTimeInSeconds()`
+  advances in editor play mode, so checks that extrapolate from a stamp
+  run as they would in the client.
+- **Player objects in ClientSim**: a `VRC Player Object` is instantiated
+  for the local player, `Networking.FindComponentInPlayerObjects` finds the
+  copy, and its synced selection and contact sender work. The kiosk test
+  rests on this.
+- **`CalculateProximity`** on a world receiver with a world sender returns
+  a usable 0 to 1: the lock's rate was 0.2 at dead centre and 0.12 with the
+  sender 0.22 m off, in five steps.
+- **Baking with nobody there**: `Lightmapping.Bake()` is synchronous in
+  batch mode with the Progressive CPU lightmapper. One lightmap for four
+  rooms, 206 light probes, two baked reflection probes, 1.1 MB in
+  `Assets/Scenes/Wirenook/`. A rebuild afterwards changes nothing: the
+  lighting data refers to objects by ids the in-place generator keeps.
+- **Rendering stills in batch mode**: `Camera.Render` into a RenderTexture
+  (no `-nographics`). 24 stills in 26 s including the editor's start.
+
+## Light volumes: tried, not kept
+
+`vrc-get install red.sim.lightvolumes` resolved VRC Light Volumes 3.0.1
+from a listing this machine already had, and the project compiled with it
+(78 assemblies, 21 UdonSharp programs, no errors; it adds the scripting
+define `VRC_LIGHT_VOLUMES`). It was then removed, and the three files it
+changed restored. What using it headless would take, read from its source:
+
+- Volumes are `LightVolumeInstance` behaviours registered with a single
+  `LightVolumeManager`; the registration ("onboarding") is done by internal
+  editor code reacting to components being added, which a batch run would
+  have to call by reflection.
+- It bakes by hooking Unity's bake (`Lightmapping.bakeStarted`,
+  `bakeCompleted`, additional baked probes) and finishes from editor
+  callbacks afterwards. A synchronous `Lightmapping.Bake()` that exits the
+  editor at once would cut that off: the bake step would have to become
+  an `--async` one that waits.
+- Only materials with light-volume-aware shaders show the result. The
+  world's own surfaces use Unity's Standard shader.
+
+So the rooms are standard baked light, as the fallback the brief allowed.
+
+## Still open
+
+- Everything in "Open questions" above, and: nothing built here has been
+  seen in the VRChat client.
+- The world references `../skill-checks` in place. Unity writes `.meta`
+  files there for anything new; while another editor works in that
+  repository the two race for them.
+- No avatar has touched a check. ClientSim's player has no contacts; the
+  tests use the world's own senders, which a check cannot tell apart.

@@ -49,6 +49,7 @@ scripts/world.sh validate   # what the SDK would refuse to build
 scripts/world.sh test       # dotnet tests, then the world played in ClientSim
 scripts/world.sh build      # the SDK's own .vrcw export, nobody signed in
 scripts/world.sh review     # stills of the world into dist/world-review/, and contact sheets of them
+scripts/world.sh bake       # the light rooms' lightmap, the light probes, the reflection probes
 scripts/world.sh all        # compile, check, validate, test, build
 ```
 
@@ -123,7 +124,16 @@ afterwards: the id and the network ids the SDK assigned are in it, and
 ## Limits and unknowns
 
 - Nothing here has been seen in the VRChat client.
-- LIGHTING
+- **Light volumes are not in.** VRC Light Volumes 3.0.1 (REDSIM, MIT)
+  installs with `vrc-get install red.sim.lightvolumes` and compiles here;
+  it was tried and taken out again, because placing volumes and baking
+  them with nobody in the editor is work of its own
+  ([docs/PIPELINE.md](docs/PIPELINE.md)). The light rooms use Unity's baked
+  lightmaps, light probes and reflection probes (`scripts/world.sh bake`).
+- The moonlight is a realtime light with shadows. Whether it stays out of
+  the rooms in the client depends on the shadow distance there.
+- The avatar pedestals carry ids and nothing else has been checked about
+  them: they show and switch avatars only in the client.
 - Android and iOS builds are untried.
 - The pieces of the SDK this leans on that are not public API are listed in
   [docs/PIPELINE.md](docs/PIPELINE.md).
