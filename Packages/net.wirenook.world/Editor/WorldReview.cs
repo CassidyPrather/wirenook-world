@@ -32,6 +32,7 @@ namespace Wirenook.World.Editor
             Still(kit, review, "10 board", new Vector3(15.8f, 1.65f, -2.4f), new Vector3(15.8f, 1.6f, -6.2f));
             Still(kit, review, "11 range", new Vector3(23.4f, 1.6f, -1.6f), new Vector3(23.2f, 1.2f, -5.8f));
             Still(kit, review, "12 kiosk", new Vector3(10.6f, 1.6f, -1.6f), new Vector3(12.4f, 1.35f, -3.6f));
+            Still(kit, review, "25 shape course", new Vector3(24f, 3.4f, 5.6f), new Vector3(24f, 0.9f, 10.8f), 80f);
             Still(kit, review, "13 tools", new Vector3(3.3f, 1.6f, 7.7f), new Vector3(5.2f, 1.25f, 9.6f));
             Still(kit, review, "14 grill", new Vector3(10.9f, 1.7f, 6.3f), new Vector3(14f, 1.7f, 9.4f));
             Still(kit, review, "15 dungeon door", new Vector3(0f, 1.7f, 7f), new Vector3(0f, 1.9f, 13f));

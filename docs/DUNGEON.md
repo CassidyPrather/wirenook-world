@@ -133,7 +133,11 @@ and the scarecrow); the gizmo refusing one source with both tags, refusing
 the wrench alone, and advancing with wrench and fan; the lock going slower
 off centre.
 
-Not tested: the crucible's band (its two checks are built from parts that
-are tested, the combination is not), the two doors rising, the reset
-lever, anything with a real avatar or a second real player. Nobody has
-walked through it.
+Also tested: the crucible (straight through the band is not enough; fed
+and starved between the marks it completes), the inner door rising when
+the three puzzles of room A are complete, its three lamps, and the lever
+putting everything back.
+
+Not tested: the vault door (it is the inner door's code with other
+checks), and anything with a real avatar or a second real player. Nobody
+has walked through it.

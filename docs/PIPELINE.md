@@ -485,13 +485,13 @@ on this pipeline, the same day.
 
 | Step | Time |
 | --- | --- |
-| `scripts/world.sh rebuild` (1222 objects, 14 UdonSharp programs, art) | 25 to 31 s |
-| `scripts/world.sh validate` (327 checks) | 22 s |
-| `scripts/test-playmode.sh` (295 plain tests, 16 in play mode) | about 3.5 min; a play test is 8 to 20 s |
-| `scripts/world.sh build` (`.vrcw` of 284 KB) | 43 s |
+| `scripts/world.sh rebuild` (1263 objects, 14 UdonSharp programs, art) | 25 to 31 s |
+| `scripts/world.sh validate` (372 checks) | 22 s |
+| `scripts/test-playmode.sh` (295 plain tests, 17 in play mode) | about 3.5 min; a play test is 8 to 20 s |
+| `scripts/world.sh build` (`.vrcw` of 618 KB with the lightmap) | 40 s |
 | `scripts/world.sh review` (24 stills at 1600x900) | 26 s |
 | `scripts/world.sh bake` | 31 s, of which the bake is 14 |
-| `scripts/world.sh all` | under 5 min |
+| `scripts/world.sh all` | 5 min 24 s |
 
 ## More errors met, and what fixed them
 
@@ -532,6 +532,12 @@ on this pipeline, the same day.
 
 23. **Signs facing away from the moon were unreadable.** Fix: sign faces
     are unlit.
+
+24. **A behaviour added in one rebuild changed again in the next.**
+    UdonSharp writes the sync method a script declares into its
+    UdonBehaviour on a later pass over the scene, so a newly added
+    behaviour was saved with none and `scripts/world.sh check` failed once
+    after every addition. Fix: `UdonPrograms.Apply` writes it at once.
 
 ## What turned out to work
 

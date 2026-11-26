@@ -45,7 +45,60 @@ namespace Wirenook.World.Editor
             Board(kit, lab);
             Range(kit, lab);
             Kiosk(kit, lab);
+            Course(kit, lab);
             ToolRack(kit, world);
+        }
+
+        /// <summary>
+        /// The shape collector (the avatar package of that name) as part of a world: a pyramid, a
+        /// cube and a ball to be touched in that order with any part of the body, and a gate that
+        /// opens when the ball is taken. Only the next shape is on show. There is no code of its
+        /// own here: each shape is a check that needs a body contact and, after the first, the
+        /// shape before it to be complete.
+        /// </summary>
+        private static void Course(WorldKit kit, GameObject lab)
+        {
+            GameObject course = kit.Node(lab, "Shape Course", new Vector3(5f, 0f, 10.5f));
+            kit.Box(course, "Floor", "lilac-4", new Vector3(0f, 0.02f, 0f), new Vector3(11.5f, 0.04f, 3.2f), default, false);
+            GameObject sign = kit.Sign(course, "Sign", new Vector3(-4.3f, 2.3f, 1.5f), new Vector2(2.8f, 0.9f), default, "sky");
+            kit.Words(sign, "Title", "SHAPE COURSE", new Vector3(0f, 0.2f, -0.03f), 0.24f, "ink");
+            kit.Words(sign, "About", "walk into them in order.\nthe next one is the one you can see.", new Vector3(0f, -0.18f, -0.03f), 0.085f, "ink");
+
+            string[] names = { "Pyramid", "Cube", "Ball" };
+            string[] body = { SkillTags.Head, SkillTags.Torso, SkillTags.Hand, SkillTags.Foot, SkillTags.Finger };
+            var taken = new SkillCheck[names.Length];
+            for (int i = 0; i < names.Length; i++)
+            {
+                GameObject spot = kit.Node(course, names[i], new Vector3(-2.5f + i * 2.5f, 0f, 0f));
+                kit.Tube(spot, "Mark", "blue", new Vector3(0f, 0.05f, 0f), new Vector3(0.9f, 0.02f, 0.9f));
+
+                var spec = Keyed(new CheckSpec { AdvanceRate = 50f, Latch = true }).Need(TagGroup.AnyOf(body));
+                if (i > 0) spec.Need(TagGroup.AnyOf("@before")).Signal(SignalSpec.WhenComplete("@before"));
+                GameObject feeler = kit.Node(spot, "Check", new Vector3(0f, 1.1f, 0f));
+                taken[i] = i == 0 ? kit.Check(feeler, spec, 0.45f) : kit.Check(feeler, spec, 0.45f, taken[i - 1]);
+
+                // Shown from when the one before is taken until it is taken itself.
+                GameObject turn = kit.Node(spot, "Turn");
+                GameObject shape = kit.Node(turn, "Shape", new Vector3(0f, 1.1f, 0f));
+                if (i == 0) kit.Facet(shape, "Solid", "signal-blue", Vector3.zero, new Vector3(0.6f, 0.8f, 0.6f));
+                else if (i == 1) kit.Box(shape, "Solid", "signal-blue", Vector3.zero, Vector3.one * 0.5f, new Vector3(0f, 30f, 0f), false);
+                else kit.Ball(shape, "Solid", "signal-blue", Vector3.zero, Vector3.one * 0.6f);
+                if (i > 0) Shows(kit, kit.Node(spot, "Switch Turn"), taken[i - 1], new[] { turn }, null);
+                Shows(kit, kit.Node(spot, "Switch Shape"), taken[i], null, new[] { shape });
+                Voice(kit, feeler, taken[i], false);
+            }
+
+            GameObject gate = kit.Node(course, "Gate", new Vector3(4.8f, 0f, 0f));
+            kit.Tube(gate, "Post Left", "ink", new Vector3(0f, 1.1f, -1.3f), new Vector3(0.14f, 2.2f, 0.14f));
+            kit.Tube(gate, "Post Right", "ink", new Vector3(0f, 1.1f, 1.3f), new Vector3(0.14f, 2.2f, 0.14f));
+            GameObject bars = kit.Box(gate, "Bars", "hazard", new Vector3(0f, 1.1f, 0f), new Vector3(0.08f, 1.6f, 2.5f));
+            Shows(kit, kit.Node(gate, "Switch"), taken[names.Length - 1], null, new[] { bars });
+
+            GameObject again = kit.Box(course, "Start Over", "glow-red", new Vector3(-4.3f, 1.2f, 1.45f), new Vector3(0.3f, 0.3f, 0.08f));
+            var reset = kit.Udon<SkillButton>(again);
+            reset.checks = taken;
+            reset.completes = false;
+            kit.Done(reset, "Start over");
         }
 
         // ---- things that emit ----

@@ -527,6 +527,57 @@ namespace Wirenook.World.UnityTests
         }
 
         [UnityTest]
+        public IEnumerator ShapesAreTakenInOrderAndThenTheGateOpens()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ShapesAreTakenInOrderAndThenTheGateOpensPlayed();
+        }
+
+        private static IEnumerator ShapesAreTakenInOrderAndThenTheGateOpensPlayed()
+        {
+            const string course = "World/Contact Lab/Shape Course/";
+            UdonBehaviour pyramid = Check(course + "Pyramid/Check");
+            UdonBehaviour cube = Check(course + "Cube/Check");
+            UdonBehaviour ball = Check(course + "Ball/Check");
+            Assert.IsTrue(Shown(course + "Pyramid/Turn/Shape"), "the first shape is on show");
+            Assert.IsFalse(Shown(course + "Cube/Turn/Shape"), "the others are not");
+            Assert.IsTrue(Shown(course + "Gate/Bars"));
+
+            // A hand where the ball will be: out of turn, it takes nothing.
+            GameObject early = Loose(Centre(ball), SkillTags.Hand);
+            yield return Until(() => Contacts(ball) == 1, 2f);
+            yield return Seconds(0.4f);
+            Assert.AreNotEqual(SkillClock.Complete, State(ball), "only the next shape counts");
+            UnityEngine.Object.Destroy(early);
+            yield return Until(() => Contacts(ball) == 0, 3f);
+
+            UdonBehaviour[] order = { pyramid, cube, ball };
+            string[] names = { "Pyramid", "Cube", "Ball" };
+            for (int i = 0; i < order.Length; i++)
+            {
+                UdonBehaviour shape = order[i];
+                string name = names[i];
+                yield return Until(() => Shown(course + name + "/Turn/Shape"), 2f);
+                Assert.IsTrue(Shown(course + name + "/Turn/Shape"), name + " is now the one on show");
+                GameObject touch = Loose(Centre(shape), i == 1 ? SkillTags.Foot : SkillTags.Hand);
+                yield return Until(() => State(shape) == SkillClock.Complete, 2f);
+                Assert.AreEqual(SkillClock.Complete, State(shape), name + " is taken by a touch");
+                UnityEngine.Object.Destroy(touch);
+                yield return Until(() => !Shown(course + name + "/Turn/Shape"), 2f);
+                Assert.IsFalse(Shown(course + name + "/Turn/Shape"), "and goes");
+            }
+
+            yield return Until(() => !Shown(course + "Gate/Bars"), 2f);
+            Assert.IsFalse(Shown(course + "Gate/Bars"), "the ball taken, the gate is open");
+
+            Press(course + "Start Over");
+            yield return Until(() => Shown(course + "Gate/Bars") && Shown(course + "Pyramid/Turn/Shape"), 2f);
+            Assert.IsTrue(Shown(course + "Gate/Bars") && Shown(course + "Pyramid/Turn/Shape"), "starting over puts the first shape and the gate back");
+        }
+
+        [UnityTest]
         public IEnumerator TheKioskLimitsWhatIsCarried()
         {
             OpenWorld();

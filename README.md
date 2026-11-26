@@ -23,6 +23,7 @@ A plaza at night under the rabbit's moon, and round it:
 | The plaza | Poly Bunyn on a target; a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
 | West: the package street | A **stall per package** (eleven) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
+| North of the lab | The **shape course**: the shape collector package as part of a world. A pyramid, a cube and a ball taken in order by walking into them; then the gate opens |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
 | North: the dungeon | Boarded up. Six puzzles in two rooms and a vault. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
@@ -101,8 +102,10 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   checks and make loose contact senders: a check filling under fire and
   what is synced reproducing it, cold beating fire, the planks, the master
   key, both braziers at once, three in the ring, two tags from two sources,
-  proximity, the grill, the targets, the lamp board, the campfire, the
-  kiosk's limits.
+  proximity, the crucible's band, the inner door and the reset lever, the
+  grill, the targets, the lamp board, the campfire, the shape course, the
+  kiosk's limits. Seventeen in all, and the skill checks' 291 Core tests
+  again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
 - **`scripts/world.sh review`**: 24 stills for looking at.
