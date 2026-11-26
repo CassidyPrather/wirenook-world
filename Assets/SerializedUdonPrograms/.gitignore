@@ -1,0 +1,10 @@
+# Written by WorldBuild.Rebuild. The SDK compiles every Udon program in the project into this
+# folder; only the programs of our own behaviours are kept in git.
+/*
+!/.gitignore
+# FireCounter
+!/076afa1d5d94e1145b9f6b09fb150639.asset
+!/076afa1d5d94e1145b9f6b09fb150639.asset.meta
+# ToggleCube
+!/4570c6392d6d44e4893c2f700f046b8d.asset
+!/4570c6392d6d44e4893c2f700f046b8d.asset.meta

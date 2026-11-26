@@ -1,0 +1,16 @@
+{
+  "name": "net.wirenook.world",
+  "displayName": "Wirenook World",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "The wirenook.net VRChat world: a scene generated from code, with its UdonSharp behaviours.",
+  "author": {
+    "name": "Cassidy Prather",
+    "email": "cassidy@wirenook.net",
+    "url": "https://wirenook.net"
+  },
+  "license": "AGPL-3.0-or-later",
+  "vpmDependencies": {
+    "com.vrchat.worlds": "^3.10.6"
+  }
+}
