@@ -16,7 +16,8 @@
         "VRC.SDKBase.Editor.BuildPipeline",
         "Wirenook.SkillChecks.Core",
         "Wirenook.SkillChecks.World",
-        "Wirenook.SkillChecks.World.Editor"
+        "Wirenook.SkillChecks.World.Editor",
+        "Wirenook.ShapeCollector.World.Editor"
     ],
     "includePlatforms": [
         "Editor"

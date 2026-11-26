@@ -52,7 +52,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 ## Working headless
 
 - One Unity per project. Close the editor before running a script; never run two scripts at once.
-- **This project imports `../skill-checks` in place** and writes `.meta` files there for anything that has none. Do not reference any other module in place from here, and do not open skill-checks in another editor while a script runs.
+- **This project imports `../skill-checks` and `../shape-collector` in place** and writes `.meta` files there for anything that has none. Both are packages for two targets whose avatar sides do not compile here, by design; their avatar assets (shape-collector's model and prefab) import and are used by nothing. Do not reference an avatar-only module in place from here.
 - Entry points are static, take strings, return a short text. Throwing fails the run; so does logging an error (`--allow-logged-errors` to look anyway). A `Task`-returning method needs `--async`.
 - A compile error stops Unity before any method runs: exit 1, the errors printed, in about six seconds.
 - Look at the world with `scripts/world.sh review`, then read `dist/world-review/sheets/sheet-N.png` (six stills each) before any single still.
@@ -67,6 +67,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **A rebuild must change nothing the second time** (`scripts/world.sh check`). Anything written to disk goes through "only if different" (`WorldArt.WriteIfChanged`) or is a pure function of the code.
 - **The scene is saved the way checks start.** `Shows` sets what a `SkillToggle` will show before it has run; a helper that adds another kind of switch must do the same, or the first frame flickers and the stills lie.
 - **A switch must not sit on an object it switches off** (`SkillToggle`, `TagLamps`' lamps): it could not switch it on again.
+- **A builder from another package gets its objects from the kit and its components kept**: pass `(parent, name) => kit.Node(parent, name)` as its node factory and call `kit.Keep` on every component it reports (the shape course in `WorldBuild.Lab.cs`). Otherwise the sweep removes what it made.
 - **Puzzles are descriptions**: a `CheckSpec` handed to `kit.Check`. Do not fill a `SkillCheck`'s arrays by hand. `Keyed(spec)` makes the master key work on it.
 - **Sign faces are unlit (`WorldKit.Flat`), words go at z = -0.03 in front of them**, and a sign is read from its -Z side; `Facing(x, z)` gives the angles that turn it to be read from another direction.
 - **Words are Unity's `TextMesh` with our text shader**, in the built-in dynamic font. Unity's own font material draws through walls.

@@ -92,6 +92,17 @@ namespace Wirenook.World.Editor
             return behaviour;
         }
 
+        /// <summary>
+        /// A component something else put on one of this run's objects (a builder from another
+        /// package, handed the objects): it stays. The object itself must have come from <see cref="Node"/>.
+        /// </summary>
+        public void Keep(Component component)
+        {
+            if (!_kept.TryGetValue(component.gameObject, out HashSet<Type> types))
+                throw new InvalidOperationException($"{Path(component.gameObject)} was not made by this run, so nothing on it can be kept");
+            types.Add(component.GetType());
+        }
+
         public void Done(UdonSharpBehaviour behaviour, string interactionText = null)
         {
             UdonPrograms.Apply(behaviour, interactionText);

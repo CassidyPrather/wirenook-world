@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "net.wirenook.shape-collector": "file:../../shape-collector/Packages/net.wirenook.shape-collector",
     "net.wirenook.skill-checks": "file:../../skill-checks/Packages/net.wirenook.skill-checks",
     "com.unity.ai.navigation": "1.1.5",
     "com.unity.ide.rider": "3.0.40",
