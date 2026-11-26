@@ -1,0 +1,58 @@
+{
+  "pedestals": [
+    {
+      "slug": "cass",
+      "label": "cass",
+      "description": "The avatar: gestures, outfit switches, the lot.",
+      "id": "avtr_83eafc89-950e-4553-bb36-c37238333069"
+    },
+    {
+      "slug": "cass-lite",
+      "label": "cass lite",
+      "description": "The same avatar at the lighter fidelity level.",
+      "id": "avtr_df376716-743f-4bde-a5cc-98ddec85a313"
+    },
+    {
+      "slug": "cass-adv",
+      "label": "cass adventure",
+      "description": "With the adventure tools and the avatar stations.",
+      "id": "avtr_5b291f6b-6058-4b39-83b2-382596f7b6d9"
+    },
+    {
+      "slug": "cass-flashlight",
+      "label": "cass flashlight",
+      "description": "Carries the flashlight alone.",
+      "id": "avtr_a22b0123-710f-49f9-a2a5-01870c26a4e9"
+    },
+    {
+      "slug": "cass-lantern",
+      "label": "cass lantern",
+      "description": "Carries the lantern alone.",
+      "id": "avtr_411ef326-6e48-4d16-ba22-48299840102c"
+    },
+    {
+      "slug": "cass-gaits",
+      "label": "cass gaits",
+      "description": "The walking styles of the locomotion package, to choose between.",
+      "id": "avtr_05927e20-4f35-4d3f-a94a-bacbef962f89"
+    },
+    {
+      "slug": "cass-cyber",
+      "label": "cass cyber",
+      "description": "The cyber wardrobe.",
+      "id": "avtr_6e4d8fa5-248c-49c2-ab94-f95251452992"
+    },
+    {
+      "slug": "cass-contacts",
+      "label": "cass contacts",
+      "description": "The contact toys and the shape collector.",
+      "id": ""
+    },
+    {
+      "slug": "wirenook-bot",
+      "label": "wirenook bot",
+      "description": "A robot.",
+      "id": ""
+    }
+  ]
+}

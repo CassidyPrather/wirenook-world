@@ -1,0 +1,12 @@
+{
+  "name": "wirenook.net",
+  "description": "A small test world for wirenook.net's VRChat packages: avatar pedestals, a contact lab, lighting and render-queue test rooms, a grill, and a puzzle dungeon built on skill checks. Generated from code. Source: github.com/CassidyPrather/wirenook-world (AGPL-3.0-or-later).",
+  "tags": [
+    "author_tag_ai",
+    "author_tag_agplv3"
+  ],
+  "capacity": 16,
+  "recommendedCapacity": 8,
+  "source": "github.com/CassidyPrather/wirenook-world",
+  "listing": "github.com/CassidyPrather/vpm"
+}

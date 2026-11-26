@@ -1,0 +1,139 @@
+# The dungeon: what it is and how to get through it
+
+Spoilers, all of them. The dungeon is north of the plaza. It exists to put
+every part of the skill-checks library to use; each puzzle below says which.
+It is built in `Editor/WorldBuild.Dungeon.cs`.
+
+Meant for three or four people, playable by up to eight. Room A's puzzles
+can each be done by one person; room B's need more than one. Two people can
+finish it with the scarecrow's help; one person cannot without the master
+key.
+
+## What to bring
+
+| Thing | Tags | Where |
+| --- | --- | --- |
+| Torch | `Fire`, `Hot` | the tool rack, between the plaza and the dungeon door |
+| Ice lolly | `Cold`, `Freezer` | the rack |
+| Watering can | `Water`, `Wet` | the rack |
+| Paper fan | `Wind` | the rack |
+| Wrench | `Technician` | the rack |
+| A carried tag: one of `Fire`, `Cold`, `Water`, `Wind`, and `Technician` | as chosen | the kiosk at the contact lab's gate; it rides on your right hand |
+| Your avatar's own contact senders | whatever they carry | you |
+
+There is one of each tool. A second flame, a second technician and so on
+have to come from the kiosk or from an avatar.
+
+## The way in
+
+**The planks.** The door is boarded up. Nothing says so, but the contact
+lab next door has a campfire that fire lights, and the planks are wood: hold
+`Fire` or `Hot` to them for five seconds and they burn away for good.
+Stop early and they smoulder out slowly; water (`Water`, `Wet`) puts them
+out faster.
+*Shows: a requirement of one tag from a group, a cancel tag, drift, latch.*
+
+## Room A: three puzzles, one person each
+
+A lamp over the inner door lights for each one done. All three, and the
+door rises.
+
+1. **FROZEN SOLID** (west wall). A key in a block of ice. `Fire` or `Hot`
+   for six seconds thaws it. `Cold` or `Freezer` undoes the work at three
+   times the speed, and left alone it refreezes, slowly. Once thawed it
+   stays thawed.
+   *Shows: cancel beating advance, idle drift downwards, latch.*
+
+2. **NOT TOO HOT. NOT TOO COLD. HOLD IT THERE.** (east wall). A crucible.
+   Heat (`Fire`, `Hot`) raises the upper bar; it sinks by itself, and cold
+   or water sinks it fast. Between the two green marks (55% to 80%) the
+   lower bar fills; outside them it empties in a second. Keep the heat
+   between the marks for four seconds: heat, take the torch away before the
+   upper mark, put it back before the lower one.
+   *Shows: a check with no latch that drifts at both ends, a second check
+   fed by a signal that is a range of the first, a check that is only time
+   spent in a state.*
+
+3. **STEADY HANDS** (north wall, left of the door). A lock with a small
+   eye. A `Technician` contact (the wrench, or the tag from the kiosk)
+   held in it opens it in five seconds at dead centre, more slowly towards
+   the edge, and not at all at the very edge; let go and it winds back
+   fast.
+   *Shows: a custom tag, a small receiver, proximity scaling the rate.*
+
+## Room B: three puzzles, more than one person
+
+A wall down the middle keeps the two braziers out of each other's reach.
+
+4. **BOTH. AT ONCE.** Two braziers, one each side of the wall. `Fire` or
+   `Hot` lights one in a second and a half; it goes out less than two
+   seconds after the flame leaves. Both must be alight at the same moment.
+   Two people with a flame each. (One torch exists. The second flame is the
+   `Fire` tag from the kiosk or an avatar's.) Once both have burned
+   together it is remembered, and they may go out.
+   *Shows: a check with no latch and a fast fade when complete, a third
+   check fed by two signals, latching the fact that two things were once
+   true together.*
+
+5. **IT RUNS HOT** (north wall, left). A gizmo. It needs a `Technician`
+   and it needs cooling (`Wind`, `Cold` or `Freezer`) at the same time,
+   and it needs them from two different sources: one person carrying both
+   tags is not enough. Eight seconds. A person with the wrench and another
+   with the fan; or the wrench held in it by one hand while a friend's
+   carried `Wind` joins it.
+   *Shows: several groups all needed, counting sources instead of tags.*
+
+6. **THREE TO STAND** (the ring, north-east). Three people standing in the
+   ring for three seconds: it feels the `Torso` sender every avatar has.
+   For two people there is a scarecrow in the south-east corner of the
+   room that can be carried into the ring; it has a `Torso` too.
+   *Shows: avatars' standard contacts as the way in, a big receiver where
+   being there is enough, counting people.*
+
+All three, and the vault door rises.
+
+## The vault
+
+The golden spatula, and a red lever: **start over**. The lever resets every
+check in the dungeon, the planks included. Anyone can pull it; each check's
+owner does the resetting.
+
+## The master key
+
+For whoever is running the game. A golden carrot lying on the ground behind
+the VCC listing board at the far west end of the package street. It carries
+`GameMaster`.
+
+Touch it to any puzzle, door or the grill: a check that is not complete
+becomes complete; one that is complete is reset. Doors have their check at
+handle height on the south side. Touching the planks with it opens the
+dungeon; touching them again boards it up.
+
+The key does not work on the crucible's heat, the braziers themselves or
+the campfire, which are states and not achievements. For "both at once" its
+check is on the south end of the dividing wall, under the sign.
+
+## Late joiners and leaving
+
+Every check syncs four values when its rate changes and nothing else
+(see the skill-checks README). Someone who joins half way finds burnt
+planks burnt, open doors open and a half-thawed block half thawed and
+still moving. Tools are synced pickups. If the person who owns a check
+leaves, VRChat hands it to someone else, who carries on from the last
+values with the contacts they see.
+
+## What has been tested
+
+By `scripts/test-playmode.sh`, in ClientSim, with the world's own senders:
+the planks burning and staying burnt; water not bringing them back; the
+master key completing and resetting them; cold beating fire on the ice;
+two braziers needing to burn at once, and that being kept after they go
+out; the ring refusing two and accepting three (two loose `Torso` senders
+and the scarecrow); the gizmo refusing one source with both tags, refusing
+the wrench alone, and advancing with wrench and fan; the lock going slower
+off centre.
+
+Not tested: the crucible's band (its two checks are built from parts that
+are tested, the combination is not), the two doors rising, the reset
+lever, anything with a real avatar or a second real player. Nobody has
+walked through it.

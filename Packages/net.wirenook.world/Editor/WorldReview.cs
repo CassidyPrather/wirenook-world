@@ -1,0 +1,119 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Wirenook.World.Editor
+{
+    public static partial class WorldBuild
+    {
+        /// <summary>
+        /// Cameras for looking the world over without walking through it. They are switched off and
+        /// tagged EditorOnly, so neither a build nor ClientSim keeps them; WorldReview.Render takes a
+        /// still from each.
+        /// </summary>
+        private static void Review(WorldKit kit, GameObject world)
+        {
+            GameObject review = kit.Node(world, "Review");
+            review.tag = "EditorOnly";
+
+            Still(kit, review, "01 overview", new Vector3(0f, 62f, -46f), new Vector3(0f, 0f, 6f), 50f);
+            Still(kit, review, "02 arriving", new Vector3(0f, 1.7f, -8.5f), new Vector3(0f, 2.2f, 0f));
+            Still(kit, review, "03 welcome", new Vector3(0f, 1.8f, -6.4f), new Vector3(0f, 2.1f, -12.5f));
+            Still(kit, review, "04 avatars", new Vector3(-2.2f, 1.7f, -1.5f), new Vector3(-5.5f, 0.9f, 3.6f));
+            Still(kit, review, "05 packages", new Vector3(-11f, 1.9f, 0f), new Vector3(-30f, 1.6f, 0f));
+            Still(kit, review, "06 stall", new Vector3(-14.2f, 1.6f, 0.9f), new Vector3(-14.2f, 1.75f, 4.3f));
+            Still(kit, review, "07 listing", new Vector3(-31.5f, 1.7f, 0f), new Vector3(-37.5f, 2.2f, 0f));
+            Still(kit, review, "08 lab", new Vector3(10.2f, 2.4f, -0.4f), new Vector3(21f, 0.9f, 2.5f));
+            Still(kit, review, "09 emitters", new Vector3(13.4f, 1.6f, 2.6f), new Vector3(13.4f, 1f, 5.6f));
+            Still(kit, review, "10 board", new Vector3(15.8f, 1.65f, -2.4f), new Vector3(15.8f, 1.6f, -6.2f));
+            Still(kit, review, "11 range", new Vector3(23.4f, 1.6f, -1.6f), new Vector3(23.2f, 1.2f, -5.8f));
+            Still(kit, review, "12 kiosk", new Vector3(10.6f, 1.6f, -1.6f), new Vector3(12.4f, 1.35f, -3.6f));
+            Still(kit, review, "13 tools", new Vector3(3.3f, 1.6f, 7.7f), new Vector3(5.2f, 1.25f, 9.6f));
+            Still(kit, review, "14 grill", new Vector3(10.9f, 1.7f, 6.3f), new Vector3(14f, 1.7f, 9.4f));
+            Still(kit, review, "15 dungeon door", new Vector3(0f, 1.7f, 7f), new Vector3(0f, 1.9f, 13f));
+            Still(kit, review, "16 dungeon plan", new Vector3(0f, 38f, 26.5f), new Vector3(0f, 0f, 27f), 50f);
+            Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
+            Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);
+            Still(kit, review, "19 light rooms", new Vector3(-11f, 2.2f, -9.5f), new Vector3(-18f, 1.8f, -14.5f));
+            Still(kit, review, "20 studio", new Vector3(-25.25f, 1.6f, -15f), new Vector3(-25.25f, 1.3f, -19.3f), 70f);
+            Still(kit, review, "21 darkroom", new Vector3(-19.75f, 1.6f, -15f), new Vector3(-19.75f, 1.2f, -19.3f), 70f);
+            Still(kit, review, "22 colour room", new Vector3(-14.25f, 1.6f, -15f), new Vector3(-14.25f, 1.2f, -19.3f), 70f);
+            Still(kit, review, "23 gallery", new Vector3(13.5f, 2f, -10.5f), new Vector3(17.5f, 1.2f, -17f));
+            Still(kit, review, "24 panes", new Vector3(12.8f, 1.5f, -14f), new Vector3(12.8f, 1.2f, -17f));
+        }
+
+        private static void Still(WorldKit kit, GameObject review, string name, Vector3 from, Vector3 at, float fieldOfView = 60f)
+        {
+            GameObject holder = kit.Node(review, name, from);
+            holder.transform.rotation = Quaternion.LookRotation(at - from, (at - from).normalized == Vector3.down ? Vector3.forward : Vector3.up);
+            var camera = kit.Get<Camera>(holder);
+            camera.enabled = false;
+            camera.fieldOfView = fieldOfView;
+            camera.nearClipPlane = 0.1f;
+            camera.farClipPlane = 400f;
+            camera.clearFlags = CameraClearFlags.Skybox;
+            camera.allowHDR = false;
+        }
+    }
+
+    /// <summary>
+    /// Stills of the generated world, for looking at it critically without opening the editor.
+    ///
+    ///     scripts/unity-batch.sh Wirenook.World.Editor.WorldReview.Render
+    ///
+    /// Writes dist/world-review/&lt;name&gt;.png, one per camera under World/Review. These are editor
+    /// renders: no avatars, no ClientSim, checks at rest, and the mirror off.
+    /// </summary>
+    public static class WorldReview
+    {
+        public const string Folder = "dist/world-review";
+
+        public static string Render()
+        {
+            return Render("");
+        }
+
+        /// <summary>Only the stills whose name contains that text.</summary>
+        public static string Render(string only)
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            Directory.CreateDirectory(Folder);
+
+            Camera[] cameras = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Camera>(true))
+                .Where(camera => camera.transform.parent != null && camera.transform.parent.name == "Review" && camera.name.Contains(only))
+                .OrderBy(camera => camera.name, System.StringComparer.Ordinal)
+                .ToArray();
+
+            const int width = 1600, height = 900;
+            var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            var picture = new Texture2D(width, height, TextureFormat.RGB24, false);
+            var written = new List<string>();
+            foreach (Camera camera in cameras)
+            {
+                camera.targetTexture = target;
+                // Twice: the first render of a view is what makes Unity put its letters in the font's texture.
+                camera.Render();
+                camera.Render();
+                RenderTexture.active = target;
+                picture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                picture.Apply();
+                RenderTexture.active = null;
+                camera.targetTexture = null;
+
+                string path = Folder + "/" + camera.name.Replace(' ', '-') + ".png";
+                File.WriteAllBytes(path, picture.EncodeToPNG());
+                written.Add(path);
+            }
+
+            Object.DestroyImmediate(picture);
+            target.Release();
+            Object.DestroyImmediate(target);
+            return $"review: {written.Count} stills in {Folder}\n  " + string.Join("\n  ", written);
+        }
+    }
+}

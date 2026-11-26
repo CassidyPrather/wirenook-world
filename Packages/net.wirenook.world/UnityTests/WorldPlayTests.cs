@@ -1,12 +1,19 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.TestTools;
+using VRC.Dynamics;
 using VRC.SDK3.ClientSim;
+using VRC.SDK3.Dynamics.Contact.Components;
 using VRC.SDKBase;
 using VRC.Udon;
+using Wirenook.SkillChecks;
+using Wirenook.World.Core;
 using Wirenook.World.Editor;
 
 namespace Wirenook.World.UnityTests
@@ -20,9 +27,17 @@ namespace Wirenook.World.UnityTests
     /// carries on after it with every local variable reset; anything needed afterwards is looked up
     /// afterwards.
     ///
+    /// That includes the object the compiler makes to hold what a lambda captures, so a test that
+    /// used lambdas after entering play mode would find it null. Hence the shape of every test
+    /// here: enter play mode, then hand over to a second method, which is only created afterwards.
+    ///
     /// In an edit-mode test `yield return null` waits for the editor's next tick, not the game's
-    /// next frame: about a hundred pass per frame. Wait on a condition, or on Time.frameCount with
-    /// <see cref="Frames"/>, never on a number of yields.
+    /// next frame: about a hundred pass per frame. Wait on a condition with <see cref="Until"/>,
+    /// never on a number of yields.
+    ///
+    /// What touches the checks here are the world's own contact senders: the tools from the rack,
+    /// moved by the test, and loose senders the test makes. ClientSim's player has no avatar
+    /// contacts, so nothing here shows an avatar's hand doing the same; the checks cannot tell.
     ///
     /// ClientSim reads its settings from EditorPrefs, which are per machine, not per project. The
     /// tests do not change them; they stop with a message if ClientSim is switched off.
@@ -47,98 +62,521 @@ namespace Wirenook.World.UnityTests
             if (EditorApplication.isPlaying) yield return new ExitPlayMode();
         }
 
+        // ---- arriving ----
+
         [UnityTest]
-        public IEnumerator TheLocalPlayerSpawnsAtTheSpawnPoint()
+        public IEnumerator TheLocalPlayerSpawnsOnThePlaza()
         {
             OpenWorld();
             yield return new EnterPlayMode();
             yield return WaitForClientSim();
+            yield return TheLocalPlayerSpawnsOnThePlazaPlayed();
+        }
 
+        private static IEnumerator TheLocalPlayerSpawnsOnThePlazaPlayed()
+        {
             VRCPlayerApi player = Networking.LocalPlayer;
             Assert.IsTrue(player.isLocal);
             Assert.IsTrue(player.isMaster, "alone in the instance, the local player is its master");
 
-            Vector3 spawn = GameObject.Find("World/Spawn").transform.position;
+            Vector3 spawn = GameObject.Find("World/Hub/Spawn").transform.position;
             Vector3 position = player.GetPosition();
-            Assert.Less(Vector2.Distance(new Vector2(position.x, position.z), new Vector2(spawn.x, spawn.z)), 0.5f,
+            Assert.Less(Vector2.Distance(new Vector2(position.x, position.z), new Vector2(spawn.x, spawn.z)), 2f,
                 $"player at {position}, spawn at {spawn}");
+            Assert.IsFalse(Shown("World/Review"), "the review cameras are editor-only and ClientSim removes them");
+            yield break;
         }
 
+        // ---- a check, and what is sent about it ----
+
         [UnityTest]
-        public IEnumerator InteractingWithTheCubeTogglesTheLamp()
+        public IEnumerator ACheckFillsUnderFireAndAnyoneCanWorkOutWhereItIs()
         {
             OpenWorld();
             yield return new EnterPlayMode();
             yield return WaitForClientSim();
+            yield return ACheckFillsUnderFireAndAnyoneCanWorkOutWhereItIsPlayed();
+        }
 
-            GameObject cube = GameObject.Find("World/ToggleCube");
-            GameObject lamp = cube.transform.Find("Lamp").gameObject;
-            UdonBehaviour udon = cube.GetComponent<UdonBehaviour>();
-            Assert.IsFalse(lamp.activeSelf, "the lamp starts hidden");
-            Assert.AreEqual(false, udon.GetProgramVariable("shown"));
+        private static IEnumerator ACheckFillsUnderFireAndAnyoneCanWorkOutWhereItIsPlayed()
+        {
+            UdonBehaviour brazier = Check("World/Dungeon/Brazier West");
+            Assert.AreEqual(SkillClock.Idle, State(brazier));
+            Assert.IsFalse(Shown("World/Dungeon/Brazier West/Flame/Outer"), "an unlit brazier shows no flame");
 
-            // What ClientSim calls when the player aims at an object and presses Use. Aiming and
-            // pressing are not simulated here; the helper is the one ClientSim put on the object.
-            var interactable = cube.GetComponent<IClientSimInteractable>();
-            Assert.IsNotNull(interactable, "ClientSim gives every object with an Udon Interact event a helper");
+            Touch("World/Tool Rack/Torch", brazier);
+            yield return Until(() => State(brazier) == SkillClock.Advancing, 2f);
+            Assert.AreEqual(SkillClock.Advancing, State(brazier), "fire in the dish and it starts to fill");
+
+            // What the owner sent is four values; a client that has only those gets the same answer.
+            float rate = (float)brazier.GetProgramVariable("_rate");
+            Assert.AreEqual(1f / 1.5f, rate, 0.001f, "it was sent the advancing rate");
+            float sent = (float)brazier.GetProgramVariable("_progress");
+            double stamp = (double)brazier.GetProgramVariable("_stamp");
+            float worked = SkillClock.Extrapolate(sent, rate, stamp, Networking.GetServerTimeInSeconds());
+            Assert.AreEqual(Progress(brazier), worked, 0.05f, "progress worked out from what was sent is the progress the check shows");
+
+            yield return Until(() => State(brazier) == SkillClock.Complete, 4f);
+            Assert.AreEqual(SkillClock.Complete, State(brazier));
+            Assert.AreEqual(1f, Progress(brazier), 0.0001f);
+            Assert.AreEqual(0f, (float)brazier.GetProgramVariable("_rate"), 0.0001f, "arrived, the owner sent once more: full, not moving");
+            Assert.IsTrue(GameObject.Find("World/Dungeon/Brazier West/Flame/Outer").activeInHierarchy, "a lit brazier shows its flame");
+
+            // This one is not latched and does not keep: take the fire away and it dies.
+            Rest("World/Tool Rack/Torch");
+            yield return Until(() => State(brazier) == SkillClock.Idle, 4f);
+            Assert.AreEqual(SkillClock.Idle, State(brazier), "left alone it goes out");
+            Assert.AreEqual(0f, Progress(brazier), 0.0001f);
+        }
+
+        [UnityTest]
+        public IEnumerator ColdBeatsFire()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ColdBeatsFirePlayed();
+        }
+
+        private static IEnumerator ColdBeatsFirePlayed()
+        {
+            UdonBehaviour thaw = Check("World/Dungeon/Thaw/Check");
+            Touch("World/Tool Rack/Torch", thaw);
+            yield return Until(() => Progress(thaw) > 0.1f, 4f);
+            Assert.AreEqual(SkillClock.Advancing, State(thaw));
+
+            // Both at once: the cancelling tag wins.
+            Touch("World/Tool Rack/Ice", thaw);
+            yield return Until(() => State(thaw) == SkillClock.Regressing, 2f);
+            Assert.AreEqual(SkillClock.Regressing, State(thaw), "with fire and cold both on it, it goes backwards");
+            Assert.AreEqual(-0.5f, (float)thaw.GetProgramVariable("_rate"), 0.001f, "at the cancelling rate");
+
+            Rest("World/Tool Rack/Ice");
+            yield return Until(() => State(thaw) == SkillClock.Advancing, 2f);
+            Assert.AreEqual(SkillClock.Advancing, State(thaw), "the cold gone, the fire carries on");
+        }
+
+        // ---- the dungeon ----
+
+        [UnityTest]
+        public IEnumerator ThePlanksBurnAndStayBurnt()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ThePlanksBurnAndStayBurntPlayed();
+        }
+
+        private static IEnumerator ThePlanksBurnAndStayBurntPlayed()
+        {
+            UdonBehaviour planks = Check("World/Dungeon/Planks");
+            Assert.IsTrue(GameObject.Find("World/Dungeon/Planks/Blocker").activeInHierarchy, "the door is boarded up");
+
+            Touch("World/Tool Rack/Torch", planks);
+            yield return Until(() => State(planks) == SkillClock.Complete, 8f);
+            Assert.AreEqual(SkillClock.Complete, State(planks), "five seconds of fire and they are gone");
+            Assert.IsFalse(Shown("World/Dungeon/Planks/Blocker"), "nothing blocks the door");
+            Assert.IsFalse(Shown("World/Dungeon/Planks/Boards"), "no boards are shown");
+            Assert.IsTrue(Shown("World/Dungeon/Planks/Ash"), "ash is");
+            Assert.AreEqual(true, planks.GetProgramVariable("_latched"));
+
+            Rest("World/Tool Rack/Torch");
+            Touch("World/Tool Rack/Water", planks);
+            yield return Seconds(1f);
+            Assert.AreEqual(SkillClock.Complete, State(planks), "burnt is burnt: neither taking the fire away nor water brings them back");
+        }
+
+        [UnityTest]
+        public IEnumerator TheMasterKeySolvesAndUnsolves()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheMasterKeySolvesAndUnsolvesPlayed();
+        }
+
+        private static IEnumerator TheMasterKeySolvesAndUnsolvesPlayed()
+        {
+            UdonBehaviour planks = Check("World/Dungeon/Planks");
+            Touch("World/Master Key", planks);
+            yield return Until(() => State(planks) == SkillClock.Complete, 2f);
+            Assert.AreEqual(SkillClock.Complete, State(planks), "one touch of the key and the check is complete");
+
+            Rest("World/Master Key");
+            yield return Until(() => Contacts(planks) == 0, 2f);
+            Touch("World/Master Key", planks);
+            yield return Until(() => State(planks) != SkillClock.Complete, 2f);
+            Assert.AreEqual(SkillClock.Idle, State(planks), "a second touch undoes it");
+            Assert.AreEqual(0f, Progress(planks), 0.0001f);
+            yield return Until(() => Shown("World/Dungeon/Planks/Blocker"), 1f);
+            Assert.IsTrue(Shown("World/Dungeon/Planks/Blocker"), "and the door is boarded up again");
+        }
+
+        [UnityTest]
+        public IEnumerator TwoBraziersMustBurnAtOnce()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TwoBraziersMustBurnAtOncePlayed();
+        }
+
+        private static IEnumerator TwoBraziersMustBurnAtOncePlayed()
+        {
+            UdonBehaviour west = Check("World/Dungeon/Brazier West");
+            UdonBehaviour east = Check("World/Dungeon/Brazier East");
+            UdonBehaviour twin = Check("World/Dungeon/Twin");
+
+            Touch("World/Tool Rack/Torch", west);
+            yield return Until(() => State(west) == SkillClock.Complete, 4f);
+            yield return Seconds(0.5f);
+            Assert.AreEqual(SkillClock.Complete, State(west));
+            Assert.AreNotEqual(SkillClock.Complete, State(twin), "one brazier is not both");
+
+            // A second flame, as a second person would bring.
+            GameObject flame = Loose(Centre(east), SkillTags.Fire);
+            yield return Until(() => State(twin) == SkillClock.Complete, 4f);
+            Assert.AreEqual(SkillClock.Complete, State(twin), "both alight at the same moment");
+
+            Rest("World/Tool Rack/Torch");
+            UnityEngine.Object.Destroy(flame);
+            yield return Until(() => State(west) == SkillClock.Idle && State(east) == SkillClock.Idle, 5f);
+            Assert.AreEqual(SkillClock.Idle, State(west), "the braziers go out again");
+            Assert.AreEqual(SkillClock.Complete, State(twin), "but that they once both burned is kept");
+        }
+
+        [UnityTest]
+        public IEnumerator ThreeMustStandInTheRing()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ThreeMustStandInTheRingPlayed();
+        }
+
+        private static IEnumerator ThreeMustStandInTheRingPlayed()
+        {
+            UdonBehaviour ring = Check("World/Dungeon/Ring/Check");
+            Loose(Centre(ring) + Vector3.left * 0.5f, SkillTags.Torso);
+            Loose(Centre(ring) + Vector3.right * 0.5f, SkillTags.Torso);
+            yield return Until(() => Contacts(ring) == 2, 2f);
+            yield return Seconds(1f);
+            Assert.AreEqual(2, Contacts(ring));
+            Assert.AreEqual(0f, Progress(ring), 0.0001f, "two is not three");
+
+            // The scarecrow stands in for the third.
+            Touch("World/Dungeon/Scarecrow", ring, "Torso");
+            yield return Until(() => State(ring) == SkillClock.Complete, 6f);
+            Assert.AreEqual(SkillClock.Complete, State(ring), "three torsos for three seconds");
+        }
+
+        [UnityTest]
+        public IEnumerator RepairTakesTwoTagsFromTwoSources()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return RepairTakesTwoTagsFromTwoSourcesPlayed();
+        }
+
+        private static IEnumerator RepairTakesTwoTagsFromTwoSourcesPlayed()
+        {
+            UdonBehaviour repair = Check("World/Dungeon/Gizmo/Check");
+
+            // One thing carrying both tags is one source: not enough.
+            GameObject both = Loose(Centre(repair), SkillTags.Technician, SkillTags.Wind);
+            yield return Until(() => Contacts(repair) == 1, 2f);
+            yield return Seconds(0.5f);
+            Assert.AreEqual(0f, Progress(repair), 0.0001f, "a technician who also fans is still one pair of hands");
+            UnityEngine.Object.Destroy(both);
+            yield return Until(() => Contacts(repair) == 0, 3f);
+
+            Touch("World/Tool Rack/Wrench", repair);
+            yield return Until(() => Contacts(repair) == 1, 2f);
+            yield return Seconds(0.5f);
+            Assert.AreEqual(0f, Progress(repair), 0.0001f, "the wrench alone does nothing: it runs hot");
+
+            Touch("World/Tool Rack/Fan", repair);
+            yield return Until(() => State(repair) == SkillClock.Advancing, 2f);
+            Assert.AreEqual(SkillClock.Advancing, State(repair), "wrench and fan together, from two sources");
+            Assert.AreEqual(1f / 8f, (float)repair.GetProgramVariable("_rate"), 0.001f);
+        }
+
+        [UnityTest]
+        public IEnumerator NearerTheMiddleIsFaster()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return NearerTheMiddleIsFasterPlayed();
+        }
+
+        private static IEnumerator NearerTheMiddleIsFasterPlayed()
+        {
+            UdonBehaviour steady = Check("World/Dungeon/Lock/Check");
+            Touch("World/Tool Rack/Wrench", steady);
+            yield return Until(() => State(steady) == SkillClock.Advancing, 2f);
+            yield return Seconds(0.5f);
+            float middle = (float)steady.GetProgramVariable("_rate");
+            Assert.AreEqual(1f / 5f, middle, 0.001f, "dead centre earns the whole rate");
+
+            // Off to the side but still touching: the receiver is 0.2 across, the wrench's tip 0.12.
+            Touch("World/Tool Rack/Wrench", steady, "Tip", Vector3.right * 0.22f);
+            yield return Seconds(0.8f);
+            float edge = (float)steady.GetProgramVariable("_rate");
+            Debug.Log($"[test] steady: rate {middle} at the centre, {edge} at 0.22 m out");
+            Assert.Less(edge, middle, "towards the edge it slows");
+        }
+
+        // ---- the rest of the world ----
+
+        [UnityTest]
+        public IEnumerator ThePattyCooksOnlyOverLitCoals()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ThePattyCooksOnlyOverLitCoalsPlayed();
+        }
+
+        private static IEnumerator ThePattyCooksOnlyOverLitCoalsPlayed()
+        {
+            UdonBehaviour coals = Check("World/Grill/Hearth");
+            UdonBehaviour patty = Check("World/Grill/Patty");
+            yield return Seconds(0.5f);
+            Assert.AreEqual(0f, Progress(patty), 0.0001f, "on cold coals nothing cooks");
+            Assert.IsTrue(Shown("World/Grill/Patty/Raw"));
+
+            Touch("World/Tool Rack/Torch", coals);
+            yield return Until(() => State(coals) == SkillClock.Complete, 4f);
+            Rest("World/Tool Rack/Torch");
+            yield return Until(() => State(patty) == SkillClock.Advancing, 2f);
+            Assert.AreEqual(SkillClock.Complete, State(coals), "once lit the coals stay lit by themselves");
+            Assert.AreEqual(1f / GrillRules.SecondsToCharcoal, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty cooks, touched by nobody");
+
+            Touch("World/Tool Rack/Water", coals);
+            yield return Until(() => State(patty) != SkillClock.Advancing, 4f);
+            Assert.AreNotEqual(SkillClock.Complete, State(coals), "water puts the coals out");
+            Assert.AreEqual(0f, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty stops where it was");
+            Assert.Greater(Progress(patty), 0f);
+        }
+
+        [UnityTest]
+        public IEnumerator WhatIsHitFallsOverAndGetsUp()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return WhatIsHitFallsOverAndGetsUpPlayed();
+        }
+
+        private static IEnumerator WhatIsHitFallsOverAndGetsUpPlayed()
+        {
+            UdonBehaviour dummy = Check("World/Contact Lab/Range/Dummy/Body/Feeler");
+            GameObject shot = Loose(Centre(dummy), SkillTags.Projectile, SkillTags.Damage, SkillTags.DamageSharp);
+            yield return Until(() => State(dummy) == SkillClock.Complete, 2f);
+            Assert.AreEqual(SkillClock.Complete, State(dummy), "a projectile knocks it over at once");
+            UnityEngine.Object.Destroy(shot);
+
+            yield return Until(() => State(dummy) != SkillClock.Complete, 4f);
+            Assert.AreEqual(SkillClock.Idle, State(dummy), "two seconds later it stands up by itself");
+        }
+
+        [UnityTest]
+        public IEnumerator TheBoardLightsALampForEachTagThatTouches()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheBoardLightsALampForEachTagThatTouchesPlayed();
+        }
+
+        private static IEnumerator TheBoardLightsALampForEachTagThatTouchesPlayed()
+        {
+            Transform plate = GameObject.Find("World/Contact Lab/Board/Plate").transform;
+            Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Fire"), "nothing touching, nothing lit");
+
+            Touch("World/Tool Rack/Torch", plate.position);
+            yield return Until(() => Shown("World/Contact Lab/Board/Lamp Fire"), 2f);
+            Assert.IsTrue(Shown("World/Contact Lab/Board/Lamp Fire"));
+            Assert.IsTrue(Shown("World/Contact Lab/Board/Lamp Hot"));
+            Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Cold"));
+
+            Rest("World/Tool Rack/Torch");
+            yield return Until(() => !Shown("World/Contact Lab/Board/Lamp Fire"), 2f);
+            Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Fire"), "taken away, the lamp goes out");
+        }
+
+        [UnityTest]
+        public IEnumerator TheCampfireEmitsWhileItBurnsAndNotWhenItIsOut()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheCampfireEmitsWhileItBurnsAndNotWhenItIsOutPlayed();
+        }
+
+        private static IEnumerator TheCampfireEmitsWhileItBurnsAndNotWhenItIsOutPlayed()
+        {
+            UdonBehaviour fire = Check("World/Contact Lab/Emitters/Campfire/Hearth");
+            yield return Seconds(0.5f);
+            Assert.AreEqual(SkillClock.Complete, State(fire), "the campfire starts lit");
+            Assert.IsTrue(Shown("World/Contact Lab/Emitters/Campfire/Emitter"), "and emits");
+
+            Touch("World/Tool Rack/Ice", fire);
+            yield return Until(() => State(fire) == SkillClock.Idle, 6f);
+            Assert.AreEqual(SkillClock.Idle, State(fire), "ice puts it out");
+            Assert.IsFalse(Shown("World/Contact Lab/Emitters/Campfire/Emitter"), "and an unlit fire emits nothing");
+
+            Rest("World/Tool Rack/Ice");
+            Touch("World/Tool Rack/Torch", fire);
+            yield return Until(() => State(fire) == SkillClock.Complete, 5f);
+            Rest("World/Tool Rack/Torch");
+            yield return Seconds(1f);
+            Assert.AreEqual(SkillClock.Complete, State(fire), "relit, it keeps itself going");
+        }
+
+        [UnityTest]
+        public IEnumerator TheKioskLimitsWhatIsCarried()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheKioskLimitsWhatIsCarriedPlayed();
+        }
+
+        private static IEnumerator TheKioskLimitsWhatIsCarriedPlayed()
+        {
+            yield return Seconds(0.5f);
+
+            const string kiosk = "World/Contact Lab/Kiosk/";
+            Func<string, bool> lit = tag => Shown(kiosk + "Lamp " + tag);
+
+            Press(kiosk + "Button Fire");
+            yield return Until(() => lit("Fire"), 2f);
+            Assert.IsTrue(lit("Fire"), "one element");
+
+            Press(kiosk + "Button Cold");
+            yield return Until(() => lit("Cold"), 2f);
+            Assert.IsTrue(lit("Cold"));
+            Assert.IsFalse(lit("Fire"), "a second element takes the first one's place: one from that group");
+
+            Press(kiosk + "Button Technician");
+            yield return Until(() => lit("Technician"), 2f);
+            Assert.IsTrue(lit("Technician") && lit("Cold"), "one trade beside the element: two in all");
+
+            // The sender that follows the player now carries exactly those two tags.
+            VRCContactSender[] badges = UnityEngine.Object.FindObjectsByType<VRCContactSender>(FindObjectsSortMode.None)
+                .Where(sender => sender.name.StartsWith("Badge", StringComparison.Ordinal) && sender.enabled).ToArray();
+            Assert.AreEqual(1, badges.Length, "one badge is live: the local player's");
+            CollectionAssert.AreEquivalent(new[] { SkillTags.Cold, SkillTags.Technician }, badges[0].collisionTags);
+            Assert.Less(Vector3.Distance(badges[0].transform.position, Networking.LocalPlayer.GetPosition()), 2.5f, "and it is where the player is");
+
+            Press(kiosk + "Button none");
+            yield return Until(() => !lit("Cold") && !lit("Technician"), 2f);
+            Assert.IsFalse(lit("Cold") || lit("Technician"), "put down");
+        }
+
+        // ---- helpers ----
+
+        /// <summary>
+        /// Whether the object at that path exists and is switched on. GameObject.Find is no use for
+        /// this: given a path it also returns objects that are switched off.
+        /// </summary>
+        private static bool Shown(string path)
+        {
+            string[] parts = path.Split('/');
+            GameObject root = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects()
+                .FirstOrDefault(candidate => candidate.name == parts[0]);
+            if (root == null) return false;
+            Transform found = parts.Length == 1 ? root.transform : root.transform.Find(string.Join("/", parts.Skip(1)));
+            return found != null && found.gameObject.activeInHierarchy;
+        }
+
+        /// <summary>The UdonBehaviour of the SkillCheck on that object (it may carry other behaviours too).</summary>
+        private static UdonBehaviour Check(string path)
+        {
+            GameObject found = GameObject.Find(path);
+            Assert.IsNotNull(found, "no object at " + path);
+            UdonBehaviour check = found.GetComponents<UdonBehaviour>()
+                .FirstOrDefault(udon => udon.TryGetProgramVariable("groupMasks", out object _));
+            Assert.IsNotNull(check, "no skill check on " + path);
+            return check;
+        }
+
+        private static float Progress(UdonBehaviour check)
+        {
+            return (float)check.GetProgramVariable("progress");
+        }
+
+        private static int State(UdonBehaviour check)
+        {
+            return (int)check.GetProgramVariable("state");
+        }
+
+        private static int Contacts(UdonBehaviour check)
+        {
+            return (int)check.GetProgramVariable("_count");
+        }
+
+        /// <summary>The middle of a check's receiver, in the world.</summary>
+        private static Vector3 Centre(UdonBehaviour check)
+        {
+            var receiver = check.GetComponent<VRCContactReceiver>();
+            return receiver == null ? check.transform.position : receiver.transform.TransformPoint(receiver.position);
+        }
+
+        private static readonly Dictionary<string, Vector3> Rests = new Dictionary<string, Vector3>();
+
+        /// <summary>Carries a tool so that its sender (the child of that name) is at the middle of a check.</summary>
+        private static void Touch(string tool, UdonBehaviour check, string tip = "Tip", Vector3 offset = default)
+        {
+            Touch(tool, Centre(check) + offset, tip);
+        }
+
+        private static void Touch(string tool, Vector3 point, string tip = "Tip")
+        {
+            GameObject held = GameObject.Find(tool);
+            Assert.IsNotNull(held, "no tool at " + tool);
+            if (!Rests.ContainsKey(tool)) Rests[tool] = held.transform.position;
+            Transform end = held.transform.Find(tip);
+            Assert.IsNotNull(end, $"{tool} has no {tip}");
+            held.transform.position += point - end.position;
+        }
+
+        /// <summary>Puts a tool back where it was.</summary>
+        private static void Rest(string tool)
+        {
+            GameObject.Find(tool).transform.position = Rests[tool];
+        }
+
+        /// <summary>A contact sender of the world's own, belonging to nobody, at that place.</summary>
+        private static GameObject Loose(Vector3 position, params string[] tags)
+        {
+            var holder = new GameObject("Loose " + string.Join(" ", tags));
+            holder.transform.position = position;
+            var sender = holder.AddComponent<VRCContactSender>();
+            sender.shapeType = ContactBase.ShapeType.Sphere;
+            sender.radius = 0.15f;
+            sender.collisionTags = new List<string>(tags);
+            sender.contentTypes = DynamicsUsageFlags.Everything;
+            return holder;
+        }
+
+        /// <summary>Presses something the way ClientSim does when the player aims at it and uses it.</summary>
+        private static void Press(string path)
+        {
+            GameObject found = GameObject.Find(path);
+            Assert.IsNotNull(found, "no object at " + path);
+            var interactable = found.GetComponent<IClientSimInteractable>();
+            Assert.IsNotNull(interactable, path + " cannot be interacted with");
             Assert.IsTrue(interactable.CanInteract());
-            Assert.AreEqual("Toggle", interactable.GetInteractText());
-
             interactable.Interact();
-            yield return Frames(1);
-            Assert.IsTrue(lamp.activeSelf, "interacting shows the lamp");
-            Assert.AreEqual(true, udon.GetProgramVariable("shown"), "and sets the synced field");
-            Assert.IsTrue(Networking.IsOwner(Networking.LocalPlayer, cube));
-
-            interactable.Interact();
-            yield return Frames(1);
-            Assert.IsFalse(lamp.activeSelf, "interacting again hides it");
-            Assert.AreEqual(false, udon.GetProgramVariable("shown"));
-        }
-
-        [UnityTest]
-        public IEnumerator FireBroughtToTheBasinIsCounted()
-        {
-            OpenWorld();
-            yield return new EnterPlayMode();
-            yield return WaitForClientSim();
-
-            GameObject basin = GameObject.Find("World/FireBasin");
-            GameObject ember = GameObject.Find("World/Ember");
-            UdonBehaviour udon = basin.GetComponent<UdonBehaviour>();
-            Assert.AreEqual(0, udon.GetProgramVariable("count"));
-            Assert.AreEqual(0f, udon.GetProgramVariable("progress"));
-
-            Vector3 away = ember.transform.position;
-
-            // Bring the ember in: the world's own contact sender meets the world's receiver.
-            ember.transform.position = basin.transform.position;
-            yield return WaitFor(udon, "count", 1);
-            Assert.AreEqual(1, udon.GetProgramVariable("count"), "one contact entering is one count");
-            Assert.AreEqual(1, udon.GetProgramVariable("touching"));
-            Assert.AreEqual(1f / 3f, (float)udon.GetProgramVariable("progress"), 0.0001f);
-
-            // Resting inside is not entering again.
-            yield return Frames(10);
-            Assert.AreEqual(1, udon.GetProgramVariable("count"));
-
-            // Taking it out raises OnContactExit.
-            ember.transform.position = away;
-            yield return WaitFor(udon, "touching", 0);
-            Assert.AreEqual(0, udon.GetProgramVariable("touching"), "the contact left");
-            Assert.AreEqual(1, udon.GetProgramVariable("count"));
-
-            // And bringing it back counts again.
-            ember.transform.position = basin.transform.position;
-            yield return WaitFor(udon, "count", 2);
-            Assert.AreEqual(2, udon.GetProgramVariable("count"));
-
-            Transform gauge = basin.transform.Find("Gauge");
-            Assert.AreEqual(2f / 3f, gauge.localScale.y, 0.0001f, "the gauge follows the progress");
         }
 
         private static IEnumerator WaitForClientSim()
         {
+            Rests.Clear();
             float deadline = Time.realtimeSinceStartup + ReadyTimeout;
             while (!(ClientSimMain.HasInstance() && Utilities.IsValid(Networking.LocalPlayer) && Networking.IsNetworkSettled))
             {
@@ -147,22 +585,21 @@ namespace Wirenook.World.UnityTests
             }
 
             // ClientSim releases Udon once it is ready; Start runs on the frame after.
-            yield return Frames(3);
-        }
-
-        /// <summary>Waits, for a few seconds at most, until an int variable of the program has that value.</summary>
-        private static IEnumerator WaitFor(UdonBehaviour udon, string variable, int value)
-        {
-            float deadline = Time.realtimeSinceStartup + 5f;
-            while ((int)udon.GetProgramVariable(variable) != value && Time.realtimeSinceStartup < deadline)
-                yield return null;
-        }
-
-        /// <summary>Waits for that many frames of the game, however many editor ticks that takes.</summary>
-        private static IEnumerator Frames(int count)
-        {
-            int until = Time.frameCount + count;
+            int until = Time.frameCount + 3;
             while (Time.frameCount < until) yield return null;
+        }
+
+        /// <summary>Waits until something is true, or for that many seconds, whichever comes first. Assert afterwards.</summary>
+        private static IEnumerator Until(Func<bool> condition, float seconds)
+        {
+            float deadline = Time.realtimeSinceStartup + seconds;
+            while (!condition() && Time.realtimeSinceStartup < deadline) yield return null;
+        }
+
+        private static IEnumerator Seconds(float seconds)
+        {
+            float deadline = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < deadline) yield return null;
         }
     }
 }

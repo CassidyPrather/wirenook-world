@@ -1,0 +1,70 @@
+{
+  "stalls": [
+    {
+      "repo": "cass-avatar",
+      "name": "cass",
+      "sentence": "Cassidy's VRChat avatar, built as a pipeline: the model comes out of Blender and Unity's parts are generated from it.",
+      "pedestal": "cass"
+    },
+    {
+      "repo": "wirenook-assets",
+      "name": "Wirenook Assets",
+      "sentence": "The shared base for wirenook.net avatar packages: one palette, two materials, menu icons, sound effects and editor helpers.",
+      "pedestal": ""
+    },
+    {
+      "repo": "locomotion",
+      "name": "Wirenook Locomotion",
+      "sentence": "Procedural walking and running for avatars, baked from a parametric model of a biped's gait into humanoid animation clips.",
+      "pedestal": "cass-gaits"
+    },
+    {
+      "repo": "world-sync",
+      "name": "Wirenook World Sync",
+      "sentence": "Leaves part of an avatar behind in the world, in the same place for everyone, including people who arrive later.",
+      "pedestal": ""
+    },
+    {
+      "repo": "avatar-stations",
+      "name": "Wirenook Avatar Stations",
+      "sentence": "Seats and doorways for avatars: carry a friend along on a cloud, or drop a portal that brings whoever steps through it to you.",
+      "pedestal": "cass-adv"
+    },
+    {
+      "repo": "adventure-tools",
+      "name": "Wirenook Adventure Tools",
+      "sentence": "Hand tools for exploring worlds with a group: a laser pointer, a megaphone, a flashlight, a lantern, and on-screen notices.",
+      "pedestal": "cass-adv"
+    },
+    {
+      "repo": "party-tricks",
+      "name": "Wirenook Party Tricks",
+      "sentence": "Things an avatar does for the people around it: a bonk mallet, a vanishing act, a mosaic censor, a busy sign and an away crash.",
+      "pedestal": "cass"
+    },
+    {
+      "repo": "shape-collector",
+      "name": "Wirenook Shape Collector",
+      "sentence": "Lay out a collect-the-shapes course in any world, from your avatar, for whoever is in the instance.",
+      "pedestal": "cass-contacts"
+    },
+    {
+      "repo": "contacts",
+      "name": "Wirenook Contacts",
+      "sentence": "VRChat's standard contact tags put to use on an avatar: reactions to each, a tool that emits each and launches things, a shield, targets.",
+      "pedestal": "cass-contacts"
+    },
+    {
+      "repo": "skill-checks",
+      "name": "Wirenook Skill Checks",
+      "sentence": "Contact- and time-based checks: the right tags touch a thing for long enough and it happens. One set of rules for worlds and avatars.",
+      "pedestal": ""
+    },
+    {
+      "repo": "wirenook-world",
+      "name": "Wirenook World",
+      "sentence": "This world: generated from code, built, played and checked from the command line with nobody in the editor.",
+      "pedestal": ""
+    }
+  ]
+}

@@ -2,9 +2,45 @@
 # folder; only the programs of our own behaviours are kept in git.
 /*
 !/.gitignore
-# FireCounter
-!/076afa1d5d94e1145b9f6b09fb150639.asset
-!/076afa1d5d94e1145b9f6b09fb150639.asset.meta
-# ToggleCube
-!/4570c6392d6d44e4893c2f700f046b8d.asset
-!/4570c6392d6d44e4893c2f700f046b8d.asset.meta
+# LocalSwitch
+!/245113193d452b046b9791fc1cf5c7be.asset
+!/245113193d452b046b9791fc1cf5c7be.asset.meta
+# Patrol
+!/44bfa574b5982954dbfb49174739be6c.asset
+!/44bfa574b5982954dbfb49174739be6c.asset.meta
+# SkillAnimator
+!/56cc5931605615c4582ff7de697c4ad5.asset
+!/56cc5931605615c4582ff7de697c4ad5.asset.meta
+# SkillButton
+!/c2b1cd5221007bd4991c618176fb70a1.asset
+!/c2b1cd5221007bd4991c618176fb70a1.asset.meta
+# SkillCheck
+!/1b2619d0fef7d054c9431d615d069635.asset
+!/1b2619d0fef7d054c9431d615d069635.asset.meta
+# SkillGlow
+!/d8cb2e3a6071b3a4b9010a47a57a2f5a.asset
+!/d8cb2e3a6071b3a4b9010a47a57a2f5a.asset.meta
+# SkillLoadoutBadge
+!/f52b17554eb75b24f906a0aa1e4d4301.asset
+!/f52b17554eb75b24f906a0aa1e4d4301.asset.meta
+# SkillLoadoutButton
+!/b41dd0219c5bb3c4db4692dd45c69858.asset
+!/b41dd0219c5bb3c4db4692dd45c69858.asset.meta
+# SkillLoadoutKiosk
+!/2bde1f8504c918346910852e35fcffae.asset
+!/2bde1f8504c918346910852e35fcffae.asset.meta
+# SkillMotion
+!/e59064fc7785e1c4b925d38d9dd43cbe.asset
+!/e59064fc7785e1c4b925d38d9dd43cbe.asset.meta
+# SkillRelay
+!/1979c6dea2d780a43896e71767d52c02.asset
+!/1979c6dea2d780a43896e71767d52c02.asset.meta
+# SkillSound
+!/3ab43225653af6041860f4bc8d21041a.asset
+!/3ab43225653af6041860f4bc8d21041a.asset.meta
+# SkillToggle
+!/c1fe534c9e5a3c948bb0cc21b39e7e61.asset
+!/c1fe534c9e5a3c948bb0cc21b39e7e61.asset.meta
+# TagLamps
+!/fb9cd9eec53a6ff469ac59de97d7568c.asset
+!/fb9cd9eec53a6ff469ac59de97d7568c.asset.meta

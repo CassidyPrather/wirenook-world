@@ -13,7 +13,10 @@
         "VRC.SDKBase.Editor",
         "VRC.ClientSim",
         "VRC.ClientSim.Editor",
-        "VRC.SDKBase.Editor.BuildPipeline"
+        "VRC.SDKBase.Editor.BuildPipeline",
+        "Wirenook.SkillChecks.Core",
+        "Wirenook.SkillChecks.World",
+        "Wirenook.SkillChecks.World.Editor"
     ],
     "includePlatforms": [
         "Editor"

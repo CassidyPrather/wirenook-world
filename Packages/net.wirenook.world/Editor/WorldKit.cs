@@ -1,0 +1,430 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UdonSharp;
+using UdonSharpEditor;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using VRC.Dynamics;
+using VRC.SDK3.Components;
+using VRC.SDK3.Dynamics.Contact.Components;
+using VRC.Udon;
+using Wirenook.SkillChecks;
+using Wirenook.SkillChecks.Editor;
+using Object = UnityEngine.Object;
+
+namespace Wirenook.World.Editor
+{
+    /// <summary>
+    /// The generator's hands. Everything it puts in the scene goes through here, and everything
+    /// here finds before it makes: an object by its name under its parent, a component by its
+    /// type. What a run did not ask for is removed at the end (<see cref="Sweep"/>): objects, and
+    /// components on the objects that stayed. So the scene is edited in place, objects keep their
+    /// ids from run to run, and the code is the whole truth about what is in it.
+    /// </summary>
+    internal sealed class WorldKit
+    {
+        public readonly Scene Scene;
+        private readonly Dictionary<GameObject, HashSet<Type>> _kept = new Dictionary<GameObject, HashSet<Type>>();
+        private readonly Dictionary<string, Material> _materials = new Dictionary<string, Material>();
+        private Font _font;
+        private Material _text;
+
+        public WorldKit(Scene scene)
+        {
+            Scene = scene;
+        }
+
+        public int Count => _kept.Count;
+
+        // ---- objects ----
+
+        /// <summary>The child of that name, made if it is not there, at that local place. A null parent means a root object.</summary>
+        public GameObject Node(GameObject parent, string name, Vector3 position = default, Vector3 angles = default, Vector3? scale = null)
+        {
+            GameObject found = null;
+            if (parent == null)
+            {
+                found = Scene.GetRootGameObjects().FirstOrDefault(root => root.name == name);
+            }
+            else
+            {
+                Transform child = parent.transform.Find(name);
+                if (child != null) found = child.gameObject;
+            }
+
+            if (found == null)
+            {
+                found = new GameObject(name);
+                if (parent != null) found.transform.SetParent(parent.transform, false);
+                else SceneManager.MoveGameObjectToScene(found, Scene);
+            }
+
+            if (_kept.ContainsKey(found)) throw new InvalidOperationException($"two objects are both called {Path(found)}");
+            _kept[found] = new HashSet<Type> { typeof(Transform) };
+            found.SetActive(true);
+            found.layer = 0;
+            found.tag = "Untagged";
+            found.transform.localPosition = position;
+            found.transform.localRotation = Quaternion.Euler(angles);
+            found.transform.localScale = scale ?? Vector3.one;
+            return found;
+        }
+
+        /// <summary>A component of that type on the object: found, or added.</summary>
+        public T Get<T>(GameObject target) where T : Component
+        {
+            T component = target.GetComponent<T>();
+            if (component == null) component = target.AddComponent<T>();
+            _kept[target].Add(typeof(T));
+            return component;
+        }
+
+        /// <summary>An UdonSharp behaviour on the object, with its UdonBehaviour. Set fields, then <see cref="Done"/>.</summary>
+        public T Udon<T>(GameObject target) where T : UdonSharpBehaviour
+        {
+            T behaviour = UdonPrograms.Behaviour<T>(target);
+            _kept[target].Add(typeof(T));
+            _kept[target].Add(typeof(UdonBehaviour));
+            return behaviour;
+        }
+
+        public void Done(UdonSharpBehaviour behaviour, string interactionText = null)
+        {
+            UdonPrograms.Apply(behaviour, interactionText);
+        }
+
+        /// <summary>A check on the object, from its description. See SkillCheckBuilder.</summary>
+        public SkillCheck Check(GameObject target, CheckSpec spec, float radius, params SkillCheck[] signals)
+        {
+            SkillCheck check = SkillCheckBuilder.Check(target, spec, signals);
+            _kept[target].Add(typeof(SkillCheck));
+            _kept[target].Add(typeof(UdonBehaviour));
+            if (check.receiver != null)
+            {
+                _kept[target].Add(typeof(VRCContactReceiver));
+                check.receiver.shapeType = ContactBase.ShapeType.Sphere;
+                check.receiver.radius = radius;
+                check.receiver.position = Vector3.zero;
+                EditorUtility.SetDirty(check.receiver);
+            }
+            return check;
+        }
+
+        /// <summary>Removes what this run did not ask for. Returns how many objects went.</summary>
+        public int Sweep()
+        {
+            var doomed = new List<GameObject>();
+            foreach (GameObject root in Scene.GetRootGameObjects())
+            {
+                foreach (Transform transform in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (!_kept.ContainsKey(transform.gameObject)) doomed.Add(transform.gameObject);
+                }
+            }
+
+            int removed = 0;
+            foreach (GameObject target in doomed)
+            {
+                if (target == null) continue; // went with its parent
+                Object.DestroyImmediate(target);
+                removed++;
+            }
+
+            foreach (KeyValuePair<GameObject, HashSet<Type>> kept in _kept)
+            {
+                foreach (UdonSharpBehaviour proxy in kept.Key.GetComponents<UdonSharpBehaviour>())
+                {
+                    if (!kept.Value.Contains(proxy.GetType())) UdonSharpEditorUtility.DestroyImmediate(proxy);
+                }
+
+                foreach (Component component in kept.Key.GetComponents<Component>())
+                {
+                    if (component == null || component is UdonSharpBehaviour) continue;
+                    if (kept.Value.Any(type => type.IsInstanceOfType(component))) continue;
+                    // What a kept component brought with it (a pickup's Rigidbody) stays.
+                    bool needed = kept.Value.Any(type => type.GetCustomAttributes(typeof(RequireComponent), true)
+                        .Cast<RequireComponent>()
+                        .Any(require => Is(require.m_Type0, component) || Is(require.m_Type1, component) || Is(require.m_Type2, component)));
+                    if (!needed) Object.DestroyImmediate(component);
+                }
+            }
+            return removed;
+        }
+
+        private static bool Is(Type type, Component component)
+        {
+            return type != null && type.IsInstanceOfType(component);
+        }
+
+        public static string Path(GameObject target)
+        {
+            return target.transform.parent == null ? target.name : Path(target.transform.parent.gameObject) + "/" + target.name;
+        }
+
+        // ---- materials ----
+
+        /// <summary>
+        /// A material by name. A palette colour gives a matte lit surface; a "glow-" colour one
+        /// that emits. Other names are made on first use with <see cref="Lit"/> and <see cref="Pane"/>.
+        /// </summary>
+        public Material Mat(string name)
+        {
+            if (_materials.TryGetValue(name, out Material known)) return known;
+            return Lit(name, WorldArt.Colour(name), null, name.StartsWith("glow-", StringComparison.Ordinal) ? 1.4f : 0f);
+        }
+
+        public Material Lit(string name, Color colour, string texture = null, float emission = 0f, Vector2? tiling = null)
+        {
+            Material material = Asset(name, Shader.Find("Standard"));
+            material.color = colour;
+            material.SetFloat("_Glossiness", 0.08f);
+            material.SetFloat("_Metallic", 0f);
+            material.mainTexture = texture == null ? null : WorldArt.Load(texture);
+            material.mainTextureScale = tiling ?? Vector2.one;
+            if (emission > 0f)
+            {
+                material.EnableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+                material.SetColor("_EmissionColor", colour * emission);
+            }
+            else
+            {
+                material.DisableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.EmissiveIsBlack;
+                material.SetColor("_EmissionColor", Color.black);
+            }
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>An unlit surface with its blending spelled out. See the Pane shader.</summary>
+        public Material Pane(string name, Color colour, string texture, int queue, BlendMode source, BlendMode destination, bool zWrite,
+            float cutoff = 0f, bool bothSides = false, Vector2? tiling = null, Vector2? scroll = null)
+        {
+            Material material = Asset(name, Shader.Find("Wirenook/World/Pane"));
+            material.color = colour;
+            material.mainTexture = texture == null ? null : WorldArt.Load(texture);
+            material.mainTextureScale = tiling ?? Vector2.one;
+            material.SetFloat("_SrcBlend", (float)source);
+            material.SetFloat("_DstBlend", (float)destination);
+            material.SetFloat("_ZWrite", zWrite ? 1f : 0f);
+            material.SetFloat("_Cutoff", cutoff);
+            material.SetFloat("_Cull", bothSides ? 0f : 2f);
+            material.SetVector("_Scroll", scroll ?? Vector2.zero);
+            material.renderQueue = queue;
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>A palette colour that takes no light: the same wherever it stands.</summary>
+        public Material Flat(string colour)
+        {
+            string name = "flat-" + colour;
+            if (_materials.TryGetValue(name, out Material known)) return known;
+            return Pane(name, WorldArt.Colour(colour), null, (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true);
+        }
+
+        /// <summary>A cut-out picture (the rabbit, a target) with nothing where the picture is clear.</summary>
+        public Material Picture(string texture)
+        {
+            string name = "picture-" + texture;
+            if (_materials.TryGetValue(name, out Material known)) return known;
+            return Pane(name, Color.white, texture, (int)RenderQueue.AlphaTest, BlendMode.One, BlendMode.Zero, true, 0.5f, true);
+        }
+
+        private Material Asset(string name, Shader shader)
+        {
+            if (shader == null) throw new InvalidOperationException("a shader the world needs is missing");
+            string path = $"{WorldArt.Root}/Materials/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(shader) { name = name };
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else if (material.shader != shader)
+            {
+                material.shader = shader;
+            }
+            _materials[name] = material;
+            return material;
+        }
+
+        // ---- shapes ----
+
+        public GameObject Box(GameObject parent, string name, string material, Vector3 position, Vector3 size, Vector3 angles = default, bool solid = true)
+        {
+            return Shape(parent, name, "Cube.fbx", material, position, size, angles, solid ? 1 : 0);
+        }
+
+        /// <summary>An upright cylinder: <paramref name="size"/> is its width, height and depth.</summary>
+        public GameObject Tube(GameObject parent, string name, string material, Vector3 position, Vector3 size, Vector3 angles = default, bool solid = false)
+        {
+            return Shape(parent, name, "Cylinder.fbx", material, position, new Vector3(size.x, size.y * 0.5f, size.z), angles, solid ? 2 : 0);
+        }
+
+        public GameObject Ball(GameObject parent, string name, string material, Vector3 position, Vector3 size, bool solid = false)
+        {
+            return Shape(parent, name, "Sphere.fbx", material, position, size, default, solid ? 3 : 0);
+        }
+
+        /// <summary>A flat picture facing -Z (towards a viewer standing south of it, before any turning).</summary>
+        public GameObject Card(GameObject parent, string name, Material material, Vector3 position, Vector2 size, Vector3 angles = default)
+        {
+            GameObject card = Node(parent, name, position, angles, new Vector3(size.x, size.y, 1f));
+            Get<MeshFilter>(card).sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+            Renderer shown = Get<MeshRenderer>(card);
+            shown.sharedMaterial = material;
+            shown.shadowCastingMode = ShadowCastingMode.Off;
+            return card;
+        }
+
+        /// <summary>A faceted ball (the low-poly look), stretched to that size.</summary>
+        public GameObject Facet(GameObject parent, string name, string material, Vector3 position, Vector3 size, Vector3 angles = default)
+        {
+            GameObject facet = Node(parent, name, position, angles, size);
+            Get<MeshFilter>(facet).sharedMesh = WorldArt.Facets();
+            Get<MeshRenderer>(facet).sharedMaterial = Mat(material);
+            return facet;
+        }
+
+        private GameObject Shape(GameObject parent, string name, string mesh, string material, Vector3 position, Vector3 size, Vector3 angles, int collider)
+        {
+            GameObject shape = Node(parent, name, position, angles, size);
+            Get<MeshFilter>(shape).sharedMesh = Resources.GetBuiltinResource<Mesh>(mesh);
+            Get<MeshRenderer>(shape).sharedMaterial = Mat(material);
+            if (collider == 1) Get<BoxCollider>(shape);
+            else if (collider == 2) Get<CapsuleCollider>(shape);
+            else if (collider == 3) Get<SphereCollider>(shape);
+            return shape;
+        }
+
+        // ---- words ----
+
+        /// <summary>
+        /// Words in the world, readable from the -Z side of where they stand (turn them with
+        /// <paramref name="angles"/>). <paramref name="height"/> is the height of one line in metres.
+        /// </summary>
+        public GameObject Words(GameObject parent, string name, string text, Vector3 position, float height, string colour = "ink",
+            Vector3 angles = default, TextAnchor anchor = TextAnchor.MiddleCenter, int wrap = 0)
+        {
+            if (_font == null)
+            {
+                _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                _text = Asset("text", Shader.Find("Wirenook/World/Text"));
+                _text.mainTexture = _font.material.mainTexture;
+                EditorUtility.SetDirty(_text);
+            }
+
+            GameObject words = Node(parent, name, position, angles);
+            var mesh = Get<TextMesh>(words);
+            const int fontSize = 80;
+            mesh.font = _font;
+            mesh.fontSize = fontSize;
+            mesh.characterSize = height * 10f / fontSize;
+            mesh.text = wrap > 0 ? Wrap(text, wrap) : text;
+            mesh.anchor = anchor;
+            mesh.alignment = anchor == TextAnchor.UpperLeft || anchor == TextAnchor.MiddleLeft || anchor == TextAnchor.LowerLeft
+                ? TextAlignment.Left
+                : TextAlignment.Center;
+            mesh.color = WorldArt.Colour(colour);
+            mesh.richText = false;
+            MeshRenderer shown = Get<MeshRenderer>(words);
+            shown.sharedMaterial = _text;
+            shown.shadowCastingMode = ShadowCastingMode.Off;
+            shown.receiveShadows = false;
+            return words;
+        }
+
+        public static string Wrap(string text, int width)
+        {
+            var lines = new StringBuilder();
+            foreach (string paragraph in text.Split('\n'))
+            {
+                int column = 0;
+                foreach (string word in paragraph.Split(' '))
+                {
+                    if (column > 0 && column + 1 + word.Length > width)
+                    {
+                        lines.Append('\n');
+                        column = 0;
+                    }
+                    else if (column > 0)
+                    {
+                        lines.Append(' ');
+                        column++;
+                    }
+                    lines.Append(word);
+                    column += word.Length;
+                }
+                lines.Append('\n');
+            }
+            return lines.ToString().TrimEnd('\n');
+        }
+
+        /// <summary>
+        /// A sign in the site's sticker treatment: a pale face with an ink edge and a hard violet
+        /// shadow down and to the right. Returns the object to put words on; they go at z = -0.03.
+        /// </summary>
+        public GameObject Sign(GameObject parent, string name, Vector3 position, Vector2 size, Vector3 angles = default, string face = "ice")
+        {
+            GameObject sign = Node(parent, name, position, angles);
+            Box(sign, "Shadow", "violet", new Vector3(0.09f, -0.09f, 0.04f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.04f), default, false);
+            Box(sign, "Edge", "ink", new Vector3(0f, 0f, 0.01f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.05f), default, false);
+            // The face is unlit: a sign is read from whichever side the moon is not on, too.
+            GameObject front = Box(sign, "Face", face, new Vector3(0f, 0f, -0.005f), new Vector3(size.x, size.y, 0.04f), default, false);
+            front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face);
+            return sign;
+        }
+
+        // ---- contacts and things to hold ----
+
+        public VRCContactSender Sender(GameObject target, float radius, params string[] tags)
+        {
+            var sender = Get<VRCContactSender>(target);
+            sender.shapeType = ContactBase.ShapeType.Sphere;
+            sender.radius = radius;
+            sender.position = Vector3.zero;
+            sender.collisionTags = new List<string>(tags);
+            sender.contentTypes = DynamicsUsageFlags.Everything;
+            sender.localOnly = false;
+            EditorUtility.SetDirty(sender);
+            return sender;
+        }
+
+        public VRCContactReceiver Receiver(GameObject target, float radius, params string[] tags)
+        {
+            var receiver = Get<VRCContactReceiver>(target);
+            receiver.shapeType = ContactBase.ShapeType.Sphere;
+            receiver.radius = radius;
+            receiver.position = Vector3.zero;
+            receiver.collisionTags = new List<string>(tags);
+            receiver.contentTypes = DynamicsUsageFlags.Everything;
+            receiver.allowSelf = true;
+            receiver.allowOthers = true;
+            receiver.localOnly = false;
+            receiver.receiverType = ContactReceiver.ReceiverType.Constant;
+            EditorUtility.SetDirty(receiver);
+            return receiver;
+        }
+
+        /// <summary>Makes an object something to pick up and carry, in the same place for everyone. It needs a collider.</summary>
+        public void Pickup(GameObject target, string text)
+        {
+            var body = Get<Rigidbody>(target);
+            body.useGravity = false;
+            body.isKinematic = true;
+            var pickup = Get<VRCPickup>(target);
+            pickup.InteractionText = text;
+            pickup.AutoHold = VRC.SDKBase.VRC_Pickup.AutoHoldMode.Yes;
+            Get<VRCObjectSync>(target);
+            EditorUtility.SetDirty(pickup);
+        }
+    }
+}

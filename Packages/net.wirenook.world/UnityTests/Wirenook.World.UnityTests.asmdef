@@ -8,7 +8,10 @@
         "Wirenook.World.Editor",
         "UdonSharp.Runtime",
         "VRC.Udon",
-        "VRC.ClientSim"
+        "VRC.ClientSim",
+        "Wirenook.SkillChecks.Core",
+        "Wirenook.SkillChecks.World",
+        "Wirenook.SkillChecks.World.Editor"
     ],
     "includePlatforms": [
         "Editor"

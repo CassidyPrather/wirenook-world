@@ -3,7 +3,9 @@
     "rootNamespace": "Wirenook.World",
     "references": [
         "UdonSharp.Runtime",
-        "VRC.Udon"
+        "VRC.Udon",
+        "Wirenook.SkillChecks.Core",
+        "Wirenook.SkillChecks.World"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

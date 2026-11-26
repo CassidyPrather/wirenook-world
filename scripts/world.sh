@@ -35,10 +35,11 @@ case "$step" in
     compile) batch WorldBuild.Compile ;;
     rebuild) batch WorldBuild.Rebuild ;;
     check)
-        # Every file git tracks or would track, hashed before and after.
+        # Every file git tracks or would track, hashed before and after. (A file
+        # deleted but not yet staged is still listed and cannot be hashed; skip it.)
         snapshot() {
             git ls-files --cached --others --exclude-standard -z -- Assets Packages ProjectSettings \
-                | xargs -0 sha1sum 2>/dev/null | sort -k 2
+                | { xargs -0 sha1sum 2>/dev/null || true; } | sort -k 2
         }
         mkdir -p Logs
         snapshot > Logs/check-before.txt
