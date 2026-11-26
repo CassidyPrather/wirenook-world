@@ -4,11 +4,11 @@
 #
 #   scripts/test-playmode.sh [filter]
 #
-# What runs is everything the editor's Test Runner lists under EditMode:
+# What runs is the test assemblies of our own packages, on the Test Runner's
+# EditMode platform:
 #   - Packages/*/UnityTests/  the world played in ClientSim. They are edit-mode
 #     tests that open the generated scene and enter play mode themselves, which
-#     is why the platform below is EditMode and the script is named for what
-#     they do.
+#     is why the platform is EditMode and the script is named for what they do.
 #   - Packages/*/Tests/       the engine-free tests scripts/test.sh runs with
 #     plain dotnet, here under Unity's own NUnit.
 #
@@ -19,7 +19,13 @@
 # the generator changed; the tests play the scene that is on disk.
 #
 # The run directory is Logs/tests/<time>/ with unity.log and results.xml
-# (NUnit 3 format). Environment: UNITY, as for scripts/unity-batch.sh.
+# (NUnit 3 format).
+#
+# Environment:
+#   UNITY            as for scripts/unity-batch.sh
+#   TEST_PLATFORM    EditMode (default) or PlayMode
+#   TEST_ASSEMBLIES  semicolon-separated assembly names, instead of our own
+#   TEST_TIMEOUT     seconds before Unity is killed (default 1800)
 #
 # Exit status: 0 all passed; 1 Unity failed before running tests (compile
 # errors; the log's findings are printed); 2 a test failed, or the project is
@@ -48,14 +54,15 @@ printf '%s\n' "$run" > Logs/tests/last.txt
 
 # No -quit: the test run ends the editor itself, and -quit would end it first.
 arguments=(-batchmode -projectPath "$(native "$PWD")" -logFile "$(native "$PWD/$run/unity.log")"
-    -runTests -testPlatform EditMode -testResults "$(native "$PWD/$run/results.xml")")
+    -runTests -testPlatform "${TEST_PLATFORM:-EditMode}" -testResults "$(native "$PWD/$run/results.xml")")
 [ $# -lt 1 ] || arguments+=(-testFilter "$1")
 
 # Only our own test assemblies. Left to itself the Test Runner also runs the
 # tests the VRChat SDK ships inside its packages, which take a minute and
 # include one that fetches documentation pages from the internet.
 # "Our own" is what git would track: the Packages/.gitignore allowlist decides.
-assemblies=$(git ls-files --cached --others --exclude-standard -- \
+assemblies="${TEST_ASSEMBLIES:-}"
+[ -n "$assemblies" ] || assemblies=$(git ls-files --cached --others --exclude-standard -- \
         'Packages/*/Tests/*.asmdef' 'Packages/*/UnityTests/*.asmdef' \
     | grep -v '^Packages/com\.vrchat\.' \
     | while read -r definition; do

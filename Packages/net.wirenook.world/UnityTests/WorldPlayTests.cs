@@ -20,6 +20,10 @@ namespace Wirenook.World.UnityTests
     /// carries on after it with every local variable reset; anything needed afterwards is looked up
     /// afterwards.
     ///
+    /// In an edit-mode test `yield return null` waits for the editor's next tick, not the game's
+    /// next frame: about a hundred pass per frame. Wait on a condition, or on Time.frameCount with
+    /// <see cref="Frames"/>, never on a number of yields.
+    ///
     /// ClientSim reads its settings from EditorPrefs, which are per machine, not per project. The
     /// tests do not change them; they stop with a message if ClientSim is switched off.
     /// </summary>
@@ -27,7 +31,7 @@ namespace Wirenook.World.UnityTests
     {
         private const float ReadyTimeout = 30f;
 
-        /// <summary>Called before entering play mode, in the test itself: set-up runs again after the reload.</summary>
+        /// <summary>Called in the test itself, as the last thing before entering play mode.</summary>
         private static void OpenWorld()
         {
             Assert.IsTrue(ClientSimSettings.Instance.enableClientSim,
@@ -81,13 +85,13 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual("Toggle", interactable.GetInteractText());
 
             interactable.Interact();
-            yield return null;
+            yield return Frames(1);
             Assert.IsTrue(lamp.activeSelf, "interacting shows the lamp");
             Assert.AreEqual(true, udon.GetProgramVariable("shown"), "and sets the synced field");
             Assert.IsTrue(Networking.IsOwner(Networking.LocalPlayer, cube));
 
             interactable.Interact();
-            yield return null;
+            yield return Frames(1);
             Assert.IsFalse(lamp.activeSelf, "interacting again hides it");
             Assert.AreEqual(false, udon.GetProgramVariable("shown"));
         }
@@ -154,9 +158,11 @@ namespace Wirenook.World.UnityTests
                 yield return null;
         }
 
+        /// <summary>Waits for that many frames of the game, however many editor ticks that takes.</summary>
         private static IEnumerator Frames(int count)
         {
-            for (int frame = 0; frame < count; frame++) yield return null;
+            int until = Time.frameCount + count;
+            while (Time.frameCount < until) yield return null;
         }
     }
 }

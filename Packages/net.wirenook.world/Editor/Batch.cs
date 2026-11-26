@@ -208,6 +208,13 @@ namespace Wirenook.World.Editor
                    $"{CompiledAssemblies()} script assemblies";
         }
 
+        /// <summary>The same after half a second of the editor's own time: proves --async.</summary>
+        public static async Task<string> PingLater()
+        {
+            await Task.Delay(500);
+            return "later: " + Ping();
+        }
+
         private static int CompiledAssemblies()
         {
             return UnityEditor.Compilation.CompilationPipeline.GetAssemblies().Length;

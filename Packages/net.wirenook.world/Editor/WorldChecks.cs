@@ -121,16 +121,64 @@ namespace Wirenook.World.Editor
         /// </summary>
         public static string Build()
         {
-            return Build(false);
+            return Build(false, false);
         }
 
         /// <summary>As <see cref="Build()"/>, leaving the bundle and the prefs for the SDK's "Test Last Build".</summary>
         public static string BuildAndKeep()
         {
-            return Build(true);
+            return Build(true, false);
         }
 
-        private static string Build(bool keep)
+        /// <summary>
+        /// Proves the rule the generator is written to: a rebuild keeps what a build stored in the
+        /// scene. Builds, leaving the scene as the SDK's exporter saved it (network ids for every
+        /// synced object, the Unity version, the collision matrix), rebuilds, and compares the
+        /// network ids object by object. Puts the scene back as generated afterwards.
+        /// </summary>
+        public static string RebuildKeepsBuildData()
+        {
+            byte[] generated = File.ReadAllBytes(WorldBuild.ScenePath);
+            try
+            {
+                Build(false, true);
+                List<string> built = NetworkIds(out string builtVersion);
+                if (built.Count == 0) throw new InvalidOperationException("the build stored no network ids in the scene");
+
+                WorldBuild.Rebuild();
+                List<string> rebuilt = NetworkIds(out string rebuiltVersion);
+
+                if (!built.SequenceEqual(rebuilt))
+                {
+                    throw new InvalidOperationException("the rebuild changed the network ids:\n  built:   " +
+                                                        string.Join(", ", built) + "\n  rebuilt: " + string.Join(", ", rebuilt));
+                }
+
+                if (builtVersion != rebuiltVersion)
+                    throw new InvalidOperationException($"the rebuild changed unityVersion from '{builtVersion}' to '{rebuiltVersion}'");
+
+                return $"a rebuild keeps the {built.Count} network ids of a build and its unityVersion ({builtVersion}):\n  " +
+                       string.Join("\n  ", built);
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                File.WriteAllBytes(WorldBuild.ScenePath, generated);
+                AssetDatabase.ImportAsset(WorldBuild.ScenePath, ImportAssetOptions.ForceUpdate);
+            }
+        }
+
+        private static List<string> NetworkIds(out string unityVersion)
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            VRC_SceneDescriptor descriptor = InScene<VRC_SceneDescriptor>(scene).Single();
+            unityVersion = descriptor.unityVersion;
+            return descriptor.NetworkIDCollection
+                .Select(pair => pair.ID + " " + (pair.gameObject == null ? "(missing object)" : PathOf(pair.gameObject.transform)))
+                .ToList();
+        }
+
+        private static string Build(bool keep, bool keepScene)
         {
             string validation = Validate().Split('\n')[0];
             var report = new List<string> { validation };
@@ -183,7 +231,11 @@ namespace Wirenook.World.Editor
             finally
             {
                 byte[] sceneAfter = File.Exists(WorldBuild.ScenePath) ? File.ReadAllBytes(WorldBuild.ScenePath) : new byte[0];
-                if (!sceneAfter.SequenceEqual(sceneBefore))
+                if (!sceneAfter.SequenceEqual(sceneBefore) && keepScene)
+                {
+                    report.Add("build: the exporter changed the scene file, left as it saved it; " + Differences(sceneBefore, sceneAfter));
+                }
+                else if (!sceneAfter.SequenceEqual(sceneBefore))
                 {
                     report.Add("build: the exporter changed the scene file; " + Differences(sceneBefore, sceneAfter));
                     // Leave the open scene behind first, so the editor does not hold the changed one.
