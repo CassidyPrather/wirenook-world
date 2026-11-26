@@ -181,6 +181,130 @@ namespace Wirenook.World.Editor
             return string.Join("\n", names);
         }
 
+        /// <summary>
+        /// What a method of a compiled assembly does, as far as its calls and string constants tell:
+        /// each method it calls, each delegate target it loads and each string it mentions, in order.
+        /// For a static field holding a delegate, name the field: the method it points at is read.
+        /// Enough to learn whether an SDK entry point asks for credentials before running it.
+        /// </summary>
+        public static string Calls(string typeName, string member)
+        {
+            Type type = Find(typeName);
+            if (type == null) return "type not found: " + typeName;
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public |
+                                       BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            var text = new StringBuilder();
+            var methods = new List<MethodBase>(type.GetMember(member, flags).OfType<MethodBase>());
+
+            FieldInfo field = type.GetField(member, flags);
+            if (field != null && field.IsStatic && field.GetValue(null) is Delegate held)
+            {
+                foreach (Delegate target in held.GetInvocationList())
+                {
+                    text.AppendLine($"{typeName}.{member} holds {target.Method.DeclaringType?.FullName}.{target.Method.Name}");
+                    methods.Add(target.Method);
+                }
+            }
+            else if (field != null)
+            {
+                text.AppendLine($"{typeName}.{member} is a field" +
+                                (field.IsStatic ? " holding " + (field.GetValue(null) ?? "null") : " of an instance"));
+            }
+
+            if (methods.Count == 0 && field == null) return $"no method or field {member} on {typeName}";
+
+            foreach (MethodBase method in methods)
+            {
+                text.AppendLine($"{method.DeclaringType?.FullName}.{method.Name}:");
+                foreach (string line in Instructions(method)) text.AppendLine("  " + line);
+            }
+
+            return text.ToString();
+        }
+
+        /// <summary><see cref="Calls"/> for several members in one editor start, each given as Namespace.Type.Member.</summary>
+        public static string Trace(string[] members)
+        {
+            var text = new StringBuilder();
+            foreach (string member in members)
+            {
+                int dot = member.LastIndexOf('.');
+                text.AppendLine(dot < 0 ? "not Namespace.Type.Member: " + member : Calls(member.Substring(0, dot), member.Substring(dot + 1)));
+            }
+            return text.ToString();
+        }
+
+        private static Dictionary<short, System.Reflection.Emit.OpCode> _opCodes;
+
+        private static IEnumerable<string> Instructions(MethodBase method)
+        {
+            byte[] code = method.GetMethodBody()?.GetILAsByteArray();
+            if (code == null)
+            {
+                yield return "(no body)";
+                yield break;
+            }
+
+            if (_opCodes == null)
+            {
+                _opCodes = typeof(System.Reflection.Emit.OpCodes).GetFields(BindingFlags.Public | BindingFlags.Static)
+                    .Select(f => (System.Reflection.Emit.OpCode)f.GetValue(null))
+                    .ToDictionary(op => op.Value);
+            }
+
+            Type[] typeArguments = method.DeclaringType != null && method.DeclaringType.IsGenericType
+                ? method.DeclaringType.GetGenericArguments()
+                : null;
+            Type[] methodArguments = method.IsGenericMethod ? method.GetGenericArguments() : null;
+
+            int position = 0;
+            while (position < code.Length)
+            {
+                short value = code[position++];
+                if (value == 0xFE) value = (short)(0xFE00 | code[position++]);
+                if (!_opCodes.TryGetValue(value, out System.Reflection.Emit.OpCode op)) yield break;
+
+                int size;
+                switch (op.OperandType)
+                {
+                    case System.Reflection.Emit.OperandType.InlineNone: size = 0; break;
+                    case System.Reflection.Emit.OperandType.ShortInlineBrTarget:
+                    case System.Reflection.Emit.OperandType.ShortInlineI:
+                    case System.Reflection.Emit.OperandType.ShortInlineVar: size = 1; break;
+                    case System.Reflection.Emit.OperandType.InlineVar: size = 2; break;
+                    case System.Reflection.Emit.OperandType.InlineI8:
+                    case System.Reflection.Emit.OperandType.InlineR: size = 8; break;
+                    case System.Reflection.Emit.OperandType.InlineSwitch:
+                        size = 4 + 4 * BitConverter.ToInt32(code, position);
+                        break;
+                    default: size = 4; break;
+                }
+
+                string line = null;
+                try
+                {
+                    if (op.OperandType == System.Reflection.Emit.OperandType.InlineMethod)
+                    {
+                        MethodBase called = method.Module.ResolveMethod(BitConverter.ToInt32(code, position), typeArguments, methodArguments);
+                        line = (op.Name == "ldftn" || op.Name == "ldvirtftn" ? "delegate to " : "") +
+                               called.DeclaringType?.FullName + "." + called.Name;
+                    }
+                    else if (op.OperandType == System.Reflection.Emit.OperandType.InlineString)
+                    {
+                        line = "\"" + method.Module.ResolveString(BitConverter.ToInt32(code, position)) + "\"";
+                    }
+                }
+                catch (Exception)
+                {
+                    line = "(unresolved " + op.Name + ")";
+                }
+
+                position += size;
+                if (line != null) yield return line;
+            }
+        }
+
         internal static Type Find(string typeName)
         {
             return AppDomain.CurrentDomain.GetAssemblies()

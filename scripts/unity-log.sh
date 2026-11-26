@@ -6,7 +6,8 @@
 #
 #   scripts/unity-log.sh <unity.log>
 #
-# Exit status: 1 if the log holds a compiler error or an abort, else 0.
+# Exit status: 1 if Unity gave up (compiler errors it did not get past, a
+# missing method, no licence, the project open elsewhere), else 0.
 set -euo pipefail
 
 log="${1:?usage: unity-log.sh <unity.log>}"
@@ -23,13 +24,22 @@ udon=$(grep -aE '\[<color=#FF00FF>UdonSharp</color>\].*([Ee]rror|[Ee]xception)|\
 exceptions=$(grep -aE '^[A-Za-z.]*Exception: ' "$log" | tr -d '\r' | sort | uniq -c || true)
 aborts=$(grep -aE 'Scripts have compiler errors|Aborting batchmode due to failure|executeMethod (class|method) .* could not be found|another Unity instance is running|No valid Unity Editor license|Multiple Unity instances cannot open the same project' "$log" | tr -d '\r' | sort -u || true)
 
-[ -z "$errors" ] || { echo "compiler errors:"; printf '%s\n' "$errors" | sed 's/^/  /'; }
+if [ -n "$errors" ] && [ -z "$aborts" ]; then
+    # Unity compiles again when the first pass was made from a stale list of
+    # files or assemblies (a file deleted or an asmdef changed while it was
+    # closed). The log keeps the first pass.
+    echo "compiler errors in an earlier pass (Unity compiled again and went on):"
+    printf '%s\n' "$errors" | sed 's/^/  /'
+elif [ -n "$errors" ]; then
+    echo "compiler errors:"
+    printf '%s\n' "$errors" | sed 's/^/  /'
+fi
 [ -z "$warnings" ] || { echo "compiler warnings in our code:"; printf '%s\n' "$warnings" | sed 's/^/  /'; }
 [ "${foreign:-0}" = "0" ] || echo "compiler warnings in other packages: $foreign (not shown)"
 [ -z "$udon" ] || { echo "UdonSharp:"; printf '%s\n' "$udon" | sed 's/^/  /'; }
 [ -z "$exceptions" ] || { echo "exceptions in the log:"; printf '%s\n' "$exceptions" | sed 's/^/  /'; }
 [ -z "$aborts" ] || { echo "Unity gave up:"; printf '%s\n' "$aborts" | sed 's/^/  /'; }
 
-if [ -n "$errors" ] || [ -n "$aborts" ]; then
+if [ -n "$aborts" ]; then
     exit 1
 fi

@@ -30,6 +30,9 @@ namespace Wirenook.World
         /// <summary>From 0 to 1; what the rest of the world should read.</summary>
         [UdonSynced] public float progress;
 
+        /// <summary>How many fire contacts are inside right now, as this client sees it. Not synced.</summary>
+        public int touching;
+
         private void Start()
         {
             Apply();
@@ -37,13 +40,21 @@ namespace Wirenook.World
 
         public override void OnContactEnter(ContactEnterInfo contactInfo)
         {
-            if (!Networking.IsOwner(gameObject)) return;
             if (!HasFire(contactInfo.matchingTags)) return;
+
+            touching = touching + 1;
+            if (!Networking.IsOwner(gameObject)) return;
 
             count = count + 1;
             progress = FireProgress.Fraction(count, goal);
             RequestSerialization();
             Apply();
+        }
+
+        public override void OnContactExit(ContactExitInfo contactInfo)
+        {
+            if (!HasFire(contactInfo.matchingTags)) return;
+            if (touching > 0) touching = touching - 1;
         }
 
         public override void OnDeserialization()

@@ -70,3 +70,6 @@ __pycache__/
 
 # Blender's automatic backups
 *.blend1
+
+# What ClientSim remembers of a play session (player data, player objects)
+/ClientSimStorage/

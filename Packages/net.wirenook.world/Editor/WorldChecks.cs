@@ -1,0 +1,256 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UdonSharp;
+using UdonSharpEditor;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using VRC.Core;
+using VRC.Dynamics;
+using VRC.SDK3.ClientSim.Editor;
+using VRC.SDK3.Components;
+using VRC.SDKBase;
+using VRC.SDKBase.Editor;
+using VRC.SDKBase.Editor.BuildPipeline;
+using VRC.Udon;
+
+namespace Wirenook.World.Editor
+{
+    /// <summary>
+    /// What can be checked about the generated world with nobody signed in.
+    ///
+    ///     scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.Validate
+    ///     scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.Build
+    ///
+    /// The SDK's own validation and its Build buttons live in its control panel window, and opening
+    /// that window signs in with whatever credentials the machine has stored. Nothing here opens it.
+    /// </summary>
+    public static class WorldChecks
+    {
+        /// <summary>
+        /// The conditions the SDK refuses to build without, checked on the scene as generated. Each
+        /// mirrors a check in the SDK (VRCWorldAssetExporter, VRCSdkControlPanelWorldBuilder) that
+        /// could be read; the SDK's warnings about textures, shaders and audio are not reproduced.
+        /// </summary>
+        public static string Validate()
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            var problems = new List<string>();
+            var passed = new List<string>();
+
+            void Check(bool condition, string what)
+            {
+                if (condition) passed.Add(what);
+                else problems.Add(what);
+            }
+
+            VRC_SceneDescriptor[] descriptors = InScene<VRC_SceneDescriptor>(scene);
+            Check(descriptors.Length == 1, $"exactly one scene descriptor (found {descriptors.Length})");
+            if (descriptors.Length == 1)
+            {
+                VRC_SceneDescriptor descriptor = descriptors[0];
+                Check(descriptor.transform.parent == null, "the scene descriptor is on a root object");
+                Check(descriptor.GetValidatedSpawnList().Count > 0, "at least one valid spawn point");
+                PipelineManager[] managers = InScene<PipelineManager>(scene);
+                Check(managers.Length == 1 && managers[0].gameObject == descriptor.gameObject,
+                    $"exactly one pipeline manager, on the descriptor's object (found {managers.Length})");
+            }
+
+            Check(UpdateLayers.AreLayersSetup(), "the VRChat layers are set up");
+            Check(UpdateLayers.IsCollisionLayerMatrixSetup(), "the VRChat collision matrix is set up");
+            Check(ClientSimProjectSettingsSetup.IsUsingCorrectAudioSettings(), "the audio spatializer is OculusSpatializer");
+            Check(PlayerSettings.colorSpace == ColorSpace.Linear, "the colour space is linear");
+            Check(!UdonSharpProgramAsset.AnyUdonSharpScriptHasError(), "UdonSharp reports no compile errors");
+
+            UdonBehaviour[] behaviours = InScene<UdonBehaviour>(scene);
+            foreach (UdonBehaviour behaviour in behaviours)
+            {
+                string where = PathOf(behaviour.transform);
+                Check(behaviour.programSource != null && behaviour.programSource.SerializedProgramAsset != null &&
+                      behaviour.programSource.SerializedProgramAsset.RetrieveProgram() != null,
+                    $"{where}: its UdonBehaviour has a compiled program");
+
+                // The SDK: "Object Sync cannot share an object with a manually synchronized Udon Behaviour".
+                Check(!(behaviour.SyncMethod == Networking.SyncType.Manual && behaviour.GetComponent<VRCObjectSync>() != null),
+                    $"{where}: no manually synced UdonBehaviour beside a VRC Object Sync");
+            }
+
+            foreach (UdonSharpBehaviour proxy in InScene<UdonSharpBehaviour>(scene))
+            {
+                Check(UdonSharpEditorUtility.GetBackingUdonBehaviour(proxy) != null,
+                    $"{PathOf(proxy.transform)}: the {proxy.GetType().Name} has an UdonBehaviour behind it");
+            }
+
+            foreach (ContactBase contact in InScene<ContactBase>(scene))
+            {
+                Check(contact.collisionTags.Count > 0 && contact.collisionTags.Count <= ContactBase.MAX_COLLISION_TAGS,
+                    $"{PathOf(contact.transform)}: its contact has between 1 and {ContactBase.MAX_COLLISION_TAGS} collision tags");
+                Check(contact.contentTypes != DynamicsUsageFlags.Nothing,
+                    $"{PathOf(contact.transform)}: its contact allows some content type");
+            }
+
+            if (problems.Count > 0)
+                throw new InvalidOperationException("the world is not valid:\n  not true: " + string.Join("\n  not true: ", problems));
+
+            return $"validate: {passed.Count} checks passed on {WorldBuild.ScenePath}\n  " + string.Join("\n  ", passed);
+        }
+
+        /// <summary>The EditorPrefs the SDK's exporter writes. They are per machine, not per project.</summary>
+        private static readonly string[] ExporterPrefs =
+        {
+            "lastVRCPath",
+            "currentBuildingAssetBundlePath",
+            "currentBuildingAssetBundleWorldSignature",
+            "currentBuildingAssetBundleCodeSigningKey",
+            "lastBuiltAssetBundleBlueprintID",
+        };
+
+        /// <summary>
+        /// Builds the world's asset bundle (.vrcw) the way the SDK's "Build" does after its panel has
+        /// validated: the build-requested callbacks (UdonSharp compiles for the client there), then
+        /// the SDK's own scene exporter. No sign-in is involved and nothing is uploaded or launched.
+        ///
+        /// The exporter saves its own changes into the scene (gravity, the collision matrix, the
+        /// Unity version, perhaps a blueprint id), writes the bundle outside the project and records
+        /// it in EditorPrefs. All three are put back afterwards: the scene file as it was, the prefs
+        /// as they were, the bundle deleted. What it built is reported.
+        /// </summary>
+        public static string Build()
+        {
+            return Build(false);
+        }
+
+        /// <summary>As <see cref="Build()"/>, leaving the bundle and the prefs for the SDK's "Test Last Build".</summary>
+        public static string BuildAndKeep()
+        {
+            return Build(true);
+        }
+
+        private static string Build(bool keep)
+        {
+            string validation = Validate().Split('\n')[0];
+            var report = new List<string> { validation };
+
+            byte[] sceneBefore = File.ReadAllBytes(WorldBuild.ScenePath);
+            var prefsBefore = ExporterPrefs.ToDictionary(key => key, key => EditorPrefs.HasKey(key) ? EditorPrefs.GetString(key) : null);
+
+            string bundle = null, signature = null, failure = null;
+            try
+            {
+                if (!VRCBuildPipelineCallbacks.OnVRCSDKBuildRequested(VRCSDKRequestedBuildType.Scene))
+                    throw new InvalidOperationException("a build-requested callback of the SDK refused the build; see the log");
+                report.Add("build: the SDK's build-requested callbacks passed");
+
+                // The rest is what VRCSdkControlPanelWorldBuilder.Build does between its validation
+                // and its result, without the panel. These three are internal to the SDK.
+                Type builders = typeof(VRC_SdkBuilder);
+                Type worldBuilder = AppDomain.CurrentDomain.GetAssemblies()
+                    .SelectMany(Types).FirstOrDefault(type => type.Name == "ISDKWorldBuilder");
+                if (worldBuilder == null) throw new InvalidOperationException("the SDK has no ISDKWorldBuilder");
+                Internal(builders, "SetCurrentBuilder").MakeGenericMethod(worldBuilder).Invoke(null, null);
+                Internal(builders, "ClearCallbacks").Invoke(null, null);
+                Internal(builders, "RegisterBuildSuccessCallback").Invoke(null, new object[]
+                {
+                    new EventHandler<(string, string)>((sender, result) => { bundle = result.Item1; signature = result.Item2; }),
+                });
+                Internal(builders, "RegisterBuildErrorCallback").Invoke(null, new object[]
+                {
+                    new EventHandler<string>((sender, error) => failure = error),
+                });
+
+                VRC_SdkBuilder.shouldBuildUnityPackage = false;
+                if (VRC_SdkBuilder.RunExportSceneResource == null)
+                    throw new InvalidOperationException("the Worlds SDK has not registered its scene exporter");
+
+                bool exported = VRC_SdkBuilder.RunExportSceneResource();
+                Internal(builders, "ClearCallbacks").Invoke(null, null);
+                if (!exported || bundle == null)
+                    throw new InvalidOperationException("the SDK's scene export failed: " + (failure ?? "no reason given; see the log"));
+
+                var file = new FileInfo(bundle);
+                report.Add($"build: {file.Name}, {file.Length} bytes, for {EditorUserBuildSettings.activeBuildTarget}");
+                report.Add("build: written to " + file.DirectoryName);
+                report.Add("build: signature " + (string.IsNullOrEmpty(signature) ? "(none)" : signature.Length + " characters"));
+
+                PipelineManager manager = InScene<PipelineManager>(SceneManager.GetActiveScene()).FirstOrDefault();
+                report.Add("build: blueprint id after the build: " +
+                           (manager == null || string.IsNullOrEmpty(manager.blueprintId) ? "none" : "assigned (discarded with the scene changes)"));
+            }
+            finally
+            {
+                byte[] sceneAfter = File.Exists(WorldBuild.ScenePath) ? File.ReadAllBytes(WorldBuild.ScenePath) : new byte[0];
+                if (!sceneAfter.SequenceEqual(sceneBefore))
+                {
+                    report.Add("build: the exporter changed the scene file; " + Differences(sceneBefore, sceneAfter));
+                    // Leave the open scene behind first, so the editor does not hold the changed one.
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                    File.WriteAllBytes(WorldBuild.ScenePath, sceneBefore);
+                    AssetDatabase.ImportAsset(WorldBuild.ScenePath, ImportAssetOptions.ForceUpdate);
+                    report.Add("build: scene file put back as generated");
+                }
+
+                if (!keep)
+                {
+                    foreach (KeyValuePair<string, string> pref in prefsBefore)
+                    {
+                        if (pref.Value == null) EditorPrefs.DeleteKey(pref.Key);
+                        else EditorPrefs.SetString(pref.Key, pref.Value);
+                    }
+
+                    if (bundle != null && File.Exists(bundle))
+                    {
+                        File.Delete(bundle);
+                        report.Add("build: bundle deleted and EditorPrefs put back (BuildAndKeep leaves both)");
+                    }
+                }
+            }
+
+            return string.Join("\n", report);
+        }
+
+        private static MethodInfo Internal(Type type, string name)
+        {
+            MethodInfo method = type.GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (method == null) throw new InvalidOperationException($"this SDK version has no {type.Name}.{name}");
+            return method;
+        }
+
+        /// <summary>Which lines of a scene file differ, as the field names on them.</summary>
+        private static string Differences(byte[] before, byte[] after)
+        {
+            var old = new HashSet<string>(System.Text.Encoding.UTF8.GetString(before).Split('\n'));
+            string[] changed = System.Text.Encoding.UTF8.GetString(after).Split('\n')
+                .Where(line => !old.Contains(line))
+                .Select(line => line.Trim().Split(':')[0])
+                .Where(name => name.Length > 0)
+                .Distinct().Take(12).ToArray();
+            return changed.Length == 0 ? "lines removed only" : "lines new or changed: " + string.Join(", ", changed);
+        }
+
+        private static T[] InScene<T>(Scene scene) where T : Component
+        {
+            return scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
+        }
+
+        private static string PathOf(Transform transform)
+        {
+            return transform.parent == null ? transform.name : PathOf(transform.parent) + "/" + transform.name;
+        }
+
+        private static Type[] Types(Assembly assembly)
+        {
+            try
+            {
+                return assembly.GetTypes();
+            }
+            catch (ReflectionTypeLoadException partial)
+            {
+                return partial.Types.Where(type => type != null).ToArray();
+            }
+        }
+    }
+}

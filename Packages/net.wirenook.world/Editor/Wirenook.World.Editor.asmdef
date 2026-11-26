@@ -10,7 +10,10 @@
         "VRC.SDK3",
         "VRC.SDK3.Editor",
         "VRC.SDKBase",
-        "VRC.SDKBase.Editor"
+        "VRC.SDKBase.Editor",
+        "VRC.ClientSim",
+        "VRC.ClientSim.Editor",
+        "VRC.SDKBase.Editor.BuildPipeline"
     ],
     "includePlatforms": [
         "Editor"

@@ -12,6 +12,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VRC.Dynamics;
+using VRC.SDK3.ClientSim.Editor;
 using VRC.SDK3.Components;
 using VRC.SDK3.Dynamics.Contact.Components;
 using VRC.SDKBase;
@@ -81,7 +82,35 @@ namespace Wirenook.World.Editor
                 UpdateLayers.SetupCollisionLayerMatrix();
                 report.Add("project: set up the VRChat collision matrix");
             }
+
+            // What ClientSim's settings window offers to fix, and does not run without.
+            if (!ClientSimProjectSettingsSetup.IsUsingCorrectInputAxesSettings())
+            {
+                ClientSimProjectSettingsSetup.ApplyClientSimInputAxes();
+                report.Add("project: took ClientSim's input axes");
+            }
+
+            if (!ClientSimProjectSettingsSetup.IsUsingCorrectAudioSettings())
+            {
+                ClientSimProjectSettingsSetup.SetAudioSettings();
+                report.Add("project: set the audio spatializer to OculusSpatializer");
+            }
+
+            // VRChat and ClientSim read both the old Input Manager and the Input System package.
+            // With the old one alone ClientSim's player has no input object and throws every frame.
+            // ClientSim's own check accepts that setting and its fix chooses the new one alone, so
+            // this is set here. Unity applies it when the editor next starts.
+            var settings = new SerializedObject(AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/ProjectSettings.asset"));
+            SerializedProperty input = settings.FindProperty("activeInputHandler");
+            if (input.intValue != InputHandlerBoth)
+            {
+                input.intValue = InputHandlerBoth;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                report.Add("project: set Active Input Handling to Both; it takes effect on the next editor start");
+            }
         }
+
+        private const int InputHandlerBoth = 2;
 
         // ---- UdonSharp ----
 
