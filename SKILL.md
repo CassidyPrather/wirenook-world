@@ -53,7 +53,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 ## Working headless
 
 - One Unity per project. Close the editor before running a script; never run two scripts at once.
-- **This project imports `../contacts` and `../shape-collector` in place** and writes `.meta` files there for anything that has none. Both are packages for two targets whose avatar sides do not compile here, by design; their avatar assets (models, prefabs, generated animators) import and are used by nothing. Do not reference an avatar-only module in place from here.
+- **This project imports `../contacts` in place** and writes `.meta` files there for anything that has none. It is a package for two targets whose avatar side does not compile here, by design; its avatar assets (models, prefabs, generated animators) import and are used by nothing. Do not reference an avatar-only module in place from here.
 - Entry points are static, take strings, return a short text. Throwing fails the run; so does logging an error (`--allow-logged-errors` to look anyway). A `Task`-returning method needs `--async`.
 - A compile error stops Unity before any method runs: exit 1, the errors printed, in about six seconds.
 - Look at the world with `scripts/world.sh review`, then read `dist/world-review/sheets/sheet-N.png` (six stills each) before any single still.
@@ -82,7 +82,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **The light volumes and their manager are the kit's objects, registered by `WorldBuild.Volumes`**, not made from the package's menus: the sweep would delete those. The rebuild sets what it decides (place, size, density, the registry) and leaves alone what a bake wrote (the textures, the atlas and where each volume sits in it), which is why a rebuild after a bake changes nothing.
 - **Two light volumes must not share an object name**: the package saves a volume's textures under its object's name alone, and the second overwrites the first.
 - **Only a shader that reads light volumes shows one.** The world's own surfaces are Unity's Standard and static, lit by lightmaps. `Volumed` (in `WorldBuild.Volumes.cs`) makes a material on the package's sample shader for things that move.
-- **A still shows light volumes only because `WorldReview.Render` calls the manager's `UpdateVolumes()` first.** In the editor the package does that from the update loop.
+- **A still shows light volumes only because `WorldReview.Render` calls the manager's `UpdateVolumes()` first, and reflections only because it calls `ReflectionProbe.UpdateCachedState()`.** In the editor both happen from the update loop; without the second, chrome renders black. `WorldLight.Reflections` reports what each probe holds and which probe each chrome ball takes.
 - **`Runtime/Core/` and `Tests/` compile with plain dotnet in CI**: no `UnityEngine` there, classic NUnit asserts only.
 - **Do not add to `Batch.Noise` casually**: anything there stops failing runs.
 - Never weaken the `Packages/.gitignore` allowlist.

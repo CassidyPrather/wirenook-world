@@ -43,6 +43,9 @@ namespace Wirenook.World.Editor
             Still(kit, review, "26 volume room", new Vector3(-30.75f, 1.6f, -15f), new Vector3(-30.75f, 1.3f, -19.3f), 70f);
             Still(kit, review, "27 volume note", new Vector3(-28.75f, 1.55f, -16.3f), new Vector3(-33.2f, 1.4f, -16.6f), 70f);
             Still(kit, review, "28 studio note", new Vector3(-23.25f, 1.55f, -16.3f), new Vector3(-27.7f, 1.4f, -16.6f), 70f);
+            Still(kit, review, "29 chrome", new Vector3(-30.3f, 1.35f, -17.0f), new Vector3(-31.55f, 1.2f, -18.2f), 50f);
+            Still(kit, review, "30 stall party tricks", new Vector3(-26.5f, 1.7f, 0.9f), new Vector3(-26.5f, 1.85f, 5.2f), 70f);
+            Still(kit, review, "31 stall contacts", new Vector3(-26.5f, 1.7f, -0.9f), new Vector3(-26.5f, 1.85f, -5.2f), 70f);
             Still(kit, review, "20 studio", new Vector3(-25.25f, 1.6f, -15f), new Vector3(-25.25f, 1.3f, -19.3f), 70f);
             Still(kit, review, "21 darkroom", new Vector3(-19.75f, 1.6f, -15f), new Vector3(-19.75f, 1.2f, -19.3f), 70f);
             Still(kit, review, "22 colour room", new Vector3(-14.25f, 1.6f, -15f), new Vector3(-14.25f, 1.2f, -19.3f), 70f);
@@ -97,6 +100,11 @@ namespace Wirenook.World.Editor
             // starts, which in the editor it does from the update loop a batch run never reaches.
             VRCLightVolumes.LightVolumeManager volumes = WorldLight.Manager(scene);
             if (volumes != null) volumes.UpdateVolumes();
+
+            // Likewise reflection probes: the editor tells the renderer which probes there are from
+            // its frame loop. Without this every renderer is drawn with no probe at all, and
+            // anything that is all reflection (the chrome balls) comes out black.
+            ReflectionProbe.UpdateCachedState();
 
             const int width = 1600, height = 900;
             var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };

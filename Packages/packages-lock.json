@@ -229,12 +229,6 @@
       "source": "local",
       "dependencies": {}
     },
-    "net.wirenook.shape-collector": {
-      "version": "file:../../shape-collector/Packages/net.wirenook.shape-collector",
-      "depth": 0,
-      "source": "local",
-      "dependencies": {}
-    },
     "net.wirenook.world": {
       "version": "file:net.wirenook.world",
       "depth": 0,

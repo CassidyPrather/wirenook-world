@@ -52,9 +52,10 @@ namespace Wirenook.World.Editor
 
         /// <summary>
         /// The shape course: a pyramid, a cube and a ball to be taken in that order by walking
-        /// into them, and a gate that opens when the ball is taken. The game is the shape
-        /// collector package's (net.wirenook.shape-collector), whose world side builds it out of
-        /// skill checks; what is here is where it stands and what it looks like.
+        /// into them, and a gate that opens when the ball is taken. The game is built by
+        /// ShapeCourse in net.wirenook.contacts, out of skill checks; what is here is where it
+        /// stands and what it looks like. (An avatar lays the same game out in any world with the
+        /// shape collector of net.wirenook.party-tricks.)
         /// </summary>
         private static void Course(WorldKit kit, GameObject lab)
         {

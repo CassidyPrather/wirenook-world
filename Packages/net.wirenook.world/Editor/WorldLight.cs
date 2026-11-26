@@ -149,6 +149,88 @@ namespace Wirenook.World.Editor
             return $"bake: {LightmapSettings.lightmaps.Length} lightmaps, {probes} light probes, {volumes}, in {seconds:0} s";
         }
 
+        /// <summary>
+        /// What each reflection probe in the scene holds and which renderers named "Chrome Ball"
+        /// take it: the probe's baked texture, how bright each of its six faces is on average,
+        /// and for each ball the probes Unity gives it with their weights. A face is looked at by
+        /// drawing the cubemap as a camera's sky.
+        ///
+        ///     scripts/unity-batch.sh Wirenook.World.Editor.WorldLight.Reflections
+        /// </summary>
+        public static string Reflections()
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            var report = new List<string>();
+            report.Add($"environment: mode {RenderSettings.defaultReflectionMode}, intensity {RenderSettings.reflectionIntensity}, " +
+                       $"lighting data {Name(Lightmapping.lightingDataAsset)}");
+
+            foreach (ReflectionProbe probe in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ReflectionProbe>(true)))
+            {
+                report.Add($"probe {probe.transform.parent.name}/{probe.name}: mode {probe.mode}, importance {probe.importance}, " +
+                           $"baked {Name(probe.bakedTexture)} at '{AssetDatabase.GetAssetPath(probe.bakedTexture)}', used {Name(probe.texture)}, " +
+                           $"faces {Faces(probe.texture)}");
+            }
+
+            var closest = new List<UnityEngine.Rendering.ReflectionProbeBlendInfo>();
+            foreach (Renderer ball in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Renderer>(true)).Where(shown => shown.name == "Chrome Ball"))
+            {
+                ball.GetClosestReflectionProbes(closest);
+                report.Add($"{ball.transform.parent.name}/{ball.name}: usage {ball.reflectionProbeUsage}, " +
+                           (closest.Count == 0 ? "no probe" : string.Join(", ", closest.Select(info => $"{info.probe.transform.parent.name} x{info.weight:0.00}"))));
+            }
+            return string.Join("\n", report);
+        }
+
+        private static string Name(UnityEngine.Object thing)
+        {
+            return thing == null ? "none" : thing.name;
+        }
+
+        /// <summary>The mean brightness of each face of a cubemap, +X -X +Y -Y +Z -Z.</summary>
+        private static string Faces(Texture cube)
+        {
+            if (cube == null) return "none";
+            var holder = new GameObject("Probe Look") { hideFlags = HideFlags.HideAndDontSave };
+            var material = new Material(Shader.Find("Skybox/Cubemap"));
+            var target = new RenderTexture(32, 32, 16, RenderTextureFormat.ARGBFloat);
+            var picture = new Texture2D(32, 32, TextureFormat.RGBAFloat, false);
+            try
+            {
+                material.SetTexture("_Tex", cube);
+                var camera = holder.AddComponent<Camera>();
+                camera.enabled = false;
+                camera.fieldOfView = 90f;
+                camera.cullingMask = 0;
+                camera.clearFlags = CameraClearFlags.Skybox;
+                camera.allowHDR = true;
+                camera.targetTexture = target;
+                holder.AddComponent<Skybox>().material = material;
+
+                var means = new List<string>();
+                foreach (Vector3 way in new[] { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back })
+                {
+                    holder.transform.rotation = Quaternion.LookRotation(way, way == Vector3.up || way == Vector3.down ? Vector3.forward : Vector3.up);
+                    camera.Render();
+                    RenderTexture.active = target;
+                    picture.ReadPixels(new Rect(0, 0, 32, 32), 0, 0);
+                    RenderTexture.active = null;
+                    Color sum = Color.black;
+                    foreach (Color pixel in picture.GetPixels()) sum += pixel;
+                    sum /= 32f * 32f;
+                    means.Add(((sum.r + sum.g + sum.b) / 3f).ToString("0.000"));
+                }
+                return string.Join(" ", means);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(holder);
+                UnityEngine.Object.DestroyImmediate(material);
+                target.Release();
+                UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(picture);
+            }
+        }
+
         /// <summary>The scene's light volume manager, or null.</summary>
         public static LightVolumeManager Manager(Scene scene)
         {

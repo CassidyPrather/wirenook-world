@@ -22,9 +22,9 @@ A plaza at night under the rabbit's moon, and round it:
 | Where | What |
 | --- | --- |
 | The plaza | Poly Bunyn on a target; a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
-| West: the package street | A **stall per package** (ten) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
+| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
-| North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by the world side of [`net.wirenook.shape-collector`](https://github.com/CassidyPrather/shape-collector) (`ShapeCourse.Build`), the same package that lays the course out from an avatar; the world only says where it stands and what it looks like |
+| North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
 | North: the dungeon | Boarded up. Six puzzles in two rooms and a vault. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
@@ -103,9 +103,9 @@ scripts/unity-batch.sh Wirenook.World.Editor.Reflect.Describe VRC.Dynamics.Conta
 ```
 
 Unity must not have this project open while any of these run; one Unity
-per project. This project imports `../contacts` and
-`../shape-collector` in place (`Packages/manifest.json`): do not run its
-Unity while another editor is writing in those packages.
+per project. This project imports `../contacts` in place
+(`Packages/manifest.json`): do not run its Unity while another editor is
+writing in that package.
 
 ## How it is built
 
@@ -174,9 +174,12 @@ afterwards: the id and the network ids the SDK assigned are in it, and
   a ClientSim test holds it to that (two volumes, switched on, the atlas
   bound), and nothing here can look at the picture that results. No
   avatar has stood in a volume.
-- **The chrome balls render black** in the stills, in both rooms and
-  since before the volume room existed: the baked reflection probes do
-  not reach them in a batch render. Not looked into.
+- **Reflections** have been seen in the editor's own renders
+  (`dist/world-review/29-chrome.png`): each chrome ball mirrors its room
+  from the room's baked, box-projected reflection probe.
+  `scripts/unity-batch.sh Wirenook.World.Editor.WorldLight.Reflections`
+  says what each probe holds and which probe each ball takes. Not seen in
+  the client.
 - The moonlight is a realtime light with shadows. Whether it stays out of
   the rooms in the client depends on the shadow distance there.
 - The avatar pedestals carry ids and nothing else has been checked about

@@ -651,6 +651,29 @@ an avatar in a volume, the fade to light probes at a volume's edge, the
 carry ball leaving the room, or what the manager's Udon program costs per
 frame (`AutoUpdateVolumes` is left at the package's default, on).
 
+## The black chrome balls
+
+Every still since the light rooms were built showed the studio's chrome
+ball black with one white highlight. It was the still renderer, not the
+scene. `WorldLight.Reflections` settled which:
+
+- The three probes are baked and hold their rooms: each face of the
+  studio's and the volume room's cubemaps averages 0.56 to 0.69, the
+  darkroom's 0.001 to 0.007. (`ReflectionProbe-3.exr`, the fourth file a
+  bake writes, is the night sky's own reflection.)
+- `Renderer.GetClosestReflectionProbes` gives each chrome ball its room's
+  probe at weight 1.
+- So the data was right and bound, and the draw ignored it. The editor
+  tells the renderer which probes exist from its frame loop; a batch run
+  that opens a scene and calls `Camera.Render` never gets there, and every
+  renderer is drawn with no probe. `ReflectionProbe.UpdateCachedState()`
+  before the first render does what the frame loop would have.
+  `dist/world-review/29-chrome.png` and `20-studio.png` now show the ball
+  mirroring the room, doorway and all.
+
+The built world was never wrong on this evidence, and a client has a
+frame loop. It is still a render nobody has seen in the client.
+
 ## Still open
 
 - Everything in "Open questions" above, and: nothing built here has been
@@ -658,8 +681,6 @@ frame (`AutoUpdateVolumes` is left at the package's default, on).
 - The world references `../contacts` in place. Unity writes `.meta`
   files there for anything new; while another editor works in that
   repository the two race for them.
-- The chrome balls in the studio and the volume room render black in the
-  stills: the baked reflection probes do not reach them there. It was so
-  before the light volumes. Whether the client shows the same is unknown.
+- Nothing about light or reflections has been seen in the client.
 - No avatar has touched a check. ClientSim's player has no contacts; the
   tests use the world's own senders, which a check cannot tell apart.
