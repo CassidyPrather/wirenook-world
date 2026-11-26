@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VRCLightVolumes;
+using VRCLightVolumes.Editor;
 
 namespace Wirenook.World.Editor
 {
@@ -46,21 +50,27 @@ namespace Wirenook.World.Editor
     }
 
     /// <summary>
-    /// Bakes the light of the light rooms: lightmaps for their walls, light probes everywhere, and
-    /// the reflection probes of the studio and the darkroom.
+    /// Bakes the light of the light rooms: lightmaps for their walls, light probes everywhere, the
+    /// reflection probes, and the light volumes of the rooms that have one.
     ///
-    ///     scripts/unity-batch.sh --timeout 3600 Wirenook.World.Editor.WorldLight.Bake
+    ///     scripts/unity-batch.sh --async --timeout 3600 Wirenook.World.Editor.WorldLight.Bake
     ///
     /// Separate from Rebuild on purpose: it takes minutes, and its output (Assets/Scenes/Wirenook/)
     /// is not the same bytes twice. Run it after the rooms' walls or lamps change, and commit what
     /// it writes. Only the rooms are static and lit by baked lamps; the rest of the world is lit
     /// in real time and gets from the bake only its probes.
+    ///
+    /// It has to be an asynchronous run. VRC Light Volumes hangs its own work on Unity's bake:
+    /// when the bake starts it asks the lightmapper for a probe at every sample of every volume,
+    /// when the bake ends it turns the answers into textures, and a moment later, from the
+    /// editor's update loop, it packs those into one atlas and saves it. A run that returned as
+    /// the bake did would leave before the last two steps. This one waits for the atlas.
     /// </summary>
     public static class WorldLight
     {
         private const string SettingsPath = WorldArt.Root + "/Lighting/Wirenook.lighting";
 
-        public static string Bake()
+        public static async Task<string> Bake()
         {
             Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
 
@@ -74,6 +84,8 @@ namespace Wirenook.World.Editor
 
             settings.bakedGI = true;
             settings.realtimeGI = false;
+            // The CPU lightmapper: light volumes are baked only by the progressive ones, and the GPU
+            // one has been seen to hang and to skip the stage that measures them (the apartment world).
             settings.lightmapper = LightingSettings.Lightmapper.ProgressiveCPU;
             settings.mixedBakeMode = MixedLightingMode.Subtractive;
             settings.directSampleCount = 24;
@@ -90,9 +102,43 @@ namespace Wirenook.World.Editor
             EditorUtility.SetDirty(settings);
             Lightmapping.lightingSettings = settings;
 
+            LightVolumeManager manager = Manager(scene);
+            Texture3D atlasBefore = manager == null ? null : manager.LightVolumeAtlasBase;
+
             DateTime started = DateTime.Now;
-            if (!Lightmapping.Bake()) throw new InvalidOperationException("the bake did not finish; see the log");
+            if (!Lightmapping.BakeAsync()) throw new InvalidOperationException("the bake did not start; see the log");
+            while (Lightmapping.isRunning) await Task.Delay(500);
             double seconds = (DateTime.Now - started).TotalSeconds;
+
+            string volumes = "no light volumes";
+            if (manager != null && manager.LightVolumeInstances.Length > 0)
+            {
+                // The package packs its atlas by itself a few editor ticks after the bake. If it has
+                // not by then (it has been seen not to), ask it to, once.
+                bool asked = false;
+                DateTime waiting = DateTime.Now;
+                while (!Packed(manager, atlasBefore))
+                {
+                    double waited = (DateTime.Now - waiting).TotalSeconds;
+                    if (waited > 180) throw new InvalidOperationException("the light volumes were baked but their atlas was never packed and saved");
+                    if (waited > 20 && !asked)
+                    {
+                        asked = true;
+                        manager.Editor.GenerateAtlas();
+                    }
+                    await Task.Delay(250);
+                }
+
+                foreach (LightVolumeInstance volume in manager.LightVolumeInstances)
+                {
+                    if (volume.Texture0 == null || !AssetDatabase.Contains(volume.Texture0))
+                        throw new InvalidOperationException($"{volume.name} was not baked");
+                }
+
+                Texture3D atlas = manager.LightVolumeAtlasBase;
+                volumes = $"{manager.LightVolumeInstances.Length} light volumes in an atlas of {atlas.width} x {atlas.height} x {atlas.depth}" +
+                          (asked ? " (packed on request)" : "");
+            }
 
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, WorldBuild.ScenePath))
@@ -100,7 +146,22 @@ namespace Wirenook.World.Editor
             AssetDatabase.SaveAssets();
 
             int probes = LightmapSettings.lightProbes == null ? 0 : LightmapSettings.lightProbes.count;
-            return $"bake: {LightmapSettings.lightmaps.Length} lightmaps, {probes} light probes, in {seconds:0} s";
+            return $"bake: {LightmapSettings.lightmaps.Length} lightmaps, {probes} light probes, {volumes}, in {seconds:0} s";
+        }
+
+        /// <summary>The scene's light volume manager, or null.</summary>
+        public static LightVolumeManager Manager(Scene scene)
+        {
+            return scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<LightVolumeManager>(true))
+                .FirstOrDefault();
+        }
+
+        /// <summary>The manager has an atlas that is not the one from before the bake, and it is a saved asset.</summary>
+        private static bool Packed(LightVolumeManager manager, Texture3D before)
+        {
+            Texture3D atlas = manager.LightVolumeAtlasBase;
+            return atlas != null && atlas != before && AssetDatabase.Contains(atlas);
         }
     }
 }

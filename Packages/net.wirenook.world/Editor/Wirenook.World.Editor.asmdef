@@ -17,7 +17,9 @@
         "Wirenook.SkillChecks.Core",
         "Wirenook.SkillChecks.World",
         "Wirenook.SkillChecks.World.Editor",
-        "Wirenook.ShapeCollector.World.Editor"
+        "Wirenook.ShapeCollector.World.Editor",
+        "red.sim.LightVolumesUdon",
+        "red.sim.LightVolumesEditor"
     ],
     "includePlatforms": [
         "Editor"

@@ -5,10 +5,11 @@ wirenook.net's packages, generated from code and built, played and checked
 from the command line with nobody in the editor.
 
 Unity 2022.3.22f1, VRChat Worlds SDK 3.10.6 (which carries UdonSharp and
-ClientSim). The world is the package `net.wirenook.world`; its interactive
-parts are built on
-[`net.wirenook.skill-checks`](https://github.com/CassidyPrather/skill-checks),
-referenced in place from `../skill-checks`.
+ClientSim) and [VRC Light Volumes](https://github.com/REDSIM/VRCLightVolumes)
+3.0.1. The world is the package `net.wirenook.world`; its interactive
+parts are built on the skill checks of
+[`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts),
+referenced in place from `../contacts`.
 
 Not uploaded. For an upload: name `wirenook.net`, tags `author_tag_ai` and
 `author_tag_agplv3`, capacity 16 (8 recommended), and the description in
@@ -21,23 +22,60 @@ A plaza at night under the rabbit's moon, and round it:
 | Where | What |
 | --- | --- |
 | The plaza | Poly Bunyn on a target; a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
-| West: the package street | A **stall per package** (eleven) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end |
+| West: the package street | A **stall per package** (ten) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by the world side of [`net.wirenook.shape-collector`](https://github.com/CassidyPrather/shape-collector) (`ShapeCourse.Build`), the same package that lays the course out from an avatar; the world only says where it stands and what it looks like |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
 | North: the dungeon | Boarded up. Six puzzles in two rooms and a vault. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
-| South-west: the light rooms | A **photo studio** (baked light and probes), a **darkroom**, a **colour room** (three strong realtime lights), a **hall of mirrors** (a mirror each visitor switches for themselves) |
+| South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
 
 Everything is primitives and a twenty-sided ball in flat palette colours.
 The textures (checkers, grid, dots, contour lines, target rings, the
 rabbit, the sky) and the five sounds are written by arithmetic in
-`Editor/WorldArt.cs`. No third-party assets.
+`Editor/WorldArt.cs`. No third-party assets are in the repository; the
+one third-party package the world uses, VRC Light Volumes, is installed
+by `scripts/world.sh setup` like the SDK ([CREDITS.md](CREDITS.md)).
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
-id gets a "coming soon" plinth) and `Spec/stalls.json`.
+id gets a "coming soon" plinth) and `Spec/stalls.json`. Nine avatars have
+pedestals, all of them public: the eight public cass variants and
+`wirenook-bot`. A pedestal cannot hand a visitor a private avatar, so
+`cass-quickhack` (which carries a bought prop and uploads private) has
+none, and neither do the deprecated variants. The listing address on the
+board is `listing` in `Spec/world.json`.
+
+### The light rooms
+
+Two of the five rooms are a pair. The **volume room** and the **photo
+studio** hold the same things under the same two baked lamps (a warm key
+and a cyan fill): a backdrop and a colour chart, two balls in Unity's
+Standard shader, and a beam and a post in a shader that reads light
+volumes. Nothing of those four is static. The one difference is that the
+volume room's air is measured by a
+[VRC Light Volume](https://github.com/REDSIM/VRCLightVolumes): a grid of
+baked samples, four to the metre, that a shader which knows about light
+volumes reads at every pixel.
+
+- In the studio the beam is one colour from end to end: light probes
+  give a thing one answer for the whole of it.
+- In the volume room the beam is bright and warm at the key lamp's end
+  and dim at the other.
+- The balls look the same in both rooms: the Standard shader reads light
+  probes wherever it is.
+- An avatar is the real subject. Whether it changes between the rooms
+  says whether its shader reads light volumes (current lilToon and
+  Poiyomi do).
+- The ball on the stand by the volume room's door is a pickup in the
+  light-volume shader: lit by the volume in the room, by light probes
+  once it is carried out.
+
+The darkroom has a volume as well. Outdoors there is none: everything out
+there is lit in real time, and a volume would hold only the sky's ambient
+colour, which the light probes already give. Where volumes end, things
+fade to light probes over a quarter of a metre.
 
 ## Commands
 
@@ -50,7 +88,7 @@ scripts/world.sh validate   # what the SDK would refuse to build
 scripts/world.sh test       # dotnet tests, then the world played in ClientSim
 scripts/world.sh build      # the SDK's own .vrcw export, nobody signed in
 scripts/world.sh review     # stills of the world into dist/world-review/, and contact sheets of them
-scripts/world.sh bake       # the light rooms' lightmap, the light probes, the reflection probes
+scripts/world.sh bake       # the light rooms' lightmap, light probes, reflection probes and light volumes
 scripts/world.sh all        # compile, check, validate, test, build
 ```
 
@@ -65,7 +103,7 @@ scripts/unity-batch.sh Wirenook.World.Editor.Reflect.Describe VRC.Dynamics.Conta
 ```
 
 Unity must not have this project open while any of these run; one Unity
-per project. This project imports `../skill-checks` and
+per project. This project imports `../contacts` and
 `../shape-collector` in place (`Packages/manifest.json`): do not run its
 Unity while another editor is writing in those packages.
 
@@ -82,8 +120,9 @@ holds it to that.
 
 The areas are one file each: `WorldBuild.Hub.cs` (plaza and stalls),
 `.Lab.cs` (contact lab, kiosk, tools), `.Rooms.cs` (grill, light rooms,
-gallery), `.Dungeon.cs`, and `WorldReview.cs` (the cameras the stills are
-taken from).
+gallery), `.Volumes.cs` (the light volumes and their manager),
+`.Dungeon.cs`, and `WorldReview.cs` (the cameras the stills are taken
+from).
 
 A puzzle is a description handed to the kit:
 
@@ -128,12 +167,16 @@ afterwards: the id and the network ids the SDK assigned are in it, and
 ## Limits and unknowns
 
 - Nothing here has been seen in the VRChat client.
-- **Light volumes are not in.** VRC Light Volumes 3.0.1 (REDSIM, MIT)
-  installs with `vrc-get install red.sim.lightvolumes` and compiles here;
-  it was tried and taken out again, because placing volumes and baking
-  them with nobody in the editor is work of its own
-  ([docs/PIPELINE.md](docs/PIPELINE.md)). The light rooms use Unity's baked
-  lightmaps, light probes and reflection probes (`scripts/world.sh bake`).
+- **Light volumes have been seen only in the editor's own renders**
+  (`dist/world-review/26-volume-room.png` beside `20-studio.png`): the
+  beam takes the volume's light there. In the client it depends on the
+  manager's Udon program handing shaders the volumes as the world starts;
+  a ClientSim test holds it to that (two volumes, switched on, the atlas
+  bound), and nothing here can look at the picture that results. No
+  avatar has stood in a volume.
+- **The chrome balls render black** in the stills, in both rooms and
+  since before the volume room existed: the baked reflection probes do
+  not reach them in a batch render. Not looked into.
 - The moonlight is a realtime light with shadows. Whether it stays out of
   the rooms in the client depends on the shadow distance there.
 - The avatar pedestals carry ids and nothing else has been checked about

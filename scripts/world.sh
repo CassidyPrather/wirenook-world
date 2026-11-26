@@ -12,8 +12,9 @@
 #   scripts/world.sh build      the SDK's own .vrcw export, with nobody signed in; leaves nothing behind
 #   scripts/world.sh review     stills of the world from its review cameras, dist/world-review/*.png,
 #                               and contact sheets of them in dist/world-review/sheets/ (needs Pillow)
-#   scripts/world.sh bake       bake the light rooms' lightmaps, the light probes and the reflection
-#                               probes into Assets/Scenes/Wirenook/; minutes, and not the same bytes twice
+#   scripts/world.sh bake       bake the light rooms' lightmaps, the light probes, the reflection probes
+#                               and the light volumes into Assets/Scenes/Wirenook/; minutes, and not the
+#                               same bytes twice
 #   scripts/world.sh all        compile, check, validate, test, build
 #
 # Uploading is not here and cannot be: it needs the SDK's control panel and a
@@ -32,7 +33,7 @@ case "$step" in
             echo "world: vrc-get is not on PATH (https://github.com/vrc-get/vrc-get)" >&2
             exit 2
         fi
-        # Puts com.vrchat.base, com.vrchat.worlds and the resolver under Packages/,
+        # Puts com.vrchat.base, com.vrchat.worlds, the resolver and VRC Light Volumes under Packages/,
         # where Packages/.gitignore keeps them out of git.
         vrc-get resolve --project .
         ;;
@@ -62,7 +63,7 @@ case "$step" in
         scripts/test-playmode.sh
         ;;
     build) batch WorldChecks.Build ;;
-    bake) scripts/unity-batch.sh --timeout 3600 Wirenook.World.Editor.WorldLight.Bake ;;
+    bake) scripts/unity-batch.sh --async --timeout 3600 Wirenook.World.Editor.WorldLight.Bake ;;
     review)
         batch WorldReview.Render
         scripts/review-sheet.py

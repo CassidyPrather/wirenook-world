@@ -142,38 +142,37 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>
-        /// Four rooms south-west of the plaza for looking at how an avatar takes light: a photo
-        /// studio lit only by baked light and probes, a darkroom, a room of strong coloured
-        /// realtime lights, and a hall with a mirror. The baked light is made by
-        /// WorldLight.Bake, not here; until it has run the studio and the darkroom are lit by the
-        /// sky like everything else.
+        /// Five rooms south-west of the plaza for looking at how an avatar takes light: a room
+        /// whose baked light is kept in a VRC Light Volume, a photo studio with the same lamps and
+        /// only light probes, a darkroom (a volume again), a room of strong coloured realtime
+        /// lights, and a hall with a mirror. The baked light is made by WorldLight.Bake, not here;
+        /// until it has run the baked rooms are lit by the sky like everything else.
         /// </summary>
         private static void Rooms(WorldKit kit, GameObject world)
         {
             GameObject rooms = kit.Node(world, "Light Rooms", new Vector3(-17f, 0f, -17f));
             kit.Box(rooms, "Path", "lilac-4", new Vector3(8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, 45f, 0f), false);
-            kit.Box(rooms, "Porch", "lilac-4", new Vector3(0f, 0.02f, 3.6f), new Vector3(22f, 0.04f, 2f), default, false);
+            kit.Box(rooms, "Porch", "lilac-4", new Vector3(-2.75f, 0.02f, 3.6f), new Vector3(27.5f, 0.04f, 2f), default, false);
 
             kit.Lit("chrome", Color.white).SetFloat("_Metallic", 1f);
             kit.Mat("chrome").SetFloat("_Glossiness", 0.92f);
             kit.Lit("chalk", WorldArt.Colour("paper")).SetFloat("_Glossiness", 0f);
+            Volumed(kit, "volume-chalk", WorldArt.Colour("paper"));
+
+            // 0. The volume room: the studio over again, with its baked light also kept in a light volume.
+            //    Whatever reads light volumes (many avatar shaders do) is lit here part by part.
+            GameObject volumed = Room(kit, rooms, "Volume Room", -13.75f, "paper", "lilac-4", "VOLUME ROOM", "the studio's baked light, kept in a VRC Light Volume");
+            StudioSet(kit, volumed, "They read the room's light volume:\neach part takes the light where it is.");
+            kit.Tube(volumed, "Carry Stand", "ink", new Vector3(-1.7f, 0.43f, 1.95f), new Vector3(0.06f, 0.84f, 0.06f));
+            GameObject carry = kit.Ball(volumed, "Carry Ball", "volume-chalk", new Vector3(-1.7f, 1.02f, 1.95f), Vector3.one * 0.32f, true);
+            kit.Pickup(carry, "Carry it: lit by the volume in here, by light probes outside");
 
             // 1. The studio: nothing but baked light. What an avatar shows here comes from light probes alone.
-            GameObject studio = Room(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO", "baked light, light probes, one reflection probe");
-            Lamp(kit, studio, "Key", new Vector3(-1.4f, 2.6f, 0.8f), "glow-warm", 2.2f, 7f, LightmapBakeType.Baked);
-            Lamp(kit, studio, "Fill", new Vector3(1.6f, 1.8f, -1.2f), "glow-cyan", 1.1f, 6f, LightmapBakeType.Baked);
-            kit.Box(studio, "Backdrop", "pink", new Vector3(0f, 1.3f, -2.35f), new Vector3(3f, 2.6f, 0.06f), default, false);
-            kit.Ball(studio, "Chrome Ball", "chrome", new Vector3(-0.8f, 1.2f, -1.2f), Vector3.one * 0.5f);
-            kit.Ball(studio, "Chalk Ball", "chalk", new Vector3(0.8f, 1.2f, -1.2f), Vector3.one * 0.5f);
-            kit.Tube(studio, "Stand A", "ink", new Vector3(-0.8f, 0.48f, -1.2f), new Vector3(0.06f, 0.9f, 0.06f));
-            kit.Tube(studio, "Stand B", "ink", new Vector3(0.8f, 0.48f, -1.2f), new Vector3(0.06f, 0.9f, 0.06f));
-            string[] chart = { "orange", "magenta", "cyan", "banana", "violet", "leaf" };
-            for (int i = 0; i < chart.Length; i++)
-                kit.Box(studio, "Chart " + chart[i], chart[i], new Vector3(-1f + i * 0.4f, 2.3f, -2.3f), new Vector3(0.34f, 0.34f, 0.04f), default, false);
-            Probe(kit, studio, "Reflection", new Vector3(0f, 1.6f, 0f), new Vector3(5f, 3.2f, 5f));
+            GameObject studio = Room(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO", "baked light, light probes, one reflection probe: no light volume");
+            StudioSet(kit, studio, "No light volume here. Light probes give\neach of them one light for the whole of it.");
 
-            // 2. The darkroom: black walls and one red lamp.
-            GameObject dark = Room(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM", "almost no light: one baked red lamp");
+            // 2. The darkroom: black walls and one red lamp, and a light volume.
+            GameObject dark = Room(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM", "almost no light: one baked red lamp, in a light volume");
             Lamp(kit, dark, "Safelight", new Vector3(0f, 2.7f, -1.5f), "glow-red", 0.5f, 4f, LightmapBakeType.Baked);
             kit.Box(dark, "Bench", "grey-dark", new Vector3(0f, 0.45f, -2f), new Vector3(3f, 0.9f, 0.7f));
             kit.Box(dark, "Tray A", "silver", new Vector3(-0.8f, 0.93f, -2f), new Vector3(0.5f, 0.05f, 0.4f), default, false);
@@ -208,8 +207,37 @@ namespace Wirenook.World.Editor
 
             Probes(kit, world, new[]
             {
-                studio.transform.position, dark.transform.position, colour.transform.position, hall.transform.position,
+                volumed.transform.position, studio.transform.position, dark.transform.position, colour.transform.position, hall.transform.position,
             });
+            Volumes(kit, world, volumed, dark);
+        }
+
+        /// <summary>
+        /// What the studio and the volume room both hold, so that the one difference between them
+        /// is the light volume: two baked lamps, a backdrop, a colour chart, two balls in Unity's
+        /// Standard shader (which reads light probes and nothing else), and a beam and a post in a
+        /// shader that reads light volumes. None of the last four is static.
+        /// </summary>
+        private static void StudioSet(WorldKit kit, GameObject room, string note)
+        {
+            Lamp(kit, room, "Key", new Vector3(-1.4f, 2.6f, 0.8f), "glow-warm", 2.2f, 7f, LightmapBakeType.Baked);
+            Lamp(kit, room, "Fill", new Vector3(1.6f, 1.8f, -1.2f), "glow-cyan", 1.1f, 6f, LightmapBakeType.Baked);
+            kit.Box(room, "Backdrop", "pink", new Vector3(0f, 1.3f, -2.35f), new Vector3(3f, 2.6f, 0.06f), default, false);
+            kit.Ball(room, "Chrome Ball", "chrome", new Vector3(-0.8f, 1.2f, -1.2f), Vector3.one * 0.5f);
+            kit.Ball(room, "Chalk Ball", "chalk", new Vector3(0.8f, 1.2f, -1.2f), Vector3.one * 0.5f);
+            kit.Tube(room, "Stand A", "ink", new Vector3(-0.8f, 0.48f, -1.2f), new Vector3(0.06f, 0.9f, 0.06f));
+            kit.Tube(room, "Stand B", "ink", new Vector3(0.8f, 0.48f, -1.2f), new Vector3(0.06f, 0.9f, 0.06f));
+            string[] chart = { "orange", "magenta", "cyan", "banana", "violet", "leaf" };
+            for (int i = 0; i < chart.Length; i++)
+                kit.Box(room, "Chart " + chart[i], chart[i], new Vector3(-1f + i * 0.4f, 2.3f, -2.3f), new Vector3(0.34f, 0.34f, 0.04f), default, false);
+            Probe(kit, room, "Reflection", new Vector3(0f, 1.6f, 0f), new Vector3(5f, 3.2f, 5f));
+
+            kit.Box(room, "Beam", "volume-chalk", new Vector3(0f, 2.05f, -0.4f), new Vector3(4.6f, 0.16f, 0.16f), default, false);
+            kit.Tube(room, "Post", "volume-chalk", new Vector3(1.95f, 1.3f, 1f), new Vector3(0.16f, 2.6f, 0.16f));
+            GameObject sign = kit.Sign(room, "Note", new Vector3(-2.46f, 1.45f, 0.2f), new Vector2(2.3f, 1.1f), Facing(1f, 0f), "banana");
+            kit.Words(sign, "Title", "BEAM AND POST", new Vector3(0f, 0.36f, -0.03f), 0.2f, "ink");
+            kit.Words(sign, "About", note, new Vector3(0f, 0.06f, -0.03f), 0.11f, "violet");
+            kit.Words(sign, "Balls", "The two balls are Unity's Standard shader,\nwhich reads light probes wherever it is.", new Vector3(0f, -0.3f, -0.03f), 0.09f, "ink");
         }
 
         private static void Probe(WorldKit kit, GameObject parent, string name, Vector3 position, Vector3 size)

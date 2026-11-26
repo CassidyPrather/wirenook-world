@@ -30,10 +30,17 @@ namespace Wirenook.World.Editor
         /// script (VRCDefaultWorldSceneTemplatePipeline.cs) holds a class of another name, so Unity
         /// finds no class in it and throws ArgumentNullException after every scene save. The scene
         /// is saved by then.
+        ///
+        /// LightVolumeShaderFeatureConfig:AttachBuildApi: when a build is requested, VRC Light
+        /// Volumes asks the SDK's control panel to tell it when the build is over, and the SDK
+        /// logs "Cannot get builder, SDK window is not open". It never is here, on purpose
+        /// (WorldChecks.Build). The package only wanted to put its shader settings back
+        /// afterwards, and this world asks it not to change them (WorldBuild.Volumes).
         /// </summary>
         private static readonly string[] Noise =
         {
             "UnityEditor.SceneTemplate.SceneTemplateAsset.CreatePipeline",
+            "VRCLightVolumes.LightVolumeShaderFeatureConfig:AttachBuildApi",
         };
 
         private static string _directory;

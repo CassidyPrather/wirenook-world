@@ -40,6 +40,9 @@ namespace Wirenook.World.Editor
             Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
             Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);
             Still(kit, review, "19 light rooms", new Vector3(-11f, 2.2f, -9.5f), new Vector3(-18f, 1.8f, -14.5f));
+            Still(kit, review, "26 volume room", new Vector3(-30.75f, 1.6f, -15f), new Vector3(-30.75f, 1.3f, -19.3f), 70f);
+            Still(kit, review, "27 volume note", new Vector3(-28.75f, 1.55f, -16.3f), new Vector3(-33.2f, 1.4f, -16.6f), 70f);
+            Still(kit, review, "28 studio note", new Vector3(-23.25f, 1.55f, -16.3f), new Vector3(-27.7f, 1.4f, -16.6f), 70f);
             Still(kit, review, "20 studio", new Vector3(-25.25f, 1.6f, -15f), new Vector3(-25.25f, 1.3f, -19.3f), 70f);
             Still(kit, review, "21 darkroom", new Vector3(-19.75f, 1.6f, -15f), new Vector3(-19.75f, 1.2f, -19.3f), 70f);
             Still(kit, review, "22 colour room", new Vector3(-14.25f, 1.6f, -15f), new Vector3(-14.25f, 1.2f, -19.3f), 70f);
@@ -67,7 +70,7 @@ namespace Wirenook.World.Editor
     ///     scripts/unity-batch.sh Wirenook.World.Editor.WorldReview.Render
     ///
     /// Writes dist/world-review/&lt;name&gt;.png, one per camera under World/Review. These are editor
-    /// renders: no avatars, no ClientSim, checks at rest, and the mirror off.
+    /// renders: no avatars, no ClientSim, checks at rest, and the mirror off. Light volumes are on.
     /// </summary>
     public static class WorldReview
     {
@@ -89,6 +92,11 @@ namespace Wirenook.World.Editor
                 .Where(camera => camera.transform.parent != null && camera.transform.parent.name == "Review" && camera.name.Contains(only))
                 .OrderBy(camera => camera.name, System.StringComparer.Ordinal)
                 .ToArray();
+
+            // Light volumes reach shaders through global properties that their manager sets as it
+            // starts, which in the editor it does from the update loop a batch run never reaches.
+            VRCLightVolumes.LightVolumeManager volumes = WorldLight.Manager(scene);
+            if (volumes != null) volumes.UpdateVolumes();
 
             const int width = 1600, height = 900;
             var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };

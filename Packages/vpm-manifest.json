@@ -5,6 +5,9 @@
     },
     "com.vrchat.core.vpm-resolver": {
       "version": "0.1.29"
+    },
+    "red.sim.lightvolumes": {
+      "version": "3.0.1"
     }
   },
   "locked": {
@@ -20,6 +23,10 @@
     },
     "com.vrchat.core.vpm-resolver": {
       "version": "0.1.29",
+      "dependencies": {}
+    },
+    "red.sim.lightvolumes": {
+      "version": "3.0.1",
       "dependencies": {}
     }
   }

@@ -1,7 +1,7 @@
 # The dungeon: what it is and how to get through it
 
 Spoilers, all of them. The dungeon is north of the plaza. It exists to put
-every part of the skill-checks library to use; each puzzle below says which.
+every part of the skill checks library (in `net.wirenook.contacts`) to use; each puzzle below says which.
 It is built in `Editor/WorldBuild.Dungeon.cs`.
 
 Meant for three or four people, playable by up to eight. Room A's puzzles
@@ -116,7 +116,7 @@ check is on the south end of the dividing wall, under the sign.
 ## Late joiners and leaving
 
 Every check syncs four values when its rate changes and nothing else
-(see the skill-checks README). Someone who joins half way finds burnt
+(see the contacts README, under skill checks). Someone who joins half way finds burnt
 planks burnt, open doors open and a half-thawed block half thawed and
 still moving. Tools are synced pickups. If the person who owns a check
 leaves, VRChat hands it to someone else, who carries on from the last

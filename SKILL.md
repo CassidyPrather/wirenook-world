@@ -1,6 +1,6 @@
 ---
 name: wirenook-world
-description: The wirenook.net VRChat world as a headless pipeline — a Unity world project whose scene, art and UdonSharp programs are generated from code, compiled, played in ClientSim, rendered to stills and exported by scripts, with no person in the editor; its interactive parts are skill checks
+description: The wirenook.net VRChat world as a headless pipeline — a Unity world project whose scene, art and UdonSharp programs are generated from code, compiled, played in ClientSim, rendered to stills and exported by scripts, with no person in the editor; its interactive parts are skill checks (net.wirenook.contacts), its light rooms use VRC Light Volumes
 ---
 
 # wirenook-world
@@ -8,8 +8,9 @@ description: The wirenook.net VRChat world as a headless pipeline — a Unity wo
 Unity 2022.3 project at the repository root with the VRChat Worlds SDK
 3.10.6. The world is the package `Packages/net.wirenook.world`; the scene
 under `Assets/` is generated from it. Its puzzles and gadgets are built on
-`net.wirenook.skill-checks`, referenced in place from `../skill-checks`
-(`Packages/manifest.json`). Everything is driven by scripts that start
+the skill checks of `net.wirenook.contacts`, referenced in place from
+`../contacts` (`Packages/manifest.json`); two light rooms have VRC Light
+Volumes (`red.sim.lightvolumes`, a VPM dependency like the SDK). Everything is driven by scripts that start
 Unity in batch mode. Code is AGPL-3.0-or-later with the VRChat/Unity
 linking exception in `LICENSE_ADDENDUM`.
 
@@ -21,16 +22,16 @@ in the editor.
 
 - `Packages/net.wirenook.world/Editor/`
   - `WorldBuild.cs` — the entry points (`Rebuild`, `Compile`), project set-up, UdonSharp programs, the scene's skeleton, and the shared pieces (`Bar`, `Voice`, `Glow`, `Shows`, `Facing`).
-  - `WorldBuild.Hub.cs` (plaza, pedestals, package stalls, the spec file readers), `WorldBuild.Lab.cs` (contact lab, lamp board, targets, loadout kiosk, tool rack), `WorldBuild.Rooms.cs` (grill, light rooms, render-queue gallery), `WorldBuild.Dungeon.cs`.
+  - `WorldBuild.Hub.cs` (plaza, pedestals, package stalls, the spec file readers), `WorldBuild.Lab.cs` (contact lab, lamp board, targets, loadout kiosk, tool rack), `WorldBuild.Rooms.cs` (grill, light rooms, render-queue gallery), `WorldBuild.Volumes.cs` (the light volume manager, a volume per room given, the light-volume material), `WorldBuild.Dungeon.cs`.
   - `WorldKit.cs` — the generator's hands: find-or-make objects and components, materials, shapes, words, signs, senders, pickups, and the sweep of whatever a run did not ask for.
   - `WorldArt.cs` — the palette, and the textures, sounds and one mesh made by arithmetic.
-  - `WorldReview.cs` — the review cameras and `WorldReview.Render`; `WorldLight.cs` — light probes and `WorldLight.Bake`.
+  - `WorldReview.cs` — the review cameras and `WorldReview.Render`; `WorldLight.cs` — light probes and `WorldLight.Bake` (lightmaps, probes, light volumes; an `--async` run).
   - `WorldChecks.cs` (validation, the SDK export), `Batch.cs` (what `scripts/unity-batch.sh` hands to Unity), `Reflect.cs` (ask the SDK what it has).
 - `Packages/net.wirenook.world/Runtime/` — the world's own UdonSharp behaviours (`TagLamps`, `Patrol`, `LocalSwitch`) with their program assets, and `Runtime/Core/` (engine-free: `GrillRules`).
 - `Packages/net.wirenook.world/Spec/` — what a person edits: `world.json` (name, description, tags for an upload), `pedestals.json`, `stalls.json`; and the palette copied from wirenook-assets.
 - `Packages/net.wirenook.world/{Materials,Textures,Sounds,Meshes,Lighting}/` — generator output, committed. `Shaders/` — `Wirenook/World/Pane` (unlit, blending as properties) and `Wirenook/World/Text`.
 - `Packages/net.wirenook.world/Tests/` (plain dotnet and Unity) and `UnityTests/` (the world played in ClientSim; Unity only).
-- `Assets/Scenes/Wirenook.unity` — the generated scene; `Assets/Scenes/Wirenook/` — the bake's output.
+- `Assets/Scenes/Wirenook.unity` — the generated scene; `Assets/Scenes/Wirenook/` — the bake's output, with the light volumes' textures and their atlas in `VRCLightVolumes/`.
 - `Assets/SerializedUdonPrograms/` — the SDK's cache of compiled Udon programs. Ours and the skill checks' are committed; its `.gitignore`, written by the generator, ignores the rest.
 - `Assets/UdonSharp/UdonSharpDataLocator.asset` — committed so that UdonSharp does not copy its sample scripts into `Assets/`.
 - `Packages/com.vrchat.core.bootstrap/`, `Packages/vpm-manifest.json`, `Packages/.gitignore` — the house layout: the bootstrapper vendored byte-for-byte, VPM dependencies edited with `vrc-get`, the allowlist that keeps the SDK out of git.
@@ -52,7 +53,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 ## Working headless
 
 - One Unity per project. Close the editor before running a script; never run two scripts at once.
-- **This project imports `../skill-checks` and `../shape-collector` in place** and writes `.meta` files there for anything that has none. Both are packages for two targets whose avatar sides do not compile here, by design; their avatar assets (shape-collector's model and prefab) import and are used by nothing. Do not reference an avatar-only module in place from here.
+- **This project imports `../contacts` and `../shape-collector` in place** and writes `.meta` files there for anything that has none. Both are packages for two targets whose avatar sides do not compile here, by design; their avatar assets (models, prefabs, generated animators) import and are used by nothing. Do not reference an avatar-only module in place from here.
 - Entry points are static, take strings, return a short text. Throwing fails the run; so does logging an error (`--allow-logged-errors` to look anyway). A `Task`-returning method needs `--async`.
 - A compile error stops Unity before any method runs: exit 1, the errors printed, in about six seconds.
 - Look at the world with `scripts/world.sh review`, then read `dist/world-review/sheets/sheet-N.png` (six stills each) before any single still.
@@ -77,6 +78,11 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **`GameObject.Find` with a path also returns switched-off objects.** The tests use `Shown(path)`.
 - **A test that plays the scene plays the one on disk.** Rebuild first when the generator changed.
 - **The bake is not part of `rebuild` or `all`.** `scripts/world.sh bake` after the light rooms change; commit `Assets/Scenes/Wirenook/`.
+- **The bake is an `--async` run and must stay one.** VRC Light Volumes turns the bake's answers into textures and packs its atlas from the editor's update loop after Unity's bake ends; `WorldLight.Bake` waits for the saved atlas.
+- **The light volumes and their manager are the kit's objects, registered by `WorldBuild.Volumes`**, not made from the package's menus: the sweep would delete those. The rebuild sets what it decides (place, size, density, the registry) and leaves alone what a bake wrote (the textures, the atlas and where each volume sits in it), which is why a rebuild after a bake changes nothing.
+- **Two light volumes must not share an object name**: the package saves a volume's textures under its object's name alone, and the second overwrites the first.
+- **Only a shader that reads light volumes shows one.** The world's own surfaces are Unity's Standard and static, lit by lightmaps. `Volumed` (in `WorldBuild.Volumes.cs`) makes a material on the package's sample shader for things that move.
+- **A still shows light volumes only because `WorldReview.Render` calls the manager's `UpdateVolumes()` first.** In the editor the package does that from the update loop.
 - **`Runtime/Core/` and `Tests/` compile with plain dotnet in CI**: no `UnityEngine` there, classic NUnit asserts only.
 - **Do not add to `Batch.Noise` casually**: anything there stops failing runs.
 - Never weaken the `Packages/.gitignore` allowlist.

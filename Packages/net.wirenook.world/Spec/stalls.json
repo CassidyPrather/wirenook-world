@@ -40,7 +40,7 @@
       "repo": "party-tricks",
       "name": "Wirenook Party Tricks",
       "sentence": "Things an avatar does for the people around it: a bonk mallet, a vanishing act, a mosaic censor, a busy sign and an away crash.",
-      "pedestal": "cass"
+      "pedestal": "wirenook-bot"
     },
     {
       "repo": "shape-collector",
@@ -51,14 +51,8 @@
     {
       "repo": "contacts",
       "name": "Wirenook Contacts",
-      "sentence": "VRChat's standard contact tags put to use on an avatar: reactions to each, a tool that emits each and launches things, a shield, targets.",
+      "sentence": "VRChat contacts put to use: a kit for avatars on the standard contact tags, and skill checks, one set of rules for worlds and avatars. This world's puzzles are made of them.",
       "pedestal": "cass-contacts"
-    },
-    {
-      "repo": "skill-checks",
-      "name": "Wirenook Skill Checks",
-      "sentence": "Contact- and time-based checks: the right tags touch a thing for long enough and it happens. One set of rules for worlds and avatars.",
-      "pedestal": "wirenook-bot"
     },
     {
       "repo": "wirenook-world",

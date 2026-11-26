@@ -87,6 +87,29 @@ namespace Wirenook.World.UnityTests
             yield break;
         }
 
+        // ---- light volumes ----
+
+        [UnityTest]
+        public IEnumerator TheLightVolumesAreSwitchedOnAsTheWorldStarts()
+        {
+            OpenWorld();
+            // Shader globals outlive play mode, and the editor may have set these while the scene
+            // was open. Only what the manager's Udon program does once the world starts should count.
+            Shader.SetGlobalFloat("_UdonLightVolumeCount", 0f);
+            Shader.SetGlobalFloat("_UdonLightVolumeEnabled", 0f);
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheLightVolumesAreSwitchedOnAsTheWorldStartsPlayed();
+        }
+
+        private static IEnumerator TheLightVolumesAreSwitchedOnAsTheWorldStartsPlayed()
+        {
+            yield return Until(() => Shader.GetGlobalFloat("_UdonLightVolumeCount") >= 2f, 5f);
+            Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonLightVolumeCount"), "the volume room's and the darkroom's");
+            Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonLightVolumeEnabled"), "shaders are told light volumes are on");
+            Assert.IsNotNull(Shader.GetGlobalTexture("_UdonLightVolume"), "the baked atlas is handed to shaders");
+        }
+
         // ---- a check, and what is sent about it ----
 
         [UnityTest]

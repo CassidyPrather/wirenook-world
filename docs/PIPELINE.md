@@ -478,8 +478,9 @@ is gone.
 
 # Second pass: a whole world, and a library under it
 
-What was learned building the world proper and `net.wirenook.skill-checks`
-on this pipeline, the same day.
+What was learned building the world proper and its skill checks (then the
+package `net.wirenook.skill-checks`, since folded into
+`net.wirenook.contacts`) on this pipeline, the same day.
 
 ## Timings now
 
@@ -568,34 +569,97 @@ on this pipeline, the same day.
 - **Rendering stills in batch mode**: `Camera.Render` into a RenderTexture
   (no `-nographics`). 24 stills in 26 s including the editor's start.
 
-## Light volumes: tried, not kept
+## Light volumes: baked with nobody there
 
-`vrc-get install red.sim.lightvolumes` resolved VRC Light Volumes 3.0.1
-from a listing this machine already had, and the project compiled with it
-(78 assemblies, 21 UdonSharp programs, no errors; it adds the scripting
-define `VRC_LIGHT_VOLUMES`). It was then removed, and the three files it
-changed restored. What using it headless would take, read from its source:
+The second pass installed VRC Light Volumes 3.0.1, saw it compile, and
+took it out again: placing volumes and baking them headless looked like
+work of its own. The third pass put it in, following what the apartment
+world (same author, same machine) had already found out with an editor
+open.
 
-- Volumes are `LightVolumeInstance` behaviours registered with a single
-  `LightVolumeManager`; the registration ("onboarding") is done by internal
-  editor code reacting to components being added, which a batch run would
-  have to call by reflection.
-- It bakes by hooking Unity's bake (`Lightmapping.bakeStarted`,
-  `bakeCompleted`, additional baked probes) and finishes from editor
-  callbacks afterwards. A synchronous `Lightmapping.Bake()` that exits the
-  editor at once would cut that off: the bake step would have to become
-  an `--async` one that waits.
-- Only materials with light-volume-aware shaders show the result. The
-  world's own surfaces use Unity's Standard shader.
+What it took:
 
-So the rooms are standard baked light, as the fallback the brief allowed.
+- **Install**: `vrc-get install red.sim.lightvolumes`. It adds the
+  scripting define `VRC_LIGHT_VOLUMES` and six UdonSharp programs. The
+  first compile after installing reports errors from a pass before the
+  define existed and then succeeds.
+- **Objects**: the package makes its manager and its volumes from menu
+  commands and registers them from the editor's update loop. Neither
+  happens in a batch run, and an object the kit did not make is swept. So
+  `WorldBuild.Volumes` makes them with the kit (`kit.Udon<LightVolumeManager>`,
+  `kit.Udon<LightVolumeInstance>`) and writes the registry itself, which is
+  three public fields: the manager's `LightVolumeInstances`, and each
+  volume's `LightVolumeManager` and `RegistryOrder`.
+  `LightVolumeTools.ApplyRuntimeState` (public) fills in the matrices a
+  volume derives from its transform.
+- **The bake**: the package hooks Unity's own bake. On `bakeStarted` it
+  registers additional baked probes at every sample of every volume; on
+  `additionalBakedProbesCompleted` it copies the answers; on
+  `bakeCompleted` it writes three 3D textures per volume and queues the
+  packing of one atlas, which runs as an editor coroutine. A synchronous
+  `Lightmapping.Bake()` in a run that quits when the method returns never
+  reaches the last part. `WorldLight.Bake` is therefore a `Task`: it starts
+  `Lightmapping.BakeAsync()`, waits for it, then waits until the manager's
+  `LightVolumeAtlasBase` is a new texture that is a saved asset
+  (`Assets/Scenes/Wirenook/VRCLightVolumes/LightVolumeAtlas.asset`), and
+  only then saves the scene. If twenty seconds pass without one it asks
+  for the packing itself (`manager.Editor.GenerateAtlas()`), which the
+  apartment needed and this project so far has not.
+- **CPU lightmapper only.** The apartment found the GPU one hung and
+  skipped the additional-probe stage.
+- **Names**: a volume's textures are saved as `<object name>_0.asset` to
+  `_2.asset`, by object name alone. Two volumes both called "Light Volume"
+  under different rooms wrote the same three files, and the atlas step
+  reported the first as not baked. Each is named for its room.
+- **Idempotence**: the rebuild sets place, size, density and the registry;
+  the bake writes the textures, the atlas reference and each volume's
+  place in the atlas into fields the rebuild does not touch. `scripts/world.sh
+  check` after a bake reports no change.
+- **Shaders**: the package ships `Light Volume Samples/Light Volume PBR`.
+  The beam, the post and the carry ball use it (`Volumed`). The rooms'
+  walls stay on Unity's Standard: they are static and lightmapped, and a
+  volume has nothing to add to them. Mochie's shaders, which the apartment
+  vendors, were not needed.
+- **Stills**: shaders get the volumes through globals the manager sets
+  when it starts. In a batch render nothing has started it;
+  `WorldReview.Render` calls its public `UpdateVolumes()` first.
+- **The build**: on a build request the package asks the SDK's control
+  panel to tell it when the build ends, and the SDK logs "Cannot get
+  builder, SDK window is not open" as an error, which failed
+  `scripts/world.sh build` although the `.vrcw` was written. `Batch`
+  now lists that one as noise. What the package wanted the panel for was
+  to undo a change it makes for a build: it rewrites its shader include
+  (`LightVolumesBuildConfig.cginc`, in its own folder) to leave out
+  features the scene does not use, and puts it back from the editor's
+  update loop. A batch build would leave the stripped file for the next
+  run's stills, so the manager's `ShaderStripping` is off here.
+- **In play**: the manager is an Udon program in ClientSim as in the
+  client. `TheLightVolumesAreSwitchedOnAsTheWorldStarts` clears the
+  shader globals, enters play mode and finds them set: two volumes,
+  enabled, an atlas bound.
+
+Measured: 2 volumes (19 x 12 x 19 samples each), one atlas of 21 x 14 x
+126, 1.0 MB of textures as Unity saves them (text assets; the bake's
+output is 2.2 MB in all). The whole bake, lightmap and probes included, is
+22 s, 41 s with the editor's start.
+
+Seen: in `dist/world-review/26-volume-room.png` the beam is lit unevenly
+along its length, brightest at the key lamp's end; in `20-studio.png`,
+the same beam under the same lamps without a volume is one colour. That,
+and the play test above, is the whole of the evidence. Not seen: any of it in the VRChat client,
+an avatar in a volume, the fade to light probes at a volume's edge, the
+carry ball leaving the room, or what the manager's Udon program costs per
+frame (`AutoUpdateVolumes` is left at the package's default, on).
 
 ## Still open
 
 - Everything in "Open questions" above, and: nothing built here has been
   seen in the VRChat client.
-- The world references `../skill-checks` in place. Unity writes `.meta`
+- The world references `../contacts` in place. Unity writes `.meta`
   files there for anything new; while another editor works in that
   repository the two race for them.
+- The chrome balls in the studio and the volume room render black in the
+  stills: the baked reflection probes do not reach them there. It was so
+  before the light volumes. Whether the client shows the same is unknown.
 - No avatar has touched a check. ClientSim's player has no contacts; the
   tests use the world's own senders, which a check cannot tell apart.

@@ -213,6 +213,12 @@ namespace Wirenook.World.Editor
             return material;
         }
 
+        /// <summary>A material on a shader from another package, by the shader's name; the caller sets it up.</summary>
+        public Material Shaded(string name, string shader)
+        {
+            return Asset(name, Shader.Find(shader));
+        }
+
         /// <summary>An unlit surface with its blending spelled out. See the Pane shader.</summary>
         public Material Pane(string name, Color colour, string texture, int queue, BlendMode source, BlendMode destination, bool zWrite,
             float cutoff = 0f, bool bothSides = false, Vector2? tiling = null, Vector2? scroll = null)
