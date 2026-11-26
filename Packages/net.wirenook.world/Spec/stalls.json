@@ -58,7 +58,7 @@
       "repo": "skill-checks",
       "name": "Wirenook Skill Checks",
       "sentence": "Contact- and time-based checks: the right tags touch a thing for long enough and it happens. One set of rules for worlds and avatars.",
-      "pedestal": ""
+      "pedestal": "wirenook-bot"
     },
     {
       "repo": "wirenook-world",

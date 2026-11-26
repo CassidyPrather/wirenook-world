@@ -46,12 +46,12 @@
       "slug": "cass-contacts",
       "label": "cass contacts",
       "description": "The contact toys and the shape collector.",
-      "id": ""
+      "id": "avtr_822ccdd3-dfe2-4223-a463-3a9efa50c918"
     },
     {
       "slug": "wirenook-bot",
       "label": "wirenook bot",
-      "description": "A robot.",
+      "description": "A low-poly robot with a sprite face, and a campfire made of skill checks.",
       "id": ""
     }
   ]
