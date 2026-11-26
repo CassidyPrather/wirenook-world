@@ -205,6 +205,11 @@ namespace Wirenook.World.Editor
             flip.targets = new[] { mirror };
             kit.Done(flip, "Mirror on / off (for you)");
             kit.Words(hall, "Switch Words", "mirror", new Vector3(2.44f, 1.45f, 1.5f), 0.08f, "ink", Facing(-1f, 0f));
+
+            Probes(kit, world, new[]
+            {
+                studio.transform.position, dark.transform.position, colour.transform.position, hall.transform.position,
+            });
         }
 
         private static void Probe(WorldKit kit, GameObject parent, string name, Vector3 position, Vector3 size)

@@ -17,3 +17,8 @@
 *.png       binary
 *.wav       binary
 *.ttf       binary
+
+# The lighting data a bake writes is binary whatever its extension says.
+LightingData.asset binary
+*.exr       binary
+*.lighting  text eol=lf

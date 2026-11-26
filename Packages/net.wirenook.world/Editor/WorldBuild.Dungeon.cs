@@ -171,7 +171,7 @@ namespace Wirenook.World.Editor
             var both = Keyed(new CheckSpec { AdvanceRate = 20f, Latch = true })
                 .Need(TagGroup.AnyOf("@west")).Need(TagGroup.AnyOf("@east"))
                 .Signal(SignalSpec.WhenComplete("@west")).Signal(SignalSpec.WhenComplete("@east"));
-            SkillCheck twin = kit.Check(kit.Node(dungeon, "Twin", new Vector3(0f, 2.2f, 12.4f)), both, 0.3f, west, east);
+            SkillCheck twin = kit.Check(kit.Node(dungeon, "Twin", new Vector3(0f, 1.4f, 12.3f)), both, 0.4f, west, east);
             checks.Add(twin);
             Voice(kit, twin.gameObject, twin, false);
 

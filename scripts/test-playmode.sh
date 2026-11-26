@@ -69,6 +69,17 @@ assemblies="${TEST_ASSEMBLIES:-}"
         sed -n 's/^ *"name": *"\([^"]*\)".*/\1/p' "$definition"
     done \
     | paste -sd';' -)
+# And those of our packages that live in a neighbouring repository and are
+# referenced in place (Packages/manifest.json, "file:../../<repo>/Packages/<id>").
+neighbours=$(sed -n 's/^ *"net\.wirenook\.[^"]*": *"file:\(.*\)",\{0,1\}$/\1/p' Packages/manifest.json \
+    | while read -r package; do
+        find "Packages/$package/Tests" "Packages/$package/UnityTests" -name '*.asmdef' 2>/dev/null || true
+    done \
+    | while read -r definition; do
+        sed -n 's/^ *"name": *"\([^"]*\)".*/\1/p' "$definition"
+    done \
+    | paste -sd';' -)
+[ -z "${TEST_ASSEMBLIES:-}" ] && [ -n "$neighbours" ] && assemblies="$assemblies;$neighbours"
 if [ -z "$assemblies" ]; then
     echo "test-playmode: no test assemblies under Packages/*/Tests or Packages/*/UnityTests" >&2
     exit 2

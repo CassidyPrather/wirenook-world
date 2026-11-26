@@ -328,6 +328,96 @@ namespace Wirenook.World.UnityTests
             Assert.Less(edge, middle, "towards the edge it slows");
         }
 
+        [UnityTest]
+        public IEnumerator TheCrucibleMustBeHeldInItsBand()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheCrucibleMustBeHeldInItsBandPlayed();
+        }
+
+        private static IEnumerator TheCrucibleMustBeHeldInItsBandPlayed()
+        {
+            UdonBehaviour heat = Check("World/Dungeon/Crucible/Heat");
+            UdonBehaviour temper = Check("World/Dungeon/Crucible/Temper");
+
+            // Overshoot: straight through the band and out of the top of it.
+            Touch("World/Tool Rack/Torch", heat);
+            yield return Until(() => Progress(heat) > 0.9f, 8f);
+            Assert.Greater(Progress(heat), 0.9f);
+            yield return Seconds(0.3f);
+            Assert.Less(Progress(temper), 1f, "passing through the band on the way up is not holding it there");
+            Rest("World/Tool Rack/Torch");
+            yield return Until(() => Progress(heat) < 0.8f, 4f);
+
+            // Now do it properly: feed it when it sinks towards the lower mark, starve it near the upper.
+            float deadline = Time.realtimeSinceStartup + 12f;
+            bool feeding = false;
+            while (State(temper) != SkillClock.Complete && Time.realtimeSinceStartup < deadline)
+            {
+                float now = Progress(heat);
+                if (!feeding && now < 0.62f)
+                {
+                    Touch("World/Tool Rack/Torch", heat);
+                    feeding = true;
+                }
+                else if (feeding && now > 0.72f)
+                {
+                    Rest("World/Tool Rack/Torch");
+                    feeding = false;
+                }
+                yield return null;
+            }
+
+            Assert.AreEqual(SkillClock.Complete, State(temper), "four seconds between the marks");
+            yield return Until(() => Shown("World/Dungeon/Crucible/Gem"), 1f);
+            Assert.IsTrue(Shown("World/Dungeon/Crucible/Gem"));
+        }
+
+        [UnityTest]
+        public IEnumerator TheInnerDoorRisesWhenAllThreeAreDoneAndTheLeverStartsOver()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheInnerDoorRisesWhenAllThreeAreDoneAndTheLeverStartsOverPlayed();
+        }
+
+        private static IEnumerator TheInnerDoorRisesWhenAllThreeAreDoneAndTheLeverStartsOverPlayed()
+        {
+            UdonBehaviour door = Check("World/Dungeon/Inner Door/Check");
+            Transform slab = GameObject.Find("World/Dungeon/Inner Door/Slab").transform;
+            string[] puzzles = { "World/Dungeon/Thaw/Check", "World/Dungeon/Crucible/Temper", "World/Dungeon/Lock/Check" };
+
+            for (int i = 0; i < puzzles.Length; i++)
+            {
+                Assert.AreNotEqual(SkillClock.Complete, State(door), $"with {i} of three done the door stays shut");
+                Assert.IsFalse(Shown("World/Dungeon/Inner Door/Lamp " + i));
+                UdonBehaviour puzzle = Check(puzzles[i]);
+                Touch("World/Master Key", puzzle);
+                yield return Until(() => State(puzzle) == SkillClock.Complete, 2f);
+                Assert.AreEqual(SkillClock.Complete, State(puzzle));
+                Rest("World/Master Key");
+                yield return Until(() => Shown("World/Dungeon/Inner Door/Lamp " + i), 1f);
+                Assert.IsTrue(Shown("World/Dungeon/Inner Door/Lamp " + i), "its lamp over the door lights");
+            }
+
+            yield return Until(() => State(door) == SkillClock.Complete, 2f);
+            Assert.AreEqual(SkillClock.Complete, State(door), "all three done: the door's own check completes, moved by no contact");
+            yield return Until(() => slab.localPosition.y > 4f, 8f);
+            Assert.Greater(slab.localPosition.y, 4f, "and the slab rises out of the way");
+
+            // The lever in the vault puts everything back.
+            Press("World/Dungeon/Reset Lever");
+            yield return Until(() => State(door) == SkillClock.Idle, 2f);
+            Assert.AreEqual(SkillClock.Idle, State(door));
+            Assert.AreEqual(0f, Progress(door), 0.0001f, "the door did not start again from what the puzzles were a moment before");
+            Assert.AreEqual(0f, Progress(Check(puzzles[0])), 0.0001f);
+            yield return Until(() => slab.localPosition.y < 1.5f, 8f);
+            Assert.Less(slab.localPosition.y, 1.5f, "the door comes down again");
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]
