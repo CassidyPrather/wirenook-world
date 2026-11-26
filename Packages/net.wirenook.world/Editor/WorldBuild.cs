@@ -50,6 +50,21 @@ namespace Wirenook.World.Editor
             Debug.Log(Rebuild());
         }
 
+        /// <summary>
+        /// Proves the project compiles: reaching this method at all means every C# assembly did, and
+        /// this compiles every UdonSharp program on top. Changes nothing.
+        /// </summary>
+        public static string Compile()
+        {
+            CompileUdon();
+            if (UdonSharpProgramAsset.AnyUdonSharpScriptHasError())
+                throw new InvalidOperationException("UdonSharp did not compile; its errors are in the log");
+
+            int assemblies = UnityEditor.Compilation.CompilationPipeline.GetAssemblies().Length;
+            int programs = UdonSharpProgramAsset.GetAllUdonSharpPrograms().Length;
+            return $"compile: {assemblies} script assemblies and {programs} UdonSharp programs, no errors";
+        }
+
         public static string Rebuild()
         {
             var report = new List<string>();
@@ -183,7 +198,29 @@ namespace Wirenook.World.Editor
                     throw new InvalidOperationException($"UdonSharp left no program for {behaviour.Name}");
             }
 
+            ClearProgramSignatures();
             report.Add($"udon: compiled {Behaviours.Length} behaviours");
+        }
+
+        /// <summary>
+        /// The SDK's exporter signs every compiled program with a key it makes for that one build
+        /// and leaves the signature in the asset. It means nothing afterwards and differs every
+        /// time, so the committed programs carry none.
+        /// </summary>
+        internal static void ClearProgramSignatures()
+        {
+            foreach (Type behaviour in Behaviours)
+            {
+                var program = AssetDatabase.LoadAssetAtPath<UdonSharpProgramAsset>(RuntimeFolder + "/" + behaviour.Name + ".asset");
+                if (program == null || program.SerializedProgramAsset == null) continue;
+
+                var serialized = new SerializedObject(program.SerializedProgramAsset);
+                SerializedProperty signature = serialized.FindProperty("serializedSignature");
+                if (signature == null || !signature.isArray || signature.arraySize == 0) continue;
+
+                signature.ClearArray(); // a byte array; the scene file shows it as hex
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         /// <summary>
@@ -191,7 +228,7 @@ namespace Wirenook.World.Editor
         /// editor's update loop, which a batch run never reaches. CompileSync waits for a compile
         /// already under way, starts one and waits for that.
         /// </summary>
-        private static void CompileUdon()
+        internal static void CompileUdon()
         {
             UdonSharpCompilerV1.CompileSync(new UdonSharpCompileOptions { IsEditorBuild = true });
         }

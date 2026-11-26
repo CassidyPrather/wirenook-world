@@ -193,6 +193,12 @@ namespace Wirenook.World.Editor
                     report.Add("build: scene file put back as generated");
                 }
 
+                // The build compiled UdonSharp for the client and signed the programs; bring back
+                // the editor compile that is committed.
+                WorldBuild.CompileUdon();
+                WorldBuild.ClearProgramSignatures();
+                AssetDatabase.SaveAssets();
+
                 if (!keep)
                 {
                     foreach (KeyValuePair<string, string> pref in prefsBefore)
@@ -210,6 +216,20 @@ namespace Wirenook.World.Editor
             }
 
             return string.Join("\n", report);
+        }
+
+        /// <summary>
+        /// The state of the SDK's control panel in this editor, read without opening it: whether the
+        /// window exists, whether anyone is signed in, and what the public builder API answers.
+        /// TryGetBuilder logs an error when there is no window; run with --allow-logged-errors.
+        /// </summary>
+        public static string Panel()
+        {
+            bool window = VRCSdkControlPanel.window != null;
+            bool signedIn = APIUser.IsLoggedIn;
+            bool builder = VRCSdkControlPanel.TryGetBuilder(out VRC.SDK3.Editor.IVRCSdkWorldBuilderApi api);
+            return $"panel: window {(window ? "open" : "not open")}, signed in: {signedIn}, " +
+                   $"TryGetBuilder<IVRCSdkWorldBuilderApi>: {builder}" + (api != null ? " (" + api.GetType().Name + ")" : "");
         }
 
         private static MethodInfo Internal(Type type, string name)
