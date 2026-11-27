@@ -128,6 +128,9 @@ namespace Wirenook.World.Editor
             Hint(kit, dungeon, "Hint Temper", "NOT TOO HOT.\nNOT TOO COLD.\nHOLD IT THERE.", new Vector3(8.7f, 2.6f, 5f), Facing(-1f, 0f));
             Hint(kit, dungeon, "Hint Steady", "STEADY HANDS", new Vector3(-4.5f, 2.4f, 10.1f), Facing(0f, -1f));
             Hint(kit, dungeon, "Hint Twin", "BOTH. AT ONCE.", new Vector3(0f, 3.3f, 12.4f), Facing(0f, -1f));
+            // Over the doorways to the wings, which nothing else points at.
+            Hint(kit, dungeon, "Hint West Wing", "A GARDEN, ONCE", new Vector3(-8.75f, 3.45f, 7.8f), Facing(1f, 0f));
+            Hint(kit, dungeon, "Hint East Wing", "LIGHTS OUT", new Vector3(8.75f, 3.45f, 7.8f), Facing(-1f, 0f));
             Hint(kit, dungeon, "Hint Repair", "IT RUNS HOT", new Vector3(-5f, 2.5f, 22.1f), Facing(0f, -1f));
             Hint(kit, dungeon, "Hint Gather", "THREE TO STAND", new Vector3(5f, 2.9f, 22.1f), Facing(0f, -1f));
 
@@ -315,14 +318,23 @@ namespace Wirenook.World.Editor
                 new[] { sprout, lanterns[2] }, new[] { "glow-green", "glow-warm" }, "dungeon-wall", false);
             checks.Add(hoard);
             Hoard(kit, dungeon, hoard);
+            // Beside the wall that is a door, for whoever has noticed its two dark lamps.
+            GameObject more = kit.Sign(dungeon, "Hint Hoard", new Vector3(-3.96f, 2.3f, 27.65f), new Vector2(1.5f, 0.46f), Facing(1f, 0f), "lavender");
+            kit.Words(more, "Words", "NOT ALL OF IT", new Vector3(0f, 0f, -0.03f), 0.16f, "ink");
             Wall(kit, dungeon, "Vault East", 4.2f, 25.6f, 0.4f, 6f);
             Wall(kit, dungeon, "Vault North", 0f, 28.6f, 8.8f, 0.4f);
             GameObject prize = kit.Node(dungeon, "Prize", new Vector3(0f, 0f, 26.6f));
             kit.Tube(prize, "Plinth Shadow", "violet", new Vector3(0.08f, 0.35f, 0.08f), new Vector3(1.4f, 0.7f, 1.4f));
             kit.Tube(prize, "Plinth", "ice", new Vector3(0f, 0.4f, 0f), new Vector3(1.4f, 0.8f, 1.4f), default, true);
             kit.Lit("gold", WorldArt.Colour("brass"), null, 0.35f).SetFloat("_Metallic", 0.8f);
-            kit.Facet(prize, "Spatula Blade", "gold", new Vector3(0f, 1.75f, 0f), new Vector3(0.5f, 0.6f, 0.06f));
-            kit.Tube(prize, "Spatula Handle", "gold", new Vector3(0f, 1.15f, 0f), new Vector3(0.07f, 0.7f, 0.07f));
+            // The prize is a prize: it shines, it throws sparks, and it can be carried out of here.
+            GameObject spatula = kit.Node(dungeon, "Golden Spatula", new Vector3(0f, 1.45f, 26.6f));
+            kit.Get<BoxCollider>(spatula).size = new Vector3(0.5f, 1.3f, 0.12f);
+            kit.Pickup(spatula, "The golden spatula");
+            kit.Facet(spatula, "Blade", "gold", new Vector3(0f, 0.3f, 0f), new Vector3(0.5f, 0.6f, 0.06f));
+            kit.Tube(spatula, "Handle", "gold", new Vector3(0f, -0.3f, 0f), new Vector3(0.07f, 0.7f, 0.07f));
+            kit.Halo(prize, "Glory", "glow-warm", new Vector3(0f, 1.55f, 0.5f), 3.2f, default, 0.5f);
+            kit.Motes(prize, "Sparkle", "glow-warm", new Vector3(0f, 0.9f, 0f), true, new Vector3(22f, 0.35f, 0f), 2.4f, 0.55f, 0.07f, 18, 6f, 0.2f);
             GameObject plaque = kit.Sign(dungeon, "Plaque", new Vector3(0f, 2.3f, 28.3f), new Vector2(4.2f, 1.3f), default, "banana");
             kit.Words(plaque, "Title", "THE GOLDEN SPATULA", new Vector3(0f, 0.32f, -0.03f), 0.26f, "ink");
             kit.Words(plaque, "About", "you got in. well done.\nthe grill has been on this whole time.", new Vector3(0f, -0.18f, -0.03f), 0.13f, "violet");
@@ -526,7 +538,7 @@ namespace Wirenook.World.Editor
 
             GameObject plaque = kit.Sign(dungeon, "Hoard Plaque", new Vector3(-8.7f, 2.5f, 25.6f), new Vector2(3.2f, 1.1f), Facing(1f, 0f), "banana");
             kit.Words(plaque, "Title", "THE HOARD", new Vector3(0f, 0.25f, -0.03f), 0.26f, "ink");
-            kit.Words(plaque, "About", "there was more. there is always more.", new Vector3(0f, -0.2f, -0.03f), 0.12f, "violet");
+            kit.Words(plaque, "About", "there was more. there is always more.\nthe crown would fit a rabbit.", new Vector3(0f, -0.22f, -0.03f), 0.11f, "violet");
 
             Furnish(kit, dungeon, "Hoard", new[]
             {

@@ -32,6 +32,7 @@ and pines, and round it:
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
+| West of the dungeon: the yard | A walled floor **made to set a game out in**, for the game master's avatars. See [The yard](#the-yard) |
 | North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
@@ -107,6 +108,33 @@ there is lit in real time, and a volume would hold only the sky's ambient
 colour, which the light probes already give. Where volumes end, things
 fade to light probes over a quarter of a metre.
 
+## The yard
+
+The `meta-dm` and `meta-dm-crypt` avatars set things down in the world by
+pointing at it: zones, a pause, a barricade, a pendulum, a chest and its
+key, a rift. The yard is 19 m by 20 m of flagged floor west of the
+dungeon and north of the campfire, reached by a paved path from the west
+end of the forecourt where their pedestals stand, and everything in it is
+cut to those pieces (their sizes are read from `CryptPieces.cs` in
+cass-avatar and written at the top of `Editor/WorldBuild.Yard.cs`).
+Everything has a collider, since a piece lands where the pointing hits.
+
+| Where in the yard | What is there | For |
+| --- | --- | --- |
+| East side: the lane, 4.7 m wide between walls 2.6 m high | Across its mouth a wall with a gap of 2.2 m | The **barricade**, 2.1 m wide and 1.6 m tall: it bars the lane |
+| Half way up the lane | Two posts and a beam whose underside is 3.36 m up; under it a walkway 2 m wide between two blocks half a metre high; an orange mark on the floor under the middle of the beam | The **pendulum**: set on the mark, it hangs from 3.2 m with its housing against the beam, and its blade (2.6 m down, 1.6 m to either side) sweeps the walkway and passes over the blocks. Turn it so that it swings east and west |
+| The lane's end | A plinth 1.4 m by 1 m, 0.6 m high | The **chest** |
+| West of the lane, behind a screen 1.9 m high | A ledge 0.8 m high and a barrel | The **key**: five metres from the chest through two walls, seen from neither the lane nor the floor |
+| North-west: the bay | Dark brick on three sides and a roof at 3.4 m, 5.1 m by 5.6 m inside, open to the south; a mark in the middle | The **rift** (1.7 m tall, its middle 1.45 m up): two and a half metres clear on every side to walk round it |
+| South: the open floor | A dais with steps on two sides, two pillars on it, a pillar stump, a low wall, crates, a barrel, rubble | The **zones** and the **pause**, whose dashes are drawn where things cross the edge of a sphere: on bare paving that is one ring |
+| South-west | A round table and six stools, each a seat | Players, **dice** and **notices** |
+
+Two ways in: the south-east corner, where the path arrives, and a gap in
+the south wall towards the campfire. One sign. Four lantern posts, and
+two torches on the pendulum's posts. A ClientSim test holds the yard to
+the sizes above by casting rays (`TheYardFitsThePiecesItIsFor`); no
+avatar has set anything down in it.
+
 ## What it sounds like
 
 Quiet: every bed and every fire is set well under a speaking voice.
@@ -115,19 +143,24 @@ is left after the source's volume, heard from inside its near distance.
 
 | Where | What | Kind | Level | Volume | At | Full within | Gone by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Everywhere out of doors | Crickets, 10 s loop | A bed: from no direction, centred on the plaza | -27.9 dB | 0.3 | -38 dB | 30 m | 70 m |
+| Everywhere out of doors | Crickets, 10.0 s loop | A bed: from no direction, centred on the plaza | -27.9 dB | 0.25 | -40 dB | 30 m | 70 m |
+| The west: stalls, campfire, yard | The same crickets 7% slower, 10.3 s | A bed, centred between the campfire and the stalls | -28.9 dB | 0.2 | -43 dB | 22 m | 60 m |
+| The east: lab, grill, gallery | The same 7% faster, 9.0 s | A bed, centred on the lab | -29.9 dB | 0.16 | -46 dB | 22 m | 60 m |
 | Inside the dungeon | Low wind and water drips, 92 s loop | A bed, centred on the dungeon | -27.5 dB | 0.35 | -37 dB | 9 m | 25 m |
 | The campfire | A wood fire, 28 s loop | A point: it comes from the fire | -24.2 dB | 0.5 | -30 dB | 1.5 m | 13 m |
 | Each of the sixteen torches | A stretch of the same fire with the low end off, 6 to 7 s, three takes in turn | A point | -34 dB | 0.6 | -39 dB | 0.6 m | 6 m |
 | A dungeon door rising | Stone on stone, 1.6 s, once | A point; the checks' own voice | | 0.5 | | 1 m | 9 m |
 
-Volume falls in a straight line between the two distances. The beds
+Volume falls in a straight line between the two distances. Ten seconds
+of crickets is short enough to notice, so there are three beds of them,
+of three lengths and pitches and centred in three places: the mixture at
+any one spot takes about eight minutes to come round again. The beds
 overlap at the dungeon's door, where one gives way to the other over a
 few steps. Each loop has its end faded into its own start and was
 measured afterwards (`scripts/make-recorded-sounds.py` prints the table):
-the step across every seam is under a quarter of an ordinary loud step
-within the sound, and the 50 ms either side of it are within 5 dB of the
-loop's level. Each source carries a VRC Spatial Audio Source with no gain
+the step across every seam is smaller than an ordinary loud step within
+the sound (0.04 to 0.21 of one; 0.69 for the slowed crickets), and the
+50 ms either side of it are within 5 dB of the loop's level. Each source carries a VRC Spatial Audio Source with no gain
 and the audio source's own curve, without which VRChat adds ten decibels
 and forty metres (`WorldKit.Ambience`).
 
@@ -180,7 +213,7 @@ The areas are one file each: `WorldBuild.Hub.cs` (plaza and stalls),
 `.Lab.cs` (contact lab, kiosk, tools), `.Rooms.cs` (grill, light rooms,
 gallery), `.Volumes.cs` (the light volumes and their manager),
 `.Dungeon.cs`, `.Wilds.cs` (the mountains and trees round the edge, the
-lantern posts, the campfire and the benches), and `WorldReview.cs` (the
+lantern posts, the campfire and the benches), `.Yard.cs`, and `WorldReview.cs` (the
 cameras the stills are taken from). `WorldProps.cs` holds the props.
 
 A puzzle is a description handed to the kit:
@@ -206,12 +239,12 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   kiosk's limits; and from 27 November the lanterns' order and the dust
   on their hint, the beanstalk and the hoard, Poly Bunyn's crown, a seat
   by the fire, the two mirrors' switches and which way they face, and
-  that the beds and fires are playing, looped and quiet. Twenty-three in
-  all, and the skill checks' 291 Core tests
+  that the beds and fires are playing, looped and quiet, and that the
+  yard fits the pieces it is for. Twenty-four in all, and the skill checks' 291 Core tests
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 42 stills for looking at, and `WorldChecks.Census` for counting.
+- **`scripts/world.sh review`**: 47 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -306,7 +339,7 @@ The scene holds the world's id, so that updates the same world.
 - **Nobody has heard the world.** The recordings were chosen by name,
   length and measured level, and the seams and levels in
   [What it sounds like](#what-it-sounds-like) are measurements. Whether
-  ten seconds of crickets on a loop grates, whether a torch sounds like a
+  three overlapping loops of crickets hide their ten seconds, whether a torch sounds like a
   torch, and whether any of it is too loud or too quiet is for the first
   pair of ears. The checks' own sounds (two notes, a wobble, a knock)
   were made before any of this and are louder as files; they too now

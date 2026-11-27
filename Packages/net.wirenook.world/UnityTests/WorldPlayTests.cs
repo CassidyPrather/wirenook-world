@@ -640,7 +640,7 @@ namespace Wirenook.World.UnityTests
             yield return Seconds(0.5f);
             // A bed for out of doors and one for the dungeon, the campfire, and a torch: each a loop
             // that is playing, each with VRChat's own settings beside it and no gain added.
-            string[] beds = { "World/Wilds/Night", "World/Dungeon/Air", "World/Camp/Crackle", "World/Dungeon/Front Torch West/Crackle" };
+            string[] beds = { "World/Wilds/Night", "World/Dungeon/Air", "World/Camp/Crackle", "World/Dungeon/Front Torch West/Crackle", "World/Wilds/Night West", "World/Wilds/Night East" };
             foreach (string path in beds)
             {
                 GameObject found = GameObject.Find(path);
@@ -658,6 +658,12 @@ namespace Wirenook.World.UnityTests
             // A bed comes from nowhere; a fire comes from the fire.
             Assert.IsFalse(GameObject.Find(beds[0]).GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>().EnableSpatialization);
             Assert.IsTrue(GameObject.Find(beds[2]).GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>().EnableSpatialization);
+
+            // The three beds of crickets are three lengths, so together they take minutes to repeat.
+            float[] lengths = new[] { 0, 4, 5 }.Select(index => GameObject.Find(beds[index]).GetComponent<AudioSource>().clip.length).ToArray();
+            Assert.Greater(Mathf.Abs(lengths[0] - lengths[1]), 0.15f);
+            Assert.Greater(Mathf.Abs(lengths[0] - lengths[2]), 0.15f);
+            Assert.Greater(Mathf.Abs(lengths[1] - lengths[2]), 0.15f);
         }
 
         [UnityTest]

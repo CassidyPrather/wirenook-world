@@ -156,7 +156,7 @@ namespace Wirenook.World.Editor
             kit.Card(board, "Rabbit", kit.Picture("rabbit"), new Vector3(-2.75f, 0.55f, -0.04f), new Vector2(1.6f, 1.6f));
             kit.Words(board, "Title", spec.name, new Vector3(0.6f, 1.05f, -0.03f), 0.62f, "ink");
             kit.Words(board, "About", "A test world for wirenook.net's VRChat packages.\nEverything here is generated from code.", new Vector3(0.6f, 0.3f, -0.03f), 0.2f, "violet");
-            kit.Words(board, "Where", "Avatars: around the rabbit.   Packages: west.   Campfire: north-west.\nContact lab and grill: east.   Dungeon, and the game master's avatars: north.\nLight rooms and the render-queue gallery: behind you.",
+            kit.Words(board, "Where", "Avatars: around the rabbit.   Packages: west.   Campfire and the yard: north-west.\nContact lab and grill: east.   Dungeon, and the game master's avatars: north.\nLight rooms and the render-queue gallery: behind you.",
                 new Vector3(0f, -0.55f, -0.03f), 0.18f, "ink");
             kit.Words(board, "Source", spec.source + "   " + string.Join("  ", spec.tags.Select(tag => "#" + tag.Replace("author_tag_", ""))),
                 new Vector3(0f, -1.35f, -0.03f), 0.17f, "blue");

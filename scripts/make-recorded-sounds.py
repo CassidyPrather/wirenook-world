@@ -30,6 +30,10 @@ LOOPS = {
     "torch-c": (LIBRARY / "fire.wav", 19.5, 6.9, 1.0, 15.0, "highpass=f=250,"),
     "dungeon-air": (LIBRARY / "dungeon_ambient_1.ogg", 0.0, None, 2.0, 0.0, ""),
     "night-crickets": (NIGHT / "crickets_1.mp3", 0.2, 11.0, 1.0, 6.0, ""),
+    # The same eleven seconds played slower and faster: other crickets, and loops of other lengths,
+    # so that the three together take minutes to come round.
+    "night-crickets-low": (NIGHT / "crickets_1.mp3", 0.2, 11.0, 1.5, 5.0, "asetrate=44100*0.93,aresample=44100,"),
+    "night-crickets-high": (NIGHT / "crickets_1.mp3", 0.2, 11.0, 1.3, 4.0, "asetrate=44100*1.07,aresample=44100,"),
 }
 
 

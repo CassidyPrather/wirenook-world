@@ -94,8 +94,9 @@ All three, and the vault door rises.
 
 ## The wings: two puzzles nobody has to do
 
-Room A has a doorway in each side wall. Neither wing is on the way to the
-vault.
+Room A has a doorway in each side wall, with a sign over each: **A GARDEN,
+ONCE** to the west, **LIGHTS OUT** to the east. Neither wing is on the way
+to the vault.
 
 7. **IT IS THIRSTY** (west wing, the garden). A planter with a shoot in
    it. `Water` or `Wet` grows a beanstalk in six seconds: the watering
@@ -122,7 +123,7 @@ vault.
 ## The hoard
 
 The vault's west wall has two lamp sockets high up and nothing under them
-but brick. One lights for the beanstalk, one for the largest lantern.
+but brick, and beside them a small sign: **NOT ALL OF IT**. One lights for the beanstalk, one for the largest lantern.
 Both, and a slab of that wall rises: the hoard is behind it. A chest
 opens as the door does; there is gold, and the carrot crown, which can be
 carried out.
@@ -136,10 +137,11 @@ key takes it off him again; the lever in the vault does not reach him.
 
 ## The vault
 
-The golden spatula, and a red lever: **start over**. The lever resets every
+The golden spatula, on its plinth in a glow, throwing sparks. It can be
+picked up and carried out. And a red lever: **start over**. The lever resets every
 check in the dungeon, the planks, the wings and the hoard's door included.
-Anyone can pull it; each check's owner does the resetting. (The crown, if
-somebody carried it off, stays where they left it.)
+Anyone can pull it; each check's owner does the resetting. (The spatula and
+the crown, if somebody carried them off, stay where they were left.)
 
 ## The master key
 

@@ -18,7 +18,11 @@ namespace Wirenook.World.Editor
 
             // The night itself: crickets, everywhere out of doors, quiet. A bed, not a place: it
             // comes from no direction and thins out towards the mountains.
-            kit.Ambience(wilds, "Night", WorldArt.Recorded("night-crickets", true), new Vector3(0f, 3f, 0f), 0.3f, 30f, 70f, false);
+            // Three of them, each a different length and pitch and centred somewhere else, so that
+            // what is heard at any one spot does not come round again for some eight minutes.
+            kit.Ambience(wilds, "Night", WorldArt.Recorded("night-crickets", true), new Vector3(0f, 3f, 0f), 0.25f, 30f, 70f, false);
+            kit.Ambience(wilds, "Night West", WorldArt.Recorded("night-crickets-low", true), new Vector3(-24f, 3f, 12f), 0.2f, 22f, 60f, false);
+            kit.Ambience(wilds, "Night East", WorldArt.Recorded("night-crickets-high", true), new Vector3(20f, 3f, -4f), 0.16f, 22f, 60f, false);
             var centre = new Vector3(0f, 0f, 8f);
 
             for (uint i = 0; i < 11u; i++)
