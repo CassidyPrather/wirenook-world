@@ -714,6 +714,48 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual(6, GameObject.Find("World/Yard/Table").GetComponentsInChildren<VRC.SDK3.Components.VRCStation>().Length);
         }
 
+        [UnityTest]
+        public IEnumerator TheCrackedWallComesDownUnderAMallet()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheCrackedWallComesDownUnderAMalletPlayed();
+        }
+
+        private static IEnumerator TheCrackedWallComesDownUnderAMalletPlayed()
+        {
+            UdonBehaviour wall = Check("World/Dungeon/Cracked Wall/Check");
+            Assert.IsTrue(Shown("World/Dungeon/Cracked Wall/Whole/Slab"), "the wall starts standing");
+
+            // Fire is not force.
+            Touch("World/Tool Rack/Torch", wall);
+            yield return Seconds(1f);
+            Assert.AreEqual(0f, Progress(wall), 0.0001f);
+            Rest("World/Tool Rack/Torch");
+
+            // A blow, a rest, another: what was done stays done in between.
+            Touch("World/Tool Rack/Mallet", wall);
+            yield return Until(() => Progress(wall) > 0.3f, 3f);
+            Rest("World/Tool Rack/Mallet");
+            yield return Seconds(0.6f);
+            float held = Progress(wall);
+            Assert.Greater(held, 0.3f, "the wall keeps its damage between blows");
+            Touch("World/Tool Rack/Mallet", wall);
+            yield return Until(() => State(wall) == SkillClock.Complete, 5f);
+            Assert.AreEqual(SkillClock.Complete, State(wall), "three seconds of mallet in all and it is through");
+            Rest("World/Tool Rack/Mallet");
+            yield return Until(() => !Shown("World/Dungeon/Cracked Wall/Whole/Slab"), 1f);
+            Assert.IsFalse(Shown("World/Dungeon/Cracked Wall/Whole/Slab"), "the wall is gone");
+            Assert.IsTrue(Shown("World/Dungeon/Cracked Wall/Fallen"), "and lies in pieces");
+
+            // Behind it: a second flame, which is what two people need for the braziers.
+            UdonBehaviour east = Check("World/Dungeon/Brazier East");
+            Touch("World/Dungeon/Store Stand/Spare Torch", east);
+            yield return Until(() => State(east) == SkillClock.Complete, 4f);
+            Assert.AreEqual(SkillClock.Complete, State(east), "the spare torch lights a brazier");
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]

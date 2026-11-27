@@ -18,11 +18,13 @@ key.
 | Watering can | `Water`, `Wet` | the rack |
 | Paper fan | `Wind` | the rack |
 | Wrench | `Technician` | the rack |
+| Mallet | `Damage`, `DamageBlunt`, `Weapon` | the rack |
 | A carried tag: one of `Fire`, `Cold`, `Water`, `Wind`, and `Technician` | as chosen | the kiosk at the contact lab's gate; it rides on your right hand |
 | Your avatar's own contact senders | whatever they carry | you |
 
-There is one of each tool. A second flame, a second technician and so on
-have to come from the kiosk or from an avatar.
+There is one of each tool. A second technician and so on have to come from
+the kiosk or from an avatar. A second flame can too, or from behind the
+cracked wall in room B.
 
 ## The way in
 
@@ -91,6 +93,15 @@ A wall down the middle keeps the two braziers out of each other's reach.
    being there is enough, counting people.*
 
 All three, and the vault door rises.
+
+**IT HAS SEEN BETTER DAYS** (east wall, half way along). Not one of the
+three. A stretch of wall cracked from top to bottom. Three seconds of
+`Damage`, `DamageBlunt`, `DamageSharp`, `Weapon` or `Projectile` brings it
+down: the mallet from the rack, or whatever an avatar hits with. The
+seconds need not be in one go; what is done stays done. Behind it is a
+store with a spare torch on a plinth: the second flame the braziers want.
+*Shows: a check that never drifts, so that work adds up between visits;
+the damage tags an avatar's weapon carries as the way in.*
 
 ## The wings: two puzzles nobody has to do
 
@@ -188,7 +199,9 @@ are dark, the fan uncovering the hint, the three lighting smallest first and sta
 growing the beanstalk, fire burning it back with the water still there,
 the fruit, the first lamp over the hidden door, and the slab of wall and
 the chest's lid both moving once the garden and the lanterns are done.
-And Poly Bunyn: a torch does not crown him, the crown does.
+And Poly Bunyn: a torch does not crown him, the crown does. And the
+cracked wall: fire does nothing to it, the mallet's work is kept between
+two blows, it falls, and the torch behind it lights a brazier.
 
 Not tested: the vault door (it is the inner door's code with other
 checks), and anything with a real avatar or a second real player. Nobody

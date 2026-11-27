@@ -10,7 +10,7 @@ namespace Wirenook.World.Editor
         public static readonly string[] DungeonChecks =
         {
             "Planks", "Thaw", "Heat", "Temper", "Steady", "Inner Door", "Brazier West", "Brazier East", "Twin", "Repair", "Gather", "Vault Door",
-            "Sprout", "Dust", "Lantern Small", "Lantern Middle", "Lantern Large", "Hoard Door",
+            "Sprout", "Dust", "Lantern Small", "Lantern Middle", "Lantern Large", "Hoard Door", "Cracked Wall",
         };
 
         /// <summary>
@@ -227,7 +227,11 @@ namespace Wirenook.World.Editor
 
             // ---- room B: three puzzles that take more than one ----
             Wall(kit, dungeon, "B West", -9f, 16.4f, 0.4f, 12f);
-            Wall(kit, dungeon, "B East", 9f, 16.4f, 0.4f, 12f);
+            // The east wall has a stretch that is cracked through, 13.9 to 16.1 m along, and a store behind it.
+            Wall(kit, dungeon, "B East", 9f, 12.15f, 0.4f, 3.5f);
+            Wall(kit, dungeon, "B East Far", 9f, 19.25f, 0.4f, 6.3f);
+            kit.Box(dungeon, "B East Lintel", "dungeon-wall", new Vector3(9f, 3.5f, 15f), new Vector3(0.4f, 1.4f, 2.2f));
+            checks.Add(Cracked(kit, dungeon));
             Wall(kit, dungeon, "B North West", -5.1f, 22.4f, 7.8f, 0.4f);
             Wall(kit, dungeon, "B North East", 5.1f, 22.4f, 7.8f, 0.4f);
             kit.Box(dungeon, "B Lintel", "dungeon-wall", new Vector3(0f, 3.5f, 22.4f), new Vector3(2.4f, 1.4f, 0.4f));
@@ -503,6 +507,63 @@ namespace Wirenook.World.Editor
                 ("rubble", new Vector3(10.2f, 0f, 5.5f), new Vector3(0f, 20f, 0f), 0.9f),
             });
             return lanterns;
+        }
+
+        /// <summary>
+        /// A stretch of room B's east wall that blunt force brings down: `Damage`, `DamageBlunt`,
+        /// `DamageSharp`, `Weapon` or `Projectile` for three seconds in all, and what was done
+        /// stays done between blows. Behind it is a store with a second torch in it, which is what
+        /// two people need for the braziers. The mallet on the tool rack does it; so does anything
+        /// an avatar hits with.
+        /// </summary>
+        private static SkillCheck Cracked(WorldKit kit, GameObject dungeon)
+        {
+            Hint(kit, dungeon, "Hint Crack", "IT HAS SEEN BETTER DAYS", new Vector3(8.75f, 3.45f, 15f), Facing(-1f, 0f));
+
+            // Turned so that its front, its -Z side, is the side room B sees.
+            GameObject crack = kit.Node(dungeon, "Cracked Wall", new Vector3(9f, 0f, 15f), Facing(-1f, 0f));
+            GameObject whole = kit.Node(crack, "Whole");
+            kit.Box(whole, "Slab", "dungeon-wall", new Vector3(0f, 1.4f, 0f), new Vector3(2.2f, 2.8f, 0.3f));
+            (float x, float y, float turn, float length)[] strokes =
+            {
+                (-0.1f, 2.3f, 62f, 0.7f), (0.15f, 1.75f, -48f, 0.75f), (-0.12f, 1.2f, 70f, 0.7f), (0.1f, 0.65f, -55f, 0.7f),
+                (-0.2f, 0.2f, 80f, 0.45f), (0.5f, 1.9f, 15f, 0.5f), (-0.55f, 1.25f, -20f, 0.55f), (0.48f, 0.5f, 30f, 0.4f),
+            };
+            for (int i = 0; i < strokes.Length; i++)
+                kit.Box(whole, "Crack " + i, "night-0", new Vector3(strokes[i].x, strokes[i].y, -0.153f), new Vector3(strokes[i].length, 0.05f, 0.012f), new Vector3(0f, 0f, strokes[i].turn), false);
+
+            GameObject fallen = kit.Node(crack, "Fallen");
+            kit.Prop(fallen, "Rubble West", "rubble", new Vector3(-0.6f, 0f, -0.7f), new Vector3(0f, 20f, 0f), 1.4f);
+            kit.Prop(fallen, "Rubble East", "rubble", new Vector3(0.7f, 0f, 0.5f), new Vector3(0f, 140f, 0f), 1.2f);
+            kit.Prop(fallen, "Block", "rock-b", new Vector3(0.95f, 0f, -0.6f), new Vector3(0f, 70f, 0f), 0.45f);
+
+            var breaking = Keyed(new CheckSpec { AdvanceRate = 1f / 3f, Latch = true })
+                .Need(TagGroup.AnyOf(SkillTags.Damage, SkillTags.DamageBlunt, SkillTags.DamageSharp, SkillTags.Weapon, SkillTags.Projectile));
+            SkillCheck broken = kit.Check(kit.Node(crack, "Check", new Vector3(0f, 1.3f, -0.2f)), breaking, 0.8f);
+            Shows(kit, broken.gameObject, broken, new[] { fallen }, new[] { whole });
+            Voice(kit, broken.gameObject, broken);
+
+            // The store: just room for a plinth with the spare torch on it.
+            Wall(kit, dungeon, "Store South", 10.9f, 13.7f, 3.4f, 0.4f);
+            Wall(kit, dungeon, "Store North", 10.9f, 16.3f, 3.4f, 0.4f);
+            Wall(kit, dungeon, "Store East", 12.4f, 15f, 0.4f, 3f);
+            kit.Box(dungeon, "Store Floor", "dungeon-floor", new Vector3(10.8f, 0.03f, 15f), new Vector3(3.2f, 0.06f, 2.6f), default, false);
+            GameObject stand = Stand(kit, dungeon, "Store Stand", new Vector3(11.5f, 0f, 15f), Facing(-1f, 0f));
+            GameObject spare = kit.Node(stand, "Spare Torch", new Vector3(0f, 1.2f, 0f));
+            var grip = kit.Get<BoxCollider>(spare);
+            grip.size = new Vector3(0.12f, 0.45f, 0.12f);
+            kit.Pickup(spare, "Torch");
+            kit.Sender(kit.Node(spare, "Tip", new Vector3(0f, 0.3f, 0f)), 0.12f, SkillTags.Fire, SkillTags.Hot);
+            kit.Tube(spare, "Handle", "wood", Vector3.zero, new Vector3(0.05f, 0.45f, 0.05f));
+            kit.Facet(spare, "Flame", "glow-orange", new Vector3(0f, 0.32f, 0f), new Vector3(0.14f, 0.24f, 0.14f));
+            kit.Words(stand, "Words", "a second flame", new Vector3(0f, 0.72f, -0.52f), 0.08f, "ice");
+            Furnish(kit, dungeon, "Store", new[]
+            {
+                ("torch", new Vector3(10.8f, 2.4f, 16.1f), Facing(0f, -1f), 1f),
+                ("barrel", new Vector3(11.9f, 0f, 14.2f), new Vector3(0f, 15f, 0f), 0.9f),
+                ("crate", new Vector3(9.9f, 0f, 16f), new Vector3(0f, 8f, 0f), 0.7f),
+            });
+            return broken;
         }
 
         /// <summary>

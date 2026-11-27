@@ -776,6 +776,13 @@ file now and the stills show the stars and the moon.
     pillars renamed everything after them, and the rebuild removed and
     remade nine objects. Harmless for furniture; see SKILL.md.
 
+32. **One rebuild did not settle the scene, once.** After the cracked wall
+    and its store went in, the rebuild that followed changed
+    `Wirenook.unity` again, and the one after that changed nothing.
+    `scripts/world.sh check` caught it; the cause was not looked for. If a
+    check fails straight after new things are added, run it again before
+    hunting for something that is not deterministic.
+
 ## Sound, for the first time
 
 The world had five sounds, all arithmetic. Recordings joined them, CC0
@@ -794,10 +801,11 @@ audio source ten decibels and forty metres.
 
 ## What the world asks to be drawn
 
-`WorldChecks.Census`, with everything above in: 1,300 mesh renderers at
-the start (220 of them words), 72,000 triangles, 83 materials, 150 kinds
-of mesh and material, 1,000 shadow casters, 4 realtime lights (the moon,
-and the colour room's three), 26 audio sources, 141 Udon behaviours.
+`WorldChecks.Census`, at the end of the day with the yard in: 1,450 mesh
+renderers at the start (230 of them words), 75,000 triangles, 86
+materials, 155 kinds of mesh and material, 1,150 shadow casters, 4
+realtime lights (the moon, and the colour room's three), 49 audio
+sources, 151 Udon behaviours, 317 colliders.
 Counted from the scene, not measured in a client. Every material has
-instancing on, so the 150 is nearer what is drawn than the 1,300, words
+instancing on, so the 155 is nearer what is drawn than the 1,450, words
 apart. The headset's bundle is built with the moon's shadows off.

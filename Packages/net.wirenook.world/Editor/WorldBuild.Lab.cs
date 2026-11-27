@@ -396,26 +396,31 @@ namespace Wirenook.World.Editor
             GameObject sign = kit.Sign(rack, "Sign", new Vector3(0f, 2.2f, 0.2f), new Vector2(2.2f, 0.45f), default, "pink");
             kit.Words(sign, "Words", "BORROW A TOOL", new Vector3(0f, 0f, -0.03f), 0.2f, "ink");
 
-            GameObject torch = Tool(kit, rack, "Torch", -1.2f, "Torch", 0.3f, SkillTags.Fire, SkillTags.Hot);
+            GameObject torch = Tool(kit, rack, "Torch", -1.25f, "Torch", 0.3f, SkillTags.Fire, SkillTags.Hot);
             kit.Tube(torch, "Handle", "wood", new Vector3(0f, 0f, 0f), new Vector3(0.05f, 0.45f, 0.05f));
             kit.Facet(torch, "Flame", "glow-orange", new Vector3(0f, 0.32f, 0f), new Vector3(0.14f, 0.24f, 0.14f));
 
-            GameObject lolly = Tool(kit, rack, "Ice", -0.6f, "Ice lolly", 0.28f, SkillTags.Cold, SkillTags.Freezer);
+            GameObject lolly = Tool(kit, rack, "Ice", -0.75f, "Ice lolly", 0.28f, SkillTags.Cold, SkillTags.Freezer);
             kit.Tube(lolly, "Stick", "cream", new Vector3(0f, -0.08f, 0f), new Vector3(0.03f, 0.3f, 0.03f));
             kit.Box(lolly, "Lolly", "ice-block", new Vector3(0f, 0.22f, 0f), new Vector3(0.14f, 0.3f, 0.07f), default, false);
 
-            GameObject can = Tool(kit, rack, "Water", 0f, "Watering can", 0.28f, SkillTags.Water, SkillTags.Wet);
+            GameObject can = Tool(kit, rack, "Water", -0.25f, "Watering can", 0.28f, SkillTags.Water, SkillTags.Wet);
             kit.Tube(can, "Can", "teal", new Vector3(0f, 0f, 0f), new Vector3(0.18f, 0.24f, 0.18f));
             kit.Tube(can, "Spout", "teal", new Vector3(0f, 0.2f, 0f), new Vector3(0.04f, 0.26f, 0.04f));
             kit.Tube(can, "Rose", "silver", new Vector3(0f, 0.33f, 0f), new Vector3(0.1f, 0.03f, 0.1f));
 
-            GameObject handFan = Tool(kit, rack, "Fan", 0.6f, "Paper fan", 0.3f, SkillTags.Wind);
+            GameObject handFan = Tool(kit, rack, "Fan", 0.25f, "Paper fan", 0.3f, SkillTags.Wind);
             kit.Tube(handFan, "Handle", "wood", new Vector3(0f, -0.1f, 0f), new Vector3(0.03f, 0.22f, 0.03f));
             kit.Box(handFan, "Leaf", "pink", new Vector3(0f, 0.2f, 0f), new Vector3(0.34f, 0.34f, 0.015f), new Vector3(0f, 0f, 45f), false);
 
-            GameObject wrench = Tool(kit, rack, "Wrench", 1.2f, "Wrench", 0.26f, SkillTags.Technician);
+            GameObject wrench = Tool(kit, rack, "Wrench", 0.75f, "Wrench", 0.26f, SkillTags.Technician);
             kit.Box(wrench, "Shaft", "silver", new Vector3(0f, 0f, 0f), new Vector3(0.05f, 0.42f, 0.02f), default, false);
             kit.Box(wrench, "Jaw", "silver", new Vector3(0f, 0.25f, 0f), new Vector3(0.14f, 0.1f, 0.02f), default, false);
+
+            // A wooden mallet: a tool, and blunt. The dungeon has a wall for it.
+            GameObject mallet = Tool(kit, rack, "Mallet", 1.25f, "Mallet", 0.26f, SkillTags.Damage, SkillTags.DamageBlunt, SkillTags.Weapon);
+            kit.Tube(mallet, "Handle", "wood", new Vector3(0f, -0.02f, 0f), new Vector3(0.04f, 0.44f, 0.04f));
+            kit.Box(mallet, "Head", "wood-dark", new Vector3(0f, 0.24f, 0f), new Vector3(0.24f, 0.13f, 0.13f), default, false);
         }
     }
 }
