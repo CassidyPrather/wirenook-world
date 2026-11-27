@@ -136,6 +136,17 @@ namespace Wirenook.World.Editor
                 return Colour(Shape.Hash(id, 11u) < 0.55f ? "grey-dark" : "night-4");
             }, true, true);
 
+            // A runner two metres wide, laid by the stone shader with the world's x across it: the
+            // texture's seam is the carpet's middle, so its borders are in the middle of the texture.
+            Texture("carpet", 32, 32, true, (x, y, w, h) =>
+            {
+                int across = (x + 16) % 32;
+                if (across < 3 || across > 28) return Colour("orange");
+                if (across == 3 || across == 28) return Colour("ink");
+                if ((across + y) % 8 == 0 || (across - y + 32) % 8 == 0) return Colour("indigo");
+                return Noise(x, y, 61u) > 0.93f ? Colour("indigo") : Colour("violet");
+            }, true, true);
+
             // The plaza: pale paving, a metre to a slab.
             Texture("paving", 64, 64, true, (x, y, w, h) =>
             {
@@ -145,6 +156,20 @@ namespace Wirenook.World.Editor
                 if (speck < 0.03f) return Colour("lilac-0");
                 return Colour("lilac-4");
             }, true, true);
+
+            // Light with nothing to cast it: a round glow in four steps, dithered between them, to be
+            // added to whatever is behind it. White, so the material chooses the colour.
+            Texture("halo", 48, 48, false, (x, y, w, h) =>
+            {
+                float px = (x + 0.5f) / w * 2f - 1f, py = (y + 0.5f) / h * 2f - 1f;
+                float light = Mathf.Clamp01(1f - Mathf.Sqrt(px * px + py * py));
+                light = light * light * 4f;
+                // Ordered dither between one step and the next.
+                float[] order = { 0f, 0.5f, 0.75f, 0.25f };
+                float step = Mathf.Floor(light + order[x % 2 + y % 2 * 2] * 0.999f);
+                float value = Mathf.Clamp01(step / 4f);
+                return new Color(value, value, value, 1f);
+            });
 
             // What the prop shader lays over the colours of a prop: mostly nothing, a darker pixel here and there.
             Texture("grain", 16, 16, true, (x, y, w, h) =>
@@ -309,6 +334,34 @@ namespace Wirenook.World.Editor
         public static AudioClip Clip(string name)
         {
             return AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Sounds/{name}.wav");
+        }
+
+        /// <summary>
+        /// A recording, as opposed to a sound made here: Sounds/recorded/&lt;name&gt;.ogg, each with its
+        /// line in CREDITS.md. A long one that loops stays compressed in memory; a short one is
+        /// unpacked when the world loads.
+        /// </summary>
+        public static AudioClip Recorded(string name, bool longLoop = false)
+        {
+            string path = $"{Root}/Sounds/recorded/{name}.ogg";
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (importer == null) throw new ArgumentException("no recording at " + path);
+
+            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+            AudioClipLoadType load = longLoop ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            if (!importer.forceToMono || !importer.loadInBackground || settings.loadType != load ||
+                settings.compressionFormat != AudioCompressionFormat.Vorbis || Mathf.Abs(settings.quality - 0.5f) > 0.01f)
+            {
+                importer.forceToMono = true;
+                importer.loadInBackground = true;
+                settings.loadType = load;
+                settings.compressionFormat = AudioCompressionFormat.Vorbis;
+                settings.quality = 0.5f;
+                importer.defaultSampleSettings = settings;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
         }
 
         private static void Sound(string name, float seconds, Func<float, float> wave)

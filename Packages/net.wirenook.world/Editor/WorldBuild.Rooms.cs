@@ -151,8 +151,8 @@ namespace Wirenook.World.Editor
         private static void Rooms(WorldKit kit, GameObject world)
         {
             GameObject rooms = kit.Node(world, "Light Rooms", new Vector3(-17f, 0f, -17f));
-            kit.Box(rooms, "Path", "lilac-4", new Vector3(8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, 45f, 0f), false);
-            kit.Box(rooms, "Porch", "lilac-4", new Vector3(-2.75f, 0.02f, 3.6f), new Vector3(27.5f, 0.04f, 2f), default, false);
+            kit.Box(rooms, "Path", "plaza", new Vector3(8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, 45f, 0f), false);
+            kit.Box(rooms, "Porch", "plaza", new Vector3(-2.75f, 0.02f, 3.6f), new Vector3(27.5f, 0.04f, 2f), default, false);
 
             kit.Lit("chrome", Color.white).SetFloat("_Metallic", 1f);
             kit.Mat("chrome").SetFloat("_Glossiness", 0.92f);
@@ -261,8 +261,8 @@ namespace Wirenook.World.Editor
         private static void Gallery(WorldKit kit, GameObject world)
         {
             GameObject gallery = kit.Node(world, "Gallery", new Vector3(17f, 0f, -17f));
-            kit.Box(gallery, "Floor", "lilac-4", new Vector3(0f, 0.02f, 0f), new Vector3(20f, 0.04f, 9f), default, false);
-            kit.Box(gallery, "Path", "lilac-4", new Vector3(-8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, -45f, 0f), false);
+            kit.Box(gallery, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(20f, 0.04f, 9f), default, false);
+            kit.Box(gallery, "Path", "plaza", new Vector3(-8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, -45f, 0f), false);
             GameObject title = kit.Sign(gallery, "Title", new Vector3(0f, 3.6f, 4.3f), new Vector2(8.4f, 1f), Facing(0f, 1f), "banana");
             kit.Words(title, "Words", "RENDER QUEUES", new Vector3(0f, 0.15f, -0.03f), 0.38f, "ink");
             kit.Words(title, "About", "the same pane, drawn at different times in different ways. walk round them. hold things behind them.",

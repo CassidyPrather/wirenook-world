@@ -529,6 +529,64 @@ namespace Wirenook.World.UnityTests
             Assert.Greater(lid.localEulerAngles.x, 60f, "and the chest behind it opens");
         }
 
+        [UnityTest]
+        public IEnumerator TheCrownFromTheHoardCrownsPolyBunyn()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheCrownFromTheHoardCrownsPolyBunynPlayed();
+        }
+
+        private static IEnumerator TheCrownFromTheHoardCrownsPolyBunynPlayed()
+        {
+            UdonBehaviour crowning = Check("World/Hub/Poly Bunyn/Crowning");
+            Assert.IsFalse(Shown("World/Hub/Poly Bunyn/Crowned"), "he starts bare-headed");
+
+            // A torch is not a crown.
+            Touch("World/Tool Rack/Torch", crowning);
+            yield return Seconds(1f);
+            Assert.AreEqual(0f, Progress(crowning), 0.0001f);
+            Rest("World/Tool Rack/Torch");
+
+            Touch("World/Dungeon/Crown", crowning, "Jewel");
+            yield return Until(() => State(crowning) == SkillClock.Complete, 3f);
+            Assert.AreEqual(SkillClock.Complete, State(crowning), "the crown held up to him is his");
+            Rest("World/Dungeon/Crown");
+            yield return Until(() => Shown("World/Hub/Poly Bunyn/Crowned"), 1f);
+            Assert.IsTrue(Shown("World/Hub/Poly Bunyn/Crowned"), "and he wears one from then on");
+        }
+
+        [UnityTest]
+        public IEnumerator ALogByTheFireIsASeat()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ALogByTheFireIsASeatPlayed();
+        }
+
+        private static IEnumerator ALogByTheFireIsASeatPlayed()
+        {
+            GameObject seat = GameObject.Find("World/Camp/Log 0/Seat 0");
+            Assert.IsNotNull(seat, "no seat on the first log");
+            var station = seat.GetComponent<VRC.SDK3.Components.VRCStation>();
+            Assert.IsNotNull(station, "a seat is a station");
+            Vector3 before = Networking.LocalPlayer.GetPosition();
+            Assert.Greater(Vector3.Distance(before, seat.transform.position), 5f, "the player starts on the plaza, not by the fire");
+
+            Press("World/Camp/Log 0/Seat 0");
+            yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), seat.transform.position) < 1f, 3f);
+            Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), seat.transform.position), 1f, "using it puts the player on the log");
+
+            var heat = GameObject.Find("World/Camp/Heat").GetComponent<VRCContactSender>();
+            CollectionAssert.Contains(heat.collisionTags, SkillTags.Fire, "and the fire is fire to anything that asks");
+
+            // Stand up before play mode ends: ClientSim throws if it has to clear a station that is in use.
+            station.ExitStation(Networking.LocalPlayer);
+            yield return Seconds(0.3f);
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]

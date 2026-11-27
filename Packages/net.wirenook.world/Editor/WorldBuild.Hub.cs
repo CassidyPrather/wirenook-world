@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using VRC.SDK3.Components;
+using Wirenook.SkillChecks;
 
 namespace Wirenook.World.Editor
 {
@@ -76,6 +77,9 @@ namespace Wirenook.World.Editor
 
         private const string Account = "github.com/CassidyPrather/";
 
+        /// <summary>The contact tag the hoard's crown carries, and Poly Bunyn waits for.</summary>
+        internal const string CrownTag = "Crown";
+
         /// <summary>
         /// The plaza people arrive on: Poly Bunyn on a target in the middle, the avatars in a ring
         /// round it, a welcome board behind the spawn. Returns the spawn point.
@@ -106,6 +110,16 @@ namespace Wirenook.World.Editor
             kit.Ball(bunyn, "Eye Left", "ink", new Vector3(-0.22f, 2.22f, -0.52f), Vector3.one * 0.11f);
             kit.Ball(bunyn, "Eye Right", "ink", new Vector3(0.22f, 2.22f, -0.52f), Vector3.one * 0.11f);
             kit.Words(bunyn, "Name", "POLY BUNYN", new Vector3(0f, 0.27f, -1.12f), 0.16f, "ink");
+
+            // The dungeon's hoard has a crown in it that can be carried out. Held up to Poly Bunyn,
+            // it is his from then on (a master key takes it back off).
+            var crowning = Keyed(new CheckSpec { AdvanceRate = 1f, Latch = true }).Need(TagGroup.AnyOf(CrownTag));
+            SkillCheck crowned = kit.Check(kit.Node(bunyn, "Crowning", new Vector3(0f, 2.25f, -0.35f)), crowning, 0.85f);
+            GameObject worn = kit.Node(bunyn, "Crowned");
+            kit.Prop(worn, "Crown", "crown", new Vector3(0f, 2.6f, -0.12f), new Vector3(-8f, 0f, 0f), 3.4f);
+            kit.Halo(worn, "Glory", "glow-warm", new Vector3(0f, 2.7f, 0.45f), 4.2f, default, 0.5f);
+            Shows(kit, crowned.gameObject, crowned, new[] { worn }, null);
+            Voice(kit, crowned.gameObject, crowned, false);
 
             // The avatars, in a ring that leaves the south open for arriving.
             PedestalSpec[] pedestals = ReadPedestals();
@@ -153,7 +167,7 @@ namespace Wirenook.World.Editor
         {
             GameObject pedestal = kit.Node(parent, "Pedestal " + spec.slug, position, angles);
             kit.Tube(pedestal, "Shadow", "violet", new Vector3(0.07f, 0.1f, 0.07f), new Vector3(1.1f, 0.2f, 1.1f));
-            kit.Tube(pedestal, "Base", "ink", new Vector3(0f, 0.1f, 0f), new Vector3(1.1f, 0.2f, 1.1f), default, true);
+            kit.Tube(pedestal, "Base", kit.Grain("ink"), new Vector3(0f, 0.1f, 0f), new Vector3(1.1f, 0.2f, 1.1f), default, true);
             kit.Tube(pedestal, "Top", string.IsNullOrEmpty(spec.id) ? "lilac-1" : "ice", new Vector3(0f, 0.23f, 0f), new Vector3(1f, 0.06f, 1f));
 
             GameObject sign = kit.Sign(pedestal, "Sign", new Vector3(0f, 0.55f, -0.75f), new Vector2(1.5f, 0.52f), new Vector3(-28f, 0f, 0f));
@@ -199,12 +213,12 @@ namespace Wirenook.World.Editor
                 GameObject stall = kit.Node(street, "Stall " + stalls[i].repo, new Vector3(x, 0f, north ? 4.3f : -4.3f), north ? default : new Vector3(0f, 180f, 0f));
 
                 string awning = awnings[i % awnings.Length];
-                kit.Box(stall, "Back", "lilac-4", new Vector3(0f, 1.5f, 1f), new Vector3(3.6f, 3f, 0.15f));
-                kit.Box(stall, "Side Left", "lilac-0", new Vector3(-1.8f, 1.5f, 0.3f), new Vector3(0.12f, 3f, 1.5f));
-                kit.Box(stall, "Side Right", "lilac-0", new Vector3(1.8f, 1.5f, 0.3f), new Vector3(0.12f, 3f, 1.5f));
+                kit.Box(stall, "Back", kit.Grain("lilac-4"), new Vector3(0f, 1.5f, 1f), new Vector3(3.6f, 3f, 0.15f));
+                kit.Box(stall, "Side Left", kit.Grain("lilac-0"), new Vector3(-1.8f, 1.5f, 0.3f), new Vector3(0.12f, 3f, 1.5f));
+                kit.Box(stall, "Side Right", kit.Grain("lilac-0"), new Vector3(1.8f, 1.5f, 0.3f), new Vector3(0.12f, 3f, 1.5f));
                 kit.Box(stall, "Awning", awning, new Vector3(0f, 3.05f, -0.2f), new Vector3(3.9f, 0.12f, 2.6f), new Vector3(-12f, 0f, 0f), false);
                 kit.Box(stall, "Awning Shadow", "violet", new Vector3(0.1f, 2.93f, -0.1f), new Vector3(3.9f, 0.1f, 2.6f), new Vector3(-12f, 0f, 0f), false);
-                kit.Box(stall, "Counter", "ink", new Vector3(0f, 0.45f, -0.2f), new Vector3(3.5f, 0.9f, 0.5f));
+                kit.Box(stall, "Counter", kit.Grain("ink"), new Vector3(0f, 0.45f, -0.2f), new Vector3(3.5f, 0.9f, 0.5f));
                 kit.Box(stall, "Counter Top", awning, new Vector3(0f, 0.93f, -0.2f), new Vector3(3.6f, 0.06f, 0.6f), default, false);
                 kit.Prop(stall, "Goods", i % 2 == 0 ? "crate" : "barrel", new Vector3(1.42f, 0f, -0.9f), new Vector3(0f, 17f * i, 0f), 0.85f, true);
 

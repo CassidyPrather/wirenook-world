@@ -121,6 +121,13 @@ Both, and a slab of that wall rises: the hoard is behind it. A chest
 opens as the door does; there is gold, and the carrot crown, which can be
 carried out.
 
+## After the dungeon
+
+The crown carries a contact tag of its own, `Crown`. Held up to Poly
+Bunyn's face on the plaza for a second, it is his: he wears a large one
+from then on, with a glow behind his head. Nothing says so. The master
+key takes it off him again; the lever in the vault does not reach him.
+
 ## The vault
 
 The golden spatula, and a red lever: **start over**. The lever resets every
@@ -173,6 +180,7 @@ are dark, the three lighting smallest first and staying lit; water
 growing the beanstalk, fire burning it back with the water still there,
 the fruit, the first lamp over the hidden door, and the slab of wall and
 the chest's lid both moving once the garden and the lanterns are done.
+And Poly Bunyn: a torch does not crown him, the crown does.
 
 Not tested: the vault door (it is the inner door's code with other
 checks), and anything with a real avatar or a second real player. Nobody

@@ -207,7 +207,7 @@ namespace Wirenook.World.Editor
             { "mushroom-magenta", s => Mushroom(s, "magenta") }, { "mushroom-cyan", s => Mushroom(s, "cyan") },
             { "lantern-post", LanternPost }, { "lantern", Lantern }, { "lantern-light", LanternLight },
             { "planter", Planter }, { "vine", Vine }, { "bud", Bud }, { "banner", Banner }, { "mountain", Mountain },
-            { "rubble", Rubble }, { "shelf", Shelf },
+            { "rubble", Rubble }, { "shelf", Shelf }, { "campfire", Campfire }, { "log", Log },
         };
 
         /// <summary>The prop of that name, built on first asking in a run.</summary>
@@ -480,6 +480,41 @@ namespace Wirenook.World.Editor
             s.Prism(7, Vector3.zero, 0.5f, 0.2f, 0.6f, "night-4", 0f, 0f, 0.22f, 31u);
             s.Prism(7, new Vector3(0f, 0.6f, 0f), 0.2f, 0f, 0.4f, "lilac-0", 0f, 0f, 0.22f, 31u);
             s.Prism(6, new Vector3(0.38f, 0f, 0.1f), 0.34f, 0f, 0.55f, "night-3", 0f, 10f, 0.2f, 32u);
+        }
+
+        private static void Campfire(Shape s)
+        {
+            for (uint i = 0; i < 9u; i++)
+            {
+                float angle = i * 40f * Mathf.Deg2Rad;
+                s.Blob(new Vector3(Mathf.Sin(angle) * 0.62f, 0.07f, Mathf.Cos(angle) * 0.62f), new Vector3(0.3f, 0.2f, 0.26f), i % 2u == 0u ? "grey-mid" : "night-3", 90u + i, 0.3f);
+            }
+
+            for (int i = 0; i < 4; i++)
+            {
+                s.At(Vector3.zero, new Vector3(52f, i * 90f + 20f, 0f));
+                s.Prism(6, new Vector3(0f, -0.55f, 0f), 0.085f, 0.07f, 1.05f, i % 2 == 0 ? "wood" : "wood-dark", 0f, 0f, 0f, 1u, "cream");
+            }
+
+            s.Home();
+            s.Blob(new Vector3(0f, 0.06f, 0f), new Vector3(0.7f, 0.14f, 0.7f), "glow-orange", 99u, 0.3f, 0.8f, "soot");
+            s.Prism(6, new Vector3(0f, 0.08f, 0f), 0.26f, 0.2f, 0.3f, "glow-orange", 1f, 10f);
+            s.Prism(6, new Vector3(0f, 0.38f, 0f), 0.2f, 0f, 0.55f, "glow-orange", 1f, 10f);
+            s.Prism(5, new Vector3(0.05f, 0.1f, -0.04f), 0.15f, 0f, 0.6f, "glow-warm", 1f, 40f);
+            s.Prism(4, new Vector3(-0.2f, 0.08f, 0.1f), 0.09f, 0f, 0.42f, "glow-warm", 1f, 0f);
+            s.Prism(4, new Vector3(0.18f, 0.08f, 0.16f), 0.08f, 0f, 0.36f, "glow-orange", 1f, 30f);
+        }
+
+        // A log lying along x, 1.7 m of it, to sit on: its top is 0.42 m up.
+        private static void Log(Shape s)
+        {
+            s.At(new Vector3(-0.85f, 0.21f, 0f), new Vector3(0f, 0f, -90f));
+            s.Prism(8, Vector3.zero, 0.21f, 0.2f, 1.7f, "wood-dark", 0f, 22.5f, 0.06f, 7u, "cream");
+            s.At(new Vector3(-0.85f, 0.21f, 0f), new Vector3(0f, 0f, 90f));
+            s.Prism(8, Vector3.zero, 0.21f, 0.21f, 0.001f, "cream", 0f, 22.5f, 0.06f, 7u);
+            s.At(new Vector3(0.3f, 0.36f, 0.1f), new Vector3(40f, 0f, -20f));
+            s.Prism(5, Vector3.zero, 0.04f, 0.03f, 0.16f, "wood", 0f, 0f, 0f, 1u, "cream");
+            s.Home();
         }
 
         // A set of shelves against a wall at z = 0, with things on them.

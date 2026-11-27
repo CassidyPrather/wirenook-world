@@ -38,7 +38,7 @@ namespace Wirenook.World.Editor
         private const string SerializedPrograms = "Assets/SerializedUdonPrograms";
 
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
-        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch) };
+        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -208,6 +208,7 @@ namespace Wirenook.World.Editor
             Gallery(kit, world);
             Dungeon(kit, world);
             Wilds(kit, world);
+            Camp(kit, world);
             Review(kit, world);
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);
@@ -314,7 +315,7 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>The sounds of a check, from the object it is on: loops while it moves, a note when it completes or is undone.</summary>
-        private static void Voice(WorldKit kit, GameObject target, SkillCheck check, bool loops = true)
+        private static void Voice(WorldKit kit, GameObject target, SkillCheck check, bool loops = true, AudioClip complete = null)
         {
             GameObject voice = kit.Node(target, "Voice");
             var source = kit.Get<AudioSource>(voice);
@@ -332,7 +333,7 @@ namespace Wirenook.World.Editor
             sound.advancingLoop = WorldArt.Clip("advance");
             sound.regressingLoop = WorldArt.Clip("regress");
             sound.oneShot = source;
-            sound.completeClip = WorldArt.Clip("complete");
+            sound.completeClip = complete != null ? complete : WorldArt.Clip("complete");
             sound.incompleteClip = WorldArt.Clip("undone");
             kit.Done(sound);
         }

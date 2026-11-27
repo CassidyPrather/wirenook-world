@@ -60,7 +60,7 @@ namespace Wirenook.World.Editor
         private static void Course(WorldKit kit, GameObject lab)
         {
             GameObject course = kit.Node(lab, "Shape Course", new Vector3(5f, 0f, 10.5f));
-            kit.Box(course, "Floor", "lilac-4", new Vector3(0f, 0.02f, 0f), new Vector3(11.5f, 0.04f, 3.2f), default, false);
+            kit.Box(course, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(11.5f, 0.04f, 3.2f), default, false);
             GameObject sign = kit.Sign(course, "Sign", new Vector3(-4.3f, 2.3f, 1.5f), new Vector2(2.8f, 0.9f), default, "sky");
             kit.Words(sign, "Title", "SHAPE COURSE", new Vector3(0f, 0.2f, -0.03f), 0.24f, "ink");
             kit.Words(sign, "About", "walk into them in order.\nthe next one is the one you can see.", new Vector3(0f, -0.18f, -0.03f), 0.085f, "ink");

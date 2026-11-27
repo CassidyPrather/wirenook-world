@@ -75,6 +75,9 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **A material's file is its name.** `kit.Mat("sky")` makes `Materials/sky.mat` for the palette colour `sky`; the skybox was once saved under that name too, and whichever ran last won: the world had a Standard material for a sky. It is `night-sky.mat` now. Name nothing after a palette colour.
 - **The stone shader is for things that stand still**: it reads the world position. On the hoard's door it is used on purpose, so that the door is the wall until it moves.
 - **What a motion scales or turns is saved as it starts** (the beanstalk as a shoot), like what a toggle shows.
+- **Light with no lamp is a halo**: `kit.Halo(parent, name, "glow-orange", ...)`, an additive dithered quad. Do not add realtime lights for mood; the colour room has the only ones.
+- **A recording is `WorldArt.Recorded(name)`**, an `.ogg` in `Sounds/recorded/` with its CREDITS.md line; a loop that is simply there is `kit.Ambience`, which also adds the VRC Spatial Audio Source that keeps VRChat from making it ten decibels louder and forty metres wide.
+- **Furnish names a prop by its place in the list**, so adding one in the middle renames the rest: fine for furniture, wrong for anything synced or found by a test. Give those a node of their own.
 - **Puzzles are descriptions**: a `CheckSpec` handed to `kit.Check`. Do not fill a `SkillCheck`'s arrays by hand. `Keyed(spec)` makes the master key work on it.
 - **Sign faces are unlit (`WorldKit.Flat`), words go at z = -0.03 in front of them**, and a sign is read from its -Z side; `Facing(x, z)` gives the angles that turn it to be read from another direction.
 - **Words are Unity's `TextMesh` with our text shader**, in the built-in dynamic font. Unity's own font material draws through walls.
@@ -104,7 +107,7 @@ No flowers (leaves, mushrooms and a beanstalk are fine). No goth: no skulls, bon
 
 ## House Rules
 
-- Every asset gets a `CREDITS.md` line at intake — source, author, license, URL. CC0 first. Today everything is generated and nothing is third-party.
+- Every asset gets a `CREDITS.md` line at intake — source, author, license, URL. CC0 first. Today the only third-party assets are three CC0 recordings in `Sounds/recorded/`; everything else is generated.
 - Nothing proprietary and nothing licence-incompatible enters this repository.
 - Unity editor stays on 2022.3.22f1, the version VRChat supports.
 - Version lives in `package.json`.

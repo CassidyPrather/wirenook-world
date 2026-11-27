@@ -24,7 +24,8 @@ and pines, and round it:
 
 | Where | What |
 | --- | --- |
-| The plaza | Poly Bunyn on a target; a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
+| The plaza | Poly Bunyn on a target (he takes a crown, if somebody brings him the one in the dungeon); a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
+| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles |
 | West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
@@ -47,12 +48,19 @@ plaza's paving in pixel textures laid by where a surface is in the world
 (`Shaders/WirenookStone.shader`), so a brick is the same size on every
 wall.
 
+Light that no lamp casts is painted on: a dithered round glow added to
+the wall behind each torch, the floor round each crystal, the ground
+under each lantern post and round the campfire (`WorldKit.Halo`). It
+costs a quad each and no realtime light, which matters on a headset.
+
 The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
-target rings, the rabbit, the sky) and the five sounds are written by
-arithmetic in `Editor/WorldArt.cs`. No third-party assets are in the
+a carpet, target rings, the rabbit, the sky) and the five sounds every
+check makes are written by arithmetic in `Editor/WorldArt.cs`. Three
+sounds are recordings, all CC0: the campfire, the air inside the dungeon,
+and stone on stone as a dungeon door rises (`Sounds/recorded/`,
+[CREDITS.md](CREDITS.md)). They are the only third-party assets in the
 repository; the one third-party package the world uses, VRC Light
-Volumes, is installed by `scripts/world.sh setup` like the SDK
-([CREDITS.md](CREDITS.md)).
+Volumes, is installed by `scripts/world.sh setup` like the SDK.
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
@@ -167,7 +175,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 38 stills for looking at.
+- **`scripts/world.sh review`**: 40 stills for looking at.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -244,8 +252,15 @@ The scene holds the world's id, so that updates the same world.
 - The Android build is uploaded and has not been joined from a headset.
   Nothing was changed for it: the same shaders, the same realtime moon
   with shadows. iOS is untried.
-- The props' shader, the stone shader and the sky have been seen only in
-  the editor's own renders.
+- The props' shader, the stone shader, the painted glows and the sky have
+  been seen only in the editor's own renders.
+- **Nobody has heard the world.** The three recordings were chosen by
+  name, length and measured level, made mono and set quiet (the fire at
+  half volume to 13 m, the dungeon's air at a third, fading out by 25 m
+  from its middle). Whether the fire's loop has a seam, and whether any
+  of it is too loud, is for the first pair of ears.
+- The seats are VRChat stations used from an Udon `Interact`. A ClientSim
+  test sits on one; how an avatar sits on a log 42 cm high is unseen.
 - The pieces of the SDK this leans on that are not public API are listed in
   [docs/PIPELINE.md](docs/PIPELINE.md).
 

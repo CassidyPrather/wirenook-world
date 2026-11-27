@@ -37,6 +37,14 @@ namespace Wirenook.World.Editor
             Wall(kit, dungeon, "Front East", 5.1f, 0f, 7.8f, 0.4f);
             kit.Box(dungeon, "Front Lintel", "dungeon-wall", new Vector3(0f, 3.5f, 0f), new Vector3(2.4f, 1.4f, 0.4f));
             kit.Box(dungeon, "Floor", "dungeon-floor", new Vector3(0f, 0.03f, 14.2f), new Vector3(18.4f, 0.06f, 28.8f), default, false);
+            // The air of the place: low wind and drips, everywhere inside, fading out a few steps from the door.
+            kit.Ambience(dungeon, "Air", WorldArt.Recorded("dungeon-air", true), new Vector3(0f, 2.5f, 13.5f), 0.35f, 9f, 25f, false);
+
+            // A runner from the door to the vault, broken where room B's wall stands on it.
+            kit.Stone("carpet", "carpet", 0.5f);
+            float[][] runs = { new[] { 0.5f, 10.2f }, new[] { 10.6f, 12.4f }, new[] { 17.7f, 22.2f }, new[] { 22.6f, 25.7f } };
+            for (int i = 0; i < runs.Length; i++)
+                kit.Box(dungeon, "Carpet " + i, "carpet", new Vector3(0f, 0.065f, (runs[i][0] + runs[i][1]) * 0.5f), new Vector3(2f, 0.02f, runs[i][1] - runs[i][0]), default, false);
 
             // The face it shows the plaza: an arch round the door, pillars, battlements, banners with the rabbit, torches.
             kit.Prop(dungeon, "Front Arch", "arch", new Vector3(0f, 0f, -0.44f));
@@ -46,8 +54,11 @@ namespace Wirenook.World.Editor
                 kit.Prop(dungeon, "Front Pillar" + which, "pillar", new Vector3(side * 2.45f, 0f, -0.6f), default, 1f, true);
                 GameObject banner = kit.Prop(dungeon, "Front Banner" + which, "banner", new Vector3(side * 3.9f, 3.95f, -0.2f));
                 kit.Card(banner, "Rabbit", kit.Picture("rabbit"), new Vector3(0f, -0.62f, -0.06f), new Vector2(0.62f, 0.62f));
-                kit.Prop(dungeon, "Front Torch" + which, "torch", new Vector3(side * 5.6f, 2.3f, -0.2f));
-                kit.Prop(dungeon, "Front Torch Far" + which, "torch", new Vector3(side * 8.1f, 2.3f, -0.2f));
+                foreach (string torch in new[] { "Front Torch", "Front Torch Far" })
+                {
+                    GameObject lit = kit.Prop(dungeon, torch + which, "torch", new Vector3(side * (torch.EndsWith("Far", System.StringComparison.Ordinal) ? 8.1f : 5.6f), 2.3f, -0.2f));
+                    kit.Halo(lit, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), 3f, default, 0.85f);
+                }
             }
 
             for (int i = 0; i < 13; i++)
@@ -177,6 +188,10 @@ namespace Wirenook.World.Editor
             {
                 ("torch", new Vector3(-8.8f, 2.4f, 2.2f), Facing(1f, 0f), 1f),
                 ("torch", new Vector3(8.8f, 2.4f, 2.2f), Facing(-1f, 0f), 1f),
+                ("pillar", new Vector3(-3f, 0f, 2.7f), Vector3.zero, 1f),
+                ("pillar", new Vector3(3f, 0f, 2.7f), Vector3.zero, 1f),
+                ("pillar", new Vector3(-3f, 0f, 7.8f), Vector3.zero, 1f),
+                ("pillar", new Vector3(3f, 0f, 7.8f), Vector3.zero, 1f),
                 ("torch", new Vector3(-2.2f, 2.4f, 10.2f), Facing(0f, -1f), 1f),
                 ("torch", new Vector3(2.2f, 2.4f, 10.2f), Facing(0f, -1f), 1f),
                 ("shelf", new Vector3(-3.6f, 0f, 0.2f), Facing(0f, 1f), 1f),
@@ -328,7 +343,11 @@ namespace Wirenook.World.Editor
             {
                 string prop = things[i].prop;
                 bool solid = prop == "barrel" || prop == "crate" || prop == "pillar" || prop == "shelf" || prop.StartsWith("rock", System.StringComparison.Ordinal);
-                kit.Prop(holder, prop + " " + i, prop, things[i].at, things[i].angles, things[i].scale, solid);
+                GameObject thing = kit.Prop(holder, prop + " " + i, prop, things[i].at, things[i].angles, things[i].scale, solid);
+                // Light with no lamp: a glow on the wall behind a torch, on the floor round a crystal.
+                if (prop == "torch") kit.Halo(thing, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), 3f, default, 0.85f);
+                else if (prop.StartsWith("crystal-", System.StringComparison.Ordinal))
+                    kit.Halo(thing, "Glow", "glow-" + (prop == "crystal-magenta" ? "magenta" : prop == "crystal-cyan" ? "cyan" : "lavender"), new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
             }
         }
 
@@ -460,6 +479,7 @@ namespace Wirenook.World.Editor
             kit.Tube(plinth, "Plinth", "ice", new Vector3(0f, 0.35f, 0f), new Vector3(0.7f, 0.7f, 0.7f), default, true);
             GameObject crown = kit.Prop(dungeon, "Crown", "crown", new Vector3(-6.7f, 0.72f, 27.5f), default, 1.7f, true);
             kit.Pickup(crown, "The carrot crown");
+            kit.Sender(kit.Node(crown, "Jewel"), 0.2f, CrownTag);
 
             GameObject plaque = kit.Sign(dungeon, "Hoard Plaque", new Vector3(-8.7f, 2.5f, 25.6f), new Vector2(3.2f, 1.1f), Facing(1f, 0f), "banana");
             kit.Words(plaque, "Title", "THE HOARD", new Vector3(0f, 0.25f, -0.03f), 0.26f, "ink");
@@ -551,7 +571,8 @@ namespace Wirenook.World.Editor
             rise.toPosition = new Vector3(0f, 4.3f, 0f);
             rise.speed = 0.6f;
             kit.Done(rise);
-            Voice(kit, open.gameObject, open, false);
+            // Stone on stone as it goes up, in place of the two notes every other check ends on.
+            Voice(kit, open.gameObject, open, false, WorldArt.Recorded("stone-door"));
 
             for (int i = 0; i < needs.Length; i++)
             {

@@ -255,6 +255,34 @@ namespace Wirenook.World.Editor
             return material;
         }
 
+        /// <summary>
+        /// A palette colour with the props' pixel grain in it, for a surface that stands still.
+        /// Returns the material's name, to hand to <see cref="Box"/> and the rest.
+        /// </summary>
+        public string Grain(string colour)
+        {
+            string name = "grain-" + colour;
+            if (!_materials.ContainsKey(name)) Stone(name, "grain", 2f, colour);
+            return name;
+        }
+
+        /// <summary>
+        /// A glow on a surface where a light would fall if the world had one to spare: a dithered
+        /// round patch, added to what is behind it. Faces -Z like a card; lay it on a floor with
+        /// angles (90, 0, 0). Costs one quad and no light.
+        /// </summary>
+        public GameObject Halo(GameObject parent, string name, string colour, Vector3 position, float size, Vector3 angles = default, float strength = 0.5f)
+        {
+            string material = "halo-" + colour;
+            if (!_materials.TryGetValue(material, out Material glow))
+            {
+                Color tint = WorldArt.Colour(colour) * strength;
+                tint.a = 1f;
+                glow = Pane(material, tint, "halo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
+            }
+            return Card(parent, name, glow, position, new Vector2(size, size), angles);
+        }
+
         /// <summary>The one material every prop is drawn with: colours from the mesh, a pixel grain over them.</summary>
         private Material PropMaterial()
         {
@@ -452,6 +480,42 @@ namespace Wirenook.World.Editor
             GameObject front = Box(sign, "Face", face, new Vector3(0f, 0f, -0.005f), new Vector3(size.x, size.y, 0.04f), default, false);
             front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face);
             return sign;
+        }
+
+        // ---- sound that is simply there ----
+
+        /// <summary>
+        /// A loop that plays from the moment the world loads: full within <paramref name="near"/>
+        /// metres, gone at <paramref name="far"/>, falling in a straight line between. Placed, it
+        /// comes from where it stands (a fire); not placed, it is the air of everywhere within
+        /// reach of it (a room's tone). VRChat gives an audio source it finds bare ten decibels
+        /// and forty metres, hence the VRC Spatial Audio Source that says otherwise.
+        /// </summary>
+        public AudioSource Ambience(GameObject parent, string name, AudioClip clip, Vector3 position, float volume, float near, float far, bool placed = true)
+        {
+            GameObject holder = Node(parent, name, position);
+            var source = Get<AudioSource>(holder);
+            source.clip = clip;
+            source.loop = true;
+            source.playOnAwake = true;
+            source.volume = volume;
+            source.spatialBlend = 1f;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.minDistance = near;
+            source.maxDistance = far;
+            source.spread = placed ? 40f : 180f;
+            source.dopplerLevel = 0f;
+            EditorUtility.SetDirty(source);
+
+            var spatial = Get<VRCSpatialAudioSource>(holder);
+            spatial.Gain = 0f;
+            spatial.Near = 0f;
+            spatial.Far = far;
+            spatial.VolumetricRadius = 0f;
+            spatial.EnableSpatialization = placed;
+            spatial.UseAudioSourceVolumeCurve = true;
+            EditorUtility.SetDirty(spatial);
+            return source;
         }
 
         // ---- contacts and things to hold ----

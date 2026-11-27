@@ -1,4 +1,6 @@
 using UnityEngine;
+using VRC.SDK3.Components;
+using Wirenook.SkillChecks;
 
 namespace Wirenook.World.Editor
 {
@@ -53,11 +55,12 @@ namespace Wirenook.World.Editor
             for (int i = 0; i < bearings.Length; i++)
             {
                 float angle = bearings[i] * Mathf.Deg2Rad;
-                kit.Prop(wilds, "Lantern " + i, "lantern-post", new Vector3(Mathf.Sin(angle) * 11.1f, 0f, Mathf.Cos(angle) * 11.1f), default, 1f, true);
+                LanternPost(kit, wilds, "Lantern " + i, new Vector3(Mathf.Sin(angle) * 11.1f, 0f, Mathf.Cos(angle) * 11.1f));
             }
 
-            kit.Prop(wilds, "Lantern West", "lantern-post", new Vector3(-4.8f, 0f, -11.4f), default, 1f, true);
-            kit.Prop(wilds, "Lantern East", "lantern-post", new Vector3(4.8f, 0f, -11.4f), default, 1f, true);
+            LanternPost(kit, wilds, "Lantern West", new Vector3(-4.8f, 0f, -11.4f));
+            LanternPost(kit, wilds, "Lantern East", new Vector3(4.8f, 0f, -11.4f));
+            LanternPost(kit, wilds, "Lantern Camp", new Vector3(-13.6f, 0f, 9.4f));
 
             // A few things nearer to hand, by the dungeon's front.
             kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-10.4f, 0f, 11.8f), new Vector3(0f, 40f, 0f), 1.5f, true);
@@ -76,7 +79,69 @@ namespace Wirenook.World.Editor
             bool town = at.x > -42f - margin && at.x < 32f + margin && at.z > -24f - margin && at.z < 14f + margin;
             bool dungeon = at.x > -16f - margin && at.x < 16f + margin && at.z > 12f - margin && at.z < 42.5f + margin;
             bool course = at.x > 16f - margin && at.x < 32f + margin && at.z > 10f - margin && at.z < 20f + margin;
-            return town || dungeon || course;
+            bool camp = (at - CampAt).magnitude < 6.5f + margin;
+            return town || dungeon || course || camp;
+        }
+
+        /// <summary>A lantern on a post, with its pool of light on the ground under it.</summary>
+        private static void LanternPost(WorldKit kit, GameObject parent, string name, Vector3 at)
+        {
+            GameObject post = kit.Prop(parent, name, "lantern-post", at, default, 1f, true);
+            kit.Halo(post, "Pool", "glow-warm", new Vector3(0f, 0.07f, 0f), 6f, new Vector3(90f, 0f, 0f), 0.6f);
+        }
+
+        private static readonly Vector3 CampAt = new Vector3(-21.5f, 0f, 13.5f);
+
+        /// <summary>
+        /// Somewhere to sit: a campfire north-west of the plaza, between the stalls and the
+        /// dungeon, with six logs round it and two seats on each. The fire carries `Fire` and
+        /// `Hot`, so anything that reacts to those (an avatar's marshmallow, a torch that wants
+        /// lighting) reacts to it.
+        /// </summary>
+        private static void Camp(WorldKit kit, GameObject world)
+        {
+            GameObject camp = kit.Node(world, "Camp", CampAt);
+            kit.Tube(camp, "Ground", kit.Grain("night-3"), new Vector3(0f, 0.015f, 0f), new Vector3(9.4f, 0.03f, 9.4f));
+            kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);
+            kit.Halo(camp, "Firelight", "glow-orange", new Vector3(0f, 0.05f, 0f), 10f, new Vector3(90f, 0f, 0f), 0.95f);
+            kit.Sender(kit.Node(camp, "Heat", new Vector3(0f, 0.5f, 0f)), 0.6f, SkillTags.Fire, SkillTags.Hot);
+            kit.Ambience(camp, "Crackle", WorldArt.Recorded("fire", true), new Vector3(0f, 0.4f, 0f), 0.5f, 1.5f, 13f);
+            GameObject stop = kit.Node(camp, "Hearth", new Vector3(0f, 0.3f, 0f));
+            kit.Get<SphereCollider>(stop).radius = 0.75f;
+
+            for (int i = 0; i < 6; i++)
+            {
+                float bearing = i * 60f + 30f, angle = bearing * Mathf.Deg2Rad;
+                var at = new Vector3(Mathf.Sin(angle) * 2.9f, 0f, Mathf.Cos(angle) * 2.9f);
+                // Turned so that whoever sits on it faces the fire: its -Z side is the fire's.
+                GameObject log = kit.Node(camp, "Log " + i, at, new Vector3(0f, bearing, 0f));
+                kit.Prop(log, "Wood", "log", Vector3.zero, default, 1f, true);
+                for (int side = 0; side < 2; side++)
+                {
+                    GameObject seat = kit.Node(log, "Seat " + side, new Vector3(side == 0 ? -0.42f : 0.42f, 0.42f, 0f), new Vector3(0f, 180f, 0f));
+                    var touch = kit.Get<BoxCollider>(seat);
+                    touch.isTrigger = true;
+                    touch.center = new Vector3(0f, 0.12f, 0f);
+                    touch.size = new Vector3(0.7f, 0.3f, 0.5f);
+                    var station = kit.Get<VRCStation>(seat);
+                    station.PlayerMobility = VRC.SDKBase.VRCStation.Mobility.Immobilize;
+                    station.canUseStationFromStation = true;
+                    station.disableStationExit = false;
+                    station.seated = true;
+                    station.stationEnterPlayerLocation = seat.transform;
+                    station.stationExitPlayerLocation = seat.transform;
+                    UnityEditor.EditorUtility.SetDirty(station);
+                    var sit = kit.Udon<Seat>(seat);
+                    kit.Done(sit, "Sit");
+                }
+            }
+
+            GameObject sign = kit.Sign(camp, "Sign", new Vector3(4.2f, 1.5f, -3.2f), new Vector2(1.9f, 0.62f), Facing(1f, -1f), "banana");
+            kit.Words(sign, "Words", "CAMPFIRE", new Vector3(0f, 0.06f, -0.03f), 0.22f, "ink");
+            kit.Words(sign, "More", "sit down. it is real fire.", new Vector3(0f, -0.18f, -0.03f), 0.075f, "violet");
+            kit.Tube(camp, "Sign Post", "ink", new Vector3(4.2f, 0.6f, -3.2f), new Vector3(0.09f, 1.2f, 0.09f));
+            kit.Prop(camp, "Wood Pile", "crate", new Vector3(-3.9f, 0f, -2.2f), new Vector3(0f, 35f, 0f), 0.9f, true);
+            kit.Prop(camp, "Stump", "barrel", new Vector3(-4.3f, 0f, -1.2f), new Vector3(0f, 10f, 0f), 0.8f, true);
         }
     }
 }
