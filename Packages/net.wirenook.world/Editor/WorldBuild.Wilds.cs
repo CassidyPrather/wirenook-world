@@ -34,6 +34,10 @@ namespace Wirenook.World.Editor
                 mountain.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
+            // Fireflies over the grass south of the plaza and by the dungeon's west side.
+            kit.Motes(wilds, "Fireflies South", "glow-green", new Vector3(0f, 1.4f, -36f), false, new Vector3(50f, 2.4f, 16f), 8f, 0.15f, 0.12f, 40, 5f, 0.5f);
+            kit.Motes(wilds, "Fireflies North", "glow-green", new Vector3(-26f, 1.4f, 30f), false, new Vector3(24f, 2.4f, 20f), 8f, 0.15f, 0.12f, 30, 4f, 0.5f);
+
             // Trees, rocks and bushes: tried at a few hundred places, kept where nothing is built.
             int pines = 0, rocks = 0, bushes = 0, mushrooms = 0;
             string[] stones = { "rock-a", "rock-b", "rock-c" };
@@ -146,6 +150,8 @@ namespace Wirenook.World.Editor
             kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);
             kit.Halo(camp, "Firelight", "glow-orange", new Vector3(0f, 0.05f, 0f), 10f, new Vector3(90f, 0f, 0f), 0.95f);
             kit.Sender(kit.Node(camp, "Heat", new Vector3(0f, 0.5f, 0f)), 0.6f, SkillTags.Fire, SkillTags.Hot);
+            kit.Motes(camp, "Sparks", "glow-orange", new Vector3(0f, 0.7f, 0f), true, new Vector3(14f, 0.15f, 0f), 2.2f, 1.1f, 0.09f, 24, 7f, 0.25f);
+            kit.Motes(camp, "Fireflies", "glow-green", new Vector3(0f, 1.3f, 0f), false, new Vector3(16f, 2.2f, 16f), 7f, 0.15f, 0.11f, 30, 4f, 0.5f);
             kit.Ambience(camp, "Crackle", WorldArt.Recorded("fire", true), new Vector3(0f, 0.4f, 0f), 0.5f, 1.5f, 13f);
             GameObject stop = kit.Node(camp, "Hearth", new Vector3(0f, 0.3f, 0f));
             kit.Get<SphereCollider>(stop).radius = 0.75f;

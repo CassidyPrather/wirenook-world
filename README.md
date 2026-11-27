@@ -53,6 +53,9 @@ Light that no lamp casts is painted on: a dithered round glow added to
 the wall behind each torch, the floor round each crystal, the ground
 under each lantern post and round the campfire (`WorldKit.Halo`). It
 costs a quad each and no realtime light, which matters on a headset.
+The same glow, small, is the sparks off the campfire and the fireflies
+over the grass (`WorldKit.Motes`, four particle systems, 124 particles at
+most between them).
 
 The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
 a carpet, target rings, the rabbit, the sky) and the five sounds every
@@ -298,6 +301,8 @@ The scene holds the world's id, so that updates the same world.
   go). iOS is untried.
 - The props' shader, the stone shader, the painted glows and the sky have
   been seen only in the editor's own renders.
+- The sparks and the fireflies have not been seen at all: particles do
+  not run in the editor's renders.
 - **Nobody has heard the world.** The recordings were chosen by name,
   length and measured level, and the seams and levels in
   [What it sounds like](#what-it-sounds-like) are measurements. Whether

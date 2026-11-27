@@ -77,6 +77,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **What a motion scales or turns is saved as it starts** (the beanstalk as a shoot), like what a toggle shows.
 - **A seat is `Bench`** (in `WorldBuild.Wilds.cs`): a log, and on it two objects with a trigger collider, a VRC Station and the `Seat` behaviour, whose `Interact` is `UseAttachedStation`. A test that sits down must stand up again before play mode ends, or ClientSim throws on the way out.
 - **Light with no lamp is a halo**: `kit.Halo(parent, name, "glow-orange", ...)`, an additive dithered quad. Do not add realtime lights for mood; the colour room has the only ones.
+- **Sparks and fireflies are `kit.Motes`**: a particle system drawn with a halo's material. A still never shows them (particles do not run in a batch render), so they are placed by arithmetic and seen in the client or not at all.
 - **A recording is `WorldArt.Recorded(name)`**, an `.ogg` in `Sounds/recorded/` with its CREDITS.md line; a loop that is simply there is `kit.Ambience`, which also adds the VRC Spatial Audio Source that keeps VRChat from making it ten decibels louder and forty metres wide.
 - **Furnish names a prop by its place in the list**, so adding one in the middle renames the rest: fine for furniture, wrong for anything synced or found by a test. Give those a node of their own.
 - **Puzzles are descriptions**: a `CheckSpec` handed to `kit.Check`. Do not fill a `SkillCheck`'s arrays by hand. `Keyed(spec)` makes the master key work on it.

@@ -273,14 +273,65 @@ namespace Wirenook.World.Editor
         /// </summary>
         public GameObject Halo(GameObject parent, string name, string colour, Vector3 position, float size, Vector3 angles = default, float strength = 0.5f)
         {
+            return Card(parent, name, Glow(colour, strength), position, new Vector2(size, size), angles);
+        }
+
+        /// <summary>The material a halo of that colour is drawn with: the dithered glow, added. The first to ask sets how strong.</summary>
+        public Material Glow(string colour, float strength = 0.5f)
+        {
             string material = "halo-" + colour;
-            if (!_materials.TryGetValue(material, out Material glow))
+            if (_materials.TryGetValue(material, out Material glow)) return glow;
+            Color tint = WorldArt.Colour(colour) * strength;
+            tint.a = 1f;
+            return Pane(material, tint, "halo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
+        }
+
+        /// <summary>
+        /// Small lights adrift: sparks off a fire (a cone, <paramref name="extent"/> its angle and
+        /// radius) or fireflies over a stretch of ground (a box of that size). Each is one of the
+        /// dithered glows, so they are pixels like everything else that shines here.
+        /// </summary>
+        public ParticleSystem Motes(GameObject parent, string name, string colour, Vector3 position, bool cone, Vector3 extent,
+            float lifetime, float speed, float size, int most, float rate, float drift)
+        {
+            GameObject holder = Node(parent, name, position, cone ? new Vector3(-90f, 0f, 0f) : default);
+            var particles = Get<ParticleSystem>(holder);
+            ParticleSystem.MainModule main = particles.main;
+            main.loop = true;
+            main.playOnAwake = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(lifetime * 0.6f, lifetime);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(speed * 0.5f, speed);
+            main.startSize = new ParticleSystem.MinMaxCurve(size * 0.6f, size);
+            main.startColor = Color.white;
+            main.maxParticles = most;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.gravityModifier = 0f;
+            ParticleSystem.EmissionModule emission = particles.emission;
+            emission.rateOverTime = rate;
+            ParticleSystem.ShapeModule shape = particles.shape;
+            shape.shapeType = cone ? ParticleSystemShapeType.Cone : ParticleSystemShapeType.Box;
+            if (cone)
             {
-                Color tint = WorldArt.Colour(colour) * strength;
-                tint.a = 1f;
-                glow = Pane(material, tint, "halo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
+                shape.angle = extent.x;
+                shape.radius = extent.y;
             }
-            return Card(parent, name, glow, position, new Vector2(size, size), angles);
+            else
+            {
+                shape.scale = extent;
+            }
+
+            ParticleSystem.NoiseModule noise = particles.noise;
+            noise.enabled = drift > 0f;
+            noise.strength = drift;
+            noise.frequency = 0.35f;
+            noise.scrollSpeed = 0.2f;
+
+            var drawn = Get<ParticleSystemRenderer>(holder);
+            drawn.sharedMaterial = Glow(colour);
+            drawn.renderMode = ParticleSystemRenderMode.Billboard;
+            drawn.shadowCastingMode = ShadowCastingMode.Off;
+            drawn.receiveShadows = false;
+            return particles;
         }
 
         /// <summary>The one material every prop is drawn with: colours from the mesh, a pixel grain over them.</summary>
