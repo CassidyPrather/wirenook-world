@@ -190,14 +190,8 @@ namespace Wirenook.World.Editor
 
             // 4. The hall of mirrors: one mirror, off until whoever wants it switches it on for themselves.
             GameObject hall = Room(kit, rooms, "Mirror Hall", 8.25f, "ice", "lilac-4", "HALL OF MIRRORS", "a VRChat mirror; the switch is yours alone");
-            GameObject mirror = kit.Node(hall, "Mirror", new Vector3(0f, 1.6f, -2.4f), default, new Vector3(4f, 2.6f, 1f));
-            kit.Get<MeshFilter>(mirror).sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
-            kit.Get<MeshRenderer>(mirror).sharedMaterial =
-                AssetDatabase.LoadAssetAtPath<Material>("Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Materials/MirrorReflection.mat");
-            kit.Get<VRCMirrorReflection>(mirror);
-            kit.Get<BoxCollider>(mirror).size = new Vector3(1f, 1f, 0.02f);
-            mirror.layer = 4; // Water: the layer VRChat's mirrors sit on, which they themselves do not draw
-            mirror.SetActive(false);
+            // On the south wall, looking north into the room: a quad is seen from its -Z side, so it is turned round.
+            GameObject mirror = Mirror(kit, hall, "Mirror", new Vector3(0f, 1.6f, -2.4f), new Vector3(0f, 180f, 0f), new Vector2(4f, 2.6f));
             kit.Box(hall, "Mirror Frame", "violet", new Vector3(0f, 1.6f, -2.46f), new Vector3(4.2f, 2.8f, 0.04f), default, false);
             GameObject button = kit.Box(hall, "Mirror Switch", "glow-magenta", new Vector3(2.2f, 1.2f, 1.5f), new Vector3(0.2f, 0.2f, 0.08f), new Vector3(0f, 90f, 0f));
             var flip = kit.Udon<LocalSwitch>(button);
@@ -210,6 +204,24 @@ namespace Wirenook.World.Editor
                 volumed.transform.position, studio.transform.position, dark.transform.position, colour.transform.position, hall.transform.position,
             });
             Volumes(kit, world, volumed, dark);
+        }
+
+        /// <summary>
+        /// A VRChat mirror, switched off: a mirror draws the world a second time for whoever has
+        /// it on, so each visitor turns it on for themselves (LocalSwitch). It is seen, and
+        /// reflects, from its -Z side.
+        /// </summary>
+        internal static GameObject Mirror(WorldKit kit, GameObject parent, string name, Vector3 position, Vector3 angles, Vector2 size)
+        {
+            GameObject mirror = kit.Node(parent, name, position, angles, new Vector3(size.x, size.y, 1f));
+            kit.Get<MeshFilter>(mirror).sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+            kit.Get<MeshRenderer>(mirror).sharedMaterial =
+                AssetDatabase.LoadAssetAtPath<Material>("Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Materials/MirrorReflection.mat");
+            kit.Get<VRCMirrorReflection>(mirror);
+            kit.Get<BoxCollider>(mirror).size = new Vector3(1f, 1f, 0.02f);
+            mirror.layer = 4; // Water: the layer VRChat's mirrors sit on, which they themselves do not draw
+            mirror.SetActive(false);
+            return mirror;
         }
 
         /// <summary>

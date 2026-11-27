@@ -46,6 +46,7 @@ namespace Wirenook.World.Editor
             Still(kit, review, "39 camp", new Vector3(-14.6f, 2.3f, 15.2f), new Vector3(-21.5f, 0.5f, 13.5f), 70f);
             Still(kit, review, "40 camp seat", new Vector3(-24.2f, 1.25f, 14.9f), new Vector3(-21.5f, 0.7f, 13.5f), 80f);
             Still(kit, review, "41 game masters", new Vector3(-6.4f, 1.8f, 6.6f), new Vector3(-8f, 1.5f, 12.5f), 80f);
+            Still(kit, review, "42 dressing mirror", new Vector3(-10.4f, 1.7f, 12.2f), new Vector3(-12.6f, 1.6f, 17.4f), 75f);
             Still(kit, review, "38 wilds", new Vector3(0f, 30f, -70f), new Vector3(0f, 0f, 20f), 60f);
             Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
             Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);

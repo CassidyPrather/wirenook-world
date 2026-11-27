@@ -26,7 +26,7 @@ and pines, and round it:
 | --- | --- |
 | The plaza | Poly Bunyn on a target (he takes a crown, if somebody brings him the one in the dungeon); a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
 | North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles. Two more logs to sit on stand either side of where people arrive |
-| Before the dungeon | The **game master's avatars** on pedestals: the five `meta` variants, with the game master and the spectator nearest the door |
+| Before the dungeon | The **game master's avatars** on pedestals: the five `meta` variants, with the game master and the spectator nearest the door; and round the corner to the west a **mirror** to see the new avatar in, off until you switch it on for yourself |
 | West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
@@ -179,7 +179,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 41 stills for looking at, and `WorldChecks.Census` for counting.
+- **`scripts/world.sh review`**: 42 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -274,6 +274,10 @@ The scene holds the world's id, so that updates the same world.
   half volume to 13 m, the dungeon's air at a third, fading out by 25 m
   from its middle). Whether the fire's loop has a seam, and whether any
   of it is too loud, is for the first pair of ears.
+- **The mirrors have never been seen working.** A VRChat mirror draws
+  nothing in the editor or in ClientSim. The hall of mirrors' one faced
+  the wall behind it until 27 November (a quad is seen from its -Z side);
+  a test now holds both mirrors to facing where people stand.
 - The seats are VRChat stations used from an Udon `Interact`. A ClientSim
   test sits on one; how an avatar sits on a log 42 cm high is unseen.
 - The pieces of the SDK this leans on that are not public API are listed in

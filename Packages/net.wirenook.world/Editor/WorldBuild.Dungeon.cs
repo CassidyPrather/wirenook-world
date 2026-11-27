@@ -40,6 +40,20 @@ namespace Wirenook.World.Editor
             // The air of the place: low wind and drips, everywhere inside, fading out a few steps from the door.
             kit.Ambience(dungeon, "Air", WorldArt.Recorded("dungeon-air", true), new Vector3(0f, 2.5f, 13.5f), 0.35f, 9f, 25f, false);
 
+            // Round the corner from the game master's pedestals, on the outside of the garden's south
+            // wall: a mirror to see the new avatar in. Off until whoever wants it switches it on.
+            kit.Box(dungeon, "Dressing Floor", "plaza", new Vector3(-12.3f, 0.012f, 2.2f), new Vector3(6.2f, 0.024f, 4.4f), default, false);
+            kit.Box(dungeon, "Dressing Frame", "violet", new Vector3(-12.3f, 1.65f, 4.385f), new Vector3(4.3f, 2.9f, 0.04f), default, false);
+            GameObject dressing = Mirror(kit, dungeon, "Dressing Mirror", new Vector3(-12.3f, 1.65f, 4.35f), default, new Vector2(4.1f, 2.7f));
+            GameObject dressingSwitch = kit.Box(dungeon, "Dressing Switch", "glow-magenta", new Vector3(-9.75f, 1.25f, 4.36f), new Vector3(0.2f, 0.2f, 0.08f));
+            var dress = kit.Udon<LocalSwitch>(dressingSwitch);
+            dress.targets = new[] { dressing };
+            kit.Done(dress, "Mirror on / off (for you)");
+            kit.Words(dungeon, "Dressing Words", "mirror", new Vector3(-9.75f, 1.5f, 4.37f), 0.08f, "ice");
+            GameObject dressingSign = kit.Sign(dungeon, "Dressing Sign", new Vector3(-12.3f, 3.55f, 4.34f), new Vector2(3.4f, 0.6f), default, "lavender");
+            kit.Words(dressingSign, "Words", "SEE WHO YOU ARE NOW", new Vector3(0f, 0.05f, -0.03f), 0.2f, "ink");
+            kit.Words(dressingSign, "More", "the switch is yours alone", new Vector3(0f, -0.18f, -0.03f), 0.07f, "violet");
+
             // A runner from the door to the vault, broken where room B's wall stands on it.
             kit.Stone("carpet", "carpet", 0.5f);
             float[][] runs = { new[] { 0.5f, 10.2f }, new[] { 10.6f, 12.4f }, new[] { 17.7f, 22.2f }, new[] { 22.6f, 25.7f } };

@@ -596,6 +596,36 @@ namespace Wirenook.World.UnityTests
             yield return Seconds(0.3f);
         }
 
+        [UnityTest]
+        public IEnumerator AMirrorIsOnlyOnForWhoeverSwitchedIt()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return AMirrorIsOnlyOnForWhoeverSwitchedItPlayed();
+        }
+
+        private static IEnumerator AMirrorIsOnlyOnForWhoeverSwitchedItPlayed()
+        {
+            foreach (string mirror in new[] { "World/Dungeon/Dressing ", "World/Light Rooms/Mirror Hall/" })
+            {
+                Assert.IsFalse(Shown(mirror + "Mirror"), "a mirror starts off: it draws the world twice");
+                Press(mirror + (mirror.EndsWith("/", StringComparison.Ordinal) ? "Mirror Switch" : "Switch"));
+                yield return Until(() => Shown(mirror + "Mirror"), 1f);
+                Assert.IsTrue(Shown(mirror + "Mirror"), "its switch turns it on");
+
+                // It is seen from its -Z side, so that side has to be the one people stand on.
+                Transform glass = GameObject.Find(mirror + "Mirror").transform;
+                Vector3 stood = mirror.StartsWith("World/Dungeon", StringComparison.Ordinal)
+                    ? glass.position + Vector3.back * 2f
+                    : glass.parent.position;
+                Assert.Less(Vector3.Dot(glass.forward, stood - glass.position), 0f, "the mirror faces where people stand");
+                Press(mirror + (mirror.EndsWith("/", StringComparison.Ordinal) ? "Mirror Switch" : "Switch"));
+                yield return Until(() => !Shown(mirror + "Mirror"), 1f);
+                Assert.IsFalse(Shown(mirror + "Mirror"), "and off again");
+            }
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]
