@@ -114,7 +114,20 @@ namespace Wirenook.World.Editor
             kit.Box(room, "Wall North Right", wall, new Vector3(1.65f, 1.6f, 2.55f), new Vector3(1.9f, 3.2f, 0.1f));
             kit.Box(room, "Lintel", wall, new Vector3(0f, 2.85f, 2.55f), new Vector3(1.4f, 0.7f, 0.1f));
 
-            GameObject sign = kit.Sign(room, "Sign", new Vector3(0f, 3.75f, 2.62f), new Vector2(3.6f, 0.8f), Facing(0f, 1f), "banana");
+            // Outside, the room is a stone hut like the rest of the town: a skin a hand's width off
+            // its walls and over its roof. Inside nothing changes; the skin takes no part in the bake.
+            const float skin = 0.05f, off = 2.635f;
+            kit.Box(room, "Stone South", "dungeon-wall", new Vector3(0f, 1.66f, -off), new Vector3(5.32f, 3.32f, skin), default, false);
+            kit.Box(room, "Stone West", "dungeon-wall", new Vector3(-off, 1.66f, 0f), new Vector3(skin, 3.32f, 5.32f), default, false);
+            kit.Box(room, "Stone East", "dungeon-wall", new Vector3(off, 1.66f, 0f), new Vector3(skin, 3.32f, 5.32f), default, false);
+            kit.Box(room, "Stone North Left", "dungeon-wall", new Vector3(-1.68f, 1.66f, off), new Vector3(1.96f, 3.32f, skin), default, false);
+            kit.Box(room, "Stone North Right", "dungeon-wall", new Vector3(1.68f, 1.66f, off), new Vector3(1.96f, 3.32f, skin), default, false);
+            kit.Box(room, "Stone Lintel", "dungeon-wall", new Vector3(0f, 2.91f, off), new Vector3(1.4f, 0.82f, skin), default, false);
+            kit.Box(room, "Stone Roof", "dungeon-wall", new Vector3(0f, 3.345f, 0f), new Vector3(5.32f, skin, 5.32f), default, false);
+            for (int i = 0; i < 4; i++)
+                kit.Box(room, "Merlon " + i, "dungeon-wall", new Vector3(-2.1f + 1.4f * i, 3.55f, 2.45f), new Vector3(0.7f, 0.4f, 0.36f), default, false);
+
+            GameObject sign = kit.Sign(room, "Sign", new Vector3(0f, 3.75f, 2.72f), new Vector2(3.6f, 0.8f), Facing(0f, 1f), "banana");
             kit.Words(sign, "Title", title, new Vector3(0f, 0.14f, -0.03f), 0.24f, "ink");
             kit.Words(sign, "About", about, new Vector3(0f, -0.2f, -0.03f), 0.11f, "violet");
 
@@ -153,6 +166,9 @@ namespace Wirenook.World.Editor
             GameObject rooms = kit.Node(world, "Light Rooms", new Vector3(-17f, 0f, -17f));
             kit.Box(rooms, "Path", "plaza", new Vector3(8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, 45f, 0f), false);
             kit.Box(rooms, "Porch", "plaza", new Vector3(-2.75f, 0.02f, 3.6f), new Vector3(27.5f, 0.04f, 2f), default, false);
+            LanternPost(kit, rooms, "Lantern West", new Vector3(-16.2f, 0f, 4.9f));
+            LanternPost(kit, rooms, "Lantern Middle", new Vector3(-5.5f, 0f, 4.9f));
+            LanternPost(kit, rooms, "Lantern East", new Vector3(5.5f, 0f, 4.9f));
 
             kit.Lit("chrome", Color.white).SetFloat("_Metallic", 1f);
             kit.Mat("chrome").SetFloat("_Glossiness", 0.92f);
@@ -280,6 +296,14 @@ namespace Wirenook.World.Editor
             kit.Words(title, "About", "the same pane, drawn at different times in different ways. walk round them. hold things behind them.",
                 new Vector3(0f, -0.28f, -0.03f), 0.1f, "violet");
             kit.Box(gallery, "Backdrop", "night-4", new Vector3(0f, 1.6f, -4.4f), new Vector3(20f, 3.2f, 0.1f));
+            // The backdrop is the test's and stays as it is; what holds it up is the town's.
+            kit.Prop(gallery, "Pillar West", "pillar", new Vector3(-10.35f, 0f, -4.4f), default, 0.8f, true);
+            kit.Prop(gallery, "Pillar East", "pillar", new Vector3(10.35f, 0f, -4.4f), default, 0.8f, true);
+            kit.Box(gallery, "Backdrop Stone", "dungeon-wall", new Vector3(0f, 1.6f, -4.48f), new Vector3(20.2f, 3.3f, 0.05f), default, false);
+            LanternPost(kit, gallery, "Lantern West", new Vector3(-10.4f, 0f, 4.2f));
+            LanternPost(kit, gallery, "Lantern East", new Vector3(10.4f, 0f, 4.2f));
+            kit.Prop(gallery, "Rock", "rock-a", new Vector3(11.4f, 0f, -2.2f), new Vector3(0f, 200f, 0f), 1.1f, true);
+            kit.Prop(gallery, "Bush", "bush", new Vector3(-11.3f, 0f, -2.6f), new Vector3(0f, 30f, 0f), 1f);
             kit.Lit("backdrop-stripes", Color.white, "stripes", 0f, new Vector2(40f, 1f));
             kit.Box(gallery, "Backdrop Band", "backdrop-stripes", new Vector3(0f, 1.3f, -4.33f), new Vector3(20f, 0.4f, 0.04f), default, false);
 
@@ -331,7 +355,7 @@ namespace Wirenook.World.Editor
         private static void Pane(WorldKit kit, GameObject gallery, string name, string about, float x, Material material)
         {
             GameObject pane = kit.Node(gallery, "Pane " + name, new Vector3(x, 0f, 0f));
-            kit.Box(pane, "Foot", "ink", new Vector3(0f, 0.15f, 0f), new Vector3(1.5f, 0.3f, 0.4f));
+            kit.Box(pane, "Foot", kit.Grain("ink"), new Vector3(0f, 0.15f, 0f), new Vector3(1.5f, 0.3f, 0.4f));
             kit.Tube(pane, "Post Left", "ink", new Vector3(-0.72f, 1.3f, 0f), new Vector3(0.05f, 2f, 0.05f));
             kit.Tube(pane, "Post Right", "ink", new Vector3(0.72f, 1.3f, 0f), new Vector3(0.05f, 2f, 0.05f));
             kit.Card(pane, "Glass", material, new Vector3(0f, 1.35f, 0f), new Vector2(1.4f, 1.9f));

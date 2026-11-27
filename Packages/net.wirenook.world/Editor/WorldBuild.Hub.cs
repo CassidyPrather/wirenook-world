@@ -176,6 +176,7 @@ namespace Wirenook.World.Editor
         {
             GameObject post = kit.Node(parent, name, position, angles);
             kit.Tube(post, "Post", "ink", new Vector3(0f, 0.9f, 0.06f), new Vector3(0.08f, 1.8f, 0.08f));
+            kit.Box(post, "Foot", kit.Grain("grey-mid"), new Vector3(0f, 0.09f, 0.06f), new Vector3(0.36f, 0.18f, 0.36f), default, false);
             GameObject sign = kit.Sign(post, "Sign", new Vector3(0f, 1.9f, 0f), new Vector2(Mathf.Max(0.8f, text.Length * 0.17f + 0.3f), 0.42f), default, face);
             kit.Words(sign, "Words", text, new Vector3(0f, 0f, -0.03f), 0.24f, "ink");
         }

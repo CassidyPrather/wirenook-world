@@ -53,6 +53,7 @@ namespace Wirenook.World.Editor
             Still(kit, review, "46 yard table", new Vector3(-28.5f, 2.2f, 20.9f), new Vector3(-32.5f, 0.7f, 24.6f), 80f);
             Still(kit, review, "47 yard floor", new Vector3(-20f, 2.6f, 21f), new Vector3(-25.5f, 0.6f, 26f), 80f);
             Still(kit, review, "48 dungeon crack", new Vector3(4.5f, 2.2f, 26.4f), new Vector3(9f, 1.5f, 28f), 75f);
+            Still(kit, review, "49 yard walls", new Vector3(-29.5f, 1.8f, 23.5f), new Vector3(-24f, 2f, 33f), 85f);
             Still(kit, review, "38 wilds", new Vector3(0f, 30f, -70f), new Vector3(0f, 0f, 20f), 60f);
             Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
             Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);

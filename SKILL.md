@@ -44,7 +44,7 @@ in the editor.
 
 ```bash
 scripts/world.sh setup|compile|rebuild|check|validate|test|build|review|bake|all   # see the script header
-scripts/world.sh upload [pc|android|all]   # build for the platform and send it to VRChat; then: live, publish
+scripts/world.sh upload [pc|android|ios|all]   # build for the platform and send it to VRChat; then: live, publish
 scripts/unity-batch.sh Namespace.Type.Method [string args...]                      # any static editor method
 scripts/unity-batch.sh Wirenook.World.Editor.WorldReview.Render "14 grill"         # one still
 scripts/unity-batch.sh Wirenook.World.Editor.Reflect.Describe <Type>               # also Serialized, Udon, Survey, Calls
@@ -73,6 +73,7 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **A builder from another package gets its objects from the kit and its components kept**: pass `(parent, name) => kit.Node(parent, name)` as its node factory and call `kit.Keep` on every component it reports (the shape course in `WorldBuild.Lab.cs`). Otherwise the sweep removes what it made.
 - **A prop is one mesh and the one prop material**: `kit.Prop(parent, name, "barrel", ...)`. A new one is a function in `WorldProps` that adds boxes, prisms and blobs to a `Shape` in palette colours, and a line in its table. Colours go on as vertex colours, in linear space; glow is the first texture coordinate. Do not give a prop a material of its own.
 - **A material's file is its name.** `kit.Mat("sky")` makes `Materials/sky.mat` for the palette colour `sky`; the skybox was once saved under that name too, and whichever ran last won: the world had a Standard material for a sky. It is `night-sky.mat` now. Name nothing after a palette colour.
+- **A test room's outside may be dressed; its inside may not.** The light rooms wear a stone skin 3.5 cm off their walls (`Stone ...` under each room): separate boxes that are not static and take no part in the bake. The walls themselves, the gallery's backdrop and the lab's grid are what the tests are of. Leave them.
 - **The stone shader is for things that stand still**: it reads the world position. On the hoard's door it is used on purpose, so that the door is the wall until it moves.
 - **What a motion scales or turns is saved as it starts** (the beanstalk as a shoot), like what a toggle shows.
 - **The yard (`WorldBuild.Yard.cs`) is cut to the game master's pieces**, whose sizes live in another repository (`CryptPieces.cs` in cass-avatar). If the pendulum's pivot, the barricade's width or the rift's height changes there, the constants at the top of the yard and the numbers in `TheYardFitsThePiecesItIsFor` change here. Everything in it needs a collider: the avatar sets things down by raycast.

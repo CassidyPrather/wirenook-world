@@ -246,6 +246,9 @@ namespace Wirenook.World.Editor
         /// <summary>The ground, the night sky with the rabbit's moon in the north, and the light everything outdoors is seen by.</summary>
         private static void Surroundings(WorldKit kit, GameObject world)
         {
+            // The town's stone, for whichever part of the world asks first.
+            kit.Stone("dungeon-wall", "bricks", 0.5f);
+
             // Out to the mountains (WorldBuild.Wilds): two metres to a tile, a metre to a square.
             kit.Lit("ground", Color.white, "checker-night", 0f, new Vector2(140f, 140f));
             kit.Box(world, "Ground", "ground", new Vector3(0f, -0.25f, 8f), new Vector3(280f, 0.5f, 280f));

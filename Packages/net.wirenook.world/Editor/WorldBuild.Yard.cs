@@ -128,6 +128,53 @@ namespace Wirenook.World.Editor
             LanternPost(kit, yard, "Lantern Floor", new Vector3(-2.6f, 0.06f, 0.6f));
             LanternPost(kit, yard, "Lantern Lane", new Vector3(3.6f, 0.06f, 1.4f));
 
+            LanternPost(kit, yard, "Lantern North", new Vector3(0.2f, 0.06f, 9.2f));
+            LanternPost(kit, yard, "Lantern East", new Vector3(9.05f, 0.06f, -4.5f));
+            LanternPost(kit, yard, "Lantern Camp Gap", new Vector3(0.6f, 0.06f, -9.3f));
+            LanternPost(kit, yard, "Lantern Bay", new Vector3(-9f, 0.06f, 2.9f));
+
+            // The two tall walls that face the open floor carry torches and banners: the lane's
+            // west wall, and the bay's east wall from outside. Nothing is lit inside the bay.
+            (string name, Vector3 at, Vector3 angles)[] lit =
+            {
+                ("Torch Lane South", new Vector3(4.19f, 2.25f, 1.6f), Facing(-1f, 0f)),
+                ("Torch Lane North", new Vector3(4.19f, 2.25f, 4.6f), Facing(-1f, 0f)),
+                ("Torch Bay South", new Vector3(-3.59f, 2.25f, 5.6f), Facing(1f, 0f)),
+                ("Torch Bay North", new Vector3(-3.59f, 2.25f, 8.6f), Facing(1f, 0f)),
+                ("Torch Mouth West", new Vector3(5.05f, 2.1f, 0.19f), Vector3.zero),
+                ("Torch Mouth East", new Vector3(8.9f, 2.1f, 0.19f), Vector3.zero),
+            };
+            for (int i = 0; i < lit.Length; i++)
+            {
+                GameObject torch = kit.Prop(yard, lit[i].name, "torch", lit[i].at, lit[i].angles);
+                kit.Halo(torch, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), i < 4 ? 3f : 1.5f, default, 0.85f);
+                if (i % 2 == 0) Crackle(kit, torch, i / 2);
+            }
+
+            (string name, Vector3 at, Vector3 angles)[] hung =
+            {
+                ("Banner Lane", new Vector3(4.19f, 2.62f, 3.1f), Facing(-1f, 0f)),
+                ("Banner Bay", new Vector3(-3.59f, 3.35f, 6.9f), Facing(1f, 0f)),
+            };
+            foreach ((string name, Vector3 at, Vector3 angles) in hung)
+            {
+                GameObject banner = kit.Prop(yard, name, "banner", at, angles);
+                kit.Card(banner, "Rabbit", kit.Picture("rabbit"), new Vector3(0f, -0.62f, -0.06f), new Vector2(0.62f, 0.62f));
+            }
+
+            // Things at the edges, clear of the open floor.
+            kit.Prop(yard, "Edge Shelf", "shelf", new Vector3(-3.59f, 0.06f, 4.6f), Facing(1f, 0f), 1f, true);
+            kit.Prop(yard, "Edge Barrel", "barrel", new Vector3(-2.9f, 0.06f, 9.2f), new Vector3(0f, 25f, 0f), 1f, true);
+            kit.Prop(yard, "Edge Crate", "crate", new Vector3(-2.2f, 0.06f, 9.3f), new Vector3(0f, 10f, 0f), 0.9f, true);
+            kit.Prop(yard, "Edge Crate High", "crate", new Vector3(-2.25f, 0.69f, 9.3f), new Vector3(0f, 32f, 0f), 0.6f, true);
+            kit.Prop(yard, "Edge Barrels", "barrel", new Vector3(-8.8f, 0.06f, -0.6f), new Vector3(0f, 60f, 0f), 1f, true);
+            kit.Prop(yard, "Edge Barrels B", "barrel", new Vector3(-8.75f, 0.06f, 0.2f), new Vector3(0f, 110f, 0f), 0.85f, true);
+            kit.Prop(yard, "Edge Crates", "crate", new Vector3(8.7f, 0.06f, -6.6f), new Vector3(0f, 5f, 0f), 1f, true);
+            GameObject glint = kit.Prop(yard, "Edge Crystal", "crystal-cyan", new Vector3(1.6f, 0.06f, 9.2f), new Vector3(0f, 75f, 0f), 0.8f);
+            kit.Halo(glint, "Glow", "glow-cyan", new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
+            kit.Prop(yard, "Edge Mushrooms", "mushroom-magenta", new Vector3(-8.9f, 0.06f, -4.2f), new Vector3(0f, 100f, 0f), 1.5f);
+            kit.Prop(yard, "Edge Mushrooms B", "mushroom-cyan", new Vector3(8.9f, 0.06f, -8.6f), new Vector3(0f, 200f, 0f), 1.4f);
+
             // One sign, at the way in.
             GameObject sign = kit.Sign(yard, "Sign", new Vector3(6.2f, 1.9f, -10.3f), new Vector2(1.9f, 0.9f), Facing(0f, -1f), "lavender");
             kit.Words(sign, "Title", "THE YARD", new Vector3(0f, 0.22f, -0.03f), 0.22f, "ink");

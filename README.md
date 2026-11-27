@@ -11,8 +11,8 @@ parts are built on the skill checks of
 [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts),
 referenced in place from `../contacts`.
 
-On VRChat as `wrld_fb7e84be-3276-443d-bcb1-104d031144d5`, for PC and
-Android, since 2026-11-27: name `wirenook.net`, tags `author_tag_ai` and
+On VRChat as `wrld_fb7e84be-3276-443d-bcb1-104d031144d5`, for PC,
+Android and iOS, since 2026-11-27: name `wirenook.net`, tags `author_tag_ai` and
 `author_tag_agplv3`, capacity 32 (16 recommended), and the description in
 `Packages/net.wirenook.world/Spec/world.json`, which names this repository.
 See [Uploading](#uploading).
@@ -37,10 +37,15 @@ and pines, and round it:
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
 
-Two looks meet in it. The plaza, the stalls, the lab and the rooms are
-the site's: primitives and a twenty-sided ball in flat palette colours.
-The dungeon and the edge of the map are the `meta` avatars': low-poly
-forms with pixel detail. Those are the props of `Editor/WorldProps.cs`
+Two looks meet in it. The signs, the stalls, the lab's grid and what is
+inside the test rooms are the site's: primitives and a twenty-sided ball
+in flat palette colours. The dungeon, the yard, the edge of the map and
+the outside of nearly everything else are the `meta` avatars': low-poly
+forms with pixel detail. The light rooms are stone huts from outside and
+exactly what they were inside; the gallery's backdrop stands between two
+pillars and is itself untouched; the lab's grid has a paved rim, pillars
+for a gate and lanterns at its corners; every signpost stands on a stone
+foot. Those are the props of `Editor/WorldProps.cs`
 (torches, pillars, an arch, barrels, crates, a chest, crystals,
 mushrooms, pines, rocks, mountains, some thirty in all), each one mesh
 made by arithmetic with its colours on its corners, all drawn by one
@@ -130,8 +135,12 @@ Everything has a collider, since a piece lands where the pointing hits.
 | South-west | A round table and six stools, each a seat | Players, **dice** and **notices** |
 
 Two ways in: the south-east corner, where the path arrives, and a gap in
-the south wall towards the campfire. One sign. Four lantern posts, and
-two torches on the pendulum's posts. A ClientSim test holds the yard to
+the south wall towards the campfire. One sign. Eight lantern posts with
+their pools of light; torches with their glow, and a banner each, on the
+two tall walls that face the open floor (the lane's west wall and the
+outside of the bay's east wall), and on the lane's mouth and the
+pendulum's posts; barrels, crates, a shelf, a crystal and mushrooms along
+the edges. The open floor is left open and nothing is lit inside the bay. A ClientSim test holds the yard to
 the sizes above by casting rays (`TheYardFitsThePiecesItIsFor`); no
 avatar has set anything down in it.
 
@@ -148,7 +157,7 @@ is left after the source's volume, heard from inside its near distance.
 | The east: lab, grill, gallery | The same 7% faster, 9.0 s | A bed, centred on the lab | -29.9 dB | 0.16 | -46 dB | 22 m | 60 m |
 | Inside the dungeon | Low wind and water drips, 92 s loop | A bed, centred on the dungeon | -27.5 dB | 0.35 | -37 dB | 9 m | 25 m |
 | The campfire | A wood fire, 28 s loop | A point: it comes from the fire | -24.2 dB | 0.5 | -30 dB | 1.5 m | 13 m |
-| Each of the sixteen torches | A stretch of the same fire with the low end off, 6 to 7 s, three takes in turn | A point | -34 dB | 0.6 | -39 dB | 0.6 m | 6 m |
+| Each torch (sixteen in the dungeon, five of the eight in the yard) | A stretch of the same fire with the low end off, 6 to 7 s, three takes in turn | A point | -34 dB | 0.6 | -39 dB | 0.6 m | 6 m |
 | A dungeon door rising | Stone on stone, 1.6 s, once | A point; the checks' own voice | | 0.5 | | 1 m | 9 m |
 
 Volume falls in a straight line between the two distances. Ten seconds
@@ -177,7 +186,7 @@ scripts/world.sh build      # the SDK's own .vrcw export, nobody signed in
 scripts/world.sh review     # stills of the world into dist/world-review/, and contact sheets of them
 scripts/world.sh bake       # the light rooms' lightmap, light probes, reflection probes and light volumes
 scripts/world.sh all        # compile, check, validate, test, build
-scripts/world.sh upload [pc|android|all]   # build for the platform and send it to VRChat
+scripts/world.sh upload [pc|android|ios|all]   # build for the platform and send it to VRChat
 scripts/world.sh live       # what VRChat holds for the world
 scripts/world.sh publish    # put it in Community Labs; the owner's call
 scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.Census   # what the world asks to be drawn, counted
@@ -245,7 +254,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 48 stills for looking at, and `WorldChecks.Census` for counting.
+- **`scripts/world.sh review`**: 49 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -255,7 +264,7 @@ pictures and switching, and how any of it looks in a headset.
 
 ```bash
 scripts/world.sh review         # the picture an upload sends is one of these stills
-scripts/world.sh upload all     # PC, then Android
+scripts/world.sh upload all     # PC, then Android, then iOS
 scripts/world.sh live
 ```
 
@@ -296,12 +305,12 @@ A world is private until it is published to Community Labs
 week and which is not part of an upload. This one was published on
 2026-11-27, at its owner's word; uploads since have kept it public.
 
-**The Android bundle is not the PC one with other textures.** In it the
-moon casts no shadows (`WorldChecks.Build` switches them off in the open
+**The Android and iOS bundles are not the PC one with other textures.** In
+them the moon casts no shadows (`WorldChecks.Build` switches them off in the open
 scene for a headset's build and the scene file is put back afterwards):
-every shadow caster is drawn twice, and the census counts eleven hundred of
-them. Everything else is the same scene, and the two builds' network ids
-are compared on every upload.
+every shadow caster is drawn twice, and the census counts twelve hundred and fifty of
+them. Everything else is the same scene, and the three builds' network
+ids are compared on every upload.
 
 Without the other editor: open this project in Unity, open
 `VRChat SDK > Show Control Panel`, sign in, and press Build and Publish.
@@ -327,12 +336,13 @@ The scene holds the world's id, so that updates the same world.
   the rooms in the client depends on the shadow distance there.
 - The avatar pedestals carry ids and nothing else has been checked about
   them: they show and switch avatars only in the client.
-- The Android build is uploaded and has not been joined from a headset.
-  It has the same shaders and no moon shadows. What it costs there is
-  counted, not measured (`WorldChecks.Census`, 27 November: 1,450 mesh
-  renderers, 230 of them words, 75,000 triangles, 86 materials, 155
+- The Android and iOS builds are uploaded and have not been joined from a
+  headset, a phone or a tablet. They have the same shaders and no moon
+  shadows. What it costs there is
+  counted, not measured (`WorldChecks.Census`, 27 November: 1,580 mesh
+  renderers, 230 of them words, 78,000 triangles, 88 materials, 157
   kinds of mesh and material, which is what instancing can draw in one
-  go). iOS is untried.
+  go).
 - The props' shader, the stone shader, the painted glows and the sky have
   been seen only in the editor's own renders.
 - The sparks and the fireflies have not been seen at all: particles do

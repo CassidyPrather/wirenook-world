@@ -801,11 +801,21 @@ audio source ten decibels and forty metres.
 
 ## What the world asks to be drawn
 
-`WorldChecks.Census`, at the end of the day with the yard in: 1,450 mesh
-renderers at the start (230 of them words), 75,000 triangles, 86
-materials, 155 kinds of mesh and material, 1,150 shadow casters, 4
-realtime lights (the moon, and the colour room's three), 49 audio
-sources, 151 Udon behaviours, 317 colliders.
+`WorldChecks.Census`, at the end of the day with the yard in: 1,580 mesh
+renderers at the start (230 of them words), 78,000 triangles, 88
+materials, 157 kinds of mesh and material, 1,250 shadow casters, 4
+realtime lights (the moon, and the colour room's three), 52 audio
+sources, 151 Udon behaviours, 344 colliders.
 Counted from the scene, not measured in a client. Every material has
-instancing on, so the 155 is nearer what is drawn than the 1,450, words
+instancing on, so the 157 is nearer what is drawn than the 1,580, words
 apart. The headset's bundle is built with the moon's shadows off.
+
+## iOS
+
+Asked for at 15:25 and up at 15:25:37. What Android had needed was done
+beforehand: `iPhone` in `ProjectSettings.asset` got the same scripting
+defines as Standalone, the run named `-buildTarget iOS`, and the bundle
+went up from the editor on Windows through `UpdateBundleFor`. The first
+iOS run took 140 s; its 172 network ids are the PC build's. Like
+Android's, the bundle has no moon shadows. Nobody has joined from an
+iPhone or an iPad.

@@ -39,8 +39,13 @@ namespace Wirenook.World.Editor
             kit.Box(lab, "Floor", "lab-floor", new Vector3(0f, 0.02f, 0f), new Vector3(18f, 0.04f, 14f), default, false);
             GameObject title = kit.Sign(lab, "Title", new Vector3(-8.2f, 3.1f, 0f), new Vector2(4.6f, 0.9f), Facing(-1f, 0f), "cyan");
             kit.Words(title, "Words", "CONTACT LAB", new Vector3(0f, 0f, -0.03f), 0.5f, "ink");
-            kit.Tube(lab, "Gate Left", "ink", new Vector3(-8.2f, 1.5f, -2.5f), new Vector3(0.16f, 3f, 0.16f));
-            kit.Tube(lab, "Gate Right", "ink", new Vector3(-8.2f, 1.5f, 2.5f), new Vector3(0.16f, 3f, 0.16f));
+            // The grid is the lab's own and stays. What it stands in is the town's: a paved rim,
+            // two pillars for a gate, a lantern at each corner.
+            kit.Box(lab, "Floor Rim", "plaza", new Vector3(0f, 0.008f, 0f), new Vector3(19.4f, 0.016f, 15.4f), default, false);
+            kit.Prop(lab, "Gate Left", "pillar", new Vector3(-8.2f, 0f, -2.75f), default, 0.76f, true);
+            kit.Prop(lab, "Gate Right", "pillar", new Vector3(-8.2f, 0f, 2.75f), default, 0.76f, true);
+            for (int corner = 0; corner < 4; corner++)
+                LanternPost(kit, lab, "Lantern " + corner, new Vector3(corner < 2 ? -9.35f : 9.35f, 0f, corner % 2 == 0 ? -7.35f : 7.35f));
 
             Emitters(kit, lab);
             Board(kit, lab);
@@ -61,6 +66,9 @@ namespace Wirenook.World.Editor
         {
             GameObject course = kit.Node(lab, "Shape Course", new Vector3(5f, 0f, 10.5f));
             kit.Box(course, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(11.5f, 0.04f, 3.2f), default, false);
+            LanternPost(kit, course, "Lantern", new Vector3(-5.4f, 0f, -1.9f));
+            kit.Prop(course, "Rock", "rock-c", new Vector3(5.9f, 0f, 2.1f), new Vector3(0f, 50f, 0f), 0.9f, true);
+            kit.Prop(course, "Bush", "bush", new Vector3(-6.3f, 0f, 2f), new Vector3(0f, 120f, 0f), 0.9f);
             GameObject sign = kit.Sign(course, "Sign", new Vector3(-4.3f, 2.3f, 1.5f), new Vector2(2.8f, 0.9f), default, "sky");
             kit.Words(sign, "Title", "SHAPE COURSE", new Vector3(0f, 0.2f, -0.03f), 0.24f, "ink");
             kit.Words(sign, "About", "walk into them in order.\nthe next one is the one you can see.", new Vector3(0f, -0.18f, -0.03f), 0.085f, "ink");
@@ -100,7 +108,7 @@ namespace Wirenook.World.Editor
         {
             GameObject station = kit.Node(parent, name, new Vector3(x, 0f, 0f));
             kit.Box(station, "Plinth Shadow", "violet", new Vector3(0.06f, 0.36f, 0.06f), new Vector3(1f, 0.72f, 1f), default, false);
-            kit.Box(station, "Plinth", "night-4", new Vector3(0f, 0.4f, 0f), new Vector3(1f, 0.8f, 1f));
+            kit.Box(station, "Plinth", kit.Grain("night-4"), new Vector3(0f, 0.4f, 0f), new Vector3(1f, 0.8f, 1f));
             GameObject sign = kit.Sign(station, "Sign", new Vector3(0f, 0.42f, -0.53f), new Vector2(0.86f, 0.5f));
             kit.Words(sign, "Name", name.ToUpperInvariant(), new Vector3(0f, 0.12f, -0.03f), 0.11f, "ink");
             kit.Words(sign, "Tags", string.Join("\n", tags), new Vector3(0f, -0.09f, -0.03f), 0.065f, "violet");
@@ -344,7 +352,7 @@ namespace Wirenook.World.Editor
 
             GameObject kiosk = kit.Node(lab, "Kiosk", new Vector3(-6.6f, 0f, -3.6f), Facing(-1f, 1f));
             kit.Box(kiosk, "Shadow", "violet", new Vector3(0.08f, 0.6f, 0.1f), new Vector3(2.2f, 1.2f, 0.5f), default, false);
-            kit.Box(kiosk, "Body", "ink", new Vector3(0f, 0.65f, 0f), new Vector3(2.2f, 1.3f, 0.5f));
+            kit.Box(kiosk, "Body", kit.Grain("ink"), new Vector3(0f, 0.65f, 0f), new Vector3(2.2f, 1.3f, 0.5f));
             GameObject sign = kit.Sign(kiosk, "Sign", new Vector3(0f, 1.95f, 0f), new Vector2(2.2f, 1f), default, "banana");
             kit.Words(sign, "Title", "CARRY A TAG", new Vector3(0f, 0.28f, -0.03f), 0.2f, "ink");
             kit.Words(sign, "Rules", "One element and one trade.\nIt rides on your right hand, for everyone.\nAn avatar with its own contacts needs none of this.",
@@ -391,7 +399,7 @@ namespace Wirenook.World.Editor
         {
             GameObject rack = kit.Node(world, "Tool Rack", new Vector3(5.2f, 0f, 9.6f), Facing(-1f, -1f));
             kit.Box(rack, "Shadow", "violet", new Vector3(0.08f, 0.4f, 0.1f), new Vector3(3f, 0.8f, 0.5f), default, false);
-            kit.Box(rack, "Bench", "wood-dark", new Vector3(0f, 0.45f, 0f), new Vector3(3f, 0.9f, 0.5f));
+            kit.Box(rack, "Bench", kit.Grain("wood-dark"), new Vector3(0f, 0.45f, 0f), new Vector3(3f, 0.9f, 0.5f));
             kit.Box(rack, "Top", "wood", new Vector3(0f, 0.93f, 0f), new Vector3(3.1f, 0.06f, 0.6f), default, false);
             GameObject sign = kit.Sign(rack, "Sign", new Vector3(0f, 2.2f, 0.2f), new Vector2(2.2f, 0.45f), default, "pink");
             kit.Words(sign, "Words", "BORROW A TOOL", new Vector3(0f, 0f, -0.03f), 0.2f, "ink");

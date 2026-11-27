@@ -110,7 +110,7 @@ namespace Wirenook.World.Editor
         private static void LanternPost(WorldKit kit, GameObject parent, string name, Vector3 at)
         {
             GameObject post = kit.Prop(parent, name, "lantern-post", at, default, 1f, true);
-            kit.Halo(post, "Pool", "glow-warm", new Vector3(0f, 0.07f, 0f), 6f, new Vector3(90f, 0f, 0f), 0.6f);
+            kit.Halo(post, "Pool", "glow-warm", new Vector3(0f, 0.07f, 0f), 6.5f, new Vector3(90f, 0f, 0f), 0.6f);
         }
 
         private static readonly Vector3 CampAt = new Vector3(-21.5f, 0f, 13.5f);

@@ -16,7 +16,7 @@
 #                               and the light volumes into Assets/Scenes/Wirenook/; minutes, and not the
 #                               same bytes twice
 #   scripts/world.sh all        compile, check, validate, test, build
-#   scripts/world.sh upload [pc|android|all]
+#   scripts/world.sh upload [pc|android|ios|all]
 #                               build for that platform (pc by default) into dist/upload/<platform>/
 #                               and send it to VRChat as the world Spec/world.json names
 #   scripts/world.sh live       what VRChat holds for that world
@@ -100,13 +100,18 @@ case "$step" in
         case "${2:-pc}" in
             pc) targets="StandaloneWindows64" ;;
             android) targets="Android" ;;
-            all) targets="StandaloneWindows64 Android" ;;
-            *) echo "world: upload takes pc, android or all" >&2; exit 2 ;;
+            ios) targets="iOS" ;;
+            all) targets="StandaloneWindows64 Android iOS" ;;
+            *) echo "world: upload takes pc, android, ios or all" >&2; exit 2 ;;
         esac
         for target in $targets; do
             echo "== $target"
             WIRENOOK_TARGET="$target" scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.BuildForUpload
-            [ "$target" = "Android" ] && platform=android || platform=standalonewindows
+            case "$target" in
+                Android) platform=android ;;
+                iOS) platform=ios ;;
+                *) platform=standalonewindows ;;
+            esac
             bridge Send "$(cygpath -m "$PWD/dist/upload/$platform/upload.json" 2>/dev/null || echo "$PWD/dist/upload/$platform/upload.json")"
         done
         ;;
