@@ -463,6 +463,15 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual(0f, Progress(large), 0.0001f, "the largest lantern does not take while the others are dark");
             Assert.IsFalse(Shown("World/Dungeon/Lantern Large/Light"));
 
+            // The hint that says so is under dust until wind has been at it.
+            UdonBehaviour dust = Check("World/Dungeon/Dust");
+            Assert.IsTrue(Shown("World/Dungeon/Dust/Cover"), "the hint starts covered");
+            Touch("World/Tool Rack/Fan", dust);
+            yield return Until(() => State(dust) == SkillClock.Complete, 4f);
+            Rest("World/Tool Rack/Fan");
+            yield return Until(() => !Shown("World/Dungeon/Dust/Cover"), 1f);
+            Assert.IsFalse(Shown("World/Dungeon/Dust/Cover"), "the fan blows the dust off it");
+
             UdonBehaviour[] order = { small, middle, large };
             string[] lights = { "Lantern Small", "Lantern Middle", "Lantern Large" };
             for (int i = 0; i < order.Length; i++)

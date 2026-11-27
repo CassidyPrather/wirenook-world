@@ -105,7 +105,13 @@ vault.
    *Shows: a check that keeps what it has when left, with water as the
    work and fire as the undoing: the planks' rule turned round.*
 
-8. **SMALLEST FIRST** (east wing, the lantern hall). Three lanterns of
+8. **. . .** (east wing, the lantern hall). The hint on the north wall is
+   under years of dust. `Wind` for two seconds blows it off for good: the
+   paper fan, or the tag from the kiosk. It is not needed for anything;
+   what is under it is the next puzzle's hint.
+   *Shows: a check that only uncovers something.*
+
+9. **SMALLEST FIRST** (east wing). Three lanterns of
    three sizes on plinths along the east wall, set out middle, small,
    large. Each lights under `Fire` or `Hot` in a second and a half, but
    only once the next smaller one burns; fire held to the wrong one does
@@ -176,7 +182,7 @@ the three puzzles of room A are complete, its three lamps, and the lever
 putting everything back.
 
 And the wings: fire on the largest lantern doing nothing while the others
-are dark, the three lighting smallest first and staying lit; water
+are dark, the fan uncovering the hint, the three lighting smallest first and staying lit; water
 growing the beanstalk, fire burning it back with the water still there,
 the fruit, the first lamp over the hidden door, and the slab of wall and
 the chest's lid both moving once the garden and the lanterns are done.

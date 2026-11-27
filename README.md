@@ -25,13 +25,14 @@ and pines, and round it:
 | Where | What |
 | --- | --- |
 | The plaza | Poly Bunyn on a target (he takes a crown, if somebody brings him the one in the dungeon); a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
-| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles |
+| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles. Two more logs to sit on stand either side of where people arrive |
+| Before the dungeon | The **game master's avatars** on pedestals: the five `meta` variants, with the game master and the spectator nearest the door |
 | West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
-| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with a puzzle each; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
+| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
 
@@ -119,6 +120,7 @@ scripts/world.sh all        # compile, check, validate, test, build
 scripts/world.sh upload [pc|android|all]   # build for the platform and send it to VRChat
 scripts/world.sh live       # what VRChat holds for the world
 scripts/world.sh publish    # put it in Community Labs; the owner's call
+scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.Census   # what the world asks to be drawn, counted
 ```
 
 Underneath:
@@ -177,7 +179,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 41 stills for looking at.
+- **`scripts/world.sh review`**: 41 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -223,9 +225,17 @@ no agreement recorded in the session. The owner gave theirs in writing
 for this world on 2026-11-27 and it was recorded on their behalf; the
 command is in the header of `scripts/world.sh`.
 
-The world is private until it is published to Community Labs
+A world is private until it is published to Community Labs
 (`scripts/world.sh publish`), which VRChat allows an account about once a
-week. That is not part of an upload.
+week and which is not part of an upload. This one was published on
+2026-11-27, at its owner's word; uploads since have kept it public.
+
+**The Android bundle is not the PC one with other textures.** In it the
+moon casts no shadows (`WorldChecks.Build` switches them off in the open
+scene for a headset's build and the scene file is put back afterwards):
+every shadow caster is drawn twice, and the census counts a thousand of
+them. Everything else is the same scene, and the two builds' network ids
+are compared on every upload.
 
 Without the other editor: open this project in Unity, open
 `VRChat SDK > Show Control Panel`, sign in, and press Build and Publish.
@@ -252,8 +262,11 @@ The scene holds the world's id, so that updates the same world.
 - The avatar pedestals carry ids and nothing else has been checked about
   them: they show and switch avatars only in the client.
 - The Android build is uploaded and has not been joined from a headset.
-  Nothing was changed for it: the same shaders, the same realtime moon
-  with shadows. iOS is untried.
+  It has the same shaders and no moon shadows. What it costs there is
+  counted, not measured (`WorldChecks.Census`, 27 November: 1,300 mesh
+  renderers, 220 of them words, 72,000 triangles, 83 materials, 150
+  kinds of mesh and material, which is what instancing can draw in one
+  go). iOS is untried.
 - The props' shader, the stone shader, the painted glows and the sky have
   been seen only in the editor's own renders.
 - **Nobody has heard the world.** The three recordings were chosen by

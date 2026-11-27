@@ -124,6 +124,39 @@ namespace Wirenook.World.Editor
             return Build(false, false);
         }
 
+        /// <summary>
+        /// What the world asks to be drawn, counted from the scene: nothing here is measured in a
+        /// client. "Kinds" are pairs of mesh and material, which is what GPU instancing draws in
+        /// one go when several are in view; words are a mesh each.
+        /// </summary>
+        public static string Census()
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            MeshRenderer[] shown = InScene<MeshRenderer>(scene)
+                .Where(renderer => renderer.gameObject.activeInHierarchy && renderer.enabled && !renderer.CompareTag("EditorOnly")).ToArray();
+            int words = shown.Count(renderer => renderer.GetComponent<TextMesh>() != null);
+            var kinds = new HashSet<string>();
+            var materials = new HashSet<Material>();
+            long triangles = 0;
+            int casters = 0;
+            foreach (MeshRenderer renderer in shown)
+            {
+                var filter = renderer.GetComponent<MeshFilter>();
+                if (filter == null || filter.sharedMesh == null) continue;
+                triangles += filter.sharedMesh.triangles.Length / 3;
+                materials.Add(renderer.sharedMaterial);
+                kinds.Add(filter.sharedMesh.GetInstanceID() + "/" + (renderer.sharedMaterial == null ? 0 : renderer.sharedMaterial.GetInstanceID()));
+                if (renderer.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off) casters++;
+            }
+
+            Light[] lights = InScene<Light>(scene).Where(light => light.gameObject.activeInHierarchy && light.lightmapBakeType != LightmapBakeType.Baked).ToArray();
+            return "census: " + shown.Length + " mesh renderers shown as the world starts (" + words + " of them words), " + triangles + " triangles\n" +
+                   "census: " + materials.Count + " materials, " + kinds.Count + " kinds of mesh and material, " + casters + " renderers cast shadows\n" +
+                   "census: " + lights.Length + " realtime lights (" + lights.Count(light => light.shadows != LightShadows.None) + " with shadows), " +
+                   InScene<AudioSource>(scene).Length + " audio sources, " + InScene<UdonBehaviour>(scene).Length + " Udon behaviours, " +
+                   InScene<Collider>(scene).Length + " colliders";
+        }
+
         /// <summary>Where <see cref="BuildForUpload"/> leaves what an upload sends, one folder per platform.</summary>
         public const string UploadFolder = "dist/upload";
 
@@ -281,6 +314,21 @@ namespace Wirenook.World.Editor
                 {
                     new EventHandler<string>((sender, error) => failure = error),
                 });
+
+                // On a headset the moon casts no shadows: every shadow caster is drawn a second time
+                // for them, and this world is some two thousand small things. The change is to the
+                // open scene only; the scene file is put back as generated below.
+                BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
+                if (target == BuildTarget.Android || target == BuildTarget.iOS)
+                {
+                    foreach (Light light in InScene<Light>(SceneManager.GetActiveScene()))
+                    {
+                        if (light.type != LightType.Directional || light.shadows == LightShadows.None) continue;
+                        light.shadows = LightShadows.None;
+                        EditorUtility.SetDirty(light);
+                        report.Add("build: " + target + ", so " + light.name + " casts no shadows in this bundle");
+                    }
+                }
 
                 VRC_SdkBuilder.shouldBuildUnityPackage = false;
                 if (VRC_SdkBuilder.RunExportSceneResource == null)

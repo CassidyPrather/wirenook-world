@@ -22,10 +22,12 @@ namespace Wirenook.World.Editor
                 float angle = (i * 360f / 11f + Shape.Hash(i, 201u) * 18f) * Mathf.Deg2Rad;
                 float reach = 104f + Shape.Hash(i, 202u) * 16f;
                 float wide = 62f + Shape.Hash(i, 203u) * 46f;
-                kit.Prop(wilds, "Mountain " + i, "mountain",
+                GameObject mountain = kit.Prop(wilds, "Mountain " + i, "mountain",
                     centre + new Vector3(Mathf.Sin(angle) * reach, -0.5f, Mathf.Cos(angle) * reach),
                     new Vector3(0f, Shape.Hash(i, 204u) * 360f, 0f),
                     new Vector3(wide, 26f + Shape.Hash(i, 205u) * 30f, wide * (0.8f + Shape.Hash(i, 206u) * 0.4f)));
+                // Too far off for its shadow to fall on anything; it would only be drawn into the shadow map.
+                mountain.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
             // Trees, rocks and bushes: tried at a few hundred places, kept where nothing is built.
@@ -62,6 +64,14 @@ namespace Wirenook.World.Editor
             LanternPost(kit, wilds, "Lantern East", new Vector3(4.8f, 0f, -11.4f));
             LanternPost(kit, wilds, "Lantern Camp", new Vector3(-13.6f, 0f, 9.4f));
 
+            // Two benches by where people arrive, looking at the rabbit.
+            float[] benches = { 160f, 200f };
+            for (int i = 0; i < benches.Length; i++)
+            {
+                float angle = benches[i] * Mathf.Deg2Rad;
+                Bench(kit, wilds, "Bench " + i, new Vector3(Mathf.Sin(angle) * 9.6f, 0.04f, Mathf.Cos(angle) * 9.6f), new Vector3(0f, benches[i], 0f));
+            }
+
             // A few things nearer to hand, by the dungeon's front.
             kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-14.6f, 0f, 12f), new Vector3(0f, 40f, 0f), 1.5f, true);
             kit.Prop(wilds, "Dungeon Rock East", "rock-b", new Vector3(10.6f, 0f, 12f), new Vector3(0f, 200f, 0f), 1.3f, true);
@@ -92,6 +102,33 @@ namespace Wirenook.World.Editor
 
         private static readonly Vector3 CampAt = new Vector3(-21.5f, 0f, 13.5f);
 
+        /// <summary>A log to sit on, with two seats. Whoever sits faces its -Z side.</summary>
+        private static GameObject Bench(WorldKit kit, GameObject parent, string name, Vector3 at, Vector3 angles)
+        {
+            GameObject log = kit.Node(parent, name, at, angles);
+            kit.Prop(log, "Wood", "log", Vector3.zero, default, 1f, true);
+            for (int side = 0; side < 2; side++)
+            {
+                GameObject seat = kit.Node(log, "Seat " + side, new Vector3(side == 0 ? -0.42f : 0.42f, 0.42f, 0f), new Vector3(0f, 180f, 0f));
+                var touch = kit.Get<BoxCollider>(seat);
+                touch.isTrigger = true;
+                touch.center = new Vector3(0f, 0.12f, 0f);
+                touch.size = new Vector3(0.7f, 0.3f, 0.5f);
+                var station = kit.Get<VRCStation>(seat);
+                station.PlayerMobility = VRC.SDKBase.VRCStation.Mobility.Immobilize;
+                station.canUseStationFromStation = true;
+                station.disableStationExit = false;
+                station.seated = true;
+                station.stationEnterPlayerLocation = seat.transform;
+                station.stationExitPlayerLocation = seat.transform;
+                UnityEditor.EditorUtility.SetDirty(station);
+                var sit = kit.Udon<Seat>(seat);
+                kit.Done(sit, "Sit");
+            }
+
+            return log;
+        }
+
         /// <summary>
         /// Somewhere to sit: a campfire north-west of the plaza, between the stalls and the
         /// dungeon, with six logs round it and two seats on each. The fire carries `Fire` and
@@ -114,26 +151,7 @@ namespace Wirenook.World.Editor
                 float bearing = i * 60f + 30f, angle = bearing * Mathf.Deg2Rad;
                 var at = new Vector3(Mathf.Sin(angle) * 2.9f, 0f, Mathf.Cos(angle) * 2.9f);
                 // Turned so that whoever sits on it faces the fire: its -Z side is the fire's.
-                GameObject log = kit.Node(camp, "Log " + i, at, new Vector3(0f, bearing, 0f));
-                kit.Prop(log, "Wood", "log", Vector3.zero, default, 1f, true);
-                for (int side = 0; side < 2; side++)
-                {
-                    GameObject seat = kit.Node(log, "Seat " + side, new Vector3(side == 0 ? -0.42f : 0.42f, 0.42f, 0f), new Vector3(0f, 180f, 0f));
-                    var touch = kit.Get<BoxCollider>(seat);
-                    touch.isTrigger = true;
-                    touch.center = new Vector3(0f, 0.12f, 0f);
-                    touch.size = new Vector3(0.7f, 0.3f, 0.5f);
-                    var station = kit.Get<VRCStation>(seat);
-                    station.PlayerMobility = VRC.SDKBase.VRCStation.Mobility.Immobilize;
-                    station.canUseStationFromStation = true;
-                    station.disableStationExit = false;
-                    station.seated = true;
-                    station.stationEnterPlayerLocation = seat.transform;
-                    station.stationExitPlayerLocation = seat.transform;
-                    UnityEditor.EditorUtility.SetDirty(station);
-                    var sit = kit.Udon<Seat>(seat);
-                    kit.Done(sit, "Sit");
-                }
+                Bench(kit, camp, "Log " + i, at, new Vector3(0f, bearing, 0f));
             }
 
             GameObject sign = kit.Sign(camp, "Sign", new Vector3(4.2f, 1.5f, -3.2f), new Vector2(1.9f, 0.62f), Facing(1f, -1f), "banana");

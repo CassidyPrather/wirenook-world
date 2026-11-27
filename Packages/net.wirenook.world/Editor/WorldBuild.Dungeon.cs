@@ -10,7 +10,7 @@ namespace Wirenook.World.Editor
         public static readonly string[] DungeonChecks =
         {
             "Planks", "Thaw", "Heat", "Temper", "Steady", "Inner Door", "Brazier West", "Brazier East", "Twin", "Repair", "Gather", "Vault Door",
-            "Sprout", "Lantern Small", "Lantern Middle", "Lantern Large", "Hoard Door",
+            "Sprout", "Dust", "Lantern Small", "Lantern Middle", "Lantern Large", "Hoard Door",
         };
 
         /// <summary>
@@ -285,7 +285,8 @@ namespace Wirenook.World.Editor
             checks.Add(sprout);
 
             // ---- the east wing: three lanterns that light only in order of size. ----
-            SkillCheck[] lanterns = Lanterns(kit, dungeon);
+            SkillCheck[] lanterns = Lanterns(kit, dungeon, out SkillCheck dusted);
+            checks.Add(dusted);
             checks.AddRange(lanterns);
 
             // ---- the vault ----
@@ -410,13 +411,26 @@ namespace Wirenook.World.Editor
         /// which is a check taking another check's completion as one of its requirements. Returns
         /// them smallest first.
         /// </summary>
-        private static SkillCheck[] Lanterns(WorldKit kit, GameObject dungeon)
+        private static SkillCheck[] Lanterns(WorldKit kit, GameObject dungeon, out SkillCheck dusted)
         {
             Wall(kit, dungeon, "Lanterns East", 15.2f, 7.8f, 0.4f, 6.8f);
             Wall(kit, dungeon, "Lanterns South", 12.1f, 4.6f, 6.6f, 0.4f);
             Wall(kit, dungeon, "Lanterns North", 12.1f, 11f, 6.6f, 0.4f);
             kit.Box(dungeon, "Lanterns Floor", "dungeon-floor", new Vector3(12.1f, 0.03f, 7.8f), new Vector3(6.2f, 0.06f, 6.4f), default, false);
             Hint(kit, dungeon, "Hint Lanterns", "SMALLEST FIRST", new Vector3(12.1f, 2.6f, 10.7f), Facing(0f, -1f));
+
+            // The hint is there, under years of dust. `Wind` for two seconds blows it off, for good.
+            GameObject dust = kit.Node(dungeon, "Dust", new Vector3(12.1f, 2.6f, 10.62f), Facing(0f, -1f));
+            GameObject cover = kit.Node(dust, "Cover");
+            kit.Box(cover, "Film", kit.Grain("grey-mid"), Vector3.zero, new Vector3(2.7f, 0.74f, 0.05f), default, false);
+            kit.Words(cover, "Words", ". . .", new Vector3(0f, 0.04f, -0.035f), 0.2f, "grey-dark");
+            for (int i = 0; i < 5; i++)
+                kit.Facet(cover, "Clump " + i, "grey-light", new Vector3(-1.1f + i * 0.55f, -0.4f + (i % 2) * 0.06f, -0.02f), new Vector3(0.34f, 0.12f, 0.1f), new Vector3(0f, 0f, i * 23f));
+            var blowing = Keyed(new CheckSpec { AdvanceRate = 1f / 2f, IdleRate = -0.3f, Latch = true }).Need(TagGroup.AnyOf(SkillTags.Wind));
+            SkillCheck blown = kit.Check(dust, blowing, 0.9f);
+            dusted = blown;
+            Shows(kit, dust, blown, null, new[] { cover });
+            Voice(kit, dust, blown);
 
             // Along the east wall from south to north: the middle one, the small one, the large one.
             string[] names = { "Lantern Small", "Lantern Middle", "Lantern Large" };
