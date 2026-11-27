@@ -15,6 +15,11 @@ namespace Wirenook.World.Editor
         [Serializable]
         public sealed class WorldSpec
         {
+            /// <summary>The world's id on VRChat, made up here once (wrld_ and a GUID, as the SDK does) and never changed.</summary>
+            public string id;
+
+            /// <summary>The review still an upload sends as the world's picture, by name without its extension.</summary>
+            public string thumbnail;
             public string name;
             public string description;
             public string[] tags;

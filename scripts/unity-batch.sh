@@ -36,6 +36,9 @@
 # Environment:
 #   UNITY   path to Unity.exe; default is the Hub install of the version in
 #           ProjectSettings/ProjectVersion.txt
+#   WIRENOOK_TARGET   the platform Unity builds for: StandaloneWindows64 (the
+#           default), Android or iOS. The first run for a platform imports
+#           every asset again for it, which takes minutes.
 #
 # Exit status: 0 success; 1 Unity failed before the method ran (compile
 # errors, licence, crash; the log tail is printed); 2 usage, or the project is
@@ -99,7 +102,9 @@ export WIRENOOK_BATCH_METHOD="$method"
 export WIRENOOK_BATCH_DIR="$(native "$PWD/$run")"
 export WIRENOOK_BATCH_ALLOW_ERRORS="$allow_errors"
 
-arguments=(-batchmode -projectPath "$(native "$PWD")" -logFile "$(native "$PWD/$run/unity.log")")
+# The target is named on every run: Unity remembers the last one in Library/, so a run without it
+# would build for whatever the run before switched to.
+arguments=(-batchmode -projectPath "$(native "$PWD")" -logFile "$(native "$PWD/$run/unity.log")" -buildTarget "${WIRENOOK_TARGET:-StandaloneWindows64}")
 if [ "$raw" -eq 1 ]; then
     arguments+=(-quit -executeMethod "$method")
 else

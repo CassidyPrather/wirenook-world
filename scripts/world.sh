@@ -16,14 +16,42 @@
 #                               and the light volumes into Assets/Scenes/Wirenook/; minutes, and not the
 #                               same bytes twice
 #   scripts/world.sh all        compile, check, validate, test, build
+#   scripts/world.sh upload [pc|android|all]
+#                               build for that platform (pc by default) into dist/upload/<platform>/
+#                               and send it to VRChat as the world Spec/world.json names
+#   scripts/world.sh live       what VRChat holds for that world
+#   scripts/world.sh publish    put the world in Community Labs (VRChat allows it about once a week)
 #
-# Uploading is not here and cannot be: it needs the SDK's control panel and a
-# person signed in to VRChat who confirms they hold the rights to the content.
+# Nobody is signed in to VRChat in this project: it only ever runs in batch
+# mode. upload, live and publish therefore hand over to an editor that is
+# signed in, the avatar project's (cass-avatar, where this repository is
+# mounted as modules/wirenook-world), through its bridge and
+# Assets/DevTools/WorldUpload there. WIRENOOK_BRIDGE names another bridge
+# script. That editor refuses a world id nobody has confirmed the rights for
+# in its session; whoever uploads confirms it once per session with
+#   python scripts/unity-bridge.py invoke VRC.SDKBase.VRCCopyrightAgreement.Agree <world id>
+# which is the SDK's own "I certify that I have the necessary rights" dialog,
+# answered. Without that editor, open this project, open the SDK's control
+# panel and press Build and Publish: the scene already holds the world's id.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 batch() {
     scripts/unity-batch.sh "Wirenook.World.Editor.$1"
+}
+
+# One call to the signed-in editor. Its bridge works from its own repository.
+bridge() {
+    local script="${WIRENOOK_BRIDGE:-../../scripts/unity-bridge.py}"
+    if [ ! -f "$script" ]; then
+        echo "world: no bridge to a signed-in editor at $script (see the header of this script)" >&2
+        exit 2
+    fi
+    python "$script" --quiet-logs --timeout 1800 invoke "Wirenook.DevTools.WorldUpload.$1" "${@:2}"
+}
+
+world_id() {
+    python -c 'import json; print(json.load(open("Packages/net.wirenook.world/Spec/world.json", encoding="utf-8"))["id"])'
 }
 
 step="${1:-}"
@@ -68,6 +96,22 @@ case "$step" in
         batch WorldReview.Render
         scripts/review-sheet.py
         ;;
+    upload)
+        case "${2:-pc}" in
+            pc) targets="StandaloneWindows64" ;;
+            android) targets="Android" ;;
+            all) targets="StandaloneWindows64 Android" ;;
+            *) echo "world: upload takes pc, android or all" >&2; exit 2 ;;
+        esac
+        for target in $targets; do
+            echo "== $target"
+            WIRENOOK_TARGET="$target" scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.BuildForUpload
+            [ "$target" = "Android" ] && platform=android || platform=standalonewindows
+            bridge Send "$(cygpath -m "$PWD/dist/upload/$platform/upload.json" 2>/dev/null || echo "$PWD/dist/upload/$platform/upload.json")"
+        done
+        ;;
+    live) bridge Live "$(world_id)" ;;
+    publish) bridge Publish "$(world_id)" ;;
     all)
         for each in compile check validate test build; do
             echo "== $each"

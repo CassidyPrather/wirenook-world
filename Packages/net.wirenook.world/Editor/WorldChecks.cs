@@ -124,6 +124,72 @@ namespace Wirenook.World.Editor
             return Build(false, false);
         }
 
+        /// <summary>Where <see cref="BuildForUpload"/> leaves what an upload sends, one folder per platform.</summary>
+        public const string UploadFolder = "dist/upload";
+
+        /// <summary>What an upload needs to know about a build, as dist/upload/&lt;platform&gt;/upload.json.</summary>
+        [Serializable]
+        public sealed class UploadManifest
+        {
+            public string id;
+            public string name;
+            public string description;
+            public string[] tags;
+            public int capacity;
+            public int recommendedCapacity;
+            public string platform;
+            public string unityVersion;
+            public string bundle;
+            public string signature;
+            public string image;
+        }
+
+        /// <summary>
+        /// As <see cref="Build()"/>, and the bundle is kept: copied to dist/upload/&lt;platform&gt;/world.vrcw
+        /// with upload.json beside it, holding the world's id, name, description, tags and
+        /// capacities from Spec/world.json, the bundle's signature and the picture to send. Nothing is
+        /// sent from here and nobody is signed in; scripts/world.sh upload hands the folder to an
+        /// editor that is.
+        /// </summary>
+        public static string BuildForUpload()
+        {
+            WorldBuild.WorldSpec spec = WorldBuild.ReadWorld();
+            if (string.IsNullOrEmpty(spec.id) || !spec.id.StartsWith("wrld_", StringComparison.Ordinal))
+                throw new InvalidOperationException("Spec/world.json has no world id (\"id\": \"wrld_<guid>\")");
+
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            PipelineManager manager = InScene<PipelineManager>(scene).Single();
+            if (manager.blueprintId != spec.id)
+                throw new InvalidOperationException($"the scene holds the id '{manager.blueprintId}' and Spec/world.json '{spec.id}'; rebuild first");
+
+            string platform = VRC.Tools.Platform;
+            string folder = Path.GetFullPath(Path.Combine(UploadFolder, platform));
+            Directory.CreateDirectory(folder);
+            string kept = Path.Combine(folder, "world.vrcw");
+
+            string image = Path.GetFullPath(Path.Combine("dist/world-review", spec.thumbnail + ".png"));
+            if (!File.Exists(image))
+                throw new InvalidOperationException("no still at " + image + "; run scripts/world.sh review first");
+
+            string report = Build(false, false, kept, out string signature);
+            var manifest = new UploadManifest
+            {
+                id = spec.id,
+                name = spec.name,
+                description = spec.description,
+                tags = spec.tags,
+                capacity = spec.capacity,
+                recommendedCapacity = spec.recommendedCapacity,
+                platform = platform,
+                unityVersion = Application.unityVersion,
+                bundle = kept,
+                signature = signature,
+                image = image,
+            };
+            File.WriteAllText(Path.Combine(folder, "upload.json"), JsonUtility.ToJson(manifest, true) + "\n");
+            return report + "\nupload: " + Path.Combine(folder, "upload.json");
+        }
+
         /// <summary>As <see cref="Build()"/>, leaving the bundle and the prefs for the SDK's "Test Last Build".</summary>
         public static string BuildAndKeep()
         {
@@ -180,6 +246,12 @@ namespace Wirenook.World.Editor
 
         private static string Build(bool keep, bool keepScene)
         {
+            return Build(keep, keepScene, null, out _);
+        }
+
+        private static string Build(bool keep, bool keepScene, string copyTo, out string builtSignature)
+        {
+            builtSignature = null;
             string validation = Validate().Split('\n')[0];
             var report = new List<string> { validation };
 
@@ -226,7 +298,14 @@ namespace Wirenook.World.Editor
 
                 PipelineManager manager = InScene<PipelineManager>(SceneManager.GetActiveScene()).FirstOrDefault();
                 report.Add("build: blueprint id after the build: " +
-                           (manager == null || string.IsNullOrEmpty(manager.blueprintId) ? "none" : "assigned (discarded with the scene changes)"));
+                           (manager == null || string.IsNullOrEmpty(manager.blueprintId) ? "none" : manager.blueprintId));
+
+                builtSignature = signature;
+                if (copyTo != null)
+                {
+                    File.Copy(bundle, copyTo, true);
+                    report.Add("build: bundle copied to " + copyTo);
+                }
             }
             finally
             {

@@ -215,9 +215,17 @@ namespace Wirenook.World.Editor
             descriptor.spawnRadius = 1.5f;
             descriptor.RespawnHeightY = -20f;
             descriptor.ReferenceCamera = null;
-            // The descriptor brings a Pipeline Manager with it; the world's id lives there once a
-            // person has uploaded it. Never set one here.
-            kit.Get<VRC.Core.PipelineManager>(world);
+            // The descriptor brings a Pipeline Manager with it, and the world's id lives there. It
+            // comes from Spec/world.json, so a scene made afresh is still the same world on VRChat.
+            var pipeline = kit.Get<VRC.Core.PipelineManager>(world);
+            string id = ReadWorld().id;
+            if (!string.IsNullOrEmpty(id) && pipeline.blueprintId != id)
+            {
+                pipeline.contentType = VRC.Core.PipelineManager.ContentType.world;
+                pipeline.blueprintId = id;
+                EditorUtility.SetDirty(pipeline);
+            }
+
             EditorUtility.SetDirty(descriptor);
 
             int count = kit.Count;

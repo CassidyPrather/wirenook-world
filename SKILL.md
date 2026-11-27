@@ -43,6 +43,7 @@ in the editor.
 
 ```bash
 scripts/world.sh setup|compile|rebuild|check|validate|test|build|review|bake|all   # see the script header
+scripts/world.sh upload [pc|android|all]   # build for the platform and send it to VRChat; then: live, publish
 scripts/unity-batch.sh Namespace.Type.Method [string args...]                      # any static editor method
 scripts/unity-batch.sh Wirenook.World.Editor.WorldReview.Render "14 grill"         # one still
 scripts/unity-batch.sh Wirenook.World.Editor.Reflect.Describe <Type>               # also Serialized, Udon, Survey, Calls
@@ -98,4 +99,6 @@ wirenook.net: the palette in `Spec/wirenook-palette.toml` and nothing outside it
 - Unity editor stays on 2022.3.22f1, the version VRChat supports.
 - Version lives in `package.json`.
 - The linking exception in `LICENSE_ADDENDUM` is load-bearing legal text. Don't reword it casually.
-- Uploading asks the person uploading to confirm they hold the rights to the content. That confirmation is theirs; do not automate it.
+- **Uploading goes through an editor that is signed in**, which this project never is: `scripts/world.sh upload` builds here and hands the bundle to the avatar project's editor (`Assets/DevTools/WorldUpload` in cass-avatar, over its bridge). The world's id is `id` in `Spec/world.json`; the generator writes it into the scene. Every batch run names its build target (`WIRENOOK_TARGET`, PC by default), because Unity remembers the last one.
+- Uploading asks whoever uploads to confirm they hold the rights to the content, once per world id and editor session. That confirmation is the owner's. They gave it in writing for this world on 2026-11-27, to be recorded on their behalf (`VRCCopyrightAgreement.Agree`, see the header of `scripts/world.sh`); without their word for it, do not record it.
+- **Publishing (Community Labs) is the owner's call each time**; `scripts/world.sh publish` exists and is not part of any other step.
