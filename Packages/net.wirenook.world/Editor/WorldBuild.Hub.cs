@@ -165,6 +165,7 @@ namespace Wirenook.World.Editor
             Signpost(kit, hub, "To Packages", "PACKAGES", new Vector3(-10.2f, 0f, 2.6f), Facing(1f, 0f), "pink");
             Signpost(kit, hub, "To Lab", "CONTACT LAB", new Vector3(10.2f, 0f, -2.6f), Facing(-1f, 0f), "cyan");
             Signpost(kit, hub, "To Dungeon", "?", new Vector3(-2.6f, 0f, 10.2f), Facing(0f, -1f), "lavender");
+            Signpost(kit, hub, "To Yard", "THE YARD", new Vector3(-13.9f, 0f, 13.6f), Facing(1f, -1f), "lavender");
             Signpost(kit, hub, "To Camp", "CAMPFIRE", new Vector3(-10.4f, 0f, 7.8f), Facing(1f, -1f), "banana");
             Signpost(kit, hub, "To Rooms", "LIGHT ROOMS", new Vector3(-7.4f, 0f, -7.4f), Facing(1f, 1f), "banana");
             Signpost(kit, hub, "To Gallery", "RENDER QUEUES", new Vector3(7.4f, 0f, -7.4f), Facing(-1f, 1f), "banana");

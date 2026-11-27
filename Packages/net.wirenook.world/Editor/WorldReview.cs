@@ -47,6 +47,11 @@ namespace Wirenook.World.Editor
             Still(kit, review, "40 camp seat", new Vector3(-24.2f, 1.25f, 14.9f), new Vector3(-21.5f, 0.7f, 13.5f), 80f);
             Still(kit, review, "41 game masters", new Vector3(-6.4f, 1.8f, 6.6f), new Vector3(-8f, 1.5f, 12.5f), 80f);
             Still(kit, review, "42 dressing mirror", new Vector3(-10.4f, 1.7f, 12.2f), new Vector3(-12.6f, 1.6f, 17.4f), 75f);
+            Still(kit, review, "43 yard", new Vector3(-15.5f, 11f, 16.5f), new Vector3(-27.5f, 0f, 31f), 70f);
+            Still(kit, review, "44 yard lane", new Vector3(-19.5f, 1.7f, 27.2f), new Vector3(-19.5f, 1.7f, 36f), 80f);
+            Still(kit, review, "45 yard bay", new Vector3(-32.6f, 1.7f, 30.5f), new Vector3(-33.05f, 1.4f, 37f), 80f);
+            Still(kit, review, "46 yard table", new Vector3(-28.5f, 2.2f, 20.9f), new Vector3(-32.5f, 0.7f, 24.6f), 80f);
+            Still(kit, review, "47 yard floor", new Vector3(-20f, 2.6f, 21f), new Vector3(-25.5f, 0.6f, 26f), 80f);
             Still(kit, review, "38 wilds", new Vector3(0f, 30f, -70f), new Vector3(0f, 0f, 20f), 60f);
             Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
             Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);

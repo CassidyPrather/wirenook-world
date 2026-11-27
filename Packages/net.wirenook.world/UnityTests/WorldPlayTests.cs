@@ -660,6 +660,54 @@ namespace Wirenook.World.UnityTests
             Assert.IsTrue(GameObject.Find(beds[2]).GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>().EnableSpatialization);
         }
 
+        [UnityTest]
+        public IEnumerator TheYardFitsThePiecesItIsFor()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheYardFitsThePiecesItIsForPlayed();
+        }
+
+        private static IEnumerator TheYardFitsThePiecesItIsForPlayed()
+        {
+            yield return Seconds(0.3f);
+            Vector3 yard = GameObject.Find("World/Yard").transform.position;
+            float Floor(float x, float z)
+            {
+                // What a game master pointing down at that spot would hit, as a height.
+                bool hit = Physics.Raycast(yard + new Vector3(x, 3.2f, z), Vector3.down, out RaycastHit found, 4f, ~0, QueryTriggerInteraction.Ignore);
+                Assert.IsTrue(hit, $"nothing to set a piece down on at {x}, {z}");
+                return found.point.y;
+            }
+
+            // The pendulum: floor under the beam, and the beam's underside just above its housing (3.34 m).
+            Assert.AreEqual(0.06f, Floor(7f, 4.4f), 0.02f, "the walkway under the beam is plain floor");
+            Assert.IsTrue(Physics.Raycast(yard + new Vector3(7f, 1f, 4.4f), Vector3.up, out RaycastHit beam, 5f, ~0, QueryTriggerInteraction.Ignore), "there is a beam over the walkway");
+            Assert.That(beam.point.y, Is.InRange(3.34f, 3.45f), "the beam's underside is where the pendulum's housing ends");
+            // Its blade reaches 1.6 m to either side at about a metre up: nothing stands in that sweep.
+            Assert.IsFalse(Physics.Raycast(yard + new Vector3(5.3f, 1.2f, 4.4f), Vector3.right, 3.4f, ~0, QueryTriggerInteraction.Ignore), "nothing is in the blade's way");
+            Assert.AreEqual(0.5f, Floor(5.3f, 4.4f), 0.03f, "beside the walkway is a block the blade passes over");
+
+            // The barricade is 2.1 m wide: the lane's mouth is a gap of 2.2 m in a wall.
+            Assert.IsTrue(Physics.Raycast(yard + new Vector3(7f, 1f, 0.4f), Vector3.left, out RaycastHit west, 3f), "the lane's mouth has a wall to the west");
+            Assert.IsTrue(Physics.Raycast(yard + new Vector3(7f, 1f, 0.4f), Vector3.right, out RaycastHit east, 3f), "and one to the east");
+            Assert.AreEqual(2.2f, east.point.x - west.point.x, 0.02f, "the gap is the barricade's width and a little");
+
+            // The chest's plinth, the key's ledge out of sight of it, and the rift's bay with room all round.
+            Assert.AreEqual(0.6f, Floor(7f, 8.6f), 0.02f, "the chest has a plinth");
+            Assert.AreEqual(0.8f, Floor(3.5f, 8.9f), 0.02f, "the key has a ledge");
+            Assert.IsTrue(Physics.Linecast(yard + new Vector3(3.5f, 1f, 8.9f), yard + new Vector3(7f, 1f, 8.6f)), "which cannot be seen from the chest");
+            Assert.IsTrue(Physics.Linecast(yard + new Vector3(3.5f, 1f, 8.9f), yard + new Vector3(1.2f, 1.6f, -4.6f)), "nor from the dais");
+            var bay = new Vector3(-6.55f, 1.45f, 7f);
+            foreach (Vector3 way in new[] { Vector3.left, Vector3.right, Vector3.forward })
+                Assert.IsFalse(Physics.Raycast(yard + bay, way, 2.2f, ~0, QueryTriggerInteraction.Ignore), "the rift has two metres clear to " + way);
+            Assert.IsTrue(Physics.Raycast(yard + bay, Vector3.up, 2.2f), "and a roof over it");
+
+            // The table seats six.
+            Assert.AreEqual(6, GameObject.Find("World/Yard/Table").GetComponentsInChildren<VRC.SDK3.Components.VRCStation>().Length);
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]

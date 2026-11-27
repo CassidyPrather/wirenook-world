@@ -209,6 +209,7 @@ namespace Wirenook.World.Editor
             Dungeon(kit, world);
             Wilds(kit, world);
             Camp(kit, world);
+            Yard(kit, world);
             Review(kit, world);
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);

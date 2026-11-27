@@ -36,7 +36,7 @@ namespace Wirenook.World.Editor
 
             // Fireflies over the grass south of the plaza and by the dungeon's west side.
             kit.Motes(wilds, "Fireflies South", "glow-green", new Vector3(0f, 1.4f, -36f), false, new Vector3(50f, 2.4f, 16f), 8f, 0.15f, 0.12f, 40, 5f, 0.5f);
-            kit.Motes(wilds, "Fireflies North", "glow-green", new Vector3(-26f, 1.4f, 30f), false, new Vector3(24f, 2.4f, 20f), 8f, 0.15f, 0.12f, 30, 4f, 0.5f);
+            kit.Motes(wilds, "Fireflies North", "glow-green", new Vector3(-26.5f, 1.5f, 30f), false, new Vector3(26f, 2.6f, 26f), 8f, 0.15f, 0.12f, 30, 4f, 0.5f);
 
             // Trees, rocks and bushes: tried at a few hundred places, kept where nothing is built.
             int pines = 0, rocks = 0, bushes = 0, mushrooms = 0;
@@ -81,11 +81,11 @@ namespace Wirenook.World.Editor
             }
 
             // A few things nearer to hand, by the dungeon's front.
-            kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-16.6f, 0f, 13.2f), new Vector3(0f, 40f, 0f), 1.5f, true);
+            kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-20.6f, 0f, 19f), new Vector3(0f, 40f, 0f), 1.2f, true);
             kit.Prop(wilds, "Dungeon Rock East", "rock-b", new Vector3(10.6f, 0f, 12f), new Vector3(0f, 200f, 0f), 1.3f, true);
-            kit.Prop(wilds, "Dungeon Bush West", "bush", new Vector3(-16.4f, 0f, 15.4f), new Vector3(0f, 80f, 0f), 1.1f);
+            kit.Prop(wilds, "Dungeon Bush West", "bush", new Vector3(-19.6f, 0f, 19.2f), new Vector3(0f, 80f, 0f), 1f);
             kit.Prop(wilds, "Dungeon Bush East", "bush", new Vector3(8.9f, 0f, 12.2f), new Vector3(0f, 10f, 0f), 1f);
-            kit.Prop(wilds, "Dungeon Mushrooms West", "mushroom-magenta", new Vector3(-16.1f, 0f, 16.8f), new Vector3(0f, 30f, 0f), 1.6f);
+            kit.Prop(wilds, "Dungeon Mushrooms West", "mushroom-magenta", new Vector3(-21.6f, 0f, 19.2f), new Vector3(0f, 30f, 0f), 1.6f);
             kit.Prop(wilds, "Dungeon Mushrooms East", "mushroom-cyan", new Vector3(6.9f, 0f, 12.2f), new Vector3(0f, 140f, 0f), 1.8f);
         }
 
@@ -98,7 +98,8 @@ namespace Wirenook.World.Editor
             bool dungeon = at.x > -16f - margin && at.x < 16f + margin && at.z > 12f - margin && at.z < 42.5f + margin;
             bool course = at.x > 16f - margin && at.x < 32f + margin && at.z > 10f - margin && at.z < 20f + margin;
             bool camp = (at - CampAt).magnitude < 6.5f + margin;
-            return town || dungeon || course || camp;
+            bool yard = Mathf.Abs(at.x - YardAt.x) < 10.5f + margin && Mathf.Abs(at.z - YardAt.z) < 11f + margin;
+            return town || dungeon || course || camp || yard;
         }
 
         /// <summary>A lantern on a post, with its pool of light on the ground under it.</summary>
@@ -116,25 +117,32 @@ namespace Wirenook.World.Editor
             GameObject log = kit.Node(parent, name, at, angles);
             kit.Prop(log, "Wood", "log", Vector3.zero, default, 1f, true);
             for (int side = 0; side < 2; side++)
-            {
-                GameObject seat = kit.Node(log, "Seat " + side, new Vector3(side == 0 ? -0.42f : 0.42f, 0.42f, 0f), new Vector3(0f, 180f, 0f));
-                var touch = kit.Get<BoxCollider>(seat);
-                touch.isTrigger = true;
-                touch.center = new Vector3(0f, 0.12f, 0f);
-                touch.size = new Vector3(0.7f, 0.3f, 0.5f);
-                var station = kit.Get<VRCStation>(seat);
-                station.PlayerMobility = VRC.SDKBase.VRCStation.Mobility.Immobilize;
-                station.canUseStationFromStation = true;
-                station.disableStationExit = false;
-                station.seated = true;
-                station.stationEnterPlayerLocation = seat.transform;
-                station.stationExitPlayerLocation = seat.transform;
-                UnityEditor.EditorUtility.SetDirty(station);
-                var sit = kit.Udon<Seat>(seat);
-                kit.Done(sit, "Sit");
-            }
-
+                Sit(kit, log, "Seat " + side, new Vector3(side == 0 ? -0.42f : 0.42f, 0.42f, 0f), new Vector3(0f, 180f, 0f));
             return log;
+        }
+
+        /// <summary>
+        /// A place to sit on something: a trigger to point at, a VRC Station, and the behaviour whose
+        /// Interact uses it. Whoever sits looks along its +Z.
+        /// </summary>
+        private static GameObject Sit(WorldKit kit, GameObject parent, string name, Vector3 at, Vector3 angles)
+        {
+            GameObject seat = kit.Node(parent, name, at, angles);
+            var touch = kit.Get<BoxCollider>(seat);
+            touch.isTrigger = true;
+            touch.center = new Vector3(0f, 0.12f, 0f);
+            touch.size = new Vector3(0.7f, 0.3f, 0.5f);
+            var station = kit.Get<VRCStation>(seat);
+            station.PlayerMobility = VRC.SDKBase.VRCStation.Mobility.Immobilize;
+            station.canUseStationFromStation = true;
+            station.disableStationExit = false;
+            station.seated = true;
+            station.stationEnterPlayerLocation = seat.transform;
+            station.stationExitPlayerLocation = seat.transform;
+            UnityEditor.EditorUtility.SetDirty(station);
+            var sit = kit.Udon<Seat>(seat);
+            kit.Done(sit, "Sit");
+            return seat;
         }
 
         /// <summary>

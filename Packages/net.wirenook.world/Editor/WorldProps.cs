@@ -208,6 +208,7 @@ namespace Wirenook.World.Editor
             { "lantern-post", LanternPost }, { "lantern", Lantern }, { "lantern-light", LanternLight },
             { "planter", Planter }, { "vine", Vine }, { "bud", Bud }, { "banner", Banner }, { "mountain", Mountain },
             { "rubble", Rubble }, { "shelf", Shelf }, { "campfire", Campfire }, { "log", Log },
+            { "table", Table }, { "stool", Stool },
         };
 
         /// <summary>The prop of that name, built on first asking in a run.</summary>
@@ -515,6 +516,21 @@ namespace Wirenook.World.Editor
             s.At(new Vector3(0.3f, 0.36f, 0.1f), new Vector3(40f, 0f, -20f));
             s.Prism(5, Vector3.zero, 0.04f, 0.03f, 0.16f, "wood", 0f, 0f, 0f, 1u, "cream");
             s.Home();
+        }
+
+        // A round table for six, 78 cm high.
+        private static void Table(Shape s)
+        {
+            s.Prism(8, Vector3.zero, 0.5f, 0.42f, 0.06f, "wood-dark", 0f, 22.5f);
+            s.Prism(8, new Vector3(0f, 0.06f, 0f), 0.16f, 0.12f, 0.64f, "wood-dark", 0f, 22.5f);
+            s.Prism(10, new Vector3(0f, 0.7f, 0f), 1.02f, 1.05f, 0.08f, "wood", 0f, 18f, 0f, 1u, "wood");
+            s.Prism(10, new Vector3(0f, 0.66f, 0f), 0.9f, 0.9f, 0.04f, "brass", 0f, 18f);
+        }
+
+        // A length of trunk stood on end, to sit on: its top is 0.44 m up.
+        private static void Stool(Shape s)
+        {
+            s.Prism(8, Vector3.zero, 0.23f, 0.2f, 0.44f, "wood-dark", 0f, 22.5f, 0.06f, 13u, "cream");
         }
 
         // A set of shelves against a wall at z = 0, with things on them.
