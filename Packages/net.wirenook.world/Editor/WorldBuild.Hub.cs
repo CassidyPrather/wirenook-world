@@ -37,6 +37,9 @@ namespace Wirenook.World.Editor
             public string label;
             public string description;
             public string id;
+
+            /// <summary>Where it stands: nothing for the ring round the rabbit, "dungeon" for the row before the dungeon's front.</summary>
+            public string place;
         }
 
         [Serializable]
@@ -122,7 +125,8 @@ namespace Wirenook.World.Editor
             Voice(kit, crowned.gameObject, crowned, false);
 
             // The avatars, in a ring that leaves the south open for arriving.
-            PedestalSpec[] pedestals = ReadPedestals();
+            PedestalSpec[] everyone = ReadPedestals();
+            PedestalSpec[] pedestals = everyone.Where(pedestal => string.IsNullOrEmpty(pedestal.place)).ToArray();
             GameObject ring = kit.Node(hub, "Avatars");
             for (int i = 0; i < pedestals.Length; i++)
             {
@@ -131,13 +135,28 @@ namespace Wirenook.World.Editor
                 Pedestal(kit, ring, pedestals[i], position, Facing(-position.x, -position.z));
             }
 
+            // The game master's avatars, in a row on the forecourt before the dungeon's front, west of
+            // its door: the first in the file nearest the door.
+            kit.Box(hub, "Forecourt", "plaza", new Vector3(-1.2f, 0.012f, 11.3f), new Vector3(24.4f, 0.024f, 3.6f), default, false);
+            PedestalSpec[] masters = everyone.Where(pedestal => pedestal.place == "dungeon").ToArray();
+            GameObject row = kit.Node(hub, "Game Masters");
+            for (int i = 0; i < masters.Length; i++)
+                Pedestal(kit, row, masters[i], new Vector3(-4.3f - 1.85f * i, 0.03f, 10.9f), default);
+            if (masters.Length > 0)
+            {
+                float middle = -4.3f - 1.85f * (masters.Length - 1) * 0.5f;
+                GameObject over = kit.Sign(hub, "Game Masters Sign", new Vector3(middle, 3.5f, 12.74f), new Vector2(5.2f, 0.8f), default, "lavender");
+                kit.Words(over, "Title", "FOR WHOEVER RUNS THE GAME", new Vector3(0f, 0.12f, -0.03f), 0.24f, "ink");
+                kit.Words(over, "About", "take one from its plinth. the spectator is a ghost that only its own kind can see.", new Vector3(0f, -0.2f, -0.03f), 0.085f, "violet");
+            }
+
             // Arriving: the board behind the spawn says what this is and where it comes from.
             GameObject spawn = kit.Node(hub, "Spawn", new Vector3(0f, 0.05f, -8.5f));
             GameObject board = kit.Sign(hub, "Welcome", new Vector3(0f, 2.1f, -12.5f), new Vector2(7.4f, 3.4f), Facing(0f, 1f));
             kit.Card(board, "Rabbit", kit.Picture("rabbit"), new Vector3(-2.75f, 0.55f, -0.04f), new Vector2(1.6f, 1.6f));
             kit.Words(board, "Title", spec.name, new Vector3(0.6f, 1.05f, -0.03f), 0.62f, "ink");
             kit.Words(board, "About", "A test world for wirenook.net's VRChat packages.\nEverything here is generated from code.", new Vector3(0.6f, 0.3f, -0.03f), 0.2f, "violet");
-            kit.Words(board, "Where", "Avatars: around the rabbit.   Packages: west.\nContact lab and grill: east.   Dungeon: north.\nLight rooms and the render-queue gallery: behind you.",
+            kit.Words(board, "Where", "Avatars: around the rabbit.   Packages: west.   Campfire: north-west.\nContact lab and grill: east.   Dungeon, and the game master's avatars: north.\nLight rooms and the render-queue gallery: behind you.",
                 new Vector3(0f, -0.55f, -0.03f), 0.18f, "ink");
             kit.Words(board, "Source", spec.source + "   " + string.Join("  ", spec.tags.Select(tag => "#" + tag.Replace("author_tag_", ""))),
                 new Vector3(0f, -1.35f, -0.03f), 0.17f, "blue");
@@ -146,6 +165,7 @@ namespace Wirenook.World.Editor
             Signpost(kit, hub, "To Packages", "PACKAGES", new Vector3(-10.2f, 0f, 2.6f), Facing(1f, 0f), "pink");
             Signpost(kit, hub, "To Lab", "CONTACT LAB", new Vector3(10.2f, 0f, -2.6f), Facing(-1f, 0f), "cyan");
             Signpost(kit, hub, "To Dungeon", "?", new Vector3(-2.6f, 0f, 10.2f), Facing(0f, -1f), "lavender");
+            Signpost(kit, hub, "To Camp", "CAMPFIRE", new Vector3(-10.4f, 0f, 7.8f), Facing(1f, -1f), "banana");
             Signpost(kit, hub, "To Rooms", "LIGHT ROOMS", new Vector3(-7.4f, 0f, -7.4f), Facing(1f, 1f), "banana");
             Signpost(kit, hub, "To Gallery", "RENDER QUEUES", new Vector3(7.4f, 0f, -7.4f), Facing(-1f, 1f), "banana");
             return spawn;

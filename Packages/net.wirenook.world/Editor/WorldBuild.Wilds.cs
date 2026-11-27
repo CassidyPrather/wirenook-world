@@ -63,11 +63,11 @@ namespace Wirenook.World.Editor
             LanternPost(kit, wilds, "Lantern Camp", new Vector3(-13.6f, 0f, 9.4f));
 
             // A few things nearer to hand, by the dungeon's front.
-            kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-10.4f, 0f, 11.8f), new Vector3(0f, 40f, 0f), 1.5f, true);
+            kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-14.6f, 0f, 12f), new Vector3(0f, 40f, 0f), 1.5f, true);
             kit.Prop(wilds, "Dungeon Rock East", "rock-b", new Vector3(10.6f, 0f, 12f), new Vector3(0f, 200f, 0f), 1.3f, true);
-            kit.Prop(wilds, "Dungeon Bush West", "bush", new Vector3(-8.6f, 0f, 12.1f), new Vector3(0f, 80f, 0f), 1.1f);
+            kit.Prop(wilds, "Dungeon Bush West", "bush", new Vector3(-13.4f, 0f, 12.6f), new Vector3(0f, 80f, 0f), 1.1f);
             kit.Prop(wilds, "Dungeon Bush East", "bush", new Vector3(8.9f, 0f, 12.2f), new Vector3(0f, 10f, 0f), 1f);
-            kit.Prop(wilds, "Dungeon Mushrooms West", "mushroom-magenta", new Vector3(-6.4f, 0f, 12.3f), new Vector3(0f, 30f, 0f), 1.6f);
+            kit.Prop(wilds, "Dungeon Mushrooms West", "mushroom-magenta", new Vector3(-12.6f, 0f, 12.5f), new Vector3(0f, 30f, 0f), 1.6f);
             kit.Prop(wilds, "Dungeon Mushrooms East", "mushroom-cyan", new Vector3(6.9f, 0f, 12.2f), new Vector3(0f, 140f, 0f), 1.8f);
         }
 

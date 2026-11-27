@@ -13,7 +13,7 @@ referenced in place from `../contacts`.
 
 On VRChat as `wrld_fb7e84be-3276-443d-bcb1-104d031144d5`, for PC and
 Android, since 2026-11-27: name `wirenook.net`, tags `author_tag_ai` and
-`author_tag_agplv3`, capacity 16 (8 recommended), and the description in
+`author_tag_agplv3`, capacity 32 (16 recommended), and the description in
 `Packages/net.wirenook.world/Spec/world.json`, which names this repository.
 See [Uploading](#uploading).
 
@@ -64,9 +64,11 @@ Volumes, is installed by `scripts/world.sh setup` like the SDK.
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
-id gets a "coming soon" plinth) and `Spec/stalls.json`. Nine avatars have
+id gets a "coming soon" plinth; `place` puts one somewhere other than the
+ring round the rabbit) and `Spec/stalls.json`. Fourteen avatars have
 pedestals, all of them public: the eight public cass variants and
-`wirenook-bot`. A pedestal cannot hand a visitor a private avatar, so
+`wirenook-bot` round the rabbit, and the five `meta` variants, the game
+master's, in a row before the dungeon's front. A pedestal cannot hand a visitor a private avatar, so
 `cass-quickhack` (which carries a bought prop and uploads private) has
 none, and neither do the deprecated variants. The listing address on the
 board is `listing` in `Spec/world.json`.
@@ -175,7 +177,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 40 stills for looking at.
+- **`scripts/world.sh review`**: 41 stills for looking at.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'

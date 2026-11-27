@@ -53,6 +53,41 @@
       "label": "wirenook bot",
       "description": "A low-poly robot with a sprite face, and a campfire made of skill checks.",
       "id": "avtr_bf5b646b-a4a3-4ea7-85e4-e8985c7e8dd0"
+    },
+    {
+      "slug": "meta-dm",
+      "label": "game master",
+      "description": "The game master's kit: dice, a pause, zones, a pointer, a portal, a skeleton key.",
+      "id": "avtr_94f7f812-36b3-4923-82be-c684d4e14d71",
+      "place": "dungeon"
+    },
+    {
+      "slug": "meta-spectator",
+      "label": "spectator",
+      "description": "A ghost. Only those backstage see and hear it, unless it chooses otherwise.",
+      "id": "avtr_93dc487a-4fa4-4e4e-a672-95bfc3f15673",
+      "place": "dungeon"
+    },
+    {
+      "slug": "meta",
+      "label": "meta",
+      "description": "The hooded base the others are built on: low-poly, faceless, in a hue of your own.",
+      "id": "avtr_ac7b2354-77c3-4ae5-9890-fc467fdb1d46",
+      "place": "dungeon"
+    },
+    {
+      "slug": "meta-dm-crypt",
+      "label": "crypt master",
+      "description": "The Sunken Crypt's game master: hazards, a barricade, a rift to seal. PC only.",
+      "id": "avtr_c79c13b2-b311-4857-ae25-4d19fde60b2b",
+      "place": "dungeon"
+    },
+    {
+      "slug": "meta-probe",
+      "label": "probe",
+      "description": "A test rig with a lamp for each mechanism under the others. PC and Android.",
+      "id": "avtr_99fab1f6-5c12-4b74-880d-7aa79c40d2f0",
+      "place": "dungeon"
     }
   ]
 }
