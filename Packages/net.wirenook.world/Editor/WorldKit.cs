@@ -507,15 +507,25 @@ namespace Wirenook.World.Editor
             source.dopplerLevel = 0f;
             EditorUtility.SetDirty(source);
 
-            var spatial = Get<VRCSpatialAudioSource>(holder);
+            Heard(source, placed);
+            return source;
+        }
+
+        /// <summary>
+        /// Says how VRChat is to treat an audio source: as the source itself says (its volume, its
+        /// curve, its far distance) and no louder. Every audio source in the world goes through
+        /// here; one that did not would be given ten decibels and forty metres.
+        /// </summary>
+        public void Heard(AudioSource source, bool placed = true)
+        {
+            var spatial = Get<VRCSpatialAudioSource>(source.gameObject);
             spatial.Gain = 0f;
             spatial.Near = 0f;
-            spatial.Far = far;
+            spatial.Far = source.maxDistance;
             spatial.VolumetricRadius = 0f;
             spatial.EnableSpatialization = placed;
             spatial.UseAudioSourceVolumeCurve = true;
             EditorUtility.SetDirty(spatial);
-            return source;
         }
 
         // ---- contacts and things to hold ----

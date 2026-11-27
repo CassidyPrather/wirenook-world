@@ -108,7 +108,7 @@ No flowers (leaves, mushrooms and a beanstalk are fine). No goth: no skulls, bon
 
 ## House Rules
 
-- Every asset gets a `CREDITS.md` line at intake — source, author, license, URL. CC0 first. Today the only third-party assets are three CC0 recordings in `Sounds/recorded/`; everything else is generated.
+- Every asset gets a `CREDITS.md` line at intake — source, author, license, URL. CC0 first. Today the only third-party assets are the CC0 recordings in `Sounds/recorded/`, made from their sources by `scripts/make-recorded-sounds.py`; everything else is generated.
 - Nothing proprietary and nothing licence-incompatible enters this repository.
 - Unity editor stays on 2022.3.22f1, the version VRChat supports.
 - Version lives in `package.json`.

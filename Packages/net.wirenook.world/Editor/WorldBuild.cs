@@ -326,6 +326,7 @@ namespace Wirenook.World.Editor
             source.rolloffMode = AudioRolloffMode.Linear;
             source.volume = 0.5f;
             source.clip = null;
+            kit.Heard(source);
 
             var sound = kit.Udon<SkillSound>(voice);
             sound.check = check;

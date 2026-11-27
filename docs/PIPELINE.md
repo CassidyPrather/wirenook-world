@@ -749,3 +749,55 @@ file now and the stills show the stars and the moon.
 26. **New files compile on the second pass.** A script added with no
     `.meta` is reported missing by the first compile of the run and found
     by the second; `unity-log.sh` says "in an earlier pass".
+
+## The same afternoon: what else turned up
+
+27. **A surface shader may hand ten things from vertex to pixel on a
+    phone, and the prop shader wanted eleven.** It compiled for PC and
+    failed for Android, as a logged error that failed the build run while
+    the bundle was still written. It now works out in the vertex stage
+    which way a face looks (faces are flat), passes two things, and leaves
+    the lightmap variants out. The first Android bundle with props in it
+    was never uploaded.
+28. **Leaving play mode while seated throws inside ClientSim**
+    (`ClientSimPlayerStationManager.ExitStation`, a null player). The seat
+    test stands up first.
+29. **The hall of mirrors' mirror faced the wall behind it.** Unity's quad
+    is seen from its -Z side and the mirror's shader draws one side. No
+    still could show it: a VRChat mirror draws nothing outside the client,
+    and it starts switched off. A test now asks both mirrors which way
+    they face.
+30. **The bridge in the avatar project can read its answer too soon.** One
+    `Send` ended in `PermissionError` on the answer file while the editor
+    was still writing it; the upload itself had gone through, and `live`
+    said so. Check with `scripts/world.sh live` before sending again:
+    VRChat refuses a bundle it already holds.
+31. **`Furnish` names props by their place in a list.** Adding four
+    pillars renamed everything after them, and the rebuild removed and
+    remade nine objects. Harmless for furniture; see SKILL.md.
+
+## Sound, for the first time
+
+The world had five sounds, all arithmetic. Recordings joined them, CC0
+all: a fireplace loop, a dungeon ambience and a stone door from a library
+staged outside the repository, and eleven seconds of crickets fetched
+from OpenGameArt the same afternoon (its page read for its licence and
+author before the file was touched). `scripts/make-recorded-sounds.py`
+makes each loop: mono, a gain, and its end faded into its own start with
+an equal-power fade, whatever its author says about looping; then it
+decodes what it wrote and measures the seam. The fire's ends were 6 dB
+apart as published and an MP3 never loops clean, so none was taken on
+trust. Three stretches of the fire are the torches. Nobody has heard the
+result. `kit.Ambience` puts a VRC Spatial Audio Source beside each loop,
+gain 0 and the audio source's own curve, because VRChat gives a bare
+audio source ten decibels and forty metres.
+
+## What the world asks to be drawn
+
+`WorldChecks.Census`, with everything above in: 1,300 mesh renderers at
+the start (220 of them words), 72,000 triangles, 83 materials, 150 kinds
+of mesh and material, 1,000 shadow casters, 4 realtime lights (the moon,
+and the colour room's three), 26 audio sources, 141 Udon behaviours.
+Counted from the scene, not measured in a client. Every material has
+instancing on, so the 150 is nearer what is drawn than the 1,300, words
+apart. The headset's bundle is built with the moon's shadows off.

@@ -626,6 +626,40 @@ namespace Wirenook.World.UnityTests
             }
         }
 
+        [UnityTest]
+        public IEnumerator TheWorldIsNotSilent()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheWorldIsNotSilentPlayed();
+        }
+
+        private static IEnumerator TheWorldIsNotSilentPlayed()
+        {
+            yield return Seconds(0.5f);
+            // A bed for out of doors and one for the dungeon, the campfire, and a torch: each a loop
+            // that is playing, each with VRChat's own settings beside it and no gain added.
+            string[] beds = { "World/Wilds/Night", "World/Dungeon/Air", "World/Camp/Crackle", "World/Dungeon/Front Torch West/Crackle" };
+            foreach (string path in beds)
+            {
+                GameObject found = GameObject.Find(path);
+                Assert.IsNotNull(found, "no sound at " + path);
+                var source = found.GetComponent<AudioSource>();
+                Assert.IsNotNull(source.clip, path + " has nothing to play");
+                Assert.IsTrue(source.loop && source.isPlaying, path + " is a loop that plays from the start");
+                Assert.LessOrEqual(source.volume, 0.6f, path + " is quiet enough to talk over");
+                var spatial = found.GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>();
+                Assert.IsNotNull(spatial, path + " would be given ten decibels and forty metres by VRChat");
+                Assert.AreEqual(0f, spatial.Gain, 0.001f);
+                Assert.AreEqual(source.maxDistance, spatial.Far, 0.001f);
+            }
+
+            // A bed comes from nowhere; a fire comes from the fire.
+            Assert.IsFalse(GameObject.Find(beds[0]).GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>().EnableSpatialization);
+            Assert.IsTrue(GameObject.Find(beds[2]).GetComponent<VRC.SDK3.Components.VRCSpatialAudioSource>().EnableSpatialization);
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]

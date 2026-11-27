@@ -15,6 +15,10 @@ namespace Wirenook.World.Editor
         private static void Wilds(WorldKit kit, GameObject world)
         {
             GameObject wilds = kit.Node(world, "Wilds");
+
+            // The night itself: crickets, everywhere out of doors, quiet. A bed, not a place: it
+            // comes from no direction and thins out towards the mountains.
+            kit.Ambience(wilds, "Night", WorldArt.Recorded("night-crickets", true), new Vector3(0f, 3f, 0f), 0.3f, 30f, 70f, false);
             var centre = new Vector3(0f, 0f, 8f);
 
             for (uint i = 0; i < 11u; i++)

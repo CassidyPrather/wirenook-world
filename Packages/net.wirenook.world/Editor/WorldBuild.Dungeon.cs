@@ -72,6 +72,7 @@ namespace Wirenook.World.Editor
                 {
                     GameObject lit = kit.Prop(dungeon, torch + which, "torch", new Vector3(side * (torch.EndsWith("Far", System.StringComparison.Ordinal) ? 8.1f : 5.6f), 2.3f, -0.2f));
                     kit.Halo(lit, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), 3f, default, 0.85f);
+                    Crackle(kit, lit, (side < 0 ? 0 : 1) + (torch.EndsWith("Far", System.StringComparison.Ordinal) ? 1 : 0));
                 }
             }
 
@@ -350,6 +351,16 @@ namespace Wirenook.World.Editor
             kit.Sender(kit.Node(key, "Tip", new Vector3(0f, -0.2f, 0f)), 0.12f, SkillTags.GameMaster);
         }
 
+        /// <summary>
+        /// A torch's own small fire, heard within a few steps of it. Three stretches of the same
+        /// recording take turns, so that two torches side by side are not one sound twice over.
+        /// </summary>
+        private static void Crackle(WorldKit kit, GameObject torch, int which)
+        {
+            string[] takes = { "torch-a", "torch-b", "torch-c" };
+            kit.Ambience(torch, "Crackle", WorldArt.Recorded(takes[which % takes.Length], true), new Vector3(0f, 0.2f, -0.27f), 0.6f, 0.6f, 6f);
+        }
+
         /// <summary>Props that only stand about in a room, each given as what it is, where, which way and how big. Barrels, crates, pillars and shelves are solid.</summary>
         private static void Furnish(WorldKit kit, GameObject dungeon, string room, (string prop, Vector3 at, Vector3 angles, float scale)[] things)
         {
@@ -360,7 +371,11 @@ namespace Wirenook.World.Editor
                 bool solid = prop == "barrel" || prop == "crate" || prop == "pillar" || prop == "shelf" || prop.StartsWith("rock", System.StringComparison.Ordinal);
                 GameObject thing = kit.Prop(holder, prop + " " + i, prop, things[i].at, things[i].angles, things[i].scale, solid);
                 // Light with no lamp: a glow on the wall behind a torch, on the floor round a crystal.
-                if (prop == "torch") kit.Halo(thing, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), 3f, default, 0.85f);
+                if (prop == "torch")
+                {
+                    kit.Halo(thing, "Glow", "glow-orange", new Vector3(0f, 0.15f, -0.015f), 3f, default, 0.85f);
+                    Crackle(kit, thing, i);
+                }
                 else if (prop.StartsWith("crystal-", System.StringComparison.Ordinal))
                     kit.Halo(thing, "Glow", "glow-" + (prop == "crystal-magenta" ? "magenta" : prop == "crystal-cyan" ? "cyan" : "lavender"), new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
             }
@@ -543,7 +558,7 @@ namespace Wirenook.World.Editor
         {
             GameObject stand = kit.Node(parent, name, position, angles);
             kit.Box(stand, "Plinth Shadow", "violet", new Vector3(0.06f, 0.42f, 0.06f), new Vector3(1f, 0.84f, 1f), default, false);
-            kit.Box(stand, "Plinth", "lilac-3", new Vector3(0f, 0.45f, 0f), new Vector3(1f, 0.9f, 1f));
+            kit.Box(stand, "Plinth", kit.Grain("lilac-3"), new Vector3(0f, 0.45f, 0f), new Vector3(1f, 0.9f, 1f));
             kit.Box(stand, "Plinth Trim", "glow-lavender", new Vector3(0f, 0.91f, 0f), new Vector3(1.04f, 0.03f, 1.04f), default, false);
             return stand;
         }
@@ -571,7 +586,9 @@ namespace Wirenook.World.Editor
         /// </summary>
         private static SkillCheck Door(WorldKit kit, GameObject dungeon, string name, float z, SkillCheck[] needs, string[] lamps)
         {
-            return Door(kit, dungeon, name, new Vector3(0f, 0f, z), default, needs, lamps, "violet", true);
+            // Planks with their nails, like the boards across the way in; the target stays on it.
+            kit.Lit("door-wood", Color.white, "planks", 0f, new Vector2(2f, 2.5f));
+            return Door(kit, dungeon, name, new Vector3(0f, 0f, z), default, needs, lamps, "door-wood", true);
         }
 
         /// <summary>The same door anywhere, turned any way, of any material; <paramref name="marked"/> puts the target on it.</summary>

@@ -256,6 +256,7 @@ namespace Wirenook.World.Editor
             source.spatialBlend = 1f;
             source.maxDistance = 12f;
             source.rolloffMode = AudioRolloffMode.Linear;
+            kit.Heard(source);
             var sound = kit.Udon<SkillSound>(voice);
             sound.check = check;
             sound.loop = null;

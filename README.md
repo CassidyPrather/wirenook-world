@@ -56,12 +56,12 @@ costs a quad each and no realtime light, which matters on a headset.
 
 The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
 a carpet, target rings, the rabbit, the sky) and the five sounds every
-check makes are written by arithmetic in `Editor/WorldArt.cs`. Three
-sounds are recordings, all CC0: the campfire, the air inside the dungeon,
-and stone on stone as a dungeon door rises (`Sounds/recorded/`,
-[CREDITS.md](CREDITS.md)). They are the only third-party assets in the
-repository; the one third-party package the world uses, VRC Light
-Volumes, is installed by `scripts/world.sh setup` like the SDK.
+check makes are written by arithmetic in `Editor/WorldArt.cs`. The sound
+that is simply there is recordings, all CC0 (`Sounds/recorded/`,
+[CREDITS.md](CREDITS.md)); see [What it sounds like](#what-it-sounds-like).
+They are the only third-party assets in the repository; the one
+third-party package the world uses, VRC Light Volumes, is installed by
+`scripts/world.sh setup` like the SDK.
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
@@ -104,6 +104,30 @@ there is lit in real time, and a volume would hold only the sky's ambient
 colour, which the light probes already give. Where volumes end, things
 fade to light probes over a quarter of a metre.
 
+## What it sounds like
+
+Quiet: every bed and every fire is set well under a speaking voice.
+"Level" is the loop's own (its RMS, in dB below full scale), "at" is what
+is left after the source's volume, heard from inside its near distance.
+
+| Where | What | Kind | Level | Volume | At | Full within | Gone by |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Everywhere out of doors | Crickets, 10 s loop | A bed: from no direction, centred on the plaza | -27.9 dB | 0.3 | -38 dB | 30 m | 70 m |
+| Inside the dungeon | Low wind and water drips, 92 s loop | A bed, centred on the dungeon | -27.5 dB | 0.35 | -37 dB | 9 m | 25 m |
+| The campfire | A wood fire, 28 s loop | A point: it comes from the fire | -24.2 dB | 0.5 | -30 dB | 1.5 m | 13 m |
+| Each of the sixteen torches | A stretch of the same fire with the low end off, 6 to 7 s, three takes in turn | A point | -34 dB | 0.6 | -39 dB | 0.6 m | 6 m |
+| A dungeon door rising | Stone on stone, 1.6 s, once | A point; the checks' own voice | | 0.5 | | 1 m | 9 m |
+
+Volume falls in a straight line between the two distances. The beds
+overlap at the dungeon's door, where one gives way to the other over a
+few steps. Each loop has its end faded into its own start and was
+measured afterwards (`scripts/make-recorded-sounds.py` prints the table):
+the step across every seam is under a quarter of an ordinary loud step
+within the sound, and the 50 ms either side of it are within 5 dB of the
+loop's level. Each source carries a VRC Spatial Audio Source with no gain
+and the audio source's own curve, without which VRChat adds ten decibels
+and forty metres (`WorldKit.Ambience`).
+
 ## Commands
 
 ```bash
@@ -141,7 +165,7 @@ writing in that package.
 ## How it is built
 
 `WorldBuild.Rebuild` sets the project up as the SDK and ClientSim want it,
-makes sure every UdonSharp behaviour (the world's three and the skill
+makes sure every UdonSharp behaviour (the world's four and the skill
 checks' eleven) has its program asset, compiles UdonSharp and waits,
 writes the art, then brings the scene to what the code says through
 `WorldKit`: every object found by its name under its parent or made, every
@@ -152,8 +176,9 @@ holds it to that.
 The areas are one file each: `WorldBuild.Hub.cs` (plaza and stalls),
 `.Lab.cs` (contact lab, kiosk, tools), `.Rooms.cs` (grill, light rooms,
 gallery), `.Volumes.cs` (the light volumes and their manager),
-`.Dungeon.cs`, and `WorldReview.cs` (the cameras the stills are taken
-from).
+`.Dungeon.cs`, `.Wilds.cs` (the mountains and trees round the edge, the
+lantern posts, the campfire and the benches), and `WorldReview.cs` (the
+cameras the stills are taken from). `WorldProps.cs` holds the props.
 
 A puzzle is a description handed to the kit:
 
@@ -175,7 +200,11 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   key, both braziers at once, three in the ring, two tags from two sources,
   proximity, the crucible's band, the inner door and the reset lever, the
   grill, the targets, the lamp board, the campfire, the shape course, the
-  kiosk's limits. Seventeen in all, and the skill checks' 291 Core tests
+  kiosk's limits; and from 27 November the lanterns' order and the dust
+  on their hint, the beanstalk and the hoard, Poly Bunyn's crown, a seat
+  by the fire, the two mirrors' switches and which way they face, and
+  that the beds and fires are playing, looped and quiet. Twenty-three in
+  all, and the skill checks' 291 Core tests
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
@@ -269,11 +298,14 @@ The scene holds the world's id, so that updates the same world.
   go). iOS is untried.
 - The props' shader, the stone shader, the painted glows and the sky have
   been seen only in the editor's own renders.
-- **Nobody has heard the world.** The three recordings were chosen by
-  name, length and measured level, made mono and set quiet (the fire at
-  half volume to 13 m, the dungeon's air at a third, fading out by 25 m
-  from its middle). Whether the fire's loop has a seam, and whether any
-  of it is too loud, is for the first pair of ears.
+- **Nobody has heard the world.** The recordings were chosen by name,
+  length and measured level, and the seams and levels in
+  [What it sounds like](#what-it-sounds-like) are measurements. Whether
+  ten seconds of crickets on a loop grates, whether a torch sounds like a
+  torch, and whether any of it is too loud or too quiet is for the first
+  pair of ears. The checks' own sounds (two notes, a wobble, a knock)
+  were made before any of this and are louder as files; they too now
+  carry a VRC Spatial Audio Source, at half volume to 9 m.
 - **The mirrors have never been seen working.** A VRChat mirror draws
   nothing in the editor or in ClientSim. The hall of mirrors' one faced
   the wall behind it until 27 November (a quad is seen from its -Z side);
