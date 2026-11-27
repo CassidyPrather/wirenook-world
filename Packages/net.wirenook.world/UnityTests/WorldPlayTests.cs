@@ -441,6 +441,94 @@ namespace Wirenook.World.UnityTests
             Assert.Less(slab.localPosition.y, 1.5f, "the door comes down again");
         }
 
+        [UnityTest]
+        public IEnumerator TheLanternsLightOnlySmallestFirst()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheLanternsLightOnlySmallestFirstPlayed();
+        }
+
+        private static IEnumerator TheLanternsLightOnlySmallestFirstPlayed()
+        {
+            UdonBehaviour small = Check("World/Dungeon/Lantern Small/Check");
+            UdonBehaviour middle = Check("World/Dungeon/Lantern Middle/Check");
+            UdonBehaviour large = Check("World/Dungeon/Lantern Large/Check");
+
+            // Out of order: fire on the largest does nothing at all.
+            Touch("World/Tool Rack/Torch", large);
+            yield return Until(() => Contacts(large) == 1, 2f);
+            yield return Seconds(1f);
+            Assert.AreEqual(0f, Progress(large), 0.0001f, "the largest lantern does not take while the others are dark");
+            Assert.IsFalse(Shown("World/Dungeon/Lantern Large/Light"));
+
+            UdonBehaviour[] order = { small, middle, large };
+            string[] lights = { "Lantern Small", "Lantern Middle", "Lantern Large" };
+            for (int i = 0; i < order.Length; i++)
+            {
+                UdonBehaviour lantern = order[i];
+                Touch("World/Tool Rack/Torch", lantern);
+                yield return Until(() => State(lantern) == SkillClock.Complete, 4f);
+                Assert.AreEqual(SkillClock.Complete, State(lantern), lights[i] + " lights in its turn");
+                yield return Until(() => Shown("World/Dungeon/" + lights[i] + "/Light"), 1f);
+                Assert.IsTrue(Shown("World/Dungeon/" + lights[i] + "/Light"), "and shows its flame");
+            }
+
+            Rest("World/Tool Rack/Torch");
+            yield return Seconds(0.5f);
+            Assert.AreEqual(SkillClock.Complete, State(small), "once lit they stay lit");
+        }
+
+        [UnityTest]
+        public IEnumerator TheHoardOpensWhenTheBeanstalkIsGrownAndTheLanternsBurn()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheHoardOpensWhenTheBeanstalkIsGrownAndTheLanternsBurnPlayed();
+        }
+
+        private static IEnumerator TheHoardOpensWhenTheBeanstalkIsGrownAndTheLanternsBurnPlayed()
+        {
+            UdonBehaviour sprout = Check("World/Dungeon/Garden/Sprout");
+            UdonBehaviour door = Check("World/Dungeon/Hoard Door/Check");
+            Transform vine = GameObject.Find("World/Dungeon/Garden/Stalk/Vine").transform;
+            Transform slab = GameObject.Find("World/Dungeon/Hoard Door/Slab").transform;
+            Transform lid = GameObject.Find("World/Dungeon/Chest/Hinge/Lid").transform;
+            Assert.Less(vine.localScale.y, 0.1f, "the beanstalk starts as a shoot");
+
+            // Water grows it; fire burns it back faster than water grew it.
+            Touch("World/Tool Rack/Water", sprout);
+            yield return Until(() => Progress(sprout) > 0.3f, 4f);
+            Assert.Greater(Progress(sprout), 0.3f, "water grows the beanstalk");
+            Assert.Greater(vine.localScale.y, 0.2f, "and it is seen growing");
+            float grown = Progress(sprout);
+            GameObject flame = Loose(Centre(sprout), SkillTags.Fire);
+            yield return Until(() => Progress(sprout) < grown - 0.15f, 2f);
+            Assert.Less(Progress(sprout), grown - 0.15f, "fire burns it back although the water is still there");
+            UnityEngine.Object.Destroy(flame);
+
+            yield return Until(() => State(sprout) == SkillClock.Complete, 9f);
+            Assert.AreEqual(SkillClock.Complete, State(sprout), "watered for long enough, it is grown");
+            Rest("World/Tool Rack/Water");
+            yield return Until(() => Shown("World/Dungeon/Garden/Stalk/Bud"), 1f);
+            Assert.IsTrue(Shown("World/Dungeon/Garden/Stalk/Bud"), "and bears its fruit");
+            yield return Until(() => Shown("World/Dungeon/Hoard Door/Lamp 0"), 1f);
+            Assert.IsTrue(Shown("World/Dungeon/Hoard Door/Lamp 0"), "the first lamp over the hidden door lights");
+            Assert.AreNotEqual(SkillClock.Complete, State(door), "one of two does not open it");
+
+            UdonBehaviour last = Check("World/Dungeon/Lantern Large/Check");
+            Touch("World/Master Key", last);
+            yield return Until(() => State(last) == SkillClock.Complete, 2f);
+            Rest("World/Master Key");
+            yield return Until(() => State(door) == SkillClock.Complete, 2f);
+            Assert.AreEqual(SkillClock.Complete, State(door), "the garden and the lanterns together open the hoard");
+            yield return Until(() => slab.localPosition.y > 4f && lid.localEulerAngles.x > 60f, 8f);
+            Assert.Greater(slab.localPosition.y, 4f, "the slab of wall rises");
+            Assert.Greater(lid.localEulerAngles.x, 60f, "and the chest behind it opens");
+        }
+
         // ---- the rest of the world ----
 
         [UnityTest]

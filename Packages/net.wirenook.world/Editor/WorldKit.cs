@@ -239,6 +239,60 @@ namespace Wirenook.World.Editor
             return material;
         }
 
+        /// <summary>
+        /// A wall or a floor in a pixel texture laid by where it is in the world (the Stone shader):
+        /// so many tiles per metre, whatever the size of the thing. For what stands still.
+        /// </summary>
+        public Material Stone(string name, string texture, float perMetre, string tint = null)
+        {
+            Material material = Asset(name, Shader.Find("Wirenook/World/Stone"));
+            material.color = tint == null ? Color.white : WorldArt.Colour(tint);
+            material.mainTexture = WorldArt.Load(texture);
+            material.mainTextureScale = Vector2.one;
+            material.SetFloat("_Density", perMetre);
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>The one material every prop is drawn with: colours from the mesh, a pixel grain over them.</summary>
+        private Material PropMaterial()
+        {
+            if (_materials.TryGetValue("prop", out Material known)) return known;
+            Material material = Asset("prop", Shader.Find("Wirenook/World/Prop"));
+            material.mainTexture = WorldArt.Load("grain");
+            material.SetFloat("_Density", 2f);
+            material.SetFloat("_Glow", 1.4f);
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>A low-poly prop (WorldProps) by name. Solid gives it a box to bump into, the size of the whole mesh.</summary>
+        public GameObject Prop(GameObject parent, string name, string prop, Vector3 position, Vector3 angles = default, float scale = 1f, bool solid = false)
+        {
+            return Prop(parent, name, prop, position, angles, Vector3.one * scale, solid);
+        }
+
+        public GameObject Prop(GameObject parent, string name, string prop, Vector3 position, Vector3 angles, Vector3 scale, bool solid = false)
+        {
+            GameObject shown = Node(parent, name, position, angles, scale);
+            Mesh mesh = WorldProps.Get(prop);
+            Get<MeshFilter>(shown).sharedMesh = mesh;
+            MeshRenderer renderer = Get<MeshRenderer>(shown);
+            renderer.sharedMaterial = PropMaterial();
+            // Lit by the moon and the sky's one colour, like everything outdoors; no probe is near most of them.
+            renderer.lightProbeUsage = LightProbeUsage.Off;
+            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            if (solid)
+            {
+                var box = Get<BoxCollider>(shown);
+                box.center = mesh.bounds.center;
+                box.size = mesh.bounds.size;
+            }
+            return shown;
+        }
+
         /// <summary>A palette colour that takes no light: the same wherever it stands.</summary>
         public Material Flat(string colour)
         {

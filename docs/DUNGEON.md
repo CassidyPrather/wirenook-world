@@ -92,11 +92,41 @@ A wall down the middle keeps the two braziers out of each other's reach.
 
 All three, and the vault door rises.
 
+## The wings: two puzzles nobody has to do
+
+Room A has a doorway in each side wall. Neither wing is on the way to the
+vault.
+
+7. **IT IS THIRSTY** (west wing, the garden). A planter with a shoot in
+   it. `Water` or `Wet` grows a beanstalk in six seconds: the watering
+   can, the tap's tag from the kiosk. `Fire` or `Hot` burns it back three
+   times as fast. Left alone it neither grows nor shrinks. Grown, it bears
+   a glowing fruit and stays grown.
+   *Shows: a check that keeps what it has when left, with water as the
+   work and fire as the undoing: the planks' rule turned round.*
+
+8. **SMALLEST FIRST** (east wing, the lantern hall). Three lanterns of
+   three sizes on plinths along the east wall, set out middle, small,
+   large. Each lights under `Fire` or `Hot` in a second and a half, but
+   only once the next smaller one burns; fire held to the wrong one does
+   nothing at all. Lit, they stay lit.
+   *Shows: a check that takes another check's completion as one of its
+   own requirements, chained three long.*
+
+## The hoard
+
+The vault's west wall has two lamp sockets high up and nothing under them
+but brick. One lights for the beanstalk, one for the largest lantern.
+Both, and a slab of that wall rises: the hoard is behind it. A chest
+opens as the door does; there is gold, and the carrot crown, which can be
+carried out.
+
 ## The vault
 
 The golden spatula, and a red lever: **start over**. The lever resets every
-check in the dungeon, the planks included. Anyone can pull it; each check's
-owner does the resetting.
+check in the dungeon, the planks, the wings and the hoard's door included.
+Anyone can pull it; each check's owner does the resetting. (The crown, if
+somebody carried it off, stays where they left it.)
 
 ## The master key
 
@@ -137,6 +167,12 @@ Also tested: the crucible (straight through the band is not enough; fed
 and starved between the marks it completes), the inner door rising when
 the three puzzles of room A are complete, its three lamps, and the lever
 putting everything back.
+
+And the wings: fire on the largest lantern doing nothing while the others
+are dark, the three lighting smallest first and staying lit; water
+growing the beanstalk, fire burning it back with the water still there,
+the fruit, the first lamp over the hidden door, and the slab of wall and
+the chest's lid both moving once the garden and the lanterns are done.
 
 Not tested: the vault door (it is the inner door's code with other
 checks), and anything with a real avatar or a second real player. Nobody

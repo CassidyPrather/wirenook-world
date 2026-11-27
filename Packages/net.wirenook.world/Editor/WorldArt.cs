@@ -74,14 +74,85 @@ namespace Wirenook.World.Editor
             Color clear = new Color(0f, 0f, 0f, 0f);
 
             Texture("checker", 2, 2, true, (x, y, w, h) => (x + y) % 2 == 0 ? Colour("lilac-4") : Colour("paper"));
-            Texture("checker-night", 2, 2, true, (x, y, w, h) => (x + y) % 2 == 0 ? Colour("night-1") : Colour("night-4"));
+            // The ground: the night checker, a metre to a square, with the pixel speckle of turf in it.
+            Texture("checker-night", 64, 64, true, (x, y, w, h) =>
+            {
+                bool first = (x / 32 + y / 32) % 2 == 0;
+                float speck = Noise(x, y, 31u);
+                if (speck > 0.95f) return Colour(first ? "night-4" : "night-1");
+                if (speck < 0.035f) return Colour("night-2");
+                if (speck > 0.5f && speck < 0.506f) return Colour("harbour");
+                return Colour(first ? "night-1" : "night-4");
+            }, true, true);
             Texture("checker-warm", 2, 2, true, (x, y, w, h) => (x + y) % 2 == 0 ? Colour("orange") : Colour("banana"));
             Texture("grid", 16, 16, true, (x, y, w, h) => x == 0 || y == 0 ? Colour("sky") : Colour("night-1"));
             Texture("dots", 8, 8, true, (x, y, w, h) => (x == 3 || x == 4) && (y == 3 || y == 4) ? lavender : ink);
             Texture("dither", 4, 4, true, (x, y, w, h) => (x + y * 2) % 4 < 2 ? ice : lavender);
             Texture("stripes", 8, 8, true, (x, y, w, h) => (x + y) % 8 < 4 ? Colour("orange") : ink);
-            Texture("planks", 16, 16, true, (x, y, w, h) =>
-                x % 8 == 0 ? Colour("wood-dark") : (y + (x / 8) * 5) % 16 == 0 ? Colour("wood-dark") : Colour("wood"));
+            Texture("planks", 32, 32, true, (x, y, w, h) =>
+            {
+                int plank = x / 8, along = (y + plank * 11) % 32;
+                if (x % 8 == 0 || along == 0) return Colour("wood-dark");
+                if (along == 2 && (x % 8 == 2 || x % 8 == 6)) return Colour("brass");
+                // The grain runs along the plank: streaks three pixels long.
+                return Noise(x, y / 3, 41u + (uint)plank) > 0.88f ? Colour("wood-dark") : Colour("wood");
+            }, true, true);
+
+            // Dungeon walls: courses of brick in three stones, a lit top edge here, moss and a crack there.
+            Texture("bricks", 64, 64, true, (x, y, w, h) =>
+            {
+                int row = y / 8, shift = row % 2 * 8;
+                int bx = (x + shift) % 16, by = y % 8;
+                uint brick = (uint)((x + shift) / 16 % 4 + row * 4);
+                if (bx == 0 || by == 0) return Colour("grey-dark");
+                float kind = Shape.Hash(brick, 1u), speck = Noise(x, y, 2u);
+                string stone = kind < 0.5f ? "grey-mid" : kind < 0.8f ? "night-3" : "lilac-3";
+                if (by == 7 && bx > 1 && bx < 15 && Shape.Hash(brick, 3u) > 0.45f) return Colour("grey-light");
+                if (by <= 2 && speck > 0.5f && Shape.Hash(brick, 4u) > 0.9f) return Colour("leaf");
+                if (bx == by + 4 && Shape.Hash(brick, 5u) > 0.88f) return Colour("grey-dark");
+                if (speck > 0.95f) return Colour(stone == "night-3" ? "grey-dark" : "night-3");
+                return Colour(stone);
+            }, true, true);
+
+            // Dungeon floors: flagstones of two sizes, darker than the walls.
+            Texture("flags", 64, 64, true, (x, y, w, h) =>
+            {
+                int row = y / 16, by = y % 16;
+                int[] edges = row % 2 == 0 ? new[] { 0, 32 } : new[] { 0, 16, 48 };
+                int slab = 0, bx = x;
+                for (int i = 0; i < edges.Length; i++)
+                {
+                    if (x < edges[i]) continue;
+                    slab = i;
+                    bx = x - edges[i];
+                }
+
+                uint id = (uint)(row * 4 + slab);
+                if (bx == 0 || by == 0) return Colour("night-0");
+                float speck = Noise(x, y, 12u);
+                if (speck > 0.965f) return Colour("night-3");
+                if (speck < 0.03f) return Colour("night-1");
+                if (by > 3 && bx == 19 - by && Shape.Hash(id, 13u) > 0.7f) return Colour("night-0");
+                return Colour(Shape.Hash(id, 11u) < 0.55f ? "grey-dark" : "night-4");
+            }, true, true);
+
+            // The plaza: pale paving, a metre to a slab.
+            Texture("paving", 64, 64, true, (x, y, w, h) =>
+            {
+                if (x % 32 == 0 || y % 32 == 0) return Colour("lilac-0");
+                float speck = Noise(x, y, 51u);
+                if (speck > 0.94f) return Colour("paper");
+                if (speck < 0.03f) return Colour("lilac-0");
+                return Colour("lilac-4");
+            }, true, true);
+
+            // What the prop shader lays over the colours of a prop: mostly nothing, a darker pixel here and there.
+            Texture("grain", 16, 16, true, (x, y, w, h) =>
+            {
+                float speck = Noise(x, y, 21u);
+                float value = speck < 0.1f ? 0.82f : speck > 0.88f ? 1f : 0.93f;
+                return new Color(value, value, value, 1f);
+            }, true, true);
 
             // Contour lines: the level sets of a few overlapping bumps.
             Texture("contour", 64, 64, true, (x, y, w, h) =>
@@ -172,7 +243,18 @@ namespace Wirenook.World.Editor
             return AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Textures/{name}.png");
         }
 
-        private static void Texture(string name, int width, int height, bool tiles, Painter paint, bool point = true)
+        /// <summary>A number from 0 to 1 for a pixel, the same every time.</summary>
+        private static float Noise(int x, int y, uint seed)
+        {
+            return Shape.Hash((uint)(x * 7919 + y * 104729), seed);
+        }
+
+        /// <summary>
+        /// Writes a picture and sets how it is imported. <paramref name="mips"/> gives a point-filtered
+        /// texture smaller copies of itself as well: a pattern that tiles away into the distance
+        /// then settles to its average colour there instead of shimmering.
+        /// </summary>
+        private static void Texture(string name, int width, int height, bool tiles, Painter paint, bool point = true, bool mips = false)
         {
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
             var pixels = new Color32[width * height];
@@ -191,14 +273,15 @@ namespace Wirenook.World.Editor
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             TextureWrapMode wrap = tiles ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             FilterMode filter = point ? FilterMode.Point : FilterMode.Bilinear;
-            if (importer.wrapMode != wrap || importer.filterMode != filter || importer.mipmapEnabled != !point ||
+            bool smaller = !point || mips;
+            if (importer.wrapMode != wrap || importer.filterMode != filter || importer.mipmapEnabled != smaller ||
                 importer.textureCompression != TextureImporterCompression.Uncompressed || !importer.alphaIsTransparency ||
-                importer.npotScale != TextureImporterNPOTScale.None || !importer.streamingMipmaps && !point)
+                importer.npotScale != TextureImporterNPOTScale.None || importer.streamingMipmaps != smaller)
             {
                 importer.wrapMode = wrap;
                 importer.filterMode = filter;
-                importer.mipmapEnabled = !point;
-                importer.streamingMipmaps = !point;
+                importer.mipmapEnabled = smaller;
+                importer.streamingMipmaps = smaller;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.alphaIsTransparency = true;
                 importer.npotScale = TextureImporterNPOTScale.None;

@@ -305,6 +305,19 @@ namespace Wirenook.World.Editor
                 {
                     File.Copy(bundle, copyTo, true);
                     report.Add("build: bundle copied to " + copyTo);
+
+                    // The ids the exporter gave the synced objects, listed beside the bundle. People
+                    // on different platforms share an instance only if these agree, so the lists of
+                    // two platforms' builds should be the same file.
+                    VRC_SceneDescriptor described = InScene<VRC_SceneDescriptor>(SceneManager.GetActiveScene()).FirstOrDefault();
+                    if (described != null)
+                    {
+                        string[] ids = described.NetworkIDCollection
+                            .Select(pair => pair.ID + " " + (pair.gameObject == null ? "(missing object)" : PathOf(pair.gameObject.transform)))
+                            .ToArray();
+                        File.WriteAllLines(Path.Combine(Path.GetDirectoryName(copyTo), "network-ids.txt"), ids);
+                        report.Add($"build: {ids.Length} network ids listed in network-ids.txt beside it");
+                    }
                 }
             }
             finally

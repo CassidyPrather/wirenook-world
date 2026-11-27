@@ -207,6 +207,7 @@ namespace Wirenook.World.Editor
             Rooms(kit, world);
             Gallery(kit, world);
             Dungeon(kit, world);
+            Wilds(kit, world);
             Review(kit, world);
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);
@@ -243,8 +244,9 @@ namespace Wirenook.World.Editor
         /// <summary>The ground, the night sky with the rabbit's moon in the north, and the light everything outdoors is seen by.</summary>
         private static void Surroundings(WorldKit kit, GameObject world)
         {
-            kit.Lit("ground", Color.white, "checker-night", 0f, new Vector2(70f, 70f));
-            kit.Box(world, "Ground", "ground", new Vector3(0f, -0.25f, 8f), new Vector3(140f, 0.5f, 140f));
+            // Out to the mountains (WorldBuild.Wilds): two metres to a tile, a metre to a square.
+            kit.Lit("ground", Color.white, "checker-night", 0f, new Vector2(140f, 140f));
+            kit.Box(world, "Ground", "ground", new Vector3(0f, -0.25f, 8f), new Vector3(280f, 0.5f, 280f));
 
             GameObject moonlight = kit.Node(world, "Moonlight", new Vector3(0f, 20f, 0f), new Vector3(52f, 24f, 0f));
             var light = kit.Get<Light>(moonlight);
@@ -255,14 +257,24 @@ namespace Wirenook.World.Editor
             light.shadowStrength = 0.6f;
             light.lightmapBakeType = LightmapBakeType.Realtime;
 
-            string path = WorldArt.Root + "/Materials/sky.mat";
+            // Not "sky.mat": that is the palette colour of the same name, which the kit makes a lit
+            // material for whenever something is painted with it. The two shared a file once, and
+            // the world had a Standard material for a sky, which is black.
+            string path = WorldArt.Root + "/Materials/night-sky.mat";
+            Shader panorama = Shader.Find("Skybox/Panoramic");
+            if (panorama == null) throw new InvalidOperationException("Unity has no Skybox/Panoramic shader");
             var sky = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (sky == null)
             {
-                sky = new Material(Shader.Find("Skybox/Panoramic")) { name = "sky" };
+                sky = new Material(panorama) { name = "night-sky" };
                 AssetDatabase.CreateAsset(sky, path);
             }
+            if (sky.shader != panorama) sky.shader = panorama;
             sky.SetTexture("_MainTex", WorldArt.Load("sky"));
+            sky.SetFloat("_Mapping", 1f);
+            sky.EnableKeyword("_MAPPING_LATITUDE_LONGITUDE_LAYOUT");
+            sky.SetFloat("_ImageType", 0f);
+            sky.SetColor("_Tint", new Color(0.5f, 0.5f, 0.5f, 0.5f));
             sky.SetFloat("_Rotation", 90f);
             sky.SetFloat("_Exposure", 1f);
             EditorUtility.SetDirty(sky);

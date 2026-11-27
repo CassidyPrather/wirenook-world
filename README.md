@@ -11,13 +11,16 @@ parts are built on the skill checks of
 [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts),
 referenced in place from `../contacts`.
 
-Not uploaded. For an upload: name `wirenook.net`, tags `author_tag_ai` and
+On VRChat as `wrld_fb7e84be-3276-443d-bcb1-104d031144d5`, for PC and
+Android, since 2026-11-27: name `wirenook.net`, tags `author_tag_ai` and
 `author_tag_agplv3`, capacity 16 (8 recommended), and the description in
 `Packages/net.wirenook.world/Spec/world.json`, which names this repository.
+See [Uploading](#uploading).
 
 ## What is in it
 
-A plaza at night under the rabbit's moon, and round it:
+A plaza at night under the rabbit's moon, in a ring of low-poly mountains
+and pines, and round it:
 
 | Where | What |
 | --- | --- |
@@ -27,16 +30,29 @@ A plaza at night under the rabbit's moon, and round it:
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
 | By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench |
-| North: the dungeon | Boarded up. Six puzzles in two rooms and a vault. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
+| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with a puzzle each; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
 
-Everything is primitives and a twenty-sided ball in flat palette colours.
-The textures (checkers, grid, dots, contour lines, target rings, the
-rabbit, the sky) and the five sounds are written by arithmetic in
-`Editor/WorldArt.cs`. No third-party assets are in the repository; the
-one third-party package the world uses, VRC Light Volumes, is installed
-by `scripts/world.sh setup` like the SDK ([CREDITS.md](CREDITS.md)).
+Two looks meet in it. The plaza, the stalls, the lab and the rooms are
+the site's: primitives and a twenty-sided ball in flat palette colours.
+The dungeon and the edge of the map are the `meta` avatars': low-poly
+forms with pixel detail. Those are the props of `Editor/WorldProps.cs`
+(torches, pillars, an arch, barrels, crates, a chest, crystals,
+mushrooms, pines, rocks, mountains, some thirty in all), each one mesh
+made by arithmetic with its colours on its corners, all drawn by one
+material whose shader lays a pixel grain over them
+(`Shaders/WirenookProp.shader`); and brick walls, flagged floors and the
+plaza's paving in pixel textures laid by where a surface is in the world
+(`Shaders/WirenookStone.shader`), so a brick is the same size on every
+wall.
+
+The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
+target rings, the rabbit, the sky) and the five sounds are written by
+arithmetic in `Editor/WorldArt.cs`. No third-party assets are in the
+repository; the one third-party package the world uses, VRC Light
+Volumes, is installed by `scripts/world.sh setup` like the SDK
+([CREDITS.md](CREDITS.md)).
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
@@ -90,6 +106,9 @@ scripts/world.sh build      # the SDK's own .vrcw export, nobody signed in
 scripts/world.sh review     # stills of the world into dist/world-review/, and contact sheets of them
 scripts/world.sh bake       # the light rooms' lightmap, light probes, reflection probes and light volumes
 scripts/world.sh all        # compile, check, validate, test, build
+scripts/world.sh upload [pc|android|all]   # build for the platform and send it to VRChat
+scripts/world.sh live       # what VRChat holds for the world
+scripts/world.sh publish    # put it in Community Labs; the owner's call
 ```
 
 Underneath:
@@ -148,7 +167,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 24 stills for looking at.
+- **`scripts/world.sh review`**: 38 stills for looking at.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none), a second real player, late joiners, the mirror, the pedestals'
@@ -156,13 +175,51 @@ pictures and switching, and how any of it looks in a headset.
 
 ## Uploading
 
-Not automated, on purpose. Open the project in Unity, open
-`VRChat SDK > Show Control Panel`, sign in, and build from there with the
-name, description and tags from `Spec/world.json`. The panel validates,
-assigns the world its id on first upload and asks you to confirm you hold
-the rights to the content; that confirmation is yours. Commit the scene
-afterwards: the id and the network ids the SDK assigned are in it, and
-`Rebuild` keeps them.
+```bash
+scripts/world.sh review         # the picture an upload sends is one of these stills
+scripts/world.sh upload all     # PC, then Android
+scripts/world.sh live
+```
+
+Nobody is ever signed in to VRChat in this project, which only runs in
+batch mode. So an upload is two halves:
+
+1. **Here**, `WorldChecks.BuildForUpload` builds the bundle as
+   `scripts/world.sh build` does, for the platform named in
+   `WIRENOOK_TARGET`, and leaves it in `dist/upload/<platform>/` with an
+   `upload.json`: the world's id, name, description, tags and capacities
+   from `Spec/world.json`, the bundle's signature, and the still to send
+   as its picture (`thumbnail` in the same file). `network-ids.txt`
+   beside it lists the ids the exporter gave the synced objects; the PC
+   and Android lists must be the same, or people on the two could not
+   share an instance.
+2. **In an editor that is signed in**, `WorldUpload.Send` reads that file
+   and makes the calls the SDK's own builder makes after a build
+   (`VRCApi.CreateNewWorld` the first time, `VRCApi.UpdateWorldBundle`
+   after). That editor is the avatar project's, cass-avatar, where this
+   repository is mounted as `modules/wirenook-world`; the code is
+   `Assets/DevTools/WorldUpload` there and is reached over its bridge.
+   A bundle for a platform the editor is not on goes through the same two
+   requests with the bundle's platform named, since the SDK's method
+   labels everything with the editor's.
+
+The world's id was made up here (`wrld_` and a GUID, which is what the
+SDK does) and lives in `Spec/world.json`; the generator writes it into
+the scene.
+
+VRChat asks whoever uploads to confirm they hold the rights to the
+content, once per world id and editor session. `Send` refuses an id with
+no agreement recorded in the session. The owner gave theirs in writing
+for this world on 2026-11-27 and it was recorded on their behalf; the
+command is in the header of `scripts/world.sh`.
+
+The world is private until it is published to Community Labs
+(`scripts/world.sh publish`), which VRChat allows an account about once a
+week. That is not part of an upload.
+
+Without the other editor: open this project in Unity, open
+`VRChat SDK > Show Control Panel`, sign in, and press Build and Publish.
+The scene holds the world's id, so that updates the same world.
 
 ## Limits and unknowns
 
@@ -184,7 +241,11 @@ afterwards: the id and the network ids the SDK assigned are in it, and
   the rooms in the client depends on the shadow distance there.
 - The avatar pedestals carry ids and nothing else has been checked about
   them: they show and switch avatars only in the client.
-- Android and iOS builds are untried.
+- The Android build is uploaded and has not been joined from a headset.
+  Nothing was changed for it: the same shaders, the same realtime moon
+  with shadows. iOS is untried.
+- The props' shader, the stone shader and the sky have been seen only in
+  the editor's own renders.
 - The pieces of the SDK this leans on that are not public API are listed in
   [docs/PIPELINE.md](docs/PIPELINE.md).
 

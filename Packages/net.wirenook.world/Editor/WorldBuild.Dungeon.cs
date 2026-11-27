@@ -10,29 +10,48 @@ namespace Wirenook.World.Editor
         public static readonly string[] DungeonChecks =
         {
             "Planks", "Thaw", "Heat", "Temper", "Steady", "Inner Door", "Brazier West", "Brazier East", "Twin", "Repair", "Gather", "Vault Door",
+            "Sprout", "Lantern Small", "Lantern Middle", "Lantern Large", "Hoard Door",
         };
 
         /// <summary>
         /// The dungeon, north of the plaza. Its door is boarded up and nothing says why that is not
         /// the end of it. Inside, a room of three puzzles one person can each do alone, then a
-        /// hall of three that need more than one, then the vault. Every puzzle is a skill check or
-        /// a few of them, and each shows a different thing a check can do; docs/DUNGEON.md has
-        /// the solution.
+        /// hall of three that need more than one, then the vault. Off the first room are two wings
+        /// nobody has to enter, a garden and a hall of lanterns; whoever does both finds that the
+        /// vault had another door. Every puzzle is a skill check or a few of them, and each shows a
+        /// different thing a check can do; docs/DUNGEON.md has the solution.
+        ///
+        /// It is built of stone: brick walls and flagged floors in pixel textures laid by the
+        /// Stone shader, and low-poly props (WorldProps) for everything that stands about.
         /// </summary>
         private static void Dungeon(WorldKit kit, GameObject world)
         {
             GameObject dungeon = kit.Node(world, "Dungeon", new Vector3(0f, 0f, 13f));
             var checks = new List<SkillCheck>();
-            kit.Lit("dungeon-wall", Color.white, "contour", 0f, new Vector2(3f, 1.5f));
-            kit.Lit("dungeon-floor", Color.white, "dots", 0f, new Vector2(24f, 24f));
+            kit.Stone("dungeon-wall", "bricks", 0.5f);
+            kit.Stone("dungeon-floor", "flags", 0.5f);
             kit.Lit("board-wood", Color.white, "planks", 0f, new Vector2(2f, 1f));
 
             // ---- the front, and the planks across the door ----
             Wall(kit, dungeon, "Front West", -5.1f, 0f, 7.8f, 0.4f);
             Wall(kit, dungeon, "Front East", 5.1f, 0f, 7.8f, 0.4f);
             kit.Box(dungeon, "Front Lintel", "dungeon-wall", new Vector3(0f, 3.5f, 0f), new Vector3(2.4f, 1.4f, 0.4f));
-            kit.Card(dungeon, "Front Rabbit", kit.Picture("rabbit"), new Vector3(0f, 3.5f, -0.22f), new Vector2(1.2f, 1.2f));
             kit.Box(dungeon, "Floor", "dungeon-floor", new Vector3(0f, 0.03f, 14.2f), new Vector3(18.4f, 0.06f, 28.8f), default, false);
+
+            // The face it shows the plaza: an arch round the door, pillars, battlements, banners with the rabbit, torches.
+            kit.Prop(dungeon, "Front Arch", "arch", new Vector3(0f, 0f, -0.44f));
+            for (int side = -1; side <= 1; side += 2)
+            {
+                string which = side < 0 ? " West" : " East";
+                kit.Prop(dungeon, "Front Pillar" + which, "pillar", new Vector3(side * 2.45f, 0f, -0.6f), default, 1f, true);
+                GameObject banner = kit.Prop(dungeon, "Front Banner" + which, "banner", new Vector3(side * 3.9f, 3.95f, -0.2f));
+                kit.Card(banner, "Rabbit", kit.Picture("rabbit"), new Vector3(0f, -0.62f, -0.06f), new Vector2(0.62f, 0.62f));
+                kit.Prop(dungeon, "Front Torch" + which, "torch", new Vector3(side * 5.6f, 2.3f, -0.2f));
+                kit.Prop(dungeon, "Front Torch Far" + which, "torch", new Vector3(side * 8.1f, 2.3f, -0.2f));
+            }
+
+            for (int i = 0; i < 13; i++)
+                kit.Box(dungeon, "Merlon " + i, "dungeon-wall", new Vector3(-9f + 1.5f * i, 4.45f, 0f), new Vector3(0.75f, 0.5f, 0.4f), default, false);
 
             GameObject planks = kit.Node(dungeon, "Planks", new Vector3(0f, 1.4f, -0.05f));
             GameObject boards = kit.Node(planks, "Boards");
@@ -67,8 +86,14 @@ namespace Wirenook.World.Editor
             Voice(kit, planks, burnt);
 
             // ---- room A: three puzzles for one person each ----
-            Wall(kit, dungeon, "A West", -9f, 5.2f, 0.4f, 10.4f);
-            Wall(kit, dungeon, "A East", 9f, 5.2f, 0.4f, 10.4f);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                // Each side wall has a doorway in it, 6.7 to 8.9 m along, to a wing.
+                string which = side < 0 ? "West" : "East";
+                Wall(kit, dungeon, "A " + which, side * 9f, 3.35f, 0.4f, 6.7f);
+                Wall(kit, dungeon, "A " + which + " Far", side * 9f, 9.65f, 0.4f, 1.5f);
+                kit.Box(dungeon, "A " + which + " Lintel", "dungeon-wall", new Vector3(side * 9f, 3.5f, 7.8f), new Vector3(0.4f, 1.4f, 2.2f));
+            }
             Wall(kit, dungeon, "A North West", -5.1f, 10.4f, 7.8f, 0.4f);
             Wall(kit, dungeon, "A North East", 5.1f, 10.4f, 7.8f, 0.4f);
             kit.Box(dungeon, "A Lintel", "dungeon-wall", new Vector3(0f, 3.5f, 10.4f), new Vector3(2.4f, 1.4f, 0.4f));
@@ -148,6 +173,21 @@ namespace Wirenook.World.Editor
             Bar(kit, lockStand, "Bar", steady, new Vector3(0f, 0.75f, -0.52f), 0.8f, default, "glow-cyan");
             Voice(kit, steady.gameObject, steady);
 
+            Furnish(kit, dungeon, "A", new[]
+            {
+                ("torch", new Vector3(-8.8f, 2.4f, 2.2f), Facing(1f, 0f), 1f),
+                ("torch", new Vector3(8.8f, 2.4f, 2.2f), Facing(-1f, 0f), 1f),
+                ("torch", new Vector3(-2.2f, 2.4f, 10.2f), Facing(0f, -1f), 1f),
+                ("torch", new Vector3(2.2f, 2.4f, 10.2f), Facing(0f, -1f), 1f),
+                ("shelf", new Vector3(-3.6f, 0f, 0.2f), Facing(0f, 1f), 1f),
+                ("barrel", new Vector3(7.95f, 0f, 0.95f), new Vector3(0f, 20f, 0f), 1f),
+                ("barrel", new Vector3(8.05f, 0f, 1.75f), new Vector3(0f, 65f, 0f), 0.9f),
+                ("crate", new Vector3(7.2f, 0f, 0.85f), new Vector3(0f, 8f, 0f), 1f),
+                ("crystal-cyan", new Vector3(-8.2f, 0f, 0.9f), new Vector3(0f, 30f, 0f), 1.2f),
+                ("rubble", new Vector3(3.6f, 0f, 9.7f), Vector3.zero, 1f),
+                ("mushroom-cyan", new Vector3(-8.3f, 0f, 9.8f), new Vector3(0f, 200f, 0f), 1.4f),
+            });
+
             // The inner door opens when all three are done, and shows which are.
             SkillCheck inner = Door(kit, dungeon, "Inner Door", 10.4f, new[] { thaw, temper, steady }, new[] { "glow-cyan", "glow-magenta", "glow-green" });
             checks.Add(inner);
@@ -210,10 +250,40 @@ namespace Wirenook.World.Editor
             kit.Box(scarecrow, "Shirt", "orange", new Vector3(0f, 0.15f, 0f), new Vector3(0.44f, 0.5f, 0.2f), default, false);
             kit.Sender(kit.Node(scarecrow, "Torso", new Vector3(0f, 0.15f, 0f)), 0.25f, SkillTags.Torso);
 
+            Furnish(kit, dungeon, "B", new[]
+            {
+                ("torch", new Vector3(-8.8f, 2.4f, 18.4f), Facing(1f, 0f), 1f),
+                ("torch", new Vector3(8.8f, 2.4f, 18.4f), Facing(-1f, 0f), 1f),
+                ("torch", new Vector3(-2.2f, 2.4f, 22.2f), Facing(0f, -1f), 1f),
+                ("torch", new Vector3(2.2f, 2.4f, 22.2f), Facing(0f, -1f), 1f),
+                ("crystal-magenta", new Vector3(-8.2f, 0f, 21.6f), new Vector3(0f, 110f, 0f), 1.3f),
+                ("crystal-lavender", new Vector3(8.2f, 0f, 21.6f), new Vector3(0f, 250f, 0f), 1.1f),
+                ("barrel", new Vector3(-8.05f, 0f, 11.3f), new Vector3(0f, 40f, 0f), 1f),
+                ("crate", new Vector3(-7.25f, 0f, 11.25f), new Vector3(0f, -12f, 0f), 1f),
+                ("crate", new Vector3(-7.9f, 0f, 12.1f), new Vector3(0f, 31f, 0f), 0.8f),
+                ("rubble", new Vector3(-0.9f, 0f, 17.9f), new Vector3(0f, 70f, 0f), 1f),
+                ("shelf", new Vector3(0.2f, 0f, 14.2f), Facing(1f, 0f), 1f),
+            });
+
+            // ---- the west wing: a garden. Water grows the beanstalk; fire burns it back. ----
+            SkillCheck sprout = Garden(kit, dungeon);
+            checks.Add(sprout);
+
+            // ---- the east wing: three lanterns that light only in order of size. ----
+            SkillCheck[] lanterns = Lanterns(kit, dungeon);
+            checks.AddRange(lanterns);
+
             // ---- the vault ----
             SkillCheck vault = Door(kit, dungeon, "Vault Door", 22.4f, new[] { twin, repair, gather }, new[] { "glow-orange", "glow-green", "glow-magenta" });
             checks.Add(vault);
-            Wall(kit, dungeon, "Vault West", -4.2f, 25.6f, 0.4f, 6f);
+            // Its west wall has a doorway too, walled up with a slab of the same brick: the hoard is behind it.
+            Wall(kit, dungeon, "Vault West", -4.2f, 23.5f, 0.4f, 1.8f);
+            Wall(kit, dungeon, "Vault West Far", -4.2f, 27.7f, 0.4f, 1.8f);
+            kit.Box(dungeon, "Hoard Lintel", "dungeon-wall", new Vector3(-4.2f, 3.5f, 25.6f), new Vector3(0.4f, 1.4f, 2.4f));
+            SkillCheck hoard = Door(kit, dungeon, "Hoard Door", new Vector3(-4.2f, 0f, 25.6f), Facing(1f, 0f),
+                new[] { sprout, lanterns[2] }, new[] { "glow-green", "glow-warm" }, "dungeon-wall", false);
+            checks.Add(hoard);
+            Hoard(kit, dungeon, hoard);
             Wall(kit, dungeon, "Vault East", 4.2f, 25.6f, 0.4f, 6f);
             Wall(kit, dungeon, "Vault North", 0f, 28.6f, 8.8f, 0.4f);
             GameObject prize = kit.Node(dungeon, "Prize", new Vector3(0f, 0f, 26.6f));
@@ -225,6 +295,13 @@ namespace Wirenook.World.Editor
             GameObject plaque = kit.Sign(dungeon, "Plaque", new Vector3(0f, 2.3f, 28.3f), new Vector2(4.2f, 1.3f), default, "banana");
             kit.Words(plaque, "Title", "THE GOLDEN SPATULA", new Vector3(0f, 0.32f, -0.03f), 0.26f, "ink");
             kit.Words(plaque, "About", "you got in. well done.\nthe grill has been on this whole time.", new Vector3(0f, -0.18f, -0.03f), 0.13f, "violet");
+            Furnish(kit, dungeon, "Vault", new[]
+            {
+                ("torch", new Vector3(-3.2f, 2.4f, 28.4f), Facing(0f, -1f), 1f),
+                ("torch", new Vector3(3.2f, 2.4f, 28.4f), Facing(0f, -1f), 1f),
+                ("gold-pile", new Vector3(1.9f, 0f, 27.6f), new Vector3(0f, 40f, 0f), 0.7f),
+                ("crystal-lavender", new Vector3(3.3f, 0f, 23.3f), new Vector3(0f, 15f, 0f), 0.9f),
+            });
 
             GameObject lever = kit.Box(dungeon, "Reset Lever", "glow-red", new Vector3(3.4f, 1.2f, 26.6f), new Vector3(0.12f, 0.36f, 0.36f));
             var reset = kit.Udon<SkillButton>(lever);
@@ -241,6 +318,163 @@ namespace Wirenook.World.Editor
             kit.Facet(key, "Carrot", "gold", new Vector3(0f, 0f, 0f), new Vector3(0.12f, 0.5f, 0.12f));
             kit.Facet(key, "Leaf", "leaf", new Vector3(0f, 0.3f, 0f), new Vector3(0.14f, 0.14f, 0.04f));
             kit.Sender(kit.Node(key, "Tip", new Vector3(0f, -0.2f, 0f)), 0.12f, SkillTags.GameMaster);
+        }
+
+        /// <summary>Props that only stand about in a room, each given as what it is, where, which way and how big. Barrels, crates, pillars and shelves are solid.</summary>
+        private static void Furnish(WorldKit kit, GameObject dungeon, string room, (string prop, Vector3 at, Vector3 angles, float scale)[] things)
+        {
+            GameObject holder = kit.Node(dungeon, room + " Things");
+            for (int i = 0; i < things.Length; i++)
+            {
+                string prop = things[i].prop;
+                bool solid = prop == "barrel" || prop == "crate" || prop == "pillar" || prop == "shelf" || prop.StartsWith("rock", System.StringComparison.Ordinal);
+                kit.Prop(holder, prop + " " + i, prop, things[i].at, things[i].angles, things[i].scale, solid);
+            }
+        }
+
+        /// <summary>
+        /// The west wing: a walled garden gone wild, with a planter in the middle of it. `Water`
+        /// or `Wet` grows a beanstalk out of the planter in six seconds; `Fire` or `Hot` burns it
+        /// back; left alone it keeps what it has. Grown, it bears a lantern fruit and stays grown.
+        /// </summary>
+        private static SkillCheck Garden(WorldKit kit, GameObject dungeon)
+        {
+            Wall(kit, dungeon, "Garden West", -15.2f, 7.8f, 0.4f, 6.8f);
+            Wall(kit, dungeon, "Garden South", -12.1f, 4.6f, 6.6f, 0.4f);
+            Wall(kit, dungeon, "Garden North", -12.1f, 11f, 6.6f, 0.4f);
+            kit.Box(dungeon, "Garden Floor", "dungeon-floor", new Vector3(-12.1f, 0.03f, 7.8f), new Vector3(6.2f, 0.06f, 6.4f), default, false);
+            Hint(kit, dungeon, "Hint Sprout", "IT IS THIRSTY", new Vector3(-14.9f, 2.5f, 7.8f), Facing(1f, 0f));
+
+            GameObject garden = kit.Node(dungeon, "Garden", new Vector3(-12.3f, 0f, 7.8f), Facing(1f, 0f));
+            kit.Prop(garden, "Planter", "planter", Vector3.zero, default, 1f, true);
+            var growing = Keyed(new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.5f, Latch = true })
+                .Need(TagGroup.AnyOf(SkillTags.Water, SkillTags.Wet));
+            growing.CancelTags = Tags(SkillTags.Fire, SkillTags.Hot);
+            SkillCheck sprout = kit.Check(kit.Node(garden, "Sprout", new Vector3(0f, 0.9f, 0f)), growing, 0.75f);
+
+            GameObject stalk = kit.Node(garden, "Stalk", new Vector3(0f, 0.5f, 0f));
+            GameObject vine = kit.Prop(stalk, "Vine", "vine", Vector3.zero);
+            // Saved as it starts: a shoot. The motion below takes it from there.
+            vine.transform.localScale = new Vector3(0.5f, 0.06f, 0.5f);
+            var grow = kit.Udon<SkillMotion>(stalk);
+            grow.check = sprout;
+            grow.target = vine.transform;
+            grow.move = grow.turn = false;
+            grow.size = true;
+            grow.fromScale = new Vector3(0.5f, 0.06f, 0.5f);
+            grow.toScale = Vector3.one;
+            grow.speed = 0f;
+            kit.Done(grow);
+            GameObject bud = kit.Prop(stalk, "Bud", "bud", WorldProps.VineTop + new Vector3(0f, 0.12f, 0f));
+            Shows(kit, sprout.gameObject, sprout, new[] { bud }, null);
+            Bar(kit, garden, "Bar", sprout, new Vector3(0f, 0.72f, -0.98f), 0.8f, default, "glow-green");
+            Voice(kit, sprout.gameObject, sprout);
+
+            Furnish(kit, dungeon, "Garden", new[]
+            {
+                ("torch", new Vector3(-12.1f, 2.4f, 4.8f), Facing(0f, 1f), 1f),
+                ("bush", new Vector3(-14.3f, 0f, 5.5f), new Vector3(0f, 30f, 0f), 1f),
+                ("bush", new Vector3(-14.4f, 0f, 10.2f), new Vector3(0f, 170f, 0f), 0.8f),
+                ("rock-c", new Vector3(-10.2f, 0f, 10.2f), new Vector3(0f, 60f, 0f), 0.8f),
+                ("mushroom-magenta", new Vector3(-13.6f, 0f, 9.6f), new Vector3(0f, 10f, 0f), 1.6f),
+                ("mushroom-cyan", new Vector3(-10.4f, 0f, 5.4f), new Vector3(0f, 250f, 0f), 1.3f),
+                ("mushroom-magenta", new Vector3(-11.2f, 0f, 10.3f), new Vector3(0f, 120f, 0f), 1f),
+                ("mushroom-cyan", new Vector3(-14.5f, 0f, 7.1f), new Vector3(0f, 300f, 0f), 1f),
+                ("crystal-cyan", new Vector3(-14.4f, 0f, 8.9f), new Vector3(0f, 80f, 0f), 0.7f),
+            });
+            return sprout;
+        }
+
+        /// <summary>
+        /// The east wing: three lanterns of three sizes, set out in the wrong order. Each lights
+        /// under `Fire` or `Hot` in a second and a half, but only once the next smaller one burns,
+        /// which is a check taking another check's completion as one of its requirements. Returns
+        /// them smallest first.
+        /// </summary>
+        private static SkillCheck[] Lanterns(WorldKit kit, GameObject dungeon)
+        {
+            Wall(kit, dungeon, "Lanterns East", 15.2f, 7.8f, 0.4f, 6.8f);
+            Wall(kit, dungeon, "Lanterns South", 12.1f, 4.6f, 6.6f, 0.4f);
+            Wall(kit, dungeon, "Lanterns North", 12.1f, 11f, 6.6f, 0.4f);
+            kit.Box(dungeon, "Lanterns Floor", "dungeon-floor", new Vector3(12.1f, 0.03f, 7.8f), new Vector3(6.2f, 0.06f, 6.4f), default, false);
+            Hint(kit, dungeon, "Hint Lanterns", "SMALLEST FIRST", new Vector3(12.1f, 2.6f, 10.7f), Facing(0f, -1f));
+
+            // Along the east wall from south to north: the middle one, the small one, the large one.
+            string[] names = { "Lantern Small", "Lantern Middle", "Lantern Large" };
+            float[] sizes = { 0.7f, 1f, 1.4f };
+            float[] along = { 7.8f, 6f, 9.6f };
+            var lanterns = new SkillCheck[3];
+            for (int i = 0; i < 3; i++)
+            {
+                GameObject stand = Stand(kit, dungeon, names[i], new Vector3(13.9f, 0f, along[i]), Facing(-1f, 0f));
+                kit.Prop(stand, "Lantern", "lantern", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
+                GameObject light = kit.Prop(stand, "Light", "lantern-light", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
+
+                var lighting = Keyed(new CheckSpec { AdvanceRate = 1f / 1.5f, IdleRate = -0.5f, Latch = true })
+                    .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
+                if (i > 0) lighting.Need(TagGroup.AnyOf("@smaller")).Signal(SignalSpec.WhenComplete("@smaller"));
+                GameObject holder = kit.Node(stand, "Check", new Vector3(0f, 0.92f + 0.3f * sizes[i], 0f));
+                lanterns[i] = i > 0 ? kit.Check(holder, lighting, 0.4f, lanterns[i - 1]) : kit.Check(holder, lighting, 0.4f);
+                Shows(kit, holder, lanterns[i], new[] { light }, null);
+                Bar(kit, stand, "Bar", lanterns[i], new Vector3(0f, 0.75f, -0.52f), 0.8f);
+                Voice(kit, holder, lanterns[i], false);
+            }
+
+            Furnish(kit, dungeon, "Lanterns", new[]
+            {
+                ("shelf", new Vector3(11.4f, 0f, 4.8f), Facing(0f, 1f), 1f),
+                ("shelf", new Vector3(12.9f, 0f, 4.8f), Facing(0f, 1f), 1f),
+                ("barrel", new Vector3(9.9f, 0f, 10.3f), new Vector3(0f, 25f, 0f), 1f),
+                ("crystal-lavender", new Vector3(14.5f, 0f, 5.3f), new Vector3(0f, 140f, 0f), 0.8f),
+                ("rubble", new Vector3(10.2f, 0f, 5.5f), new Vector3(0f, 20f, 0f), 0.9f),
+            });
+            return lanterns;
+        }
+
+        /// <summary>
+        /// The hoard, west of the vault behind the door that looks like wall: a chest whose lid
+        /// lifts as the door does, gold, crystals, and a crown to carry out.
+        /// </summary>
+        private static void Hoard(WorldKit kit, GameObject dungeon, SkillCheck door)
+        {
+            Wall(kit, dungeon, "Hoard West", -9f, 25.6f, 0.4f, 6.4f);
+            Wall(kit, dungeon, "Hoard North", -6.6f, 28.6f, 5.2f, 0.4f);
+
+            GameObject chest = kit.Node(dungeon, "Chest", new Vector3(-7.6f, 0f, 25.6f), Facing(1f, 0f), Vector3.one * 1.3f);
+            kit.Prop(chest, "Base", "chest-base", Vector3.zero, default, 1f, true);
+            kit.Prop(chest, "Gold", "gold-pile", new Vector3(0f, 0.3f, 0f), default, 0.55f);
+            GameObject hinge = kit.Node(chest, "Hinge", new Vector3(0f, 0.44f, 0.28f));
+            GameObject lid = kit.Prop(hinge, "Lid", "chest-lid", Vector3.zero);
+            var lift = kit.Udon<SkillMotion>(hinge);
+            lift.check = door;
+            lift.target = lid.transform;
+            lift.move = lift.size = false;
+            lift.turn = true;
+            lift.fromAngles = Vector3.zero;
+            lift.toAngles = new Vector3(68f, 0f, 0f);
+            lift.speed = 0.5f;
+            kit.Done(lift);
+
+            GameObject plinth = kit.Node(dungeon, "Crown Plinth", new Vector3(-6.7f, 0f, 27.5f));
+            kit.Tube(plinth, "Plinth Shadow", "violet", new Vector3(0.06f, 0.3f, 0.06f), new Vector3(0.7f, 0.6f, 0.7f));
+            kit.Tube(plinth, "Plinth", "ice", new Vector3(0f, 0.35f, 0f), new Vector3(0.7f, 0.7f, 0.7f), default, true);
+            GameObject crown = kit.Prop(dungeon, "Crown", "crown", new Vector3(-6.7f, 0.72f, 27.5f), default, 1.7f, true);
+            kit.Pickup(crown, "The carrot crown");
+
+            GameObject plaque = kit.Sign(dungeon, "Hoard Plaque", new Vector3(-8.7f, 2.5f, 25.6f), new Vector2(3.2f, 1.1f), Facing(1f, 0f), "banana");
+            kit.Words(plaque, "Title", "THE HOARD", new Vector3(0f, 0.25f, -0.03f), 0.26f, "ink");
+            kit.Words(plaque, "About", "there was more. there is always more.", new Vector3(0f, -0.2f, -0.03f), 0.12f, "violet");
+
+            Furnish(kit, dungeon, "Hoard", new[]
+            {
+                ("torch", new Vector3(-6.6f, 2.4f, 28.4f), Facing(0f, -1f), 1f),
+                ("gold-pile", new Vector3(-8.1f, 0f, 23.4f), new Vector3(0f, 30f, 0f), 1.1f),
+                ("gold-pile", new Vector3(-5.4f, 0f, 27.9f), new Vector3(0f, 200f, 0f), 0.8f),
+                ("gold-pile", new Vector3(-8.2f, 0f, 27.6f), new Vector3(0f, 100f, 0f), 0.9f),
+                ("crystal-cyan", new Vector3(-5.2f, 0f, 23.3f), new Vector3(0f, 10f, 0f), 1f),
+                ("crystal-magenta", new Vector3(-8.3f, 0f, 24.4f), new Vector3(0f, 190f, 0f), 0.8f),
+                ("barrel", new Vector3(-5.1f, 0f, 26.9f), new Vector3(0f, 50f, 0f), 0.9f),
+            });
         }
 
         /// <summary>A word or three on the wall by a puzzle: what it is, never what to do about it.</summary>
@@ -289,7 +523,14 @@ namespace Wirenook.World.Editor
         /// </summary>
         private static SkillCheck Door(WorldKit kit, GameObject dungeon, string name, float z, SkillCheck[] needs, string[] lamps)
         {
-            GameObject door = kit.Node(dungeon, name, new Vector3(0f, 0f, z));
+            return Door(kit, dungeon, name, new Vector3(0f, 0f, z), default, needs, lamps, "violet", true);
+        }
+
+        /// <summary>The same door anywhere, turned any way, of any material; <paramref name="marked"/> puts the target on it.</summary>
+        private static SkillCheck Door(WorldKit kit, GameObject dungeon, string name, Vector3 position, Vector3 angles, SkillCheck[] needs, string[] lamps,
+            string material, bool marked)
+        {
+            GameObject door = kit.Node(dungeon, name, position, angles);
             var spec = Keyed(new CheckSpec { AdvanceRate = 20f, Latch = true });
             for (int i = 0; i < needs.Length; i++)
             {
@@ -299,8 +540,8 @@ namespace Wirenook.World.Editor
 
             // A master key has to be able to reach it: the check sits where the door's handle would be.
             SkillCheck open = kit.Check(kit.Node(door, "Check", new Vector3(0f, 1.3f, -0.3f)), spec, 0.5f, needs);
-            GameObject slab = kit.Box(door, "Slab", "violet", new Vector3(0f, 1.4f, 0f), new Vector3(2.4f, 2.8f, 0.24f));
-            kit.Card(slab, "Mark", kit.Picture("target"), new Vector3(0f, 0.05f, -0.52f), new Vector2(0.5f, 0.43f));
+            GameObject slab = kit.Box(door, "Slab", material, new Vector3(0f, 1.4f, 0f), new Vector3(2.4f, 2.8f, 0.24f));
+            if (marked) kit.Card(slab, "Mark", kit.Picture("target"), new Vector3(0f, 0.05f, -0.52f), new Vector2(0.5f, 0.43f));
             var rise = kit.Udon<SkillMotion>(door);
             rise.check = open;
             rise.target = slab.transform;

@@ -25,11 +25,12 @@ in the editor.
   - `WorldBuild.Hub.cs` (plaza, pedestals, package stalls, the spec file readers), `WorldBuild.Lab.cs` (contact lab, lamp board, targets, loadout kiosk, tool rack), `WorldBuild.Rooms.cs` (grill, light rooms, render-queue gallery), `WorldBuild.Volumes.cs` (the light volume manager, a volume per room given, the light-volume material), `WorldBuild.Dungeon.cs`.
   - `WorldKit.cs` — the generator's hands: find-or-make objects and components, materials, shapes, words, signs, senders, pickups, and the sweep of whatever a run did not ask for.
   - `WorldArt.cs` — the palette, and the textures, sounds and one mesh made by arithmetic.
+  - `WorldProps.cs` — `Shape`, a low-poly mesh in the making (flat faces, a palette colour per face, how much it glows), and the props built with it, by name. `WorldBuild.Wilds.cs` — the mountains, pines and rocks round the edge, and the lantern posts.
   - `WorldReview.cs` — the review cameras and `WorldReview.Render`; `WorldLight.cs` — light probes and `WorldLight.Bake` (lightmaps, probes, light volumes; an `--async` run).
   - `WorldChecks.cs` (validation, the SDK export), `Batch.cs` (what `scripts/unity-batch.sh` hands to Unity), `Reflect.cs` (ask the SDK what it has).
 - `Packages/net.wirenook.world/Runtime/` — the world's own UdonSharp behaviours (`TagLamps`, `Patrol`, `LocalSwitch`) with their program assets, and `Runtime/Core/` (engine-free: `GrillRules`).
 - `Packages/net.wirenook.world/Spec/` — what a person edits: `world.json` (name, description, tags for an upload), `pedestals.json`, `stalls.json`; and the palette copied from wirenook-assets.
-- `Packages/net.wirenook.world/{Materials,Textures,Sounds,Meshes,Lighting}/` — generator output, committed. `Shaders/` — `Wirenook/World/Pane` (unlit, blending as properties) and `Wirenook/World/Text`.
+- `Packages/net.wirenook.world/{Materials,Textures,Sounds,Meshes,Lighting}/` — generator output, committed. `Shaders/` — `Wirenook/World/Pane` (unlit, blending as properties), `Wirenook/World/Text`, `Wirenook/World/Prop` (vertex colours under a pixel grain; every prop) and `Wirenook/World/Stone` (a pixel texture laid by world position; walls, floors, paving).
 - `Packages/net.wirenook.world/Tests/` (plain dotnet and Unity) and `UnityTests/` (the world played in ClientSim; Unity only).
 - `Assets/Scenes/Wirenook.unity` — the generated scene; `Assets/Scenes/Wirenook/` — the bake's output, with the light volumes' textures and their atlas in `VRCLightVolumes/`.
 - `Assets/SerializedUdonPrograms/` — the SDK's cache of compiled Udon programs. Ours and the skill checks' are committed; its `.gitignore`, written by the generator, ignores the rest.
@@ -70,6 +71,10 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **The scene is saved the way checks start.** `Shows` sets what a `SkillToggle` will show before it has run; a helper that adds another kind of switch must do the same, or the first frame flickers and the stills lie.
 - **A switch must not sit on an object it switches off** (`SkillToggle`, `TagLamps`' lamps): it could not switch it on again.
 - **A builder from another package gets its objects from the kit and its components kept**: pass `(parent, name) => kit.Node(parent, name)` as its node factory and call `kit.Keep` on every component it reports (the shape course in `WorldBuild.Lab.cs`). Otherwise the sweep removes what it made.
+- **A prop is one mesh and the one prop material**: `kit.Prop(parent, name, "barrel", ...)`. A new one is a function in `WorldProps` that adds boxes, prisms and blobs to a `Shape` in palette colours, and a line in its table. Colours go on as vertex colours, in linear space; glow is the first texture coordinate. Do not give a prop a material of its own.
+- **A material's file is its name.** `kit.Mat("sky")` makes `Materials/sky.mat` for the palette colour `sky`; the skybox was once saved under that name too, and whichever ran last won: the world had a Standard material for a sky. It is `night-sky.mat` now. Name nothing after a palette colour.
+- **The stone shader is for things that stand still**: it reads the world position. On the hoard's door it is used on purpose, so that the door is the wall until it moves.
+- **What a motion scales or turns is saved as it starts** (the beanstalk as a shoot), like what a toggle shows.
 - **Puzzles are descriptions**: a `CheckSpec` handed to `kit.Check`. Do not fill a `SkillCheck`'s arrays by hand. `Keyed(spec)` makes the master key work on it.
 - **Sign faces are unlit (`WorldKit.Flat`), words go at z = -0.03 in front of them**, and a sign is read from its -Z side; `Facing(x, z)` gives the angles that turn it to be read from another direction.
 - **Words are Unity's `TextMesh` with our text shader**, in the built-in dynamic font. Unity's own font material draws through walls.
@@ -90,7 +95,12 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 
 ## Style
 
-wirenook.net: the palette in `Spec/wirenook-palette.toml` and nothing outside it; flat colours; the rabbit; target rings, grids, checkers, dot matrices, contour lines; squares, circles and triangles; a hard violet shadow down and to the right of anything that is a sign or a plinth (`WorldKit.Sign`). Orange belongs. No flowers (leaves are fine). No goth. Nothing that reads as a real weapon.
+Two looks, one palette (`Spec/wirenook-palette.toml`, and nothing outside it).
+
+- **wirenook.net**, for the plaza, the stalls, the lab, the rooms and every sign: flat colours; the rabbit; target rings, grids, checkers, dot matrices; squares, circles and triangles; a hard violet shadow down and to the right of anything that is a sign or a plinth (`WorldKit.Sign`). Orange belongs.
+- **The `meta` avatars' look**, asked for by the owner on 2026-11-27 so the world sits with the avatars shown in it, for the dungeon, the props and the edge of the map: low-poly forms with flat faces, pixel detail in the textures (32 pixels to the metre, point filtered, with mips), fantasy furniture where a dungeon wants it (stone, torches, banners, barrels, chests, crystals, mushrooms, pines, mountains). Stone is the palette's greys and lilacs; wood, brass and leaf are in it too.
+
+No flowers (leaves, mushrooms and a beanstalk are fine). No goth: no skulls, bones or blood. Nothing that reads as a real weapon.
 
 ## House Rules
 

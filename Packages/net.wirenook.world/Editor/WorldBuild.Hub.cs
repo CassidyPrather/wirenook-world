@@ -85,7 +85,8 @@ namespace Wirenook.World.Editor
             WorldSpec spec = ReadWorld();
             GameObject hub = kit.Node(world, "Hub");
 
-            kit.Tube(hub, "Plaza", "lilac-4", new Vector3(0f, 0.02f, 0f), new Vector3(22f, 0.04f, 22f));
+            kit.Stone("plaza", "paving", 0.5f);
+            kit.Tube(hub, "Plaza", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(22f, 0.04f, 22f));
             kit.Tube(hub, "Plaza Rim", "lavender", new Vector3(0f, 0.01f, 0f), new Vector3(23f, 0.02f, 23f));
             kit.Card(hub, "Target", kit.Picture("target"), new Vector3(0f, 0.045f, 0f), new Vector2(7f, 7f), new Vector3(90f, 0f, 0f));
 
@@ -205,6 +206,7 @@ namespace Wirenook.World.Editor
                 kit.Box(stall, "Awning Shadow", "violet", new Vector3(0.1f, 2.93f, -0.1f), new Vector3(3.9f, 0.1f, 2.6f), new Vector3(-12f, 0f, 0f), false);
                 kit.Box(stall, "Counter", "ink", new Vector3(0f, 0.45f, -0.2f), new Vector3(3.5f, 0.9f, 0.5f));
                 kit.Box(stall, "Counter Top", awning, new Vector3(0f, 0.93f, -0.2f), new Vector3(3.6f, 0.06f, 0.6f), default, false);
+                kit.Prop(stall, "Goods", i % 2 == 0 ? "crate" : "barrel", new Vector3(1.42f, 0f, -0.9f), new Vector3(0f, 17f * i, 0f), 0.85f, true);
 
                 GameObject sign = kit.Sign(stall, "Sign", new Vector3(0f, 1.95f, 0.88f), new Vector2(3.2f, 1.55f));
                 kit.Words(sign, "Name", stalls[i].name, new Vector3(0f, 0.52f, -0.03f), 0.3f, "ink");

@@ -684,3 +684,68 @@ frame loop. It is still a render nobody has seen in the client.
 - Nothing about light or reflections has been seen in the client.
 - No avatar has touched a check. ClientSim's player has no contacts; the
   tests use the world's own senders, which a check cannot tell apart.
+
+# Fourth pass: uploaded, for two platforms, by nobody at the keyboard
+
+27 November 2026. The first pass ended at "Upload: ... A person's." This
+is how it was done without one, and what else turned up.
+
+## The upload
+
+- **`VRCApi` is in the base SDK**, so any signed-in editor can send a
+  world, not only one with the Worlds SDK. The avatar project's editor is
+  open and signed in all day; this project is never open. So the bundle is
+  built here and sent from there (README, "Uploading").
+- **A world's id is made by the client**: `PipelineManager.AssignId` is
+  `wrld_` and a new GUID. Nothing has to be asked of VRChat first, unlike
+  an avatar's. The id went into `Spec/world.json` and the generator puts
+  it in the scene before the build that is uploaded.
+- **The builder's upload is four steps** (`VRCSdkControlPanelWorldBuilder.Upload`,
+  read in the SDK's source, which ships as `.cs`): check the id is ours
+  if the world exists, check the rights agreement, crop the picture to
+  800 by 600, then `CreateNewWorld` or `UpdateWorldBundle`. `WorldUpload`
+  makes the same calls and refuses where the builder would have asked.
+- **`VRCApi` labels an upload with the editor's platform** (`VRC.Tools.Platform`
+  reads the active build target every time). For the Android bundle,
+  sent from an editor on Windows, `WorldUpload.UpdateBundleFor` makes
+  `UpdateWorldBundle`'s two requests itself with `android` in them: the
+  file through the SDK's private `VRCApi.UploadFile`, then the `PUT`.
+- **VRChat rewrites punctuation in names and descriptions** (a full stop
+  becomes a one-dot leader, a colon a modifier colon). What comes back
+  from `scripts/world.sh live` is their spelling.
+- First upload, PC: 12:34. Android: 12:44. Each is under a minute once
+  built; the bundle is 1.1 MB.
+
+## Android
+
+- **`-buildTarget` on every run.** Unity keeps the active target in
+  `Library/`, so after one Android build every later run would have been
+  Android too. `scripts/unity-batch.sh` always names it now
+  (`WIRENOOK_TARGET`, PC unless told).
+- **The SDK's assemblies did not exist for Android.** `VRC.SDK3.Editor`
+  is compiled only with the define `UDON`, and scripting defines are kept
+  per platform; the SDK adds its own when an editor first opens on a
+  platform, which a batch run with a compile error never reaches. The
+  error was ours: `IVRCSdkWorldBuilderApi` not found. Fix: Android's line
+  in `ProjectSettings.asset` has the same symbols as Standalone's.
+- The first Android run took 210 s (every asset imported again); later
+  ones are as quick as PC, both sets of imports being kept.
+- Nothing in the world was changed for Android. Not seen in a headset.
+
+## The sky was a lit grey box
+
+The stills had always shown a black sky, taken for one more thing batch
+renders do not do. It was the world: `Materials/sky.mat` was both the
+skybox and, by the kit's naming rule, the lit material for the palette
+colour `sky`, which one sign is painted with. The sign ran second, set
+the shader to Standard and cleared the texture. The skybox has its own
+file now and the stills show the stars and the moon.
+
+## More errors met
+
+25. **A here-document halved `\\n` to a newline inside a C# string** and
+    another failed on an apostrophe in a comment. Known, and still caught
+    twice: patches are written with a file tool.
+26. **New files compile on the second pass.** A script added with no
+    `.meta` is reported missing by the first compile of the run and found
+    by the second; `unity-log.sh` says "in an earlier pass".

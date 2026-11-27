@@ -36,7 +36,14 @@ namespace Wirenook.World.Editor
             Still(kit, review, "13 tools", new Vector3(3.3f, 1.6f, 7.7f), new Vector3(5.2f, 1.25f, 9.6f));
             Still(kit, review, "14 grill", new Vector3(10.9f, 1.7f, 6.3f), new Vector3(14f, 1.7f, 9.4f));
             Still(kit, review, "15 dungeon door", new Vector3(0f, 1.7f, 7f), new Vector3(0f, 1.9f, 13f));
-            Still(kit, review, "16 dungeon plan", new Vector3(0f, 38f, 26.5f), new Vector3(0f, 0f, 27f), 50f);
+            Still(kit, review, "16 dungeon plan", new Vector3(0f, 44f, 26.5f), new Vector3(0f, 0f, 27f), 50f);
+            Still(kit, review, "32 dungeon front", new Vector3(7.5f, 2.4f, 3.2f), new Vector3(-1f, 2.3f, 13f), 70f);
+            Still(kit, review, "33 dungeon garden", new Vector3(-9.6f, 2.5f, 18.2f), new Vector3(-13.4f, 1.3f, 21.2f), 80f);
+            Still(kit, review, "34 dungeon lanterns", new Vector3(9.6f, 2.5f, 18.2f), new Vector3(13.9f, 1.2f, 21.2f), 80f);
+            Still(kit, review, "35 dungeon hoard", new Vector3(-4.9f, 2.5f, 36.1f), new Vector3(-7.8f, 0.7f, 39.4f), 85f);
+            Still(kit, review, "36 dungeon vault", new Vector3(3.2f, 2.4f, 36.4f), new Vector3(-4.2f, 1.6f, 39f), 80f);
+            Still(kit, review, "37 horizon", new Vector3(3f, 2.2f, -9.5f), new Vector3(-40f, 9f, 50f), 70f);
+            Still(kit, review, "38 wilds", new Vector3(0f, 30f, -70f), new Vector3(0f, 0f, 20f), 60f);
             Still(kit, review, "17 dungeon room a", new Vector3(7.6f, 3.8f, 13.8f), new Vector3(-4f, 0.8f, 21f), 80f);
             Still(kit, review, "18 dungeon room b", new Vector3(7.8f, 3.8f, 24.2f), new Vector3(-3f, 0.8f, 32.5f), 80f);
             Still(kit, review, "19 light rooms", new Vector3(-11f, 2.2f, -9.5f), new Vector3(-18f, 1.8f, -14.5f));
