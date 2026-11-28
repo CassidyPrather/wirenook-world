@@ -40,6 +40,35 @@ namespace Wirenook.World.Editor
 
         public int Count => _kept.Count;
 
+        // ---- lifts ----
+        //
+        // Two faces in one plane flicker through each other, and a gap between them only moves
+        // the distance at which they start. What lies on a surface is drawn with a lift instead:
+        // its shader pulls it towards the eye by so many steps of the depth buffer (ShaderLab's
+        // Offset), which holds at every distance. Less lies over more. WorldSurfaces checks that
+        // every pair of faces within two centimetres is told apart by one.
+
+        /// <summary>Paving and floors, in the order they lie over each other where they overlap.</summary>
+        public const float LiftRim = -1f, LiftGrass = -2f, LiftPaving = -3f, LiftFloor = -4f, LiftRaised = -5f;
+
+        /// <summary>What lies on a floor or a wall: a carpet, a mark, a sign's face.</summary>
+        public const float LiftLaid = -6f;
+
+        /// <summary>A picture, on a sign's face or a floor.</summary>
+        public const float LiftPicture = -8f;
+
+        /// <summary>A glow painted on a surface, over whatever else lies there.</summary>
+        public const float LiftGlow = -9f;
+
+        /// <summary>Words, over all of it. The text shader has this number in it.</summary>
+        public const float LiftWords = -10f;
+
+        private static void SetLift(Material material, float lift)
+        {
+            material.SetFloat("_Lift", lift);
+            material.SetFloat("_LiftSlope", lift < 0f ? -1f : 0f);
+        }
+
         // ---- objects ----
 
         /// <summary>The child of that name, made if it is not there, at that local place. A null parent means a root object.</summary>
@@ -221,7 +250,7 @@ namespace Wirenook.World.Editor
 
         /// <summary>An unlit surface with its blending spelled out. See the Pane shader.</summary>
         public Material Pane(string name, Color colour, string texture, int queue, BlendMode source, BlendMode destination, bool zWrite,
-            float cutoff = 0f, bool bothSides = false, Vector2? tiling = null, Vector2? scroll = null)
+            float cutoff = 0f, bool bothSides = false, Vector2? tiling = null, Vector2? scroll = null, float lift = 0f)
         {
             Material material = Asset(name, Shader.Find("Wirenook/World/Pane"));
             material.color = colour;
@@ -233,6 +262,7 @@ namespace Wirenook.World.Editor
             material.SetFloat("_Cutoff", cutoff);
             material.SetFloat("_Cull", bothSides ? 0f : 2f);
             material.SetVector("_Scroll", scroll ?? Vector2.zero);
+            SetLift(material, lift);
             material.renderQueue = queue;
             material.enableInstancing = true;
             EditorUtility.SetDirty(material);
@@ -243,13 +273,14 @@ namespace Wirenook.World.Editor
         /// A wall or a floor in a pixel texture laid by where it is in the world (the Stone shader):
         /// so many tiles per metre, whatever the size of the thing. For what stands still.
         /// </summary>
-        public Material Stone(string name, string texture, float perMetre, string tint = null)
+        public Material Stone(string name, string texture, float perMetre, string tint = null, float lift = 0f)
         {
             Material material = Asset(name, Shader.Find("Wirenook/World/Stone"));
             material.color = tint == null ? Color.white : WorldArt.Colour(tint);
             material.mainTexture = WorldArt.Load(texture);
             material.mainTextureScale = Vector2.one;
             material.SetFloat("_Density", perMetre);
+            SetLift(material, lift);
             material.enableInstancing = true;
             EditorUtility.SetDirty(material);
             return material;
@@ -257,12 +288,13 @@ namespace Wirenook.World.Editor
 
         /// <summary>
         /// A palette colour with the props' pixel grain in it, for a surface that stands still.
-        /// Returns the material's name, to hand to <see cref="Box"/> and the rest.
+        /// Returns the material's name, to hand to <see cref="Box"/> and the rest. With a lift it
+        /// is a material of its own, for a thing that lies on another.
         /// </summary>
-        public string Grain(string colour)
+        public string Grain(string colour, float lift = 0f)
         {
-            string name = "grain-" + colour;
-            if (!_materials.ContainsKey(name)) Stone(name, "grain", 2f, colour);
+            string name = "grain-" + colour + (lift < 0f ? "-over" + (int)-lift : "");
+            if (!_materials.ContainsKey(name)) Stone(name, "grain", 2f, colour, lift);
             return name;
         }
 
@@ -283,7 +315,7 @@ namespace Wirenook.World.Editor
             if (_materials.TryGetValue(material, out Material glow)) return glow;
             Color tint = WorldArt.Colour(colour) * strength;
             tint.a = 1f;
-            return Pane(material, tint, "halo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
+            return Pane(material, tint, "halo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true, null, null, LiftGlow);
         }
 
         /// <summary>
@@ -372,20 +404,20 @@ namespace Wirenook.World.Editor
             return shown;
         }
 
-        /// <summary>A palette colour that takes no light: the same wherever it stands.</summary>
-        public Material Flat(string colour)
+        /// <summary>A palette colour that takes no light: the same wherever it stands. With a lift, for a face that lies on another.</summary>
+        public Material Flat(string colour, float lift = 0f)
         {
-            string name = "flat-" + colour;
+            string name = "flat-" + colour + (lift < 0f ? "-over" + (int)-lift : "");
             if (_materials.TryGetValue(name, out Material known)) return known;
-            return Pane(name, WorldArt.Colour(colour), null, (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true);
+            return Pane(name, WorldArt.Colour(colour), null, (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true, 0f, false, null, null, lift);
         }
 
-        /// <summary>A cut-out picture (the rabbit, a target) with nothing where the picture is clear.</summary>
+        /// <summary>A cut-out picture (the rabbit, a target) with nothing where the picture is clear. It lies on whatever it is put on.</summary>
         public Material Picture(string texture)
         {
             string name = "picture-" + texture;
             if (_materials.TryGetValue(name, out Material known)) return known;
-            return Pane(name, Color.white, texture, (int)RenderQueue.AlphaTest, BlendMode.One, BlendMode.Zero, true, 0.5f, true);
+            return Pane(name, Color.white, texture, (int)RenderQueue.AlphaTest, BlendMode.One, BlendMode.Zero, true, 0.5f, true, null, null, LiftPicture);
         }
 
         private Material Asset(string name, Shader shader)
@@ -413,7 +445,10 @@ namespace Wirenook.World.Editor
             return Shape(parent, name, "Cube.fbx", material, position, size, angles, solid ? 1 : 0);
         }
 
-        /// <summary>An upright cylinder: <paramref name="size"/> is its width, height and depth.</summary>
+        /// <summary>
+        /// An upright cylinder: <paramref name="size"/> is its radius one way, its height, and its
+        /// radius the other. (The cylinder Unity hands out here is two units across, not one.)
+        /// </summary>
         public GameObject Tube(GameObject parent, string name, string material, Vector3 position, Vector3 size, Vector3 angles = default, bool solid = false)
         {
             return Shape(parent, name, "Cylinder.fbx", material, position, new Vector3(size.x, size.y * 0.5f, size.z), angles, solid ? 2 : 0);
@@ -528,8 +563,9 @@ namespace Wirenook.World.Editor
             Box(sign, "Shadow", "violet", new Vector3(0.09f, -0.09f, 0.04f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.04f), default, false);
             Box(sign, "Edge", "ink", new Vector3(0f, 0f, 0.01f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.05f), default, false);
             // The face is unlit: a sign is read from whichever side the moon is not on, too.
+            // It stands a centimetre proud of its edge, which is not far: it is lifted over it as well.
             GameObject front = Box(sign, "Face", face, new Vector3(0f, 0f, -0.005f), new Vector3(size.x, size.y, 0.04f), default, false);
-            front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face);
+            front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face, LiftLaid);
             return sign;
         }
 

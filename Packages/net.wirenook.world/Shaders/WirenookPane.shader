@@ -14,6 +14,8 @@ Shader "Wirenook/World/Pane"
         [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Float) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
         _Scroll ("Texture scroll per second (xy)", Vector) = (0, 0, 0, 0)
+        _LiftSlope ("Lift, by slope (0, or -1 when lifted)", Float) = 0
+        _Lift ("Lift, in steps of the depth buffer (0: none; less lies over more)", Float) = 0
     }
     SubShader
     {
@@ -23,6 +25,8 @@ Shader "Wirenook/World/Pane"
             Blend [_SrcBlend] [_DstBlend]
             ZWrite [_ZWrite]
             Cull [_Cull]
+            // For what lies on a surface (a sign's face on its edge, a picture, a glow): see the Stone shader.
+            Offset [_LiftSlope], [_Lift]
 
             CGPROGRAM
             #pragma vertex vert

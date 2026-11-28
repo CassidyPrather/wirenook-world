@@ -41,8 +41,8 @@ namespace Wirenook.World.Editor
             string block = kit.Grain("grey-mid"), pale = kit.Grain("lilac-0");
 
             // The way in from the forecourt, past the mirror and the campfire, to the south-east corner.
-            kit.Box(world, "Yard Path South", "plaza", new Vector3(-15.9f, 0.012f, 12.2f), new Vector3(5.4f, 0.024f, 2f), default, false);
-            kit.Box(world, "Yard Path", "plaza", new Vector3(-17.6f, 0.012f, 16.2f), new Vector3(2f, 0.024f, 8f), default, false);
+            kit.Box(world, "Yard Path South", "plaza", new Vector3(-15.9f, 0.02f, 12.2f), new Vector3(5.4f, 0.04f, 2f), default, false);
+            kit.Box(world, "Yard Path", "plaza", new Vector3(-17.6f, 0.02f, 16.2f), new Vector3(2f, 0.04f, 8f), default, false);
 
             // A low wall round it, with a way in at the south-east corner and another towards the campfire.
             YardWall(kit, yard, "Wall South West", -5.75f, -10f, 7.5f, 0.4f, 1.1f);
@@ -64,7 +64,8 @@ namespace Wirenook.World.Editor
             const float gate = 4.4f;
             kit.Box(yard, "Gate Post West", pale, new Vector3(4.85f, 1.85f, gate), new Vector3(0.5f, 3.7f, 0.5f));
             kit.Box(yard, "Gate Post East", pale, new Vector3(9.05f, 1.85f, gate), new Vector3(0.5f, 3.7f, 0.5f));
-            kit.Box(yard, "Gate Beam", "board-wood", new Vector3(lane, BeamUnder + 0.16f, gate), new Vector3(5.2f, 0.32f, 0.5f));
+            // Narrower than its posts, so that it goes into them and not flush along them.
+            kit.Box(yard, "Gate Beam", "board-wood", new Vector3(lane, BeamUnder + 0.16f, gate), new Vector3(5.2f, 0.32f, 0.44f));
             // The walkway under it is the only way through: a block either side, low enough for the blade to pass over.
             kit.Box(yard, "Gate Block West", block, new Vector3(5.3f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
             kit.Box(yard, "Gate Block East", block, new Vector3(8.7f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
@@ -91,8 +92,11 @@ namespace Wirenook.World.Editor
             kit.Box(bay, "Wall East", "yard-dark", new Vector3(2.75f, 1.7f, 0f), new Vector3(0.4f, 3.4f, 6f));
             kit.Box(bay, "Wall North", "yard-dark", new Vector3(0f, 1.7f, 2.8f), new Vector3(5.9f, 3.4f, 0.4f));
             kit.Box(bay, "Roof", "yard-dark", new Vector3(0f, 3.5f, 0f), new Vector3(5.9f, 0.2f, 6f));
-            kit.Box(bay, "Floor", "yard-dark", new Vector3(0f, 0.065f, -0.1f), new Vector3(5.1f, 0.012f, 5.4f), default, false);
-            kit.Box(bay, "Mark", "carpet", new Vector3(0f, 0.075f, 0f), new Vector3(0.5f, 0.012f, 0.5f), default, false);
+            // The bay's dark floor lies on the yard's, and the mark for the rift on that: each lifted over the last.
+            kit.Stone("bay-floor", "bricks", 0.5f, "grey-mid", WorldKit.LiftLaid);
+            kit.Box(bay, "Floor", "bay-floor", new Vector3(0f, 0.065f, -0.1f), new Vector3(5.1f, 0.012f, 5.4f), default, false);
+            kit.Stone("bay-mark", "carpet", 0.5f, null, WorldKit.LiftLaid - 0.5f);
+            kit.Box(bay, "Mark", "bay-mark", new Vector3(0f, 0.075f, 0f), new Vector3(0.5f, 0.012f, 0.5f), default, false);
             GameObject shard = kit.Prop(bay, "Crystal West", "crystal-lavender", new Vector3(-2.1f, 0f, 2.1f), new Vector3(0f, 40f, 0f), 0.9f);
             kit.Halo(shard, "Glow", "glow-lavender", new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
             shard = kit.Prop(bay, "Crystal East", "crystal-magenta", new Vector3(2.1f, 0f, 2.2f), new Vector3(0f, 200f, 0f), 0.7f);
@@ -175,11 +179,6 @@ namespace Wirenook.World.Editor
             kit.Prop(yard, "Edge Mushrooms", "mushroom-magenta", new Vector3(-8.9f, 0.06f, -4.2f), new Vector3(0f, 100f, 0f), 1.5f);
             kit.Prop(yard, "Edge Mushrooms B", "mushroom-cyan", new Vector3(8.9f, 0.06f, -8.6f), new Vector3(0f, 200f, 0f), 1.4f);
 
-            // One sign, at the way in.
-            GameObject sign = kit.Sign(yard, "Sign", new Vector3(6.2f, 1.9f, -10.3f), new Vector2(1.9f, 0.9f), Facing(0f, -1f), "lavender");
-            kit.Words(sign, "Title", "THE YARD", new Vector3(0f, 0.22f, -0.03f), 0.22f, "ink");
-            kit.Words(sign, "About", "for setting a game out.\na lane to bar and to swing a blade across,\na dark bay, a table, and a floor with things on it.", new Vector3(0f, -0.16f, -0.03f), 0.065f, "violet");
-            kit.Tube(yard, "Sign Post", "ink", new Vector3(6.2f, 0.75f, -10.26f), new Vector3(0.09f, 1.5f, 0.09f));
         }
 
         /// <summary>A wall of the dungeon's brick standing on the yard's floor, given by its middle, its footprint and its height.</summary>

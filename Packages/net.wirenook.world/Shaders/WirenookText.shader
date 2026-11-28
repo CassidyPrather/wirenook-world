@@ -15,7 +15,8 @@ Shader "Wirenook/World/Text"
         Cull Back
         ZWrite Off
         ZTest LEqual
-        Offset -1, -1
+        // Words lie over everything they are written on, whatever that is lifted by (WorldKit.LiftWords).
+        Offset -1, -10
         Blend SrcAlpha OneMinusSrcAlpha
 
         Pass

@@ -35,13 +35,11 @@ namespace Wirenook.World.Editor
         private static void Lab(WorldKit kit, GameObject world)
         {
             GameObject lab = kit.Node(world, "Contact Lab", new Vector3(19f, 0f, 0f));
-            kit.Lit("lab-floor", Color.white, "grid", 0f, new Vector2(18f, 14f));
+            kit.Stone("lab-floor", "grid", 1f, null, WorldKit.LiftFloor);
             kit.Box(lab, "Floor", "lab-floor", new Vector3(0f, 0.02f, 0f), new Vector3(18f, 0.04f, 14f), default, false);
-            GameObject title = kit.Sign(lab, "Title", new Vector3(-8.2f, 3.1f, 0f), new Vector2(4.6f, 0.9f), Facing(-1f, 0f), "cyan");
-            kit.Words(title, "Words", "CONTACT LAB", new Vector3(0f, 0f, -0.03f), 0.5f, "ink");
             // The grid is the lab's own and stays. What it stands in is the town's: a paved rim,
             // two pillars for a gate, a lantern at each corner.
-            kit.Box(lab, "Floor Rim", "plaza", new Vector3(0f, 0.008f, 0f), new Vector3(19.4f, 0.016f, 15.4f), default, false);
+            kit.Box(lab, "Floor Rim", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(19.4f, 0.04f, 15.4f), default, false);
             kit.Prop(lab, "Gate Left", "pillar", new Vector3(-8.2f, 0f, -2.75f), default, 0.76f, true);
             kit.Prop(lab, "Gate Right", "pillar", new Vector3(-8.2f, 0f, 2.75f), default, 0.76f, true);
             for (int corner = 0; corner < 4; corner++)
@@ -69,15 +67,13 @@ namespace Wirenook.World.Editor
             LanternPost(kit, course, "Lantern", new Vector3(-5.4f, 0f, -1.9f));
             kit.Prop(course, "Rock", "rock-c", new Vector3(5.9f, 0f, 2.1f), new Vector3(0f, 50f, 0f), 0.9f, true);
             kit.Prop(course, "Bush", "bush", new Vector3(-6.3f, 0f, 2f), new Vector3(0f, 120f, 0f), 0.9f);
-            GameObject sign = kit.Sign(course, "Sign", new Vector3(-4.3f, 2.3f, 1.5f), new Vector2(2.8f, 0.9f), default, "sky");
-            kit.Words(sign, "Title", "SHAPE COURSE", new Vector3(0f, 0.2f, -0.03f), 0.24f, "ink");
-            kit.Words(sign, "About", "walk into them in order.\nthe next one is the one you can see.", new Vector3(0f, -0.18f, -0.03f), 0.085f, "ink");
 
             GameObject gate = kit.Node(course, "Gate", new Vector3(4.8f, 0f, 0f));
             kit.Tube(gate, "Post Left", "ink", new Vector3(0f, 1.1f, -1.3f), new Vector3(0.14f, 2.2f, 0.14f));
             kit.Tube(gate, "Post Right", "ink", new Vector3(0f, 1.1f, 1.3f), new Vector3(0.14f, 2.2f, 0.14f));
             GameObject bars = kit.Box(gate, "Bars", "hazard", new Vector3(0f, 1.1f, 0f), new Vector3(0.08f, 1.6f, 2.5f));
-            GameObject again = kit.Box(course, "Start Over", "glow-red", new Vector3(-4.3f, 1.2f, 1.45f), new Vector3(0.3f, 0.3f, 0.08f));
+            kit.Tube(course, "Start Over Post", "ink", new Vector3(-4.3f, 0.6f, 1.5f), new Vector3(0.09f, 1.2f, 0.09f));
+            GameObject again = kit.Box(course, "Start Over", "glow-red", new Vector3(-4.3f, 1.2f, 1.42f), new Vector3(0.3f, 0.3f, 0.08f));
 
             var options = new ShapeCourseOptions
             {
@@ -109,9 +105,6 @@ namespace Wirenook.World.Editor
             GameObject station = kit.Node(parent, name, new Vector3(x, 0f, 0f));
             kit.Box(station, "Plinth Shadow", "violet", new Vector3(0.06f, 0.36f, 0.06f), new Vector3(1f, 0.72f, 1f), default, false);
             kit.Box(station, "Plinth", kit.Grain("night-4"), new Vector3(0f, 0.4f, 0f), new Vector3(1f, 0.8f, 1f));
-            GameObject sign = kit.Sign(station, "Sign", new Vector3(0f, 0.42f, -0.53f), new Vector2(0.86f, 0.5f));
-            kit.Words(sign, "Name", name.ToUpperInvariant(), new Vector3(0f, 0.12f, -0.03f), 0.11f, "ink");
-            kit.Words(sign, "Tags", string.Join("\n", tags), new Vector3(0f, -0.09f, -0.03f), 0.065f, "violet");
 
             GameObject emitter = kit.Node(station, "Emitter", new Vector3(0f, 1.15f, 0f));
             kit.Sender(emitter, radius, tags);
@@ -169,8 +162,7 @@ namespace Wirenook.World.Editor
             GameObject crate = Station(kit, row, "Ammunition", x, Tags(SkillTags.Ammunition));
             kit.Lit("hazard", Color.white, "stripes", 0f, new Vector2(4f, 4f));
             kit.Box(crate, "Crate", "wood", new Vector3(0f, 1.05f, 0f), new Vector3(0.7f, 0.5f, 0.5f), default, false);
-            kit.Box(crate, "Band", "hazard", new Vector3(0f, 1.05f, 0f), new Vector3(0.72f, 0.14f, 0.52f), default, false);
-            kit.Words(crate, "Stencil", "AMMO", new Vector3(0f, 1.2f, -0.26f), 0.1f, "ink");
+            kit.Box(crate, "Band", "hazard", new Vector3(0f, 1.05f, 0f), new Vector3(0.76f, 0.14f, 0.56f), default, false);
             x += step;
 
             GameObject snack = Station(kit, row, "Snacks", x, Tags(SkillTags.Consumable, SkillTags.ConsumableFood), 0.3f);
@@ -192,7 +184,7 @@ namespace Wirenook.World.Editor
 
             GameObject dye = Station(kit, row, "Paint", x, Tags(SkillTags.Dye), 0.3f);
             kit.Tube(dye, "Pot", "silver", new Vector3(0f, 0.97f, 0f), new Vector3(0.36f, 0.34f, 0.36f));
-            kit.Tube(dye, "Paint", "glow-magenta", new Vector3(0f, 1.14f, 0f), new Vector3(0.32f, 0.02f, 0.32f));
+            kit.Tube(dye, "Paint", "glow-magenta", new Vector3(0f, 1.16f, 0f), new Vector3(0.32f, 0.02f, 0.32f));
             x += step;
 
             GameObject mallet = Station(kit, row, "Mallet", x, Tags(SkillTags.Damage, SkillTags.DamageBlunt, SkillTags.Weapon), 0.3f);
@@ -210,15 +202,15 @@ namespace Wirenook.World.Editor
         /// <summary>The board: a lamp for every trait, lit while that tag touches the plate in front of it.</summary>
         private static void Board(WorldKit kit, GameObject lab)
         {
-            GameObject board = kit.Sign(lab, "Board", new Vector3(-3.2f, 1.7f, -6.2f), new Vector2(4.4f, 2.7f), Facing(0f, 1f), "night-4");
-            kit.Words(board, "Title", "WHAT TOUCHES THE PLATE", new Vector3(0f, 1.1f, -0.03f), 0.17f, "cyan");
+            GameObject board = kit.Sign(lab, "Board", new Vector3(-3.2f, 1.55f, -6.2f), new Vector2(4.4f, 2.3f), Facing(0f, 1f), "night-4");
 
             var lamps = new GameObject[Traits.Length];
             for (int i = 0; i < Traits.Length; i++)
             {
                 int column = i / 7, line = i % 7;
                 var at = new Vector3(-1.95f + column * 1.45f, 0.75f - line * 0.28f, -0.04f);
-                kit.Ball(board, "Socket " + Traits[i], "grey-dark", at, Vector3.one * 0.13f);
+                // Small enough to be well inside its lamp when that is lit.
+                kit.Ball(board, "Socket " + Traits[i], "grey-dark", at, Vector3.one * 0.1f);
                 lamps[i] = kit.Ball(board, "Lamp " + Traits[i], column == 0 ? "glow-orange" : column == 1 ? "glow-magenta" : "glow-green", at + new Vector3(0f, 0f, -0.02f), Vector3.one * 0.15f);
                 kit.Words(board, "Word " + Traits[i], Traits[i], at + new Vector3(0.13f, 0f, 0f), 0.105f, "ice", default, TextAnchor.MiddleLeft);
                 lamps[i].SetActive(false);
@@ -228,7 +220,6 @@ namespace Wirenook.World.Editor
             GameObject plate = kit.Node(board, "Plate", new Vector3(0f, -0.6f, -1f));
             kit.Tube(plate, "Post", "ink", new Vector3(0f, -0.56f, 0f), new Vector3(0.12f, 1.1f, 0.12f), default, true);
             kit.Tube(plate, "Disc", "glow-cyan", Vector3.zero, new Vector3(0.7f, 0.04f, 0.7f));
-            kit.Words(plate, "Hint", "hold something over the plate", new Vector3(0f, -0.2f, -0.08f), 0.06f, "ice");
             for (int half = 0; half < 2; half++)
             {
                 string[] tags = half == 0 ? Traits.Take(10).ToArray() : Traits.Skip(10).ToArray();
@@ -279,9 +270,6 @@ namespace Wirenook.World.Editor
         private static void Range(WorldKit kit, GameObject lab)
         {
             GameObject range = kit.Node(lab, "Range", new Vector3(4.2f, 0f, -5.8f), Facing(0f, 1f));
-            GameObject sign = kit.Sign(range, "Sign", new Vector3(0f, 2.9f, 0.5f), new Vector2(3.4f, 0.5f), default, "orange");
-            kit.Words(sign, "Words", "HIT THESE. THEY GET UP AGAIN.", new Vector3(0f, 0f, -0.03f), 0.17f, "ink");
-
             GameObject dummy = kit.Node(range, "Dummy", new Vector3(-3.2f, 0f, 0f));
             kit.Tube(dummy, "Foot", "ink", new Vector3(0f, 0.05f, 0f), new Vector3(0.7f, 0.1f, 0.7f));
             GameObject body = kit.Node(dummy, "Body", new Vector3(0f, 0.1f, 0f));
@@ -330,6 +318,8 @@ namespace Wirenook.World.Editor
         {
             LoadoutSpec offer = Loadout();
             string[] colours = { "glow-orange", "glow-cyan", "signal-blue", "glow-lavender", "glow-green" };
+            // Each button is the colour of what it gives: fire, cold, water, wind, the trade. The grey one puts it all down.
+            string[] buttons = { "orange", "cyan", "blue", "lavender", "mint" };
 
             // One badge per player: VRChat copies everything under a VRC Player Object for each
             // person in the instance and hands them the copy.
@@ -353,11 +343,6 @@ namespace Wirenook.World.Editor
             GameObject kiosk = kit.Node(lab, "Kiosk", new Vector3(-6.6f, 0f, -3.6f), Facing(-1f, 1f));
             kit.Box(kiosk, "Shadow", "violet", new Vector3(0.08f, 0.6f, 0.1f), new Vector3(2.2f, 1.2f, 0.5f), default, false);
             kit.Box(kiosk, "Body", kit.Grain("ink"), new Vector3(0f, 0.65f, 0f), new Vector3(2.2f, 1.3f, 0.5f));
-            GameObject sign = kit.Sign(kiosk, "Sign", new Vector3(0f, 1.95f, 0f), new Vector2(2.2f, 1f), default, "banana");
-            kit.Words(sign, "Title", "CARRY A TAG", new Vector3(0f, 0.28f, -0.03f), 0.2f, "ink");
-            kit.Words(sign, "Rules", "One element and one trade.\nIt rides on your right hand, for everyone.\nAn avatar with its own contacts needs none of this.",
-                new Vector3(0f, -0.15f, -0.03f), 0.075f, "violet");
-
             var brain = kit.Udon<SkillLoadoutKiosk>(kiosk);
             brain.badge = badge;
             brain.lamps = new GameObject[offer.Tags.Count];
@@ -366,12 +351,11 @@ namespace Wirenook.World.Editor
                 bool clear = i == offer.Tags.Count;
                 float x = -0.85f + i * 0.34f;
                 string label = clear ? "none" : offer.Tags[i];
-                GameObject button = kit.Box(kiosk, "Button " + label, clear ? "grey-mid" : "lilac-4", new Vector3(x, 1.12f, -0.27f), new Vector3(0.28f, 0.28f, 0.06f));
+                GameObject button = kit.Box(kiosk, "Button " + label, clear ? "grey-mid" : buttons[i % buttons.Length], new Vector3(x, 1.12f, -0.27f), new Vector3(0.28f, 0.28f, 0.06f));
                 var press = kit.Udon<SkillLoadoutButton>(button);
                 press.kiosk = brain;
                 press.index = clear ? -1 : i;
                 kit.Done(press, clear ? "Put everything down" : "Carry " + label);
-                kit.Words(kiosk, "Word " + label, label, new Vector3(x, 0.9f, -0.26f), 0.06f, "ice");
                 if (clear) continue;
                 brain.lamps[i] = kit.Ball(kiosk, "Lamp " + label, colours[i], new Vector3(x, 1.12f, -0.31f), Vector3.one * 0.14f);
                 brain.lamps[i].SetActive(false);
@@ -390,7 +374,6 @@ namespace Wirenook.World.Editor
             kit.Pickup(tool, text);
             GameObject tip = kit.Node(tool, "Tip", new Vector3(0f, reach, 0f));
             kit.Sender(tip, 0.12f, tags);
-            kit.Words(rack, "Word " + name, name, new Vector3(x, 0.78f, -0.13f), 0.07f, "ice");
             return tool;
         }
 
@@ -401,8 +384,6 @@ namespace Wirenook.World.Editor
             kit.Box(rack, "Shadow", "violet", new Vector3(0.08f, 0.4f, 0.1f), new Vector3(3f, 0.8f, 0.5f), default, false);
             kit.Box(rack, "Bench", kit.Grain("wood-dark"), new Vector3(0f, 0.45f, 0f), new Vector3(3f, 0.9f, 0.5f));
             kit.Box(rack, "Top", "wood", new Vector3(0f, 0.93f, 0f), new Vector3(3.1f, 0.06f, 0.6f), default, false);
-            GameObject sign = kit.Sign(rack, "Sign", new Vector3(0f, 2.2f, 0.2f), new Vector2(2.2f, 0.45f), default, "pink");
-            kit.Words(sign, "Words", "BORROW A TOOL", new Vector3(0f, 0f, -0.03f), 0.2f, "ink");
 
             GameObject torch = Tool(kit, rack, "Torch", -1.25f, "Torch", 0.3f, SkillTags.Fire, SkillTags.Hot);
             kit.Tube(torch, "Handle", "wood", new Vector3(0f, 0f, 0f), new Vector3(0.05f, 0.45f, 0.05f));

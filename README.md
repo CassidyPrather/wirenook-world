@@ -27,7 +27,7 @@ and pines, and round it:
 | The plaza | Poly Bunyn on a target (he takes a crown, if somebody brings him the one in the dungeon); a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
 | North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles. Two more logs to sit on stand either side of where people arrive |
 | Before the dungeon | The **game master's avatars** on pedestals: the five `meta` variants, with the game master and the spectator nearest the door; and round the corner to the west a **mirror** to see the new avatar in, off until you switch it on for yourself |
-| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, a sentence and its `github.com/CassidyPrather/...` address, the avatar that shows it off beside it, and the **VCC listing** board at the end, with the address to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
+| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, the avatar that shows it off before it, and at the end a board with the address of the **VCC listing** to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
 | North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
@@ -36,6 +36,32 @@ and pines, and round it:
 | North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; a cracked wall with a store behind it; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
+
+**Hardly anything is labelled.** The first evening anyone walked round it,
+it was found labelled all over, and labelled again: a sign for every
+place, a sentence under every name, a hint on every puzzle. Now the
+only words are those the test rooms need to be tests (the light rooms'
+and the gallery's signs, the lamp board's tags), a package's name on
+its stall, an avatar's name on its plinth, and the world's name and the
+two addresses. A puzzle or a gadget says what it wants by what it looks
+like and does. `WorldChecks.Validate` fails a scene with words anywhere
+else (`WorldChecks.Words`).
+
+**No two surfaces fight for the same depth.** The first evening also
+found them flickering through each other from across the plaza:
+overlapping floors laid in one plane, signs' faces a millimetre off their
+edges, shadows the size of what cast them. `WorldSurfaces` reads every
+triangle in the scene and finds pairs of faces of different things that
+face the same way, overlap, and lie within two centimetres of each
+other, passing over the ones nobody can see (inside something solid) or
+that cannot flicker (the two sides of a switch, two glows that write no
+depth, a pair told apart by a lift). The world as it was uploaded on 27
+November had 324 such pairs; now it has none, and `Validate` fails a
+scene with one. What lies on a surface (paving over the ground, a floor over
+paving, a carpet, a sign's face, a picture, a glow, words) is drawn with
+a **lift**: its shader pulls it towards the eye by steps of the depth
+buffer, which holds at any distance where no gap does (`WorldKit`'s
+`Lift*` constants, the `_Lift` property of the stone and pane shaders).
 
 Two looks meet in it. The signs, the stalls, the lab's grid and what is
 inside the test rooms are the site's: primitives and a twenty-sided ball
@@ -135,7 +161,7 @@ Everything has a collider, since a piece lands where the pointing hits.
 | South-west | A round table and six stools, each a seat | Players, **dice** and **notices** |
 
 Two ways in: the south-east corner, where the path arrives, and a gap in
-the south wall towards the campfire. One sign. Eight lantern posts with
+the south wall towards the campfire. No sign. Eight lantern posts with
 their pools of light; torches with their glow, and a banner each, on the
 two tall walls that face the open floor (the lane's west wall and the
 outside of the bay's east wall), and on the lane's mouth and the
@@ -249,8 +275,9 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   on their hint, the beanstalk and the hoard, Poly Bunyn's crown, a seat
   by the fire, the two mirrors' switches and which way they face, and
   that the beds and fires are playing, looped and quiet, and that the
-  yard fits the pieces it is for, and the cracked wall. Twenty-five in
-  all, and the skill checks' 291 Core tests
+  yard fits the pieces it is for, and the cracked wall; and from 28
+  November that whoever arrives can jump. Twenty-six in all, and the
+  skill checks' 291 Core tests
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.

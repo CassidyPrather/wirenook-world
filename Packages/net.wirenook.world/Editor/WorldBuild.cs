@@ -38,7 +38,7 @@ namespace Wirenook.World.Editor
         private const string SerializedPrograms = "Assets/SerializedUdonPrograms";
 
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
-        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat) };
+        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -231,6 +231,14 @@ namespace Wirenook.World.Editor
 
             EditorUtility.SetDirty(descriptor);
 
+            // VRChat gives nobody a jump unless the world does, as each player arrives.
+            var walking = kit.Udon<Walking>(world);
+            walking.jump = 3f;
+            walking.walk = 2f;
+            walking.run = 4f;
+            walking.strafe = 2f;
+            kit.Done(walking);
+
             int count = kit.Count;
             int removed = kit.Sweep();
 
@@ -303,15 +311,17 @@ namespace Wirenook.World.Editor
         /// <summary>A bar that fills from left to right with a check, on a dark back.</summary>
         private static void Bar(WorldKit kit, GameObject parent, string name, SkillCheck check, Vector3 position, float width, Vector3 angles = default, string fill = "glow-orange")
         {
+            // The back stands three centimetres proud of where the bar is put, and the fill as far
+            // again proud of the back: nearer than that and they flicker from across a room.
             GameObject bar = kit.Node(parent, name, position, angles);
-            kit.Box(bar, "Back", "ink", new Vector3(0f, 0f, 0.02f), new Vector3(width + 0.06f, 0.14f, 0.03f), default, false);
-            GameObject filling = kit.Box(bar, "Fill", fill, Vector3.zero, new Vector3(width, 0.08f, 0.03f), default, false);
+            kit.Box(bar, "Back", "ink", Vector3.zero, new Vector3(width + 0.06f, 0.14f, 0.06f), default, false);
+            GameObject filling = kit.Box(bar, "Fill", fill, new Vector3(0f, 0f, -0.05f), new Vector3(width, 0.08f, 0.03f), default, false);
             var motion = kit.Udon<SkillMotion>(bar);
             motion.check = check;
             motion.target = filling.transform;
             motion.move = true;
-            motion.fromPosition = new Vector3(-width * 0.5f, 0f, 0f);
-            motion.toPosition = Vector3.zero;
+            motion.fromPosition = new Vector3(-width * 0.5f, 0f, -0.05f);
+            motion.toPosition = new Vector3(0f, 0f, -0.05f);
             motion.size = true;
             motion.fromScale = new Vector3(0.001f, 0.08f, 0.03f);
             motion.toScale = new Vector3(width, 0.08f, 0.03f);

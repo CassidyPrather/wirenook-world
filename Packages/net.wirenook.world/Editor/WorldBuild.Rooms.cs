@@ -18,7 +18,7 @@ namespace Wirenook.World.Editor
         private static void Grill(WorldKit kit, GameObject world)
         {
             GameObject grill = kit.Node(world, "Grill", new Vector3(14f, 0f, 9.4f), Facing(-1f, -1f));
-            kit.Lit("patio", Color.white, "checker-warm", 0f, new Vector2(5f, 5f));
+            kit.Stone("patio", "checker-warm", 5f / 6f, null, WorldKit.LiftFloor);
             kit.Tube(grill, "Patio", "patio", new Vector3(0f, 0.03f, 0f), new Vector3(6f, 0.06f, 6f));
 
             kit.Box(grill, "Leg A", "grey-dark", new Vector3(-0.6f, 0.4f, 0.25f), new Vector3(0.08f, 0.8f, 0.08f), default, false);
@@ -59,20 +59,14 @@ namespace Wirenook.World.Editor
             kit.Facet(burnt, "Smoke B", "grey-light", new Vector3(-0.1f, 0.95f, 0.05f), new Vector3(0.42f, 0.4f, 0.42f), new Vector3(0f, 40f, 0f));
             kit.Facet(burnt, "Smoke C", "grey-light", new Vector3(0.08f, 1.5f, 0f), new Vector3(0.55f, 0.5f, 0.55f), new Vector3(0f, 80f, 0f));
 
-            GameObject sign = kit.Sign(grill, "Sign", new Vector3(0f, 2.75f, 0.75f), new Vector2(3.2f, 1.25f), default, "banana");
-            kit.Words(sign, "Title", "CASSIDY'S GRILL", new Vector3(0f, 0.36f, -0.03f), 0.3f, "ink");
-            kit.Words(sign, "Days", "days since the burgers were last burnt:  0", new Vector3(0f, -0.02f, -0.03f), 0.11f, "violet");
-            GameObject sayRaw = kit.Words(sign, "Say Raw", "it is not ready. do not ask.", new Vector3(0f, -0.38f, -0.03f), 0.14f, "orange");
-            GameObject sayDone = kit.Words(sign, "Say Done", "NOW. TAKE IT OFF NOW.", new Vector3(0f, -0.38f, -0.03f), 0.16f, "magenta");
-            GameObject sayBurnt = kit.Words(sign, "Say Burnt", "it's fine. it's fine. it's a bit crispy.", new Vector3(0f, -0.38f, -0.03f), 0.13f, "ink");
-
+            // No sign says how it is doing: the patty does, pink, then brown, then a cinder under smoke.
             SkillToggle stages = Shows(kit, patty, cooked, null, null);
             stages.rangeMin = GrillRules.DoneFrom;
             stages.rangeMax = GrillRules.DoneUntil;
-            stages.belowRange = new[] { raw, sayRaw };
-            stages.insideRange = new[] { done, sayDone };
-            stages.aboveRange = new[] { burnt, sayBurnt };
-            foreach (GameObject later in new[] { done, sayDone, burnt, sayBurnt }) later.SetActive(false);
+            stages.belowRange = new[] { raw };
+            stages.insideRange = new[] { done };
+            stages.aboveRange = new[] { burnt };
+            foreach (GameObject later in new[] { done, burnt }) later.SetActive(false);
             kit.Done(stages);
 
             // The thermometer on the lid, and the bell that serves whatever is on the grill.
@@ -96,7 +90,6 @@ namespace Wirenook.World.Editor
             serve.checks = new[] { cooked };
             serve.completes = false;
             kit.Done(serve, "Serve it (new patty)");
-            kit.Words(grill, "Bell Words", "serve", new Vector3(1.05f, 0.8f, -0.42f), 0.07f, "ice");
         }
 
         // ---- rooms for looking at light ----
@@ -289,7 +282,8 @@ namespace Wirenook.World.Editor
         private static void Gallery(WorldKit kit, GameObject world)
         {
             GameObject gallery = kit.Node(world, "Gallery", new Vector3(17f, 0f, -17f));
-            kit.Box(gallery, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(20f, 0.04f, 9f), default, false);
+            // It stops at the backdrop's face: run on under it, its edge lay a hair inside the stone behind.
+            kit.Box(gallery, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(20f, 0.04f, 8.7f), default, false);
             kit.Box(gallery, "Path", "plaza", new Vector3(-8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, -45f, 0f), false);
             GameObject title = kit.Sign(gallery, "Title", new Vector3(0f, 3.6f, 4.3f), new Vector2(8.4f, 1f), Facing(0f, 1f), "banana");
             kit.Words(title, "Words", "RENDER QUEUES", new Vector3(0f, 0.15f, -0.03f), 0.38f, "ink");

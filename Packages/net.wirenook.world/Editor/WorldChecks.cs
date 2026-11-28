@@ -93,10 +93,47 @@ namespace Wirenook.World.Editor
                     $"{PathOf(contact.transform)}: its contact allows some content type");
             }
 
+            // Two rules of the world's own, which the SDK knows nothing about.
+            Check(WorldSurfaces.Proves(), "the check for surfaces that fight for one depth finds a fight where there is one, and none where there is none");
+            // Proving it opened and closed a scene of its own; this one is still the active one.
+            List<WorldSurfaces.Fight> fights = WorldSurfaces.Find(scene);
+            Check(fights.Count == 0, "no two surfaces fight for the same depth (WorldSurfaces)" +
+                                     (fights.Count == 0 ? "" : ": " + fights.Count + " pairs do\n    " +
+                                                              string.Join("\n    ", fights.Take(12).Select(WorldSurfaces.Describe))));
+
+            string[] worded = Words(scene);
+            Check(worded.Length == 0, "nothing is labelled but what tests how things are drawn, the package names, the avatars' names and the two addresses" +
+                                      (worded.Length == 0 ? "" : ": these have words on them\n    " + string.Join("\n    ", worded.Take(12))));
+
             if (problems.Count > 0)
                 throw new InvalidOperationException("the world is not valid:\n  not true: " + string.Join("\n  not true: ", problems));
 
             return $"validate: {passed.Count} checks passed on {WorldBuild.ScenePath}\n  " + string.Join("\n  ", passed);
+        }
+
+        /// <summary>
+        /// Where words may stand. The world was labelled all over once, and whoever walked round
+        /// it said so: a thing that needs a label wants making again so that it does not. What is
+        /// left: the rooms and the gallery that test how things are drawn, which are tests because
+        /// of what their signs say; the tags on the lab's lamp board; a package's name on its
+        /// stall; an avatar's name on its plinth; and the world's name and the two addresses.
+        /// </summary>
+        private static readonly string[] Worded =
+        {
+            "World/Light Rooms/", "World/Gallery/", "World/Contact Lab/Board/Word ",
+            "World/Hub/Welcome/Title", "World/Hub/Welcome/Source", "World/Packages/Listing/Address",
+        };
+
+        /// <summary>The words in the scene that stand where none should, by where they are.</summary>
+        public static string[] Words(Scene scene)
+        {
+            return InScene<TextMesh>(scene)
+                .Select(words => PathOf(words.transform))
+                .Where(path => !Worded.Any(allowed => path.StartsWith(allowed, StringComparison.Ordinal)) &&
+                               !(path.StartsWith("World/Packages/Stall ", StringComparison.Ordinal) && path.EndsWith("/Sign/Name", StringComparison.Ordinal)) &&
+                               !(path.Contains("/Pedestal ") && path.EndsWith("/Sign/Label", StringComparison.Ordinal)))
+                .OrderBy(path => path, StringComparer.Ordinal)
+                .ToArray();
         }
 
         /// <summary>The EditorPrefs the SDK's exporter writes. They are per machine, not per project.</summary>

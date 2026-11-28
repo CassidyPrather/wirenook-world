@@ -465,7 +465,7 @@ namespace Wirenook.World.UnityTests
 
             // The hint that says so is under dust until wind has been at it.
             UdonBehaviour dust = Check("World/Dungeon/Dust");
-            Assert.IsTrue(Shown("World/Dungeon/Dust/Cover"), "the hint starts covered");
+            Assert.IsTrue(Shown("World/Dungeon/Dust/Cover"), "the niche starts under the dust");
             Touch("World/Tool Rack/Fan", dust);
             yield return Until(() => State(dust) == SkillClock.Complete, 4f);
             Rest("World/Tool Rack/Fan");
@@ -564,6 +564,25 @@ namespace Wirenook.World.UnityTests
             Rest("World/Dungeon/Crown");
             yield return Until(() => Shown("World/Hub/Poly Bunyn/Crowned"), 1f);
             Assert.IsTrue(Shown("World/Hub/Poly Bunyn/Crowned"), "and he wears one from then on");
+        }
+
+        [UnityTest]
+        public IEnumerator WhoeverArrivesCanJump()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return WhoeverArrivesCanJumpPlayed();
+        }
+
+        private static IEnumerator WhoeverArrivesCanJumpPlayed()
+        {
+            // VRChat gives a player no jump at all until a world does; this one does as they join.
+            yield return Until(() => Networking.LocalPlayer.GetJumpImpulse() > 0f, 3f);
+            Assert.AreEqual(3f, Networking.LocalPlayer.GetJumpImpulse(), 0.001f, "the jump VRChat's own example world gives");
+            Assert.AreEqual(2f, Networking.LocalPlayer.GetWalkSpeed(), 0.001f, "walking at VRChat's usual speed");
+            Assert.AreEqual(4f, Networking.LocalPlayer.GetRunSpeed(), 0.001f, "running at VRChat's usual speed");
+            Assert.AreEqual(2f, Networking.LocalPlayer.GetStrafeSpeed(), 0.001f, "strafing at VRChat's usual speed");
         }
 
         [UnityTest]

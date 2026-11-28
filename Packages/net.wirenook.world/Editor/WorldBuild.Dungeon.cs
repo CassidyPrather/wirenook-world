@@ -29,7 +29,7 @@ namespace Wirenook.World.Editor
             GameObject dungeon = kit.Node(world, "Dungeon", new Vector3(0f, 0f, 13f));
             var checks = new List<SkillCheck>();
             kit.Stone("dungeon-wall", "bricks", 0.5f);
-            kit.Stone("dungeon-floor", "flags", 0.5f);
+            kit.Stone("dungeon-floor", "flags", 0.5f, null, WorldKit.LiftRaised);
             kit.Lit("board-wood", Color.white, "planks", 0f, new Vector2(2f, 1f));
 
             // ---- the front, and the planks across the door ----
@@ -42,26 +42,22 @@ namespace Wirenook.World.Editor
 
             // Round the corner from the game master's pedestals, on the outside of the garden's south
             // wall: a mirror to see the new avatar in. Off until whoever wants it switches it on.
-            kit.Box(dungeon, "Dressing Floor", "plaza", new Vector3(-12.3f, 0.012f, 2.2f), new Vector3(6.2f, 0.024f, 4.4f), default, false);
+            kit.Box(dungeon, "Dressing Floor", "plaza", new Vector3(-12.3f, 0.02f, 2.2f), new Vector3(6.2f, 0.04f, 4.4f), default, false);
             kit.Box(dungeon, "Dressing Frame", "violet", new Vector3(-12.3f, 1.65f, 4.385f), new Vector3(4.3f, 2.9f, 0.04f), default, false);
-            GameObject dressing = Mirror(kit, dungeon, "Dressing Mirror", new Vector3(-12.3f, 1.65f, 4.35f), default, new Vector2(4.1f, 2.7f));
+            GameObject dressing = Mirror(kit, dungeon, "Dressing Mirror", new Vector3(-12.3f, 1.65f, 4.335f), default, new Vector2(4.1f, 2.7f));
             GameObject dressingSwitch = kit.Box(dungeon, "Dressing Switch", "glow-magenta", new Vector3(-9.75f, 1.25f, 4.36f), new Vector3(0.2f, 0.2f, 0.08f));
             var dress = kit.Udon<LocalSwitch>(dressingSwitch);
             dress.targets = new[] { dressing };
             kit.Done(dress, "Mirror on / off (for you)");
-            kit.Words(dungeon, "Dressing Words", "mirror", new Vector3(-9.75f, 1.5f, 4.37f), 0.08f, "ice");
-            GameObject dressingSign = kit.Sign(dungeon, "Dressing Sign", new Vector3(-12.3f, 3.55f, 4.34f), new Vector2(3.4f, 0.6f), default, "lavender");
-            kit.Words(dressingSign, "Words", "SEE WHO YOU ARE NOW", new Vector3(0f, 0.05f, -0.03f), 0.2f, "ink");
-            kit.Words(dressingSign, "More", "the switch is yours alone", new Vector3(0f, -0.18f, -0.03f), 0.07f, "violet");
 
             // A runner from the door to the vault, broken where room B's wall stands on it.
-            kit.Stone("carpet", "carpet", 0.5f);
+            kit.Stone("carpet", "carpet", 0.5f, null, WorldKit.LiftLaid);
             float[][] runs = { new[] { 0.5f, 10.2f }, new[] { 10.6f, 12.4f }, new[] { 17.7f, 22.2f }, new[] { 22.6f, 25.7f } };
             for (int i = 0; i < runs.Length; i++)
                 kit.Box(dungeon, "Carpet " + i, "carpet", new Vector3(0f, 0.065f, (runs[i][0] + runs[i][1]) * 0.5f), new Vector3(2f, 0.02f, runs[i][1] - runs[i][0]), default, false);
 
             // The face it shows the plaza: an arch round the door, pillars, battlements, banners with the rabbit, torches.
-            kit.Prop(dungeon, "Front Arch", "arch", new Vector3(0f, 0f, -0.44f));
+            kit.Prop(dungeon, "Front Arch", "arch", new Vector3(0f, 0f, -0.47f));
             for (int side = -1; side <= 1; side += 2)
             {
                 string which = side < 0 ? " West" : " East";
@@ -85,7 +81,8 @@ namespace Wirenook.World.Editor
             float[] heights = { -0.95f, -0.3f, 0.35f, 1f };
             float[] tilts = { 6f, -9f, 4f, -5f };
             for (int i = 0; i < heights.Length; i++)
-                shownBoards.Add(kit.Box(boards, "Board " + i, "board-wood", new Vector3(0f, heights[i], -0.2f), new Vector3(2.9f, 0.42f, 0.08f), new Vector3(0f, 0f, tilts[i]), false));
+                // Nailed on at two depths, turn about: no two that cross lie in one plane.
+                shownBoards.Add(kit.Box(boards, "Board " + i, "board-wood", new Vector3(0f, heights[i], i % 2 == 0 ? -0.14f : -0.17f), new Vector3(2.9f, 0.42f, 0.08f), new Vector3(0f, 0f, tilts[i]), false));
             GameObject blocker = kit.Node(planks, "Blocker");
             kit.Get<BoxCollider>(blocker).size = new Vector3(2.4f, 2.8f, 0.3f);
             GameObject ash = kit.Node(planks, "Ash", new Vector3(0f, -1.35f, -0.3f));
@@ -124,15 +121,6 @@ namespace Wirenook.World.Editor
             Wall(kit, dungeon, "A North East", 5.1f, 10.4f, 7.8f, 0.4f);
             kit.Box(dungeon, "A Lintel", "dungeon-wall", new Vector3(0f, 3.5f, 10.4f), new Vector3(2.4f, 1.4f, 0.4f));
 
-            Hint(kit, dungeon, "Hint Thaw", "FROZEN SOLID", new Vector3(-8.7f, 2.4f, 5f), Facing(1f, 0f));
-            Hint(kit, dungeon, "Hint Temper", "NOT TOO HOT.\nNOT TOO COLD.\nHOLD IT THERE.", new Vector3(8.7f, 2.6f, 5f), Facing(-1f, 0f));
-            Hint(kit, dungeon, "Hint Steady", "STEADY HANDS", new Vector3(-4.5f, 2.4f, 10.1f), Facing(0f, -1f));
-            Hint(kit, dungeon, "Hint Twin", "BOTH. AT ONCE.", new Vector3(0f, 3.3f, 12.4f), Facing(0f, -1f));
-            // Over the doorways to the wings, which nothing else points at.
-            Hint(kit, dungeon, "Hint West Wing", "A GARDEN, ONCE", new Vector3(-8.75f, 3.45f, 7.8f), Facing(1f, 0f));
-            Hint(kit, dungeon, "Hint East Wing", "LIGHTS OUT", new Vector3(8.75f, 3.45f, 7.8f), Facing(-1f, 0f));
-            Hint(kit, dungeon, "Hint Repair", "IT RUNS HOT", new Vector3(-5f, 2.5f, 22.1f), Facing(0f, -1f));
-            Hint(kit, dungeon, "Hint Gather", "THREE TO STAND", new Vector3(5f, 2.9f, 22.1f), Facing(0f, -1f));
 
             // Thaw: heat melts it, cold undoes the work, and left alone it slowly refreezes. Once through, it stays.
             GameObject thawStand = Stand(kit, dungeon, "Thaw", new Vector3(-6.5f, 0f, 5f), Facing(1f, 0f));
@@ -158,8 +146,8 @@ namespace Wirenook.World.Editor
             // Temper: heat a crucible and hold it inside a band, neither under nor over, for four seconds.
             // Two checks: the heat, which nothing latches, and the tempering, which only advances while the heat is in the band.
             GameObject crucible = Stand(kit, dungeon, "Crucible", new Vector3(6.5f, 0f, 5f), Facing(-1f, 0f));
-            GameObject bowl = kit.Tube(crucible, "Bowl", "grey-dark", new Vector3(0f, 1.05f, 0f), new Vector3(0.6f, 0.3f, 0.6f));
-            GameObject melt2 = kit.Tube(crucible, "Melt", "soot", new Vector3(0f, 1.21f, 0f), new Vector3(0.5f, 0.02f, 0.5f));
+            GameObject bowl = kit.Tube(crucible, "Bowl", "grey-dark", new Vector3(0f, 1.08f, 0f), new Vector3(0.6f, 0.3f, 0.6f));
+            GameObject melt2 = kit.Tube(crucible, "Melt", "soot", new Vector3(0f, 1.25f, 0f), new Vector3(0.5f, 0.02f, 0.5f));
             var heating = new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.4f, IdleRate = -0.1f, CompleteRate = -0.1f }
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             heating.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer, SkillTags.Water, SkillTags.Wet);
@@ -173,8 +161,8 @@ namespace Wirenook.World.Editor
             SkillCheck temper = kit.Check(kit.Node(crucible, "Temper", new Vector3(0f, 1.2f, 0f)), tempering, 0.5f, heat);
             checks.Add(temper);
             Bar(kit, crucible, "Heat Bar", heat, new Vector3(0f, 0.8f, -0.52f), 0.8f);
-            kit.Box(crucible, "Band From", "glow-green", new Vector3(-0.4f + 0.8f * bandFrom, 0.8f, -0.54f), new Vector3(0.02f, 0.2f, 0.02f), default, false);
-            kit.Box(crucible, "Band Until", "glow-green", new Vector3(-0.4f + 0.8f * bandUntil, 0.8f, -0.54f), new Vector3(0.02f, 0.2f, 0.02f), default, false);
+            kit.Box(crucible, "Band From", "glow-green", new Vector3(-0.4f + 0.8f * bandFrom, 0.8f, -0.62f), new Vector3(0.02f, 0.2f, 0.02f), default, false);
+            kit.Box(crucible, "Band Until", "glow-green", new Vector3(-0.4f + 0.8f * bandUntil, 0.8f, -0.62f), new Vector3(0.02f, 0.2f, 0.02f), default, false);
             Bar(kit, crucible, "Temper Bar", temper, new Vector3(0f, 0.58f, -0.52f), 0.8f, default, "glow-green");
             GameObject gem = kit.Facet(crucible, "Gem", "glow-magenta", new Vector3(0f, 1.45f, 0f), new Vector3(0.22f, 0.3f, 0.22f));
             Shows(kit, temper.gameObject, temper, new[] { gem }, null);
@@ -263,6 +251,11 @@ namespace Wirenook.World.Editor
             SkillCheck repair = kit.Check(kit.Node(gizmo, "Check", new Vector3(0f, 1.3f, 0f)), repairing, 0.7f);
             checks.Add(repair);
             Glow(kit, core, repair, "glow-red", "glow-green", core);
+            // It runs hot: it throws sparks until it is mended, which is what says it wants cooling while it is worked on.
+            GameObject hot = kit.Node(gizmo, "Running Hot");
+            kit.Motes(hot, "Sparks", "glow-orange", new Vector3(0f, 1.45f, 0f), true, new Vector3(28f, 0.2f, 0f), 1.1f, 1.4f, 0.07f, 20, 12f, 0.3f);
+            kit.Halo(hot, "Heat", "glow-orange", new Vector3(0f, 1.3f, 0.3f), 1.8f, default, 0.5f);
+            Shows(kit, hot, repair, null, new[] { hot.transform.Find("Sparks").gameObject, hot.transform.Find("Heat").gameObject });
             Bar(kit, gizmo, "Bar", repair, new Vector3(0f, 0.75f, -0.52f), 0.8f, default, "glow-green");
             Voice(kit, repair.gameObject, repair);
 
@@ -297,7 +290,7 @@ namespace Wirenook.World.Editor
                 ("crystal-lavender", new Vector3(8.2f, 0f, 21.6f), new Vector3(0f, 250f, 0f), 1.1f),
                 ("barrel", new Vector3(-8.05f, 0f, 11.3f), new Vector3(0f, 40f, 0f), 1f),
                 ("crate", new Vector3(-7.25f, 0f, 11.25f), new Vector3(0f, -12f, 0f), 1f),
-                ("crate", new Vector3(-7.9f, 0f, 12.1f), new Vector3(0f, 31f, 0f), 0.8f),
+                ("crate", new Vector3(-7.9f, 0.06f, 12.1f), new Vector3(0f, 31f, 0f), 0.8f),
                 ("rubble", new Vector3(-0.9f, 0f, 17.9f), new Vector3(0f, 70f, 0f), 1f),
                 ("shelf", new Vector3(0.2f, 0f, 14.2f), Facing(1f, 0f), 1f),
             });
@@ -322,13 +315,12 @@ namespace Wirenook.World.Editor
                 new[] { sprout, lanterns[2] }, new[] { "glow-green", "glow-warm" }, "dungeon-wall", false);
             checks.Add(hoard);
             Hoard(kit, dungeon, hoard);
-            // Beside the wall that is a door, for whoever has noticed its two dark lamps.
-            GameObject more = kit.Sign(dungeon, "Hint Hoard", new Vector3(-3.96f, 2.3f, 27.65f), new Vector2(1.5f, 0.46f), Facing(1f, 0f), "lavender");
-            kit.Words(more, "Words", "NOT ALL OF IT", new Vector3(0f, 0f, -0.03f), 0.16f, "ink");
+            // Nothing points at the wall that is a door but its two dark lamps, and gold dust on the floor before it.
+            kit.Prop(dungeon, "Hoard Trail", "gold-pile", new Vector3(-3.3f, 0f, 25.6f), new Vector3(0f, 65f, 0f), 0.3f);
             Wall(kit, dungeon, "Vault East", 4.2f, 25.6f, 0.4f, 6f);
             Wall(kit, dungeon, "Vault North", 0f, 28.6f, 8.8f, 0.4f);
             GameObject prize = kit.Node(dungeon, "Prize", new Vector3(0f, 0f, 26.6f));
-            kit.Tube(prize, "Plinth Shadow", "violet", new Vector3(0.08f, 0.35f, 0.08f), new Vector3(1.4f, 0.7f, 1.4f));
+            kit.Tube(prize, "Plinth Shadow", "violet", new Vector3(0.08f, 0.35f, 0.08f), new Vector3(1.34f, 0.7f, 1.34f), RoundShadow);
             kit.Tube(prize, "Plinth", "ice", new Vector3(0f, 0.4f, 0f), new Vector3(1.4f, 0.8f, 1.4f), default, true);
             kit.Lit("gold", WorldArt.Colour("brass"), null, 0.35f).SetFloat("_Metallic", 0.8f);
             // The prize is a prize: it shines, it throws sparks, and it can be carried out of here.
@@ -339,9 +331,6 @@ namespace Wirenook.World.Editor
             kit.Tube(spatula, "Handle", "gold", new Vector3(0f, -0.3f, 0f), new Vector3(0.07f, 0.7f, 0.07f));
             kit.Halo(prize, "Glory", "glow-warm", new Vector3(0f, 1.55f, 0.5f), 3.2f, default, 0.5f);
             kit.Motes(prize, "Sparkle", "glow-warm", new Vector3(0f, 0.9f, 0f), true, new Vector3(22f, 0.35f, 0f), 2.4f, 0.55f, 0.07f, 18, 6f, 0.2f);
-            GameObject plaque = kit.Sign(dungeon, "Plaque", new Vector3(0f, 2.3f, 28.3f), new Vector2(4.2f, 1.3f), default, "banana");
-            kit.Words(plaque, "Title", "THE GOLDEN SPATULA", new Vector3(0f, 0.32f, -0.03f), 0.26f, "ink");
-            kit.Words(plaque, "About", "you got in. well done.\nthe grill has been on this whole time.", new Vector3(0f, -0.18f, -0.03f), 0.13f, "violet");
             Furnish(kit, dungeon, "Vault", new[]
             {
                 ("torch", new Vector3(-3.2f, 2.4f, 28.4f), Facing(0f, -1f), 1f),
@@ -355,7 +344,6 @@ namespace Wirenook.World.Editor
             reset.checks = checks.ToArray();
             reset.completes = false;
             kit.Done(reset, "Reset the dungeon");
-            kit.Words(dungeon, "Lever Words", "start over", new Vector3(3.38f, 1.55f, 26.6f), 0.09f, "ice", Facing(-1f, 0f));
 
             // The master key: for whoever runs the game. Touch a puzzle with it to solve it; touch a solved one to undo it.
             // It lies behind the listing board at the far end of the market street, where nobody has a reason to look.
@@ -408,7 +396,6 @@ namespace Wirenook.World.Editor
             Wall(kit, dungeon, "Garden South", -12.1f, 4.6f, 6.6f, 0.4f);
             Wall(kit, dungeon, "Garden North", -12.1f, 11f, 6.6f, 0.4f);
             kit.Box(dungeon, "Garden Floor", "dungeon-floor", new Vector3(-12.1f, 0.03f, 7.8f), new Vector3(6.2f, 0.06f, 6.4f), default, false);
-            Hint(kit, dungeon, "Hint Sprout", "IT IS THIRSTY", new Vector3(-14.9f, 2.5f, 7.8f), Facing(1f, 0f));
 
             GameObject garden = kit.Node(dungeon, "Garden", new Vector3(-12.3f, 0f, 7.8f), Facing(1f, 0f));
             kit.Prop(garden, "Planter", "planter", Vector3.zero, default, 1f, true);
@@ -462,15 +449,26 @@ namespace Wirenook.World.Editor
             Wall(kit, dungeon, "Lanterns South", 12.1f, 4.6f, 6.6f, 0.4f);
             Wall(kit, dungeon, "Lanterns North", 12.1f, 11f, 6.6f, 0.4f);
             kit.Box(dungeon, "Lanterns Floor", "dungeon-floor", new Vector3(12.1f, 0.03f, 7.8f), new Vector3(6.2f, 0.06f, 6.4f), default, false);
-            Hint(kit, dungeon, "Hint Lanterns", "SMALLEST FIRST", new Vector3(12.1f, 2.6f, 10.7f), Facing(0f, -1f));
 
-            // The hint is there, under years of dust. `Wind` for two seconds blows it off, for good.
+            // The order is on the wall, in a niche: three small lanterns in a row, the smallest
+            // lit, then the next, then the largest. It is under years of dust. `Wind` for two
+            // seconds blows that off, for good.
+            GameObject order = kit.Node(dungeon, "Order", new Vector3(12.1f, 2.45f, 10.7f), Facing(0f, -1f));
+            kit.Box(order, "Niche", kit.Grain("night-4"), new Vector3(0f, 0.15f, 0.02f), new Vector3(2.8f, 0.9f, 0.1f), default, false);
+            kit.Box(order, "Ledge", kit.Grain("grey-mid"), new Vector3(0f, -0.3f, -0.265f), new Vector3(2.7f, 0.08f, 0.47f), default, false);
+            float[] shown = { 0.45f, 0.7f, 1f };
+            for (int i = 0; i < 3; i++)
+            {
+                float x = -0.9f + i * 0.9f;
+                kit.Prop(order, "Little " + i, i == 0 ? "lantern-lit" : "lantern", new Vector3(x, -0.26f, -0.3f), default, shown[i] * 0.9f);
+            }
+
             GameObject dust = kit.Node(dungeon, "Dust", new Vector3(12.1f, 2.6f, 10.62f), Facing(0f, -1f));
             GameObject cover = kit.Node(dust, "Cover");
-            kit.Box(cover, "Film", kit.Grain("grey-mid"), Vector3.zero, new Vector3(2.7f, 0.74f, 0.05f), default, false);
-            kit.Words(cover, "Words", ". . .", new Vector3(0f, 0.04f, -0.035f), 0.2f, "grey-dark");
+            // A heap of it, deep enough to bury the ledge and what stands on it.
+            kit.Box(cover, "Film", kit.Grain("grey-mid"), new Vector3(0f, 0f, -0.235f), new Vector3(2.9f, 1.1f, 0.57f), default, false);
             for (int i = 0; i < 5; i++)
-                kit.Facet(cover, "Clump " + i, "grey-light", new Vector3(-1.1f + i * 0.55f, -0.4f + (i % 2) * 0.06f, -0.02f), new Vector3(0.34f, 0.12f, 0.1f), new Vector3(0f, 0f, i * 23f));
+                kit.Facet(cover, "Clump " + i, "grey-light", new Vector3(-1.1f + i * 0.55f, -0.52f + (i % 2) * 0.06f, -0.54f), new Vector3(0.34f, 0.12f, 0.1f), new Vector3(0f, 0f, i * 23f));
             var blowing = Keyed(new CheckSpec { AdvanceRate = 1f / 2f, IdleRate = -0.3f, Latch = true }).Need(TagGroup.AnyOf(SkillTags.Wind));
             SkillCheck blown = kit.Check(dust, blowing, 0.9f);
             dusted = blown;
@@ -485,15 +483,16 @@ namespace Wirenook.World.Editor
             for (int i = 0; i < 3; i++)
             {
                 GameObject stand = Stand(kit, dungeon, names[i], new Vector3(13.9f, 0f, along[i]), Facing(-1f, 0f));
-                kit.Prop(stand, "Lantern", "lantern", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
-                GameObject light = kit.Prop(stand, "Light", "lantern-light", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
+                // Dark until it is lit, and then another lantern altogether stands there: a light laid over the dark one shared its faces.
+                GameObject unlit = kit.Prop(stand, "Lantern", "lantern", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
+                GameObject light = kit.Prop(stand, "Light", "lantern-lit", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
 
                 var lighting = Keyed(new CheckSpec { AdvanceRate = 1f / 1.5f, IdleRate = -0.5f, Latch = true })
                     .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
                 if (i > 0) lighting.Need(TagGroup.AnyOf("@smaller")).Signal(SignalSpec.WhenComplete("@smaller"));
                 GameObject holder = kit.Node(stand, "Check", new Vector3(0f, 0.92f + 0.3f * sizes[i], 0f));
                 lanterns[i] = i > 0 ? kit.Check(holder, lighting, 0.4f, lanterns[i - 1]) : kit.Check(holder, lighting, 0.4f);
-                Shows(kit, holder, lanterns[i], new[] { light }, null);
+                Shows(kit, holder, lanterns[i], new[] { light }, new[] { unlit });
                 Bar(kit, stand, "Bar", lanterns[i], new Vector3(0f, 0.75f, -0.52f), 0.8f);
                 Voice(kit, holder, lanterns[i], false);
             }
@@ -518,7 +517,6 @@ namespace Wirenook.World.Editor
         /// </summary>
         private static SkillCheck Cracked(WorldKit kit, GameObject dungeon)
         {
-            Hint(kit, dungeon, "Hint Crack", "IT HAS SEEN BETTER DAYS", new Vector3(8.75f, 3.45f, 15f), Facing(-1f, 0f));
 
             // Turned so that its front, its -Z side, is the side room B sees.
             GameObject crack = kit.Node(dungeon, "Cracked Wall", new Vector3(9f, 0f, 15f), Facing(-1f, 0f));
@@ -530,7 +528,8 @@ namespace Wirenook.World.Editor
                 (-0.2f, 0.2f, 80f, 0.45f), (0.5f, 1.9f, 15f, 0.5f), (-0.55f, 1.25f, -20f, 0.55f), (0.48f, 0.5f, 30f, 0.4f),
             };
             for (int i = 0; i < strokes.Length; i++)
-                kit.Box(whole, "Crack " + i, "night-0", new Vector3(strokes[i].x, strokes[i].y, -0.153f), new Vector3(strokes[i].length, 0.05f, 0.012f), new Vector3(0f, 0f, strokes[i].turn), false);
+                kit.Box(whole, "Crack " + i, "night-0", new Vector3(strokes[i].x, strokes[i].y, -0.153f), new Vector3(strokes[i].length, 0.05f, 0.012f), new Vector3(0f, 0f, strokes[i].turn), false)
+                    .GetComponent<MeshRenderer>().sharedMaterial = kit.Flat("night-0", WorldKit.LiftLaid);
 
             GameObject fallen = kit.Node(crack, "Fallen");
             kit.Prop(fallen, "Rubble West", "rubble", new Vector3(-0.6f, 0f, -0.7f), new Vector3(0f, 20f, 0f), 1.4f);
@@ -556,7 +555,6 @@ namespace Wirenook.World.Editor
             kit.Sender(kit.Node(spare, "Tip", new Vector3(0f, 0.3f, 0f)), 0.12f, SkillTags.Fire, SkillTags.Hot);
             kit.Tube(spare, "Handle", "wood", Vector3.zero, new Vector3(0.05f, 0.45f, 0.05f));
             kit.Facet(spare, "Flame", "glow-orange", new Vector3(0f, 0.32f, 0f), new Vector3(0.14f, 0.24f, 0.14f));
-            kit.Words(stand, "Words", "a second flame", new Vector3(0f, 0.72f, -0.52f), 0.08f, "ice");
             Furnish(kit, dungeon, "Store", new[]
             {
                 ("torch", new Vector3(10.8f, 2.4f, 16.1f), Facing(0f, -1f), 1f),
@@ -591,15 +589,11 @@ namespace Wirenook.World.Editor
             kit.Done(lift);
 
             GameObject plinth = kit.Node(dungeon, "Crown Plinth", new Vector3(-6.7f, 0f, 27.5f));
-            kit.Tube(plinth, "Plinth Shadow", "violet", new Vector3(0.06f, 0.3f, 0.06f), new Vector3(0.7f, 0.6f, 0.7f));
+            kit.Tube(plinth, "Plinth Shadow", "violet", new Vector3(0.06f, 0.3f, 0.06f), new Vector3(0.64f, 0.6f, 0.64f), RoundShadow);
             kit.Tube(plinth, "Plinth", "ice", new Vector3(0f, 0.35f, 0f), new Vector3(0.7f, 0.7f, 0.7f), default, true);
             GameObject crown = kit.Prop(dungeon, "Crown", "crown", new Vector3(-6.7f, 0.72f, 27.5f), default, 1.7f, true);
             kit.Pickup(crown, "The carrot crown");
             kit.Sender(kit.Node(crown, "Jewel"), 0.2f, CrownTag);
-
-            GameObject plaque = kit.Sign(dungeon, "Hoard Plaque", new Vector3(-8.7f, 2.5f, 25.6f), new Vector2(3.2f, 1.1f), Facing(1f, 0f), "banana");
-            kit.Words(plaque, "Title", "THE HOARD", new Vector3(0f, 0.25f, -0.03f), 0.26f, "ink");
-            kit.Words(plaque, "About", "there was more. there is always more.\nthe crown would fit a rabbit.", new Vector3(0f, -0.22f, -0.03f), 0.11f, "violet");
 
             Furnish(kit, dungeon, "Hoard", new[]
             {
@@ -611,14 +605,6 @@ namespace Wirenook.World.Editor
                 ("crystal-magenta", new Vector3(-8.3f, 0f, 24.4f), new Vector3(0f, 190f, 0f), 0.8f),
                 ("barrel", new Vector3(-5.1f, 0f, 26.9f), new Vector3(0f, 50f, 0f), 0.9f),
             });
-        }
-
-        /// <summary>A word or three on the wall by a puzzle: what it is, never what to do about it.</summary>
-        private static void Hint(WorldKit kit, GameObject dungeon, string name, string text, Vector3 position, Vector3 angles)
-        {
-            int lines = text.Split('\n').Length;
-            GameObject sign = kit.Sign(dungeon, name, position, new Vector2(2.4f, 0.22f + 0.3f * lines), angles, "lavender");
-            kit.Words(sign, "Words", text, new Vector3(0f, 0f, -0.03f), 0.22f, "ink");
         }
 
         private static void Wall(WorldKit kit, GameObject dungeon, string name, float x, float z, float width, float depth)
@@ -696,7 +682,7 @@ namespace Wirenook.World.Editor
             {
                 var at = new Vector3((i - (needs.Length - 1) * 0.5f) * 0.6f, 3.5f, -0.24f);
                 // The switch sits on the socket, not on the lamp: a switch that turned itself off could not turn itself on again.
-                GameObject socket = kit.Ball(door, "Socket " + i, "grey-dark", at, Vector3.one * 0.26f);
+                GameObject socket = kit.Ball(door, "Socket " + i, "grey-dark", at, Vector3.one * 0.2f);
                 GameObject lamp = kit.Ball(door, "Lamp " + i, lamps[i], at + new Vector3(0f, 0f, -0.04f), Vector3.one * 0.3f);
                 Shows(kit, socket, needs[i], new[] { lamp }, null);
             }

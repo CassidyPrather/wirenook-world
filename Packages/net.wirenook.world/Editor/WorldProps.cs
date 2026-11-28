@@ -205,7 +205,7 @@ namespace Wirenook.World.Editor
             { "rock-a", s => Rock(s, 5u) }, { "rock-b", s => Rock(s, 19u) }, { "rock-c", s => Rock(s, 42u) },
             { "stalagmite", Stalagmite }, { "pine", Pine }, { "bush", Bush },
             { "mushroom-magenta", s => Mushroom(s, "magenta") }, { "mushroom-cyan", s => Mushroom(s, "cyan") },
-            { "lantern-post", LanternPost }, { "lantern", Lantern }, { "lantern-light", LanternLight },
+            { "lantern-post", LanternPost }, { "lantern", Lantern }, { "lantern-light", LanternLight }, { "lantern-lit", LanternLit },
             { "planter", Planter }, { "vine", Vine }, { "bud", Bud }, { "banner", Banner }, { "mountain", Mountain },
             { "rubble", Rubble }, { "shelf", Shelf }, { "campfire", Campfire }, { "log", Log },
             { "table", Table }, { "stool", Stool },
@@ -412,6 +412,17 @@ namespace Wirenook.World.Editor
 
         private static void Lantern(Shape s)
         {
+            LanternWith(s, false);
+        }
+
+        /// <summary>The same lantern, burning: what stands in a dark one's place once it is lit.</summary>
+        private static void LanternLit(Shape s)
+        {
+            LanternWith(s, true);
+        }
+
+        private static void LanternWith(Shape s, bool lit)
+        {
             s.Box(new Vector3(0f, 0.04f, 0f), new Vector3(0.32f, 0.08f, 0.32f), "grey-dark");
             for (int x = -1; x <= 1; x += 2)
             {
@@ -419,7 +430,8 @@ namespace Wirenook.World.Editor
                     s.Box(new Vector3(x * 0.13f, 0.3f, z * 0.13f), new Vector3(0.04f, 0.44f, 0.04f), "grey-dark");
             }
 
-            s.Box(new Vector3(0f, 0.3f, 0f), new Vector3(0.2f, 0.4f, 0.2f), "night-4");
+            if (lit) s.Box(new Vector3(0f, 0.3f, 0f), new Vector3(0.2f, 0.4f, 0.2f), "glow-warm", 1f);
+            else s.Box(new Vector3(0f, 0.3f, 0f), new Vector3(0.2f, 0.4f, 0.2f), "night-4");
             s.Prism(4, new Vector3(0f, 0.52f, 0f), 0.25f, 0.05f, 0.16f, "grey-dark", 0f, 45f);
             s.Box(new Vector3(0f, 0.72f, 0f), new Vector3(0.06f, 0.08f, 0.06f), "brass");
         }

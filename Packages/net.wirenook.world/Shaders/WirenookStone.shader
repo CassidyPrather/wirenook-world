@@ -8,11 +8,16 @@ Shader "Wirenook/World/Stone"
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _MainTex ("Texture (tiles, point filtered)", 2D) = "white" {}
         _Density ("Tiles per metre", Float) = 0.5
+        _LiftSlope ("Lift, by slope (0, or -1 when lifted)", Float) = 0
+        _Lift ("Lift, in steps of the depth buffer (0: none; less lies over more)", Float) = 0
     }
     SubShader
     {
         Tags { "RenderType" = "Opaque" }
         LOD 200
+        // A floor laid over the ground, a carpet over a floor: pulled towards the eye by steps of
+        // the depth buffer, so that it wins at every distance without standing off what it lies on.
+        Offset [_LiftSlope], [_Lift]
 
         CGPROGRAM
         #pragma surface surf Lambert fullforwardshadows nolightmap nodynlightmap nodirlightmap nometa

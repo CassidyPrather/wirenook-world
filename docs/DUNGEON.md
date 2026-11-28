@@ -4,6 +4,11 @@ Spoilers, all of them. The dungeon is north of the plaza. It exists to put
 every part of the skill checks library (in `net.wirenook.contacts`) to use; each puzzle below says which.
 It is built in `Editor/WorldBuild.Dungeon.cs`.
 
+There is not a word in it. Each puzzle says what it wants by what it is:
+a key in ice, a crucible with a band marked on its gauge, a gizmo throwing
+sparks, a ring with three figures over it. The names below are this
+page's, not the dungeon's.
+
 Meant for three or four people, playable by up to eight. Room A's puzzles
 can each be done by one person; room B's need more than one. Two people can
 finish it with the scarecrow's help; one person cannot without the master
@@ -40,13 +45,13 @@ out faster.
 A lamp over the inner door lights for each one done. All three, and the
 door rises.
 
-1. **FROZEN SOLID** (west wall). A key in a block of ice. `Fire` or `Hot`
+1. **The key in the ice** (west wall). A key in a block of ice. `Fire` or `Hot`
    for six seconds thaws it. `Cold` or `Freezer` undoes the work at three
    times the speed, and left alone it refreezes, slowly. Once thawed it
    stays thawed.
    *Shows: cancel beating advance, idle drift downwards, latch.*
 
-2. **NOT TOO HOT. NOT TOO COLD. HOLD IT THERE.** (east wall). A crucible.
+2. **The crucible** (east wall).
    Heat (`Fire`, `Hot`) raises the upper bar; it sinks by itself, and cold
    or water sinks it fast. Between the two green marks (55% to 80%) the
    lower bar fills; outside them it empties in a second. Keep the heat
@@ -56,7 +61,7 @@ door rises.
    fed by a signal that is a range of the first, a check that is only time
    spent in a state.*
 
-3. **STEADY HANDS** (north wall, left of the door). A lock with a small
+3. **The lock** (north wall, left of the door). A lock with a small
    eye. A `Technician` contact (the wrench, or the tag from the kiosk)
    held in it opens it in five seconds at dead centre, more slowly towards
    the edge, and not at all at the very edge; let go and it winds back
@@ -67,7 +72,7 @@ door rises.
 
 A wall down the middle keeps the two braziers out of each other's reach.
 
-4. **BOTH. AT ONCE.** Two braziers, one each side of the wall. `Fire` or
+4. **The braziers.** Two, one each side of the wall. `Fire` or
    `Hot` lights one in a second and a half; it goes out less than two
    seconds after the flame leaves. Both must be alight at the same moment.
    Two people with a flame each. (One torch exists. The second flame is the
@@ -77,7 +82,8 @@ A wall down the middle keeps the two braziers out of each other's reach.
    check fed by two signals, latching the fact that two things were once
    true together.*
 
-5. **IT RUNS HOT** (north wall, left). A gizmo. It needs a `Technician`
+5. **The gizmo** (north wall, left). It throws sparks until it is mended,
+   which is how it says it runs hot. It needs a `Technician`
    and it needs cooling (`Wind`, `Cold` or `Freezer`) at the same time,
    and it needs them from two different sources: one person carrying both
    tags is not enough. Eight seconds. A person with the wrench and another
@@ -85,8 +91,8 @@ A wall down the middle keeps the two braziers out of each other's reach.
    carried `Wind` joins it.
    *Shows: several groups all needed, counting sources instead of tags.*
 
-6. **THREE TO STAND** (the ring, north-east). Three people standing in the
-   ring for three seconds: it feels the `Torso` sender every avatar has.
+6. **The ring** (north-east), with three small figures over its gauge.
+   Three people standing in the ring for three seconds: it feels the `Torso` sender every avatar has.
    For two people there is a scarecrow in the south-east corner of the
    room that can be carried into the ring; it has a `Torso` too.
    *Shows: avatars' standard contacts as the way in, a big receiver where
@@ -94,7 +100,7 @@ A wall down the middle keeps the two braziers out of each other's reach.
 
 All three, and the vault door rises.
 
-**IT HAS SEEN BETTER DAYS** (east wall, half way along). Not one of the
+**The cracked wall** (east wall, half way along). Not one of the
 three. A stretch of wall cracked from top to bottom. Three seconds of
 `Damage`, `DamageBlunt`, `DamageSharp`, `Weapon` or `Projectile` brings it
 down: the mallet from the rack, or whatever an avatar hits with. The
@@ -105,36 +111,37 @@ the damage tags an avatar's weapon carries as the way in.*
 
 ## The wings: two puzzles nobody has to do
 
-Room A has a doorway in each side wall, with a sign over each: **A GARDEN,
-ONCE** to the west, **LIGHTS OUT** to the east. Neither wing is on the way
-to the vault.
+Room A has a doorway in each side wall, to a garden in the west and a hall
+of lanterns in the east. Neither wing is on the way to the vault.
 
-7. **IT IS THIRSTY** (west wing, the garden). A planter with a shoot in
-   it. `Water` or `Wet` grows a beanstalk in six seconds: the watering
+7. **The garden** (west wing). A planter with a shoot in it. `Water` or `Wet` grows a beanstalk in six seconds: the watering
    can, the tap's tag from the kiosk. `Fire` or `Hot` burns it back three
    times as fast. Left alone it neither grows nor shrinks. Grown, it bears
    a glowing fruit and stays grown.
    *Shows: a check that keeps what it has when left, with water as the
    work and fire as the undoing: the planks' rule turned round.*
 
-8. **. . .** (east wing, the lantern hall). The hint on the north wall is
-   under years of dust. `Wind` for two seconds blows it off for good: the
-   paper fan, or the tag from the kiosk. It is not needed for anything;
-   what is under it is the next puzzle's hint.
+8. **The dust** (east wing, the lantern hall). A heap of it on the north
+   wall. `Wind` for two seconds blows it off for good: the paper fan, or
+   the tag from the kiosk. It is not needed for anything; under it is a
+   niche with the next puzzle in small, three little lanterns from smallest
+   to largest with the smallest one lit.
    *Shows: a check that only uncovers something.*
 
-9. **SMALLEST FIRST** (east wing). Three lanterns of
+9. **The lanterns** (east wing). Three lanterns of
    three sizes on plinths along the east wall, set out middle, small,
    large. Each lights under `Fire` or `Hot` in a second and a half, but
    only once the next smaller one burns; fire held to the wrong one does
-   nothing at all. Lit, they stay lit.
+   nothing at all. A lit one is another lantern altogether, its glass
+   burning; lit, they stay lit.
    *Shows: a check that takes another check's completion as one of its
    own requirements, chained three long.*
 
 ## The hoard
 
 The vault's west wall has two lamp sockets high up and nothing under them
-but brick, and beside them a small sign: **NOT ALL OF IT**. One lights for the beanstalk, one for the largest lantern.
+but brick, and a trail of gold dust on the floor before it. One lamp
+lights for the beanstalk, one for the largest lantern.
 Both, and a slab of that wall rises: the hoard is behind it. A chest
 opens as the door does; there is gold, and the carrot crown, which can be
 carried out.
@@ -149,7 +156,8 @@ key takes it off him again; the lever in the vault does not reach him.
 ## The vault
 
 The golden spatula, on its plinth in a glow, throwing sparks. It can be
-picked up and carried out. And a red lever: **start over**. The lever resets every
+picked up and carried out. And a red lever, which says what it does when
+pointed at (VRChat's own words over anything that can be used). It resets every
 check in the dungeon, the planks, the wings and the hoard's door included.
 Anyone can pull it; each check's owner does the resetting. (The spatula and
 the crown, if somebody carried them off, stay where they were left.)
@@ -167,7 +175,7 @@ dungeon; touching them again boards it up.
 
 The key does not work on the crucible's heat, the braziers themselves or
 the campfire, which are states and not achievements. For "both at once" its
-check is on the south end of the dividing wall, under the sign.
+check is at the south end of the dividing wall, at hand height.
 
 ## Late joiners and leaving
 
@@ -195,7 +203,7 @@ the three puzzles of room A are complete, its three lamps, and the lever
 putting everything back.
 
 And the wings: fire on the largest lantern doing nothing while the others
-are dark, the fan uncovering the hint, the three lighting smallest first and staying lit; water
+are dark, the fan blowing the dust off the niche, the three lighting smallest first and staying lit; water
 growing the beanstalk, fire burning it back with the water still there,
 the fruit, the first lamp over the hidden door, and the slab of wall and
 the chest's lid both moving once the garden and the lanterns are done.

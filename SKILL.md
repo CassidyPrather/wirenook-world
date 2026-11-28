@@ -97,6 +97,8 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 - **Only a shader that reads light volumes shows one.** The world's own surfaces are Unity's Standard and static, lit by lightmaps. `Volumed` (in `WorldBuild.Volumes.cs`) makes a material on the package's sample shader for things that move.
 - **A still shows light volumes only because `WorldReview.Render` calls the manager's `UpdateVolumes()` first, and reflections only because it calls `ReflectionProbe.UpdateCachedState()`.** In the editor both happen from the update loop; without the second, chrome renders black. `WorldLight.Reflections` reports what each probe holds and which probe each chrome ball takes.
 - **`Runtime/Core/` and `Tests/` compile with plain dotnet in CI**: no `UnityEngine` there, classic NUnit asserts only.
+- **Two surfaces never share a depth** (`WorldSurfaces`, run by `Validate`). A thing that lies on another is given a lift (`WorldKit.Lift*`, on stone and pane materials; words always have the most), never a millimetre's gap; a shadow is a little smaller than what casts it, and a round one turned a few degrees against it. `scripts/unity-batch.sh Wirenook.World.Editor.WorldSurfaces.Report` lists any pair; `WorldSurfaces.Explain "<path>"` says which faces.
+- **Jumping is the world's to give** (`Runtime/Walking.cs` on the scene descriptor's object): VRChat gives a player no jump until a world does.
 - **Do not add to `Batch.Noise` casually**: anything there stops failing runs.
 - Never weaken the `Packages/.gitignore` allowlist.
 
@@ -104,7 +106,8 @@ scripts/check-meta.sh && scripts/check-manifests.py && scripts/format.sh --check
 
 Two looks, one palette (`Spec/wirenook-palette.toml`, and nothing outside it).
 
-- **wirenook.net**, for the plaza, the stalls, the lab, the rooms and every sign: flat colours; the rabbit; target rings, grids, checkers, dot matrices; squares, circles and triangles; a hard violet shadow down and to the right of anything that is a sign or a plinth (`WorldKit.Sign`). Orange belongs.
+- **Words only where they are needed**, which is almost nowhere: the test rooms' signs, the lamp board's tags, package names, avatar names, the world's name and the two addresses (`WorldChecks.Words` holds the list, and `Validate` fails anything else). A thing that needs a label is made again so that it does not.
+- **wirenook.net**, for the plaza, the stalls, the lab, the rooms and the few signs: flat colours; the rabbit; target rings, grids, checkers, dot matrices; squares, circles and triangles; a hard violet shadow down and to the right of anything that is a sign or a plinth (`WorldKit.Sign`). Orange belongs.
 - **The `meta` avatars' look**, asked for by the owner on 2026-11-27 so the world sits with the avatars shown in it, for the dungeon, the props and the edge of the map: low-poly forms with flat faces, pixel detail in the textures (32 pixels to the metre, point filtered, with mips), fantasy furniture where a dungeon wants it (stone, torches, banners, barrels, chests, crystals, mushrooms, pines, mountains). Stone is the palette's greys and lilacs; wood, brass and leaf are in it too.
 
 No flowers (leaves, mushrooms and a beanstalk are fine). No goth: no skulls, bones or blood. Nothing that reads as a real weapon.

@@ -158,7 +158,7 @@ namespace Wirenook.World.Editor
         private static void Camp(WorldKit kit, GameObject world)
         {
             GameObject camp = kit.Node(world, "Camp", CampAt);
-            kit.Tube(camp, "Ground", kit.Grain("night-3"), new Vector3(0f, 0.015f, 0f), new Vector3(9.4f, 0.03f, 9.4f));
+            kit.Tube(camp, "Ground", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.015f, 0f), new Vector3(9.4f, 0.03f, 9.4f));
             kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);
             kit.Halo(camp, "Firelight", "glow-orange", new Vector3(0f, 0.05f, 0f), 10f, new Vector3(90f, 0f, 0f), 0.95f);
             kit.Sender(kit.Node(camp, "Heat", new Vector3(0f, 0.5f, 0f)), 0.6f, SkillTags.Fire, SkillTags.Hot);
@@ -176,10 +176,6 @@ namespace Wirenook.World.Editor
                 Bench(kit, camp, "Log " + i, at, new Vector3(0f, bearing, 0f));
             }
 
-            GameObject sign = kit.Sign(camp, "Sign", new Vector3(4.2f, 1.5f, -3.2f), new Vector2(1.9f, 0.62f), Facing(1f, -1f), "banana");
-            kit.Words(sign, "Words", "CAMPFIRE", new Vector3(0f, 0.06f, -0.03f), 0.22f, "ink");
-            kit.Words(sign, "More", "sit down. it is real fire.", new Vector3(0f, -0.18f, -0.03f), 0.075f, "violet");
-            kit.Tube(camp, "Sign Post", "ink", new Vector3(4.2f, 0.6f, -3.2f), new Vector3(0.09f, 1.2f, 0.09f));
             kit.Prop(camp, "Wood Pile", "crate", new Vector3(-3.9f, 0f, -2.2f), new Vector3(0f, 35f, 0f), 0.9f, true);
             kit.Prop(camp, "Stump", "barrel", new Vector3(-4.3f, 0f, -1.2f), new Vector3(0f, 10f, 0f), 0.8f, true);
         }

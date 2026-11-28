@@ -30,6 +30,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Density: 2
+    - _Lift: 0
+    - _LiftSlope: 0
     m_Colors:
     - _Color: {r: 0.44313726, g: 0.4745098, b: 0.64705884, a: 1}
   m_BuildTextureStacks: []

@@ -32,6 +32,8 @@ Material:
     - _Cull: 0
     - _Cutoff: 0
     - _DstBlend: 10
+    - _Lift: 0
+    - _LiftSlope: 0
     - _SrcBlend: 5
     - _ZWrite: 0
     m_Colors:
