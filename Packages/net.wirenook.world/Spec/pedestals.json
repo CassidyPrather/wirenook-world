@@ -55,6 +55,12 @@
       "id": "avtr_bf5b646b-a4a3-4ea7-85e4-e8985c7e8dd0"
     },
     {
+      "slug": "wirenook-contacts",
+      "label": "wirenook contacts",
+      "description": "The robot with the contact toys and the shape collector. PC only.",
+      "id": "avtr_9b9a2c67-0e43-4e29-b752-e10c5f7f6292"
+    },
+    {
       "slug": "meta-dm",
       "label": "game master",
       "description": "The game master's kit: dice, a pause, zones, a pointer, a portal, a skeleton key.",
