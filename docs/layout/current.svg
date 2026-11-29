@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="803" height="749" viewBox="0 0 803 749"><rect width="100%" height="100%" fill="#14102b"/><rect x="34" y="64" width="735.0" height="581.0" fill="#2a2f4d"/><text x="34" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#f6f3ff">wirenook.net today (as built at daed823)</text>
+<line x1="34.0" y1="645.0" x2="34.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="104.0" y1="645.0" x2="104.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="174.0" y1="645.0" x2="174.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="244.0" y1="645.0" x2="244.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="314.0" y1="645.0" x2="314.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="384.0" y1="645.0" x2="384.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="454.0" y1="645.0" x2="454.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="524.0" y1="645.0" x2="524.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="594.0" y1="645.0" x2="594.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="664.0" y1="645.0" x2="664.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="734.0" y1="645.0" x2="734.0" y2="64.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="610.0" x2="769.0" y2="610.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="540.0" x2="769.0" y2="540.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="470.0" x2="769.0" y2="470.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="400.0" x2="769.0" y2="400.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="330.0" x2="769.0" y2="330.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="260.0" x2="769.0" y2="260.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="190.0" x2="769.0" y2="190.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<line x1="34.0" y1="120.0" x2="769.0" y2="120.0" stroke="#ffffff" stroke-opacity="0.06"/>
+<text x="765.0" y="639.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#c8c2ea" text-anchor="end" font-weight="normal">grid: 10 m   +x east, +z north   origin: plaza centre</text>
+<polygon points="745,76 738,98 752,98" fill="#f6f3ff"/>
+<text x="745.0" y="112.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="middle" font-weight="bold">N</text>
+<rect x="42" y="635" width="140" height="5" fill="#f6f3ff"/>
+<text x="112.0" y="631.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#f6f3ff" text-anchor="middle" font-weight="normal">20 m</text>
+<circle cx="454.0" cy="344.0" r="728.0" fill="none" fill-opacity="0.25" stroke="#ffffff" stroke-width="1" stroke-dasharray="6 5"/>
+<rect x="389.6" y="108.8" width="128.8" height="201.6" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="347.6" y="232.0" width="43.4" height="44.8" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="517.0" y="232.0" width="43.4" height="44.8" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="518.4" y="194.9" width="22.4" height="18.2" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<polyline points="389.6,236.2 518.4,236.2" fill="none" stroke="#2b2747" stroke-width="2" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="389.6,155.0 518.4,155.0" fill="none" stroke="#2b2747" stroke-width="2" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="454.0" y="190.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#f6f3ff" text-anchor="middle" font-weight="bold">DUNGEON</text>
+<text x="454.0" y="211.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#d7d2f0" text-anchor="middle" font-weight="normal" font-style="italic">no words inside</text>
+<text x="369.3" y="253.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">garden</text>
+<text x="538.7" y="253.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">lanterns</text>
+<rect x="360.2" y="308.3" width="170.8" height="25.2" rx="0" fill="#dcd8ee" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<circle cx="454.0" cy="400.0" r="80.5" fill="#c9c3e3" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<circle cx="454.0" cy="400.0" r="77.0" fill="#dcd8ee" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<circle cx="454.0" cy="400.0" r="24.5" fill="#ff7a1a" fill-opacity="0.5" stroke="#1d1838" stroke-width="1.2"/>
+<circle cx="454.0" cy="400.0" r="7.7" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="454.0" y="415.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">Poly Bunyn</text>
+<circle cx="425.2" cy="434.3" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="411.6" cy="414.5" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="410.2" cy="390.5" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="421.4" cy="369.3" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="442.0" cy="356.8" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="466.0" cy="356.8" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="486.6" cy="369.3" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="497.8" cy="390.5" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="496.4" cy="414.5" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="482.8" cy="434.3" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<text x="454.0" y="369.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">pedestal ring (10)</text>
+<circle cx="423.9" cy="323.7" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="410.9" cy="323.7" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="398.0" cy="323.7" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="385.1" cy="323.7" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<circle cx="372.1" cy="323.7" r="3.9" fill="#e8f6ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1"/>
+<text x="398.0" y="313.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">game master row (5)</text>
+<rect x="346.2" y="278.2" width="43.4" height="30.8" rx="0" fill="#dcd8ee" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="367.9" y="293.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">mirror</text>
+<rect x="202.0" y="379.0" width="175.0" height="42.0" rx="0" fill="#f6f3ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="342.0" y="362.4" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="342.0" y="426.9" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="313.3" y="362.4" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="313.3" y="426.9" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="284.6" y="362.4" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="284.6" y="426.9" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="255.9" y="362.4" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="255.9" y="426.9" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<rect x="227.2" y="362.4" width="25.2" height="10.6" rx="0" fill="#b39cff" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.8"/>
+<text x="289.5" y="400.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#1d1838" text-anchor="middle" font-weight="bold">PACKAGE STREET (9 stalls + avatar each)</text>
+<rect x="188.0" y="390.2" width="7.0" height="19.6" rx="0" fill="#ffd84d" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="163.5" y="421.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">listing</text>
+<rect x="519.1" y="346.1" width="135.8" height="107.8" rx="0" fill="#c9c3e3" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="524.0" y="351.0" width="126.0" height="98.0" rx="0" fill="#2f6db5" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="581.8" y="315.3" width="80.5" height="22.4" rx="0" fill="#c9c3e3" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="530.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="540.8" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="551.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="561.8" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="572.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="582.8" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="593.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="603.8" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="614.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="624.8" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="635.3" y="357.3" width="7.0" height="7.0" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.5"/>
+<rect x="549.2" y="436.4" width="30.8" height="12.6" rx="0" fill="#1d1838" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="587.0" y="437.8" width="49.0" height="5.6" rx="0" fill="#f0c040" fill-opacity="1.0" stroke="#1d1838" stroke-width="0.6"/>
+<text x="587.0" y="393.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#f6f3ff" text-anchor="middle" font-weight="bold">CONTACT LAB</text>
+<text x="587.0" y="411.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" fill="#f6f3ff" text-anchor="middle" font-weight="normal">emitters, board, range, kiosk</text>
+<text x="622.0" y="330.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">shape course</text>
+<rect x="482.0" y="328.6" width="16.8" height="8.4" rx="0" fill="#9b6b3e" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="490.4" y="346.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">tool rack</text>
+<rect x="545.0" y="328.6" width="14.0" height="11.2" rx="0" fill="#ff7a1a" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="552.0" y="321.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">grill</text>
+<circle cx="303.5" cy="305.5" r="45.5" fill="#3b2f55" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<circle cx="303.5" cy="305.5" r="8.4" fill="#ff7a1a" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="303.5" y="340.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#f6f3ff" text-anchor="middle" font-weight="bold">CAMP</text>
+<rect x="202.0" y="120.0" width="133.0" height="140.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="286.0" y="134.0" width="35.0" height="98.0" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="202.0" y="120.0" width="38.5" height="45.5" rx="0" fill="#4b4670" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="265.0" y="197.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#f6f3ff" text-anchor="middle" font-weight="bold">YARD</text>
+<text x="265.0" y="214.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#f6f3ff" text-anchor="middle" font-weight="normal">the tragedian's stage</text>
+<rect x="219.5" y="486.8" width="192.5" height="14.0" rx="0" fill="#c9c3e3" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="223.0" y="505.0" width="35.0" height="63.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="262.2" y="505.0" width="35.0" height="63.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="301.4" y="505.0" width="35.0" height="63.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="340.6" y="505.0" width="35.0" height="63.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<rect x="379.8" y="505.0" width="35.0" height="63.0" rx="0" fill="#6f6a93" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="315.4" y="592.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#f6f3ff" text-anchor="middle" font-weight="normal">LIGHT ROOMS (graphics tests; signs allowed)</text>
+<rect x="503.0" y="488.6" width="140.0" height="60.9" rx="0" fill="#c9c3e3" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="573.0" y="521.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#1d1838" text-anchor="middle" font-weight="bold">GALLERY</text>
+<text x="573.0" y="535.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#1d1838" text-anchor="middle" font-weight="normal">render queues (signs allowed)</text>
+<circle cx="454.0" cy="459.5" r="6.3" fill="#4fd6a8" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="454.0" y="472.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#1d1838" text-anchor="middle" font-weight="normal">spawn</text>
+<rect x="435.1" y="486.1" width="37.8" height="2.8" rx="0" fill="#f6f3ff" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.2"/>
+<text x="454.0" y="499.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" fill="#f6f3ff" text-anchor="middle" font-weight="normal">welcome board</text>
+<rect x="34.0" y="703" width="16" height="12" fill="#ff7a1a" stroke="#1d1838"/>
+<text x="58.0" y="713.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">Poly Bunyn's plinth (orange band)</text>
+<rect x="279.0" y="703" width="16" height="12" fill="#e8f6ff" stroke="#1d1838"/>
+<text x="303.0" y="713.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">avatar pedestal</text>
+<circle cx="532.0" cy="709" r="8" fill="#ffe066" stroke="#1d1838" stroke-width="1.5"/>
+<text x="532.0" y="713.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#1d1838" text-anchor="middle" font-weight="bold">K</text>
+<text x="548.0" y="713.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">master key (golden carrot)</text>
+<line x1="34.0" y1="729" x2="50.0" y2="729" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="58.0" y="733.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">mountain ring, r 104 m about (0, 8)</text>
+<rect x="279.0" y="723" width="16" height="12" fill="#2f6db5" stroke="#1d1838"/>
+<text x="303.0" y="733.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">contact lab grid</text>
+<rect x="524.0" y="723" width="16" height="12" fill="#4b4670" stroke="#1d1838"/>
+<text x="548.0" y="733.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#f6f3ff" text-anchor="start" font-weight="normal">dungeon stone</text>
+<circle cx="186.6" cy="381.8" r="9.0" fill="#ffe066" fill-opacity="1.0" stroke="#1d1838" stroke-width="1.5"/>
+<text x="186.6" y="385.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1d1838" text-anchor="middle">K</text>
+</svg>
