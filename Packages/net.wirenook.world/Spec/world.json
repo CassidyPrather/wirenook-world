@@ -2,7 +2,7 @@
   "id": "wrld_fb7e84be-3276-443d-bcb1-104d031144d5",
   "thumbnail": "02-arriving",
   "name": "wirenook.net",
-  "description": "A small test world for wirenook.net's VRChat packages: avatar pedestals, a contact lab, lighting and render-queue test rooms, a grill, a campfire to sit round, and a puzzle dungeon built on skill checks. Generated from code. Source: github.com/CassidyPrather/wirenook-world (AGPL-3.0-or-later).",
+  "description": "A small test world for wirenook.net's VRChat packages: a hall of avatars with a table of what each one does and boards on how to use them, a contact lab, lighting and render-queue test rooms, tools to find around the grounds, a campfire to sit round, and a puzzle dungeon the tools solve. Generated from code. Source: github.com/CassidyPrather/wirenook-world (AGPL-3.0-or-later).",
   "tags": [
     "author_tag_ai",
     "author_tag_agplv3"
