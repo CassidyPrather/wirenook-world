@@ -16,25 +16,30 @@ key.
 
 ## What to bring
 
-| Thing | Tags | Where |
-| --- | --- | --- |
-| Torch | `Fire`, `Hot` | the tool rack, between the plaza and the dungeon door |
-| Ice lolly | `Cold`, `Freezer` | the rack |
-| Watering can | `Water`, `Wet` | the rack |
-| Paper fan | `Wind` | the rack |
-| Wrench | `Technician` | the rack |
-| Mallet | `Damage`, `DamageBlunt`, `Weapon` | the rack |
-| A carried tag: one of `Fire`, `Cold`, `Water`, `Wind`, and `Technician` | as chosen | the kiosk at the contact lab's gate; it rides on your right hand |
-| Your avatar's own contact senders | whatever they carry | you |
+The world's own tools, each where it belongs. The dungeon hears the traits
+it wants (fire, cold, water, wind, the technician's, the blows) from the
+world's tools alone: a contact tester or a weapon on an avatar does
+nothing in here, and the contact lab's kiosk gives a tag that stays in the
+lab (it is put down on leaving the lab, and again at the dungeon's door).
+What an avatar still brings is its body: the ring counts `Torso`.
 
-There is one of each tool. A second technician and so on have to come from
-the kiosk or from an avatar. A second flame can too, or from behind the
-cracked wall in room B.
+| Thing | Tags | Where it lives |
+| --- | --- | --- |
+| Torch | `Fire`, `Hot`, once lit | in a stand by the campfire, north-west of the plaza. It starts unlit: hold its head in the campfire (or the lab's fire, or another lit torch) and it catches. Water, wet, cold or freezer puts it out. |
+| Ice lolly | `Cold`, `Freezer` | in the cart on the plaza's south-west side |
+| Watering can | `Water`, `Wet` | on a stump by the well in the garden, south of the package street |
+| Paper fan | `Wind` | on the tea table in the garden's gazebo |
+| Wrench | `Technician` | on the workbench in the workshop against the dungeon's front, east of the door |
+| Mallet | `Damage`, `DamageBlunt`, `Weapon` | on the anvil in the workshop |
+
+There is one of each, and a second torch behind the cracked wall in room B.
+A tool left lying anywhere but its home for two minutes goes back there by
+itself, so the next group finds it; a torch that goes home goes out.
 
 ## The way in
 
-**The planks.** The door is boarded up. Nothing says so, but the contact
-lab next door has a campfire that fire lights, and the planks are wood: hold
+**The planks.** The door is boarded up. Nothing says so, but the torch
+by the campfire lights in the fire, and the planks are wood: hold
 `Fire` or `Hot` to them for five seconds and they burn away for good.
 Stop early and they smoulder out slowly; water (`Water`, `Wet`) puts them
 out faster.
@@ -62,7 +67,7 @@ door rises.
    spent in a state.*
 
 3. **The lock** (north wall, left of the door). A lock with a small
-   eye. A `Technician` contact (the wrench, or the tag from the kiosk)
+   eye. The wrench
    held in it opens it in five seconds at dead centre, more slowly towards
    the edge, and not at all at the very edge; let go and it winds back
    fast.
@@ -75,8 +80,8 @@ A wall down the middle keeps the two braziers out of each other's reach.
 4. **The braziers.** Two, one each side of the wall. `Fire` or
    `Hot` lights one in a second and a half; it goes out less than two
    seconds after the flame leaves. Both must be alight at the same moment.
-   Two people with a flame each. (One torch exists. The second flame is the
-   `Fire` tag from the kiosk or an avatar's.) Once both have burned
+   Two people with a flame each: the camp's torch, and the second torch,
+   behind the cracked wall (below), lit from the first. Once both have burned
    together it is remembered, and they may go out.
    *Shows: a check with no latch and a fast fade when complete, a third
    check fed by two signals, latching the fact that two things were once
@@ -87,12 +92,12 @@ A wall down the middle keeps the two braziers out of each other's reach.
    and it needs cooling (`Wind`, `Cold` or `Freezer`) at the same time,
    and it needs them from two different sources: one person carrying both
    tags is not enough. Eight seconds. A person with the wrench and another
-   with the fan; or the wrench held in it by one hand while a friend's
-   carried `Wind` joins it.
+   with the fan or the ice lolly.
    *Shows: several groups all needed, counting sources instead of tags.*
 
 6. **The ring** (north-east), with three small figures over its gauge.
    Three people standing in the ring for three seconds: it feels the `Torso` sender every avatar has.
+   This is the one puzzle an avatar's own contacts solve.
    For two people there is a scarecrow in the south-east corner of the
    room that can be carried into the ring; it has a `Torso` too.
    *Shows: avatars' standard contacts as the way in, a big receiver where
@@ -102,12 +107,13 @@ All three, and the vault door rises.
 
 **The cracked wall** (east wall, half way along). Not one of the
 three. A stretch of wall cracked from top to bottom. Three seconds of
-`Damage`, `DamageBlunt`, `DamageSharp`, `Weapon` or `Projectile` brings it
-down: the mallet from the rack, or whatever an avatar hits with. The
+`Damage`, `DamageBlunt`, `DamageSharp`, `Weapon` or `Projectile` from the
+world brings it down: the mallet from the workshop. An avatar's own weapons
+do nothing to it. The
 seconds need not be in one go; what is done stays done. Behind it is a
 store with a spare torch on a plinth: the second flame the braziers want.
 *Shows: a check that never drifts, so that work adds up between visits;
-the damage tags an avatar's weapon carries as the way in.*
+a check that hears its tags from the world's senders only.*
 
 ## The wings: two puzzles nobody has to do
 
@@ -115,15 +121,14 @@ Room A has a doorway in each side wall, to a garden in the west and a hall
 of lanterns in the east. Neither wing is on the way to the vault.
 
 7. **The garden** (west wing). A planter with a shoot in it. `Water` or `Wet` grows a beanstalk in six seconds: the watering
-   can, the tap's tag from the kiosk. `Fire` or `Hot` burns it back three
+   can from the garden's well. `Fire` or `Hot` burns it back three
    times as fast. Left alone it neither grows nor shrinks. Grown, it bears
    a glowing fruit and stays grown.
    *Shows: a check that keeps what it has when left, with water as the
    work and fire as the undoing: the planks' rule turned round.*
 
 8. **The dust** (east wing, the lantern hall). A heap of it on the north
-   wall. `Wind` for two seconds blows it off for good: the paper fan, or
-   the tag from the kiosk. It is not needed for anything; under it is a
+   wall. `Wind` for two seconds blows it off for good: the paper fan. It is not needed for anything; under it is a
    niche with the next puzzle in small, three little lanterns from smallest
    to largest with the smallest one lit.
    *Shows: a check that only uncovers something.*
@@ -148,10 +153,11 @@ carried out.
 
 ## After the dungeon
 
-The crown carries a contact tag of its own, `Crown`. Held up to Poly
-Bunyn's face on the plaza for a second, it is his: he wears a large one
-from then on, with a glow behind his head. Nothing says so. The master
-key takes it off him again; the lever in the vault does not reach him.
+The crown carries a contact tag of its own, `Crown`. Held up to the
+Stanford bunny's head on the plaza for a second, it is the bunny's: it
+wears a large one from then on, with a glow behind its head. Nothing says
+so. The master key takes it off again; the lever in the vault does not
+reach it.
 
 ## The vault
 
@@ -165,8 +171,10 @@ the crown, if somebody carried them off, stay where they were left.)
 ## The master key
 
 For whoever is running the game. A golden carrot lying on the ground behind
-the VCC listing board at the far west end of the package street. It carries
-`GameMaster`.
+the VCC listing board beside the avatar hall's gateway, at the west end of
+the package street. It carries `GameMaster`. So does a tragedian's
+skeleton key (net.wirenook.adventure-tools); the dungeon hears that tag
+from avatars as well as from the world.
 
 Touch it to any puzzle, door or the grill: a check that is not complete
 becomes complete; one that is complete is reset. Doors have their check at
@@ -189,6 +197,10 @@ values with the contacts they see.
 ## What has been tested
 
 By `scripts/test-playmode.sh`, in ClientSim, with the world's own senders:
+the torch starting unlit, burning nothing until the campfire lights it,
+staying lit out of the fire and going out in water; every receiver in the
+dungeon that carries a trait taking world contacts only; leaving the
+contact lab putting the kiosk's tag down; a tool left lying going home;
 the planks burning and staying burnt; water not bringing them back; the
 master key completing and resetting them; cold beating fire on the ice;
 two braziers needing to burn at once, and that being kept after they go
@@ -207,10 +219,14 @@ are dark, the fan blowing the dust off the niche, the three lighting smallest fi
 growing the beanstalk, fire burning it back with the water still there,
 the fruit, the first lamp over the hidden door, and the slab of wall and
 the chest's lid both moving once the garden and the lanterns are done.
-And Poly Bunyn: a torch does not crown him, the crown does. And the
+And the bunny: a torch does not crown it, the crown does. And the
 cracked wall: fire does nothing to it, the mallet's work is kept between
-two blows, it falls, and the torch behind it lights a brazier.
+two blows, it falls, and the torch behind it, lit at the campfire, lights a
+brazier.
 
 Not tested: the vault door (it is the inner door's code with other
-checks), and anything with a real avatar or a second real player. Nobody
-has walked through it.
+checks), and anything with a real avatar or a second real player: that an
+avatar's tester really is refused (ClientSim has no avatar contacts; the
+test reads how the receivers are set), that a player walking out of the
+lab really fires the trigger, and that a respawned tool really lands home
+for everyone. Nobody has walked through it.

@@ -1,99 +1,116 @@
 {
   "pedestals": [
     {
-      "slug": "cass",
-      "label": "cass",
-      "description": "The avatar: gestures, outfit switches, the lot.",
-      "id": "avtr_83eafc89-950e-4553-bb36-c37238333069"
-    },
-    {
-      "slug": "cass-lite",
-      "label": "cass lite",
-      "description": "The same avatar at the lighter fidelity level.",
-      "id": "avtr_df376716-743f-4bde-a5cc-98ddec85a313"
-    },
-    {
-      "slug": "cass-adv",
-      "label": "cass adventure",
-      "description": "With the adventure tools and the avatar stations.",
-      "id": "avtr_5b291f6b-6058-4b39-83b2-382596f7b6d9"
-    },
-    {
-      "slug": "cass-flashlight",
-      "label": "cass flashlight",
-      "description": "Carries the flashlight alone.",
-      "id": "avtr_a22b0123-710f-49f9-a2a5-01870c26a4e9"
-    },
-    {
-      "slug": "cass-lantern",
-      "label": "cass lantern",
-      "description": "Carries the lantern alone.",
-      "id": "avtr_411ef326-6e48-4d16-ba22-48299840102c"
-    },
-    {
-      "slug": "cass-gaits",
-      "label": "cass gaits",
-      "description": "The walking styles of the locomotion package, to choose between.",
-      "id": "avtr_05927e20-4f35-4d3f-a94a-bacbef962f89"
-    },
-    {
-      "slug": "cass-cyber",
-      "label": "cass cyber",
-      "description": "The cyber wardrobe.",
-      "id": "avtr_6e4d8fa5-248c-49c2-ab94-f95251452992"
-    },
-    {
-      "slug": "cass-contacts",
-      "label": "cass contacts",
-      "description": "The contact toys and the shape collector.",
-      "id": "avtr_822ccdd3-dfe2-4223-a463-3a9efa50c918"
-    },
-    {
-      "slug": "wirenook-bot",
-      "label": "wirenook bot",
-      "description": "A low-poly robot with a sprite face, and a campfire made of skill checks.",
-      "id": "avtr_bf5b646b-a4a3-4ea7-85e4-e8985c7e8dd0"
-    },
-    {
-      "slug": "wirenook-contacts",
-      "label": "wirenook contacts",
-      "description": "The robot with the contact toys and the shape collector. PC only.",
-      "id": "avtr_9b9a2c67-0e43-4e29-b752-e10c5f7f6292"
-    },
-    {
       "slug": "meta-tragedian",
       "label": "tragedian",
       "description": "The whole kit, for anyone behind the scenes: dice, a pause, zones, a pointer, a portal, a skeleton key. Loads unseen.",
       "id": "avtr_94f7f812-36b3-4923-82be-c684d4e14d71",
-      "place": "dungeon"
-    },
-    {
-      "slug": "meta-audience",
-      "label": "audience",
-      "description": "For watching: seen by the audience and by tragedians who look, never by players unless it says so.",
-      "id": "avtr_93dc487a-4fa4-4e4e-a672-95bfc3f15673",
-      "place": "dungeon"
+      "place": "hall:tragedian"
     },
     {
       "slug": "meta-tragedian-crypt",
       "label": "crypt tragedian",
       "description": "The Sunken Crypt's tragedian: hazards, a barricade, a rift to seal. PC only.",
       "id": "avtr_c79c13b2-b311-4857-ae25-4d19fde60b2b",
-      "place": "dungeon"
+      "place": "hall:tragedian"
     },
     {
       "slug": "meta-tragedian-desktop",
       "label": "desktop tragedian",
       "description": "The tragedian's kit, aimed with the head, for a desktop.",
       "id": "avtr_42ad4287-43c1-466e-83b3-8667c479a561",
-      "place": "dungeon"
+      "place": "hall:tragedian"
+    },
+    {
+      "slug": "meta-audience",
+      "label": "audience",
+      "description": "For watching: seen by the audience and by tragedians who look, never by players unless it says so.",
+      "id": "avtr_93dc487a-4fa4-4e4e-a672-95bfc3f15673",
+      "place": "hall:audience"
+    },
+    {
+      "slug": "wirenook-bot",
+      "label": "wirenook bot",
+      "description": "A low-poly robot with a sprite face, and a campfire made of skill checks.",
+      "id": "avtr_bf5b646b-a4a3-4ea7-85e4-e8985c7e8dd0",
+      "place": "hall:bot"
+    },
+    {
+      "slug": "wirenook-contacts",
+      "label": "wirenook contacts",
+      "description": "The robot with the contact toys and the shape collector. PC only.",
+      "id": "avtr_9b9a2c67-0e43-4e29-b752-e10c5f7f6292",
+      "place": "hall:bot"
     },
     {
       "slug": "meta-probe",
       "label": "probe",
       "description": "A test rig with a lamp for each mechanism under the others. PC and Android.",
       "id": "avtr_99fab1f6-5c12-4b74-880d-7aa79c40d2f0",
-      "place": "dungeon"
+      "place": "hall:probe"
+    },
+    {
+      "slug": "cass",
+      "label": "cass",
+      "description": "The avatar: gestures, outfit switches, the lot.",
+      "id": "avtr_83eafc89-950e-4553-bb36-c37238333069",
+      "place": "hall:cass"
+    },
+    {
+      "slug": "cass-shuffle",
+      "label": "cass shuffle",
+      "description": "The outfit shuffle as far as it goes: each viewer's roll can dress her from the cyber wardrobe, or stand the wirenook bot in her place.",
+      "id": "avtr_3c5130fb-ca48-4958-81ae-1c1087e9eff0",
+      "place": "hall:cass"
+    },
+    {
+      "slug": "cass-adv",
+      "label": "cass adventure",
+      "description": "With the adventure tools and the avatar stations.",
+      "id": "avtr_5b291f6b-6058-4b39-83b2-382596f7b6d9",
+      "place": "hall:adventure"
+    },
+    {
+      "slug": "cass-flashlight",
+      "label": "cass flashlight",
+      "description": "Carries the flashlight alone.",
+      "id": "avtr_a22b0123-710f-49f9-a2a5-01870c26a4e9",
+      "place": "hall:lights"
+    },
+    {
+      "slug": "cass-lantern",
+      "label": "cass lantern",
+      "description": "Carries the lantern alone.",
+      "id": "avtr_411ef326-6e48-4d16-ba22-48299840102c",
+      "place": "hall:lights"
+    },
+    {
+      "slug": "cass-contacts",
+      "label": "cass contacts",
+      "description": "The contact toys and the shape collector.",
+      "id": "avtr_822ccdd3-dfe2-4223-a463-3a9efa50c918",
+      "place": "hall:contacts"
+    },
+    {
+      "slug": "cass-gaits",
+      "label": "cass gaits",
+      "description": "The walking styles of the locomotion package, to choose between.",
+      "id": "avtr_05927e20-4f35-4d3f-a94a-bacbef962f89",
+      "place": "hall:gaits"
+    },
+    {
+      "slug": "cass-lite",
+      "label": "cass lite",
+      "description": "The same avatar at the lighter fidelity level.",
+      "id": "avtr_df376716-743f-4bde-a5cc-98ddec85a313",
+      "place": "hall:gaits"
+    },
+    {
+      "slug": "cass-cyber",
+      "label": "cass cyber",
+      "description": "The cyber wardrobe.",
+      "id": "avtr_6e4d8fa5-248c-49c2-ab94-f95251452992",
+      "place": "hall:gaits"
     }
   ]
 }

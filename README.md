@@ -24,16 +24,18 @@ and pines, and round it:
 
 | Where | What |
 | --- | --- |
-| The plaza | Poly Bunyn on a target (he takes a crown, if somebody brings him the one in the dungeon); a ring of **avatar pedestals** for the cass avatars; a welcome board with the source address |
-| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it. It crackles. Two more logs to sit on stand either side of where people arrive |
-| Before the dungeon | The **game master's avatars** on pedestals: the five `meta` variants, with the game master and the spectator nearest the door; and round the corner to the west a **mirror** to see the new avatar in, off until you switch it on for yourself |
-| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name, the avatar that shows it off before it, and at the end a board with the address of the **VCC listing** to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
+| The plaza | The **Stanford bunny** on the orange plinth, a plaque saying whose it is (it takes a crown, if somebody brings it the one in the dungeon); six logs to sit on round it; a welcome board with the source address; a **cart with the ice lolly** on its south-west side |
+| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it, and **the torch** in its stand lights in it. It crackles |
+| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name and the avatar that shows it off before it, running on to the avatar hall's gateway, where a board has the address of the **VCC listing** to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
+| South of the street: the garden | Beds of flowers, hedges, a **well with the watering can** by it, and a gazebo with **the paper fan** on its tea table |
+| Far west: the avatar hall | Every public avatar on a pedestal, in **bays by family**, each bay with **menu boards** for what its avatars do (drawn from their menus as built); the **feature table** at the door (every avatar against every feature); a **mirror** across the far end of the nave, off until you switch it on for yourself; the presence diagram and a slow, colourful fountain in the tragedian's bay, whose north door has a path to the yard. See [The avatar hall](#the-avatar-hall) |
+| North of the hall: the long walk | A straight lane with a stripe every five metres, for Dash, and past its end a pillar with a ledge five metres up, for Flight |
 | East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
 | North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
-| North-east | **Cassidy's grill**. Fire lights the coals; the patty cooks for as long as they burn; there is a window in which it is done |
-| By the dungeon door | A rack of **tools** to carry: torch, ice lolly, watering can, paper fan, wrench, mallet |
-| West of the dungeon: the yard | A walled floor **made to set a game out in**, for the game master's avatars. See [The yard](#the-yard) |
-| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; a cracked wall with a store behind it; and a hoard behind a door that looks like wall. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
+| Against the dungeon's front, east of its door | The **workshop**, a lean-to: the **wrench** on its workbench, the **mallet** on its anvil |
+| Far out in the south-east | **Cassidy's grill**, in a clearing in the trees: a kettle grill, a picnic table, a cool box. Smoke over the trees is the only clue; stepping stones run out to it from the gallery's corner. Fire lights the coals; the patty cooks for as long as they burn, raw, done, then a cinder; there is a window in which it is done |
+| West of the dungeon: the yard | A walled floor **made to set a game out in**, for the tragedians. See [The yard](#the-yard) |
+| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; a cracked wall with a store behind it; and a hoard behind a door that looks like wall. **Solved with the world's tools**, which live where they belong (the torch by the campfire, the can by the well, the fan in the gazebo, the lolly in its cart, the wrench and mallet in the workshop) and go home by themselves when left lying for two minutes. The dungeon hears fire, cold, water, wind and blows from the world's senders only, so an avatar's contact tester does not solve it, and the lab's kiosk tag is put down on leaving the lab. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
 | South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
 | South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
 
@@ -43,9 +45,11 @@ place, a sentence under every name, a hint on every puzzle. Now the
 only words are those the test rooms need to be tests (the light rooms'
 and the gallery's signs, the lamp board's tags), a package's name on
 its stall, an avatar's name on its plinth, and the world's name and the
-two addresses. A puzzle or a gadget says what it wants by what it looks
+two addresses. None in the dungeon. A puzzle or a gadget says what it wants by what it looks
 like and does. `WorldChecks.Validate` fails a scene with words anywhere
-else (`WorldChecks.Words`).
+else (`WorldChecks.Words`). Pictures are not labels: the avatar hall's
+feature table and menu boards, and the bunny's plaque, have words in them
+because they explain what nothing else can.
 
 **No two surfaces fight for the same depth.** The first evening also
 found them flickering through each other from across the plaza:
@@ -139,25 +143,74 @@ three hours, turned by their shader (`Shaders/WirenookDistant.shader`),
 all three one mesh each in `Editor/WorldBuild.Sky.cs`. The clouds are
 KayKit's (CC0), read from their OBJ files in `Meshes~`.
 
+Some props are not made by arithmetic but taken from CC0 packs (KayKit,
+Kenney, Quaternius, by way of a local mirror): the torch, the lolly, the
+wrench, the mallet, the workbench, the anvil, the well, the cart, the
+gazebo, hedges, pots, flowers, a log stack, a stump, a bucket, a tent and
+the patties. `scripts/import-props.py` writes each into `Meshes~` as
+faces only, every face recoloured to the nearest palette colour, so they
+are drawn by the same one prop material and cost no texture. The
+Stanford bunny (`scripts/make-bunny.py`, decimated in Blender to 1,500
+triangles) is the one asset not under CC0: the Stanford 3D Scanning
+Repository's terms, free and non-commercial, with credit, which its
+plaque gives.
+
 The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
-a carpet, target rings, the rabbit, the moon) and the five sounds every
-check makes are written by arithmetic in `Editor/WorldArt.cs`. The sound
-that is simply there is recordings, all CC0 (`Sounds/recorded/`,
-[CREDITS.md](CREDITS.md)); see [What it sounds like](#what-it-sounds-like).
-They and the two clouds are the only third-party assets in the repository; the one
+a carpet, target rings, the rabbit, the moon) are written by arithmetic
+in `Editor/WorldArt.cs`. Every sound is a recording, all CC0
+(`Sounds/recorded/`, [CREDITS.md](CREDITS.md)), the five every check
+makes included; see [What it sounds like](#what-it-sounds-like). The one
 third-party package the world uses, VRC Light Volumes, is installed by
 `scripts/world.sh setup` like the SDK.
 
 The avatars and the packages are data, not code:
 `Spec/pedestals.json` (slug, label, description, id; an avatar without an
-id gets a "coming soon" plinth; `place` puts one somewhere other than the
-ring round the rabbit) and `Spec/stalls.json`. Fourteen avatars have
-pedestals, all of them public: the eight public cass variants and
-`wirenook-bot` round the rabbit, and the five `meta` variants, the game
-master's, in a row before the dungeon's front. A pedestal cannot hand a visitor a private avatar, so
-`cass-quickhack` (which carries a bought prop and uploads private) has
-none, and neither do the deprecated variants. The listing address on the
-board is `listing` in `Spec/world.json`.
+id gets a "coming soon" plinth; `place` is `hall:<bay>`, the bay it
+stands before, in the file's order) and `Spec/stalls.json`. Sixteen
+avatars have pedestals, all of them public. A pedestal cannot hand a
+visitor a private avatar, so `cass-quickhack` (which carries a bought
+prop and uploads private) has none, and neither do the deprecated
+variants nor `meta`, a base that is never uploaded. The listing address
+on the board is `listing` in `Spec/world.json`.
+
+## The avatar hall
+
+West of the package street, through a gateway between two pillars: a
+walled, roofless hall of the dungeon's stone, 44 m by 28 m
+(`Editor/WorldBuild.Hall.cs`).
+
+- **The feature table** stands at the door: every public avatar (its
+  picture, its name, the platforms it is for) against every feature, a
+  dot where it has it on every platform it is for and a ring where on PC
+  alone. Features nearly every avatar has (the away animation, the
+  invisible switch, the colour slider) are left out, as they are from the
+  thumbnails, and the contact tester and shield share a column.
+- **The nave** runs west from it to a mirror across the far end, off
+  until you switch it on for yourself: walk towards it to watch a gait.
+- **The bays**, either side: the tragedian's (the presence diagram, a
+  slow, colourful fountain to switch "Block obnoxious effects" on beside,
+  and a door north to a path to the yard), the audience's (a bleacher),
+  the bot's, the probe's, cass's, the adventurer's (a shelf out of reach,
+  a bench for the stations), the lights' (roofed, so nothing lights it but
+  what you carry), the contact toys' (two targets) and the gaits'. Each
+  family's avatars stand on pedestals at the nave's edge before their bay,
+  and its back wall has a **menu board** for each submenu worth one
+  (`Spec/tutorials.json`): the path through the radial menu, what is in
+  it with its own icons and words, and a line of what the menu does not
+  say.
+
+Nothing on the boards or the table is written by hand. In cass-avatar,
+`Wirenook.Cass.Editor.CassFeatures.Write` builds every public variant as
+an upload would and writes what it carries (`docs/features.json`) and how
+its menu is laid out (`docs/menus.json`). `scripts/world.sh features`
+copies those, the thumbnails' cut-outs, the icons, the presence diagram
+and the font in, and `scripts/hall-pictures.py` draws
+`Textures/feature-table.png` and `Textures/menu-boards.png` from them,
+measuring every string against its box. It writes the hash of what it
+drew from to `Spec/hall-pictures.txt`; `WorldChecks.Validate` fails a
+world whose pictures are older than their data, and the world builds
+without cass-avatar beside it. A menu entry renamed in an avatar breaks
+`scripts/hall-pictures.py` until `Spec/tutorials.json` names it anew.
 
 ### The light rooms
 
@@ -191,11 +244,12 @@ fade to light probes over a quarter of a metre.
 
 ## The yard
 
-The `meta-dm` and `meta-dm-crypt` avatars set things down in the world by
-pointing at it: zones, a pause, a barricade, a pendulum, a chest and its
-key, a rift. The yard is 19 m by 20 m of flagged floor west of the
-dungeon and north of the campfire, reached by a paved path from the west
-end of the forecourt where their pedestals stand, and everything in it is
+The `meta-tragedian` and `meta-tragedian-crypt` avatars set things down
+in the world by pointing at it: zones, a pause, a barricade, a pendulum, a
+chest and its key, a rift. The yard is 19 m by 20 m of flagged floor west
+of the dungeon and north of the campfire, reached by a paved path from
+the dungeon's front and by another from the tragedian's bay in the avatar
+hall, and everything in it is
 cut to those pieces (their sizes are read from `CryptPieces.cs` in
 cass-avatar and written at the top of `Editor/WorldBuild.Yard.cs`).
 Everything has a collider, since a piece lands where the pointing hits.
@@ -210,8 +264,9 @@ Everything has a collider, since a piece lands where the pointing hits.
 | South: the open floor | A dais with steps on two sides, two pillars on it, a pillar stump, a low wall, crates, a barrel, rubble | The **zones** and the **pause**, whose dashes are drawn where things cross the edge of a sphere: on bare paving that is one ring |
 | South-west | A round table and six stools, each a seat | Players, **dice** and **notices** |
 
-Two ways in: the south-east corner, where the path arrives, and a gap in
-the south wall towards the campfire. No sign. Eight lantern posts with
+Three ways in: the south-east corner, where the path from the dungeon's
+front arrives, a gap in the south wall towards the campfire, and a gate
+in the west wall where the path from the avatar hall comes in. No sign. Eight lantern posts with
 their pools of light; torches with their glow, and a banner each, on the
 two tall walls that face the open floor (the lane's west wall and the
 outside of the bay's east wall), and on the lane's mouth and the
@@ -235,6 +290,10 @@ is left after the source's volume, heard from inside its near distance.
 | The campfire | A wood fire, 28 s loop | A point: it comes from the fire | -24.2 dB | 0.5 | -30 dB | 1.5 m | 13 m |
 | Each torch (sixteen in the dungeon, five of the eight in the yard) | A stretch of the same fire with the low end off, 6 to 7 s, three takes in turn | A point | -34 dB | 0.6 | -39 dB | 0.6 m | 6 m |
 | A dungeon door rising | Stone on stone, 1.6 s, once | A point; the checks' own voice | | 0.5 | | 1 m | 9 m |
+| Every check | A machine's murmur raised a fifth while it advances (1.5 s loop) and lowered while it goes back (4 s); a two-note chime when it completes, a short blip when it is undone, a knock on wood for the lab's targets | A point; the check's own voice | -24 dB | 0.5 | -30 dB | 1 m | 9 m |
+| The garden's well, the hall's fountain | Drips, four drops in a 3.2 s loop | A point | -36 dB | 0.45 | -43 dB | 1 m | 4 to 7 m |
+| The grill | A torch's fire, and a sizzle while the coals burn | Points | -33, -23 dB | 0.35, 0.4 | | 1 m | 8 m |
+| The avatar hall | The low crickets, very quiet | A bed | -29 dB | 0.08 | -51 dB | 12 m | 24 m |
 
 Volume falls in a straight line between the two distances. Ten seconds
 of crickets is short enough to notice, so there are three beds of them,
@@ -295,11 +354,14 @@ removed. Run twice it writes the same bytes; `scripts/world.sh check`
 holds it to that.
 
 The areas are one file each: `WorldBuild.Hub.cs` (plaza and stalls),
-`.Lab.cs` (contact lab, kiosk, tools), `.Rooms.cs` (grill, light rooms,
+`.Lab.cs` (contact lab and kiosk), `.Rooms.cs` (grill, light rooms,
 gallery), `.Volumes.cs` (the light volumes and their manager),
 `.Dungeon.cs`, `.Wilds.cs` (the mountains and trees round the edge, the
-lantern posts, the campfire and the benches), `.Yard.cs`, and `WorldReview.cs` (the
-cameras the stills are taken from). `WorldProps.cs` holds the props.
+lantern posts, the campfire and the benches), `.Tools.cs` (the dungeon's
+tools and their homes: the garden, the ice cart, the workshop), `.Hall.cs`
+(the avatar hall, the long walk, the stage path), `.Yard.cs`, `.Sky.cs`, and
+`WorldReview.cs` (the cameras the stills are taken from).
+`WorldProps.cs` holds the props.
 
 A puzzle is a description handed to the kit:
 
@@ -322,11 +384,15 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   proximity, the crucible's band, the inner door and the reset lever, the
   grill, the targets, the lamp board, the campfire, the shape course, the
   kiosk's limits; and from 27 November the lanterns' order and the dust
-  on their hint, the beanstalk and the hoard, Poly Bunyn's crown, a seat
+  on their hint, the beanstalk and the hoard, the bunny's crown, a seat
   by the fire, the two mirrors' switches and which way they face, and
   that the beds and fires are playing, looped and quiet, and that the
   yard fits the pieces it is for, and the cracked wall; and from 28
-  November that whoever arrives can jump. Twenty-six in all, and the
+  November that whoever arrives can jump, that a torch starts unlit, is
+  lit by the campfire and put out by water, that every receiver in the
+  dungeon that carries a trait takes world contacts only, that leaving
+  the lab puts the kiosk's tag down, and that a tool left lying goes home.
+  Thirty in all, and the
   skill checks' 291 Core tests
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
@@ -334,8 +400,10 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
 - **`scripts/world.sh review`**: 49 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
-none), a second real player, late joiners, the mirror, the pedestals'
-pictures and switching, and how any of it looks in a headset.
+none, so that the dungeon refuses an avatar's tester is tested by how its
+receivers are set, not by a tester), a second real player, late joiners,
+the mirror, the pedestals' pictures and switching, whether a tool sent home
+lands there for everyone, and how any of it looks in a headset.
 
 ## Uploading
 

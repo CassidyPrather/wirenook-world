@@ -40,16 +40,6 @@ namespace Wirenook.World.Editor
             // The air of the place: low wind and drips, everywhere inside, fading out a few steps from the door.
             kit.Ambience(dungeon, "Air", WorldArt.Recorded("dungeon-air", true), new Vector3(0f, 2.5f, 13.5f), 0.35f, 9f, 25f, false);
 
-            // Round the corner from the game master's pedestals, on the outside of the garden's south
-            // wall: a mirror to see the new avatar in. Off until whoever wants it switches it on.
-            kit.Box(dungeon, "Dressing Floor", "plaza", new Vector3(-12.3f, 0.02f, 2.2f), new Vector3(6.2f, 0.04f, 4.4f), default, false);
-            kit.Box(dungeon, "Dressing Frame", "violet", new Vector3(-12.3f, 1.65f, 4.385f), new Vector3(4.3f, 2.9f, 0.04f), default, false);
-            GameObject dressing = Mirror(kit, dungeon, "Dressing Mirror", new Vector3(-12.3f, 1.65f, 4.335f), default, new Vector2(4.1f, 2.7f));
-            GameObject dressingSwitch = kit.Box(dungeon, "Dressing Switch", "glow-magenta", new Vector3(-9.75f, 1.25f, 4.36f), new Vector3(0.2f, 0.2f, 0.08f));
-            var dress = kit.Udon<LocalSwitch>(dressingSwitch);
-            dress.targets = new[] { dressing };
-            kit.Done(dress, "Mirror on / off (for you)");
-
             // A runner from the door to the vault, broken where room B's wall stands on it.
             kit.Stone("carpet", "carpet", 0.5f, null, WorldKit.LiftLaid);
             float[][] runs = { new[] { 0.5f, 10.2f }, new[] { 10.6f, 12.4f }, new[] { 17.7f, 22.2f }, new[] { 22.6f, 25.7f } };
@@ -89,7 +79,7 @@ namespace Wirenook.World.Editor
             kit.Facet(ash, "Heap", "soot", Vector3.zero, new Vector3(1.4f, 0.16f, 0.5f));
             kit.Facet(ash, "Ember", "glow-orange", new Vector3(0.2f, 0.04f, -0.05f), new Vector3(0.2f, 0.1f, 0.16f));
 
-            var burn = Keyed(new CheckSpec { AdvanceRate = 1f / 5f, CancelRate = 0.5f, IdleRate = -0.08f, Latch = true })
+            var burn = Diegetic(new CheckSpec { AdvanceRate = 1f / 5f, CancelRate = 0.5f, IdleRate = -0.08f, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             burn.CancelTags = Tags(SkillTags.Water, SkillTags.Wet);
             SkillCheck burnt = kit.Check(planks, burn, 1.3f);
@@ -107,6 +97,7 @@ namespace Wirenook.World.Editor
             charring.lamp = null;
             kit.Done(charring);
             Voice(kit, planks, burnt);
+            DoorwayPutsDown(kit, world, dungeon);
 
             // ---- room A: three puzzles for one person each ----
             for (int side = -1; side <= 1; side += 2)
@@ -126,7 +117,7 @@ namespace Wirenook.World.Editor
             GameObject thawStand = Stand(kit, dungeon, "Thaw", new Vector3(-6.5f, 0f, 5f), Facing(1f, 0f));
             kit.Facet(thawStand, "Key", "brass", new Vector3(0f, 1.25f, 0f), new Vector3(0.14f, 0.4f, 0.08f));
             GameObject ice = kit.Facet(thawStand, "Ice", "ice-block", new Vector3(0f, 1.25f, 0f), new Vector3(0.8f, 0.9f, 0.8f), new Vector3(0f, 25f, 8f));
-            var thawing = Keyed(new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.5f, IdleRate = -0.04f, Latch = true })
+            var thawing = Diegetic(new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.5f, IdleRate = -0.04f, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             thawing.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer);
             SkillCheck thaw = kit.Check(kit.Node(thawStand, "Check", new Vector3(0f, 1.25f, 0f)), thawing, 0.55f);
@@ -151,11 +142,12 @@ namespace Wirenook.World.Editor
             var heating = new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.4f, IdleRate = -0.1f, CompleteRate = -0.1f }
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             heating.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer, SkillTags.Water, SkillTags.Wet);
+            heating.WorldOnlyTags = WorldTraits;
             SkillCheck heat = kit.Check(kit.Node(crucible, "Heat", new Vector3(0f, 1.2f, 0f)), heating, 0.5f);
             checks.Add(heat);
             Glow(kit, bowl, heat, "soot", "glow-orange", melt2);
             const float bandFrom = 0.55f, bandUntil = 0.8f;
-            var tempering = Keyed(new CheckSpec { AdvanceRate = 1f / 4f, IdleRate = -1f, Latch = true })
+            var tempering = Diegetic(new CheckSpec { AdvanceRate = 1f / 4f, IdleRate = -1f, Latch = true })
                 .Need(TagGroup.AnyOf("@band"))
                 .Signal(new SignalSpec("@band", bandFrom, bandUntil));
             SkillCheck temper = kit.Check(kit.Node(crucible, "Temper", new Vector3(0f, 1.2f, 0f)), tempering, 0.5f, heat);
@@ -172,7 +164,7 @@ namespace Wirenook.World.Editor
             GameObject lockStand = Stand(kit, dungeon, "Lock", new Vector3(-4.5f, 0f, 9.4f), Facing(0f, -1f));
             kit.Tube(lockStand, "Case", "brass", new Vector3(0f, 1.25f, 0.1f), new Vector3(0.5f, 0.12f, 0.5f), new Vector3(90f, 0f, 0f));
             kit.Ball(lockStand, "Eye", "glow-cyan", new Vector3(0f, 1.25f, 0.02f), Vector3.one * 0.1f);
-            var steadying = Keyed(new CheckSpec { AdvanceRate = 1f / 5f, IdleRate = -0.25f, ProximityWeight = 1f, ProximitySteps = 5, Latch = true })
+            var steadying = Diegetic(new CheckSpec { AdvanceRate = 1f / 5f, IdleRate = -0.25f, ProximityWeight = 1f, ProximitySteps = 5, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Technician));
             SkillCheck steady = kit.Check(kit.Node(lockStand, "Check", new Vector3(0f, 1.25f, -0.05f)), steadying, 0.2f);
             checks.Add(steady);
@@ -229,11 +221,12 @@ namespace Wirenook.World.Editor
             var lighting = new CheckSpec { AdvanceRate = 1f / 1.5f, CancelRate = 1f, IdleRate = -0.6f, CompleteRate = -0.6f }
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             lighting.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer, SkillTags.Water, SkillTags.Wet);
+            lighting.WorldOnlyTags = WorldTraits;
             SkillCheck west = Brazier(kit, dungeon, "Brazier West", new Vector3(-6.5f, 0f, 15f), lighting);
             SkillCheck east = Brazier(kit, dungeon, "Brazier East", new Vector3(6.5f, 0f, 15f), lighting);
             checks.Add(west);
             checks.Add(east);
-            var both = Keyed(new CheckSpec { AdvanceRate = 20f, Latch = true })
+            var both = Diegetic(new CheckSpec { AdvanceRate = 20f, Latch = true })
                 .Need(TagGroup.AnyOf("@west")).Need(TagGroup.AnyOf("@east"))
                 .Signal(SignalSpec.WhenComplete("@west")).Signal(SignalSpec.WhenComplete("@east"));
             SkillCheck twin = kit.Check(kit.Node(dungeon, "Twin", new Vector3(0f, 1.4f, 12.3f)), both, 0.4f, west, east);
@@ -244,7 +237,7 @@ namespace Wirenook.World.Editor
             GameObject gizmo = Stand(kit, dungeon, "Gizmo", new Vector3(-5f, 0f, 20.6f), Facing(0f, -1f));
             GameObject core = kit.Facet(gizmo, "Core", "glow-red", new Vector3(0f, 1.3f, 0f), new Vector3(0.5f, 0.5f, 0.5f));
             kit.Tube(gizmo, "Ring", "silver", new Vector3(0f, 1.3f, 0f), new Vector3(0.75f, 0.04f, 0.75f), new Vector3(70f, 0f, 20f));
-            var repairing = Keyed(new CheckSpec { AdvanceRate = 1f / 8f, IdleRate = -0.15f, Latch = true })
+            var repairing = Diegetic(new CheckSpec { AdvanceRate = 1f / 8f, IdleRate = -0.15f, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Technician))
                 .Need(TagGroup.AnyOf(SkillTags.Wind, SkillTags.Cold, SkillTags.Freezer))
                 .Need(TagGroup.SourcesOf(2, SkillTags.Technician, SkillTags.Wind, SkillTags.Cold, SkillTags.Freezer));
@@ -262,7 +255,7 @@ namespace Wirenook.World.Editor
             // Gather: three people standing in the ring. Every avatar has a Torso sender; so does the scarecrow.
             GameObject ring = kit.Node(dungeon, "Ring", new Vector3(5f, 0f, 19.6f));
             kit.Card(ring, "Mark", kit.Picture("target"), new Vector3(0f, 0.07f, 0f), new Vector2(3f, 3f), new Vector3(90f, 0f, 0f));
-            var gathering = Keyed(new CheckSpec { AdvanceRate = 1f / 3f, IdleRate = -0.5f, Latch = true })
+            var gathering = Diegetic(new CheckSpec { AdvanceRate = 1f / 3f, IdleRate = -0.5f, Latch = true })
                 .Need(TagGroup.SourcesOf(3, SkillTags.Torso));
             SkillCheck gather = kit.Check(kit.Node(ring, "Check", new Vector3(0f, 1.1f, 0f)), gathering, 1.5f);
             checks.Add(gather);
@@ -346,8 +339,8 @@ namespace Wirenook.World.Editor
             kit.Done(reset, "Reset the dungeon");
 
             // The master key: for whoever runs the game. Touch a puzzle with it to solve it; touch a solved one to undo it.
-            // It lies behind the listing board at the far end of the market street, where nobody has a reason to look.
-            GameObject key = kit.Node(world, "Master Key", new Vector3(-38.2f, 0.3f, 1.2f), new Vector3(0f, 0f, 90f));
+            // It lies behind the listing board at the hall's gateway, where nobody has a reason to look.
+            GameObject key = kit.Node(world, "Master Key", new Vector3(-43f, 0.3f, 4.45f), new Vector3(0f, 0f, 90f));
             kit.Get<BoxCollider>(key).size = new Vector3(0.12f, 0.5f, 0.12f);
             kit.Pickup(key, "Master key");
             kit.Facet(key, "Carrot", "gold", new Vector3(0f, 0f, 0f), new Vector3(0.12f, 0.5f, 0.12f));
@@ -399,7 +392,7 @@ namespace Wirenook.World.Editor
 
             GameObject garden = kit.Node(dungeon, "Garden", new Vector3(-12.3f, 0f, 7.8f), Facing(1f, 0f));
             kit.Prop(garden, "Planter", "planter", Vector3.zero, default, 1f, true);
-            var growing = Keyed(new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.5f, Latch = true })
+            var growing = Diegetic(new CheckSpec { AdvanceRate = 1f / 6f, CancelRate = 0.5f, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Water, SkillTags.Wet));
             growing.CancelTags = Tags(SkillTags.Fire, SkillTags.Hot);
             SkillCheck sprout = kit.Check(kit.Node(garden, "Sprout", new Vector3(0f, 0.9f, 0f)), growing, 0.75f);
@@ -469,7 +462,7 @@ namespace Wirenook.World.Editor
             kit.Box(cover, "Film", kit.Grain("grey-mid"), new Vector3(0f, 0f, -0.235f), new Vector3(2.9f, 1.1f, 0.57f), default, false);
             for (int i = 0; i < 5; i++)
                 kit.Facet(cover, "Clump " + i, "grey-light", new Vector3(-1.1f + i * 0.55f, -0.52f + (i % 2) * 0.06f, -0.54f), new Vector3(0.34f, 0.12f, 0.1f), new Vector3(0f, 0f, i * 23f));
-            var blowing = Keyed(new CheckSpec { AdvanceRate = 1f / 2f, IdleRate = -0.3f, Latch = true }).Need(TagGroup.AnyOf(SkillTags.Wind));
+            var blowing = Diegetic(new CheckSpec { AdvanceRate = 1f / 2f, IdleRate = -0.3f, Latch = true }).Need(TagGroup.AnyOf(SkillTags.Wind));
             SkillCheck blown = kit.Check(dust, blowing, 0.9f);
             dusted = blown;
             Shows(kit, dust, blown, null, new[] { cover });
@@ -487,7 +480,7 @@ namespace Wirenook.World.Editor
                 GameObject unlit = kit.Prop(stand, "Lantern", "lantern", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
                 GameObject light = kit.Prop(stand, "Light", "lantern-lit", new Vector3(0f, 0.92f, 0f), default, sizes[i]);
 
-                var lighting = Keyed(new CheckSpec { AdvanceRate = 1f / 1.5f, IdleRate = -0.5f, Latch = true })
+                var lighting = Diegetic(new CheckSpec { AdvanceRate = 1f / 1.5f, IdleRate = -0.5f, Latch = true })
                     .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
                 if (i > 0) lighting.Need(TagGroup.AnyOf("@smaller")).Signal(SignalSpec.WhenComplete("@smaller"));
                 GameObject holder = kit.Node(stand, "Check", new Vector3(0f, 0.92f + 0.3f * sizes[i], 0f));
@@ -512,8 +505,8 @@ namespace Wirenook.World.Editor
         /// A stretch of room B's east wall that blunt force brings down: `Damage`, `DamageBlunt`,
         /// `DamageSharp`, `Weapon` or `Projectile` for three seconds in all, and what was done
         /// stays done between blows. Behind it is a store with a second torch in it, which is what
-        /// two people need for the braziers. The mallet on the tool rack does it; so does anything
-        /// an avatar hits with.
+        /// two people need for the braziers. The mallet from the workshop does it; an avatar's own
+        /// weapons do not (the dungeon hears traits from the world's tools alone).
         /// </summary>
         private static SkillCheck Cracked(WorldKit kit, GameObject dungeon)
         {
@@ -536,7 +529,7 @@ namespace Wirenook.World.Editor
             kit.Prop(fallen, "Rubble East", "rubble", new Vector3(0.7f, 0f, 0.5f), new Vector3(0f, 140f, 0f), 1.2f);
             kit.Prop(fallen, "Block", "rock-b", new Vector3(0.95f, 0f, -0.6f), new Vector3(0f, 70f, 0f), 0.45f);
 
-            var breaking = Keyed(new CheckSpec { AdvanceRate = 1f / 3f, Latch = true })
+            var breaking = Diegetic(new CheckSpec { AdvanceRate = 1f / 3f, Latch = true })
                 .Need(TagGroup.AnyOf(SkillTags.Damage, SkillTags.DamageBlunt, SkillTags.DamageSharp, SkillTags.Weapon, SkillTags.Projectile));
             SkillCheck broken = kit.Check(kit.Node(crack, "Check", new Vector3(0f, 1.3f, -0.2f)), breaking, 0.8f);
             Shows(kit, broken.gameObject, broken, new[] { fallen }, new[] { whole });
@@ -548,13 +541,8 @@ namespace Wirenook.World.Editor
             Wall(kit, dungeon, "Store East", 12.4f, 15f, 0.4f, 3f);
             kit.Box(dungeon, "Store Floor", "dungeon-floor", new Vector3(10.8f, 0.03f, 15f), new Vector3(3.2f, 0.06f, 2.6f), default, false);
             GameObject stand = Stand(kit, dungeon, "Store Stand", new Vector3(11.5f, 0f, 15f), Facing(-1f, 0f));
-            GameObject spare = kit.Node(stand, "Spare Torch", new Vector3(0f, 1.2f, 0f));
-            var grip = kit.Get<BoxCollider>(spare);
-            grip.size = new Vector3(0.12f, 0.45f, 0.12f);
-            kit.Pickup(spare, "Torch");
-            kit.Sender(kit.Node(spare, "Tip", new Vector3(0f, 0.3f, 0f)), 0.12f, SkillTags.Fire, SkillTags.Hot);
-            kit.Tube(spare, "Handle", "wood", Vector3.zero, new Vector3(0.05f, 0.45f, 0.05f));
-            kit.Facet(spare, "Flame", "glow-orange", new Vector3(0f, 0.32f, 0f), new Vector3(0.14f, 0.24f, 0.14f));
+            // The second flame two people need for the braziers: a torch like the camp's, unlit.
+            Torch(kit, stand, "Spare Torch", new Vector3(0f, 1.32f, 0f));
             Furnish(kit, dungeon, "Store", new[]
             {
                 ("torch", new Vector3(10.8f, 2.4f, 16.1f), Facing(0f, -1f), 1f),
@@ -632,7 +620,8 @@ namespace Wirenook.World.Editor
             kit.Facet(flame, "Outer", "glow-orange", new Vector3(0f, 0.25f, 0f), new Vector3(0.5f, 0.8f, 0.5f));
             kit.Facet(flame, "Inner", "glow-warm", new Vector3(0f, 0.15f, 0f), new Vector3(0.28f, 0.5f, 0.28f), new Vector3(0f, 40f, 0f));
             SkillCheck check = kit.Check(brazier, spec, 0.55f);
-            check.receiver.position = new Vector3(0f, 1.25f, 0f);
+            foreach (var receiver in check.GetComponents<VRC.SDK3.Dynamics.Contact.Components.VRCContactReceiver>())
+                receiver.position = new Vector3(0f, 1.25f, 0f);
             Shows(kit, flame, check, new[] { flame.transform.Find("Outer").gameObject, flame.transform.Find("Inner").gameObject }, null);
             Glow(kit, coals, check, "soot", "glow-orange", coals);
             return check;

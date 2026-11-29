@@ -105,6 +105,11 @@ namespace Wirenook.World.Editor
             Check(worded.Length == 0, "nothing is labelled but what tests how things are drawn, the package names, the avatars' names and the two addresses" +
                                       (worded.Length == 0 ? "" : ": these have words on them\n    " + string.Join("\n    ", worded.Take(12))));
 
+            string drawnFrom = HallPicturesStamp();
+            string recorded = File.Exists(WorldArt.Root + "/Spec/hall-pictures.txt") ? File.ReadAllText(WorldArt.Root + "/Spec/hall-pictures.txt").Trim() : "";
+            Check(drawnFrom == recorded, "the avatar hall's feature table and menu boards were drawn from the features, menus, tutorials and pedestals in Spec" +
+                                         (drawnFrom == recorded ? "" : " (they are older: run scripts/hall-pictures.py)"));
+
             if (problems.Count > 0)
                 throw new InvalidOperationException("the world is not valid:\n  not true: " + string.Join("\n  not true: ", problems));
 
@@ -117,12 +122,38 @@ namespace Wirenook.World.Editor
         /// left: the rooms and the gallery that test how things are drawn, which are tests because
         /// of what their signs say; the tags on the lab's lamp board; a package's name on its
         /// stall; an avatar's name on its plinth; and the world's name and the two addresses.
+        /// Nothing in the dungeon. Pictures are not words: the avatar hall's feature table and menu
+        /// boards and the bunny's plaque carry words in them, because they explain what nothing
+        /// else can; none hangs in the dungeon.
         /// </summary>
         private static readonly string[] Worded =
         {
             "World/Light Rooms/", "World/Gallery/", "World/Contact Lab/Board/Word ",
             "World/Hub/Welcome/Title", "World/Hub/Welcome/Source", "World/Packages/Listing/Address",
         };
+
+        /// <summary>
+        /// The hash scripts/hall-pictures.py writes to Spec/hall-pictures.txt: SHA-256 over the files
+        /// the hall's pictures are drawn from, in its order, each with its line endings made \n.
+        /// </summary>
+        public static string HallPicturesStamp()
+        {
+            string[] inputs = { "Spec/features.json", "Spec/menus.json", "Spec/tutorials.json", "Spec/pedestals.json" };
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                var all = new List<byte>();
+                foreach (string input in inputs)
+                {
+                    byte[] bytes = File.ReadAllBytes(WorldArt.Root + "/" + input);
+                    for (int i = 0; i < bytes.Length; i++)
+                    {
+                        if (bytes[i] == (byte)'\r' && i + 1 < bytes.Length && bytes[i + 1] == (byte)'\n') continue;
+                        all.Add(bytes[i]);
+                    }
+                }
+                return string.Concat(sha.ComputeHash(all.ToArray()).Select(b => b.ToString("x2")));
+            }
+        }
 
         /// <summary>The words in the scene that stand where none should, by where they are.</summary>
         public static string[] Words(Scene scene)

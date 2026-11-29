@@ -17,7 +17,7 @@ namespace Wirenook.World.Editor
 
         /// <summary>
         /// The game master's yard, west of the dungeon and north of the campfire: a place made to
-        /// set a game out in, for the avatars on the pedestals round the corner. Everything in it
+        /// set a game out in, for the tragedians whose bay in the avatar hall has a path to its west gate. Everything in it
         /// is there for something those avatars put down, and everything has a collider, because
         /// they are put down by pointing at the world:
         ///
@@ -47,7 +47,9 @@ namespace Wirenook.World.Editor
             // A low wall round it, with a way in at the south-east corner and another towards the campfire.
             YardWall(kit, yard, "Wall South West", -5.75f, -10f, 7.5f, 0.4f, 1.1f);
             YardWall(kit, yard, "Wall South", 3.7f, -10f, 7.4f, 0.4f, 1.1f);
-            YardWall(kit, yard, "Wall West", -9.5f, -3f, 0.4f, 14.4f, 1.1f);
+            // The west wall has a gate in it, where the path from the avatar hall's tragedian bay comes in.
+            YardWall(kit, yard, "Wall West South", -9.5f, -7.1f, 0.4f, 6.2f, 1.1f);
+            YardWall(kit, yard, "Wall West North", -9.5f, 1.1f, 0.4f, 6.2f, 1.1f);
             YardWall(kit, yard, "Wall North", 0.3f, 10f, 8.2f, 0.4f, 1.1f);
             YardWall(kit, yard, "Wall East", 9.5f, -4.9f, 0.4f, 10.6f, 1.1f);
 
@@ -176,7 +178,7 @@ namespace Wirenook.World.Editor
             kit.Prop(yard, "Edge Crates", "crate", new Vector3(8.7f, 0.06f, -6.6f), new Vector3(0f, 5f, 0f), 1f, true);
             GameObject glint = kit.Prop(yard, "Edge Crystal", "crystal-cyan", new Vector3(1.6f, 0.06f, 9.2f), new Vector3(0f, 75f, 0f), 0.8f);
             kit.Halo(glint, "Glow", "glow-cyan", new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
-            kit.Prop(yard, "Edge Mushrooms", "mushroom-magenta", new Vector3(-8.9f, 0.06f, -4.2f), new Vector3(0f, 100f, 0f), 1.5f);
+            kit.Prop(yard, "Edge Mushrooms", "mushroom-magenta", new Vector3(-8.9f, 0.06f, -6.4f), new Vector3(0f, 100f, 0f), 1.5f);
             kit.Prop(yard, "Edge Mushrooms B", "mushroom-cyan", new Vector3(8.9f, 0.06f, -8.6f), new Vector3(0f, 200f, 0f), 1.4f);
 
         }

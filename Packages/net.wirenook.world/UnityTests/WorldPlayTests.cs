@@ -123,11 +123,12 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator ACheckFillsUnderFireAndAnyoneCanWorkOutWhereItIsPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour brazier = Check("World/Dungeon/Brazier West");
             Assert.AreEqual(SkillClock.Idle, State(brazier));
             Assert.IsFalse(Shown("World/Dungeon/Brazier West/Flame/Outer"), "an unlit brazier shows no flame");
 
-            Touch("World/Tool Rack/Torch", brazier);
+            Touch(Torch, brazier, Flame);
             yield return Until(() => State(brazier) == SkillClock.Advancing, 2f);
             Assert.AreEqual(SkillClock.Advancing, State(brazier), "fire in the dish and it starts to fill");
 
@@ -146,7 +147,7 @@ namespace Wirenook.World.UnityTests
             Assert.IsTrue(GameObject.Find("World/Dungeon/Brazier West/Flame/Outer").activeInHierarchy, "a lit brazier shows its flame");
 
             // This one is not latched and does not keep: take the fire away and it dies.
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Until(() => State(brazier) == SkillClock.Idle, 4f);
             Assert.AreEqual(SkillClock.Idle, State(brazier), "left alone it goes out");
             Assert.AreEqual(0f, Progress(brazier), 0.0001f);
@@ -163,18 +164,20 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator ColdBeatsFirePlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour thaw = Check("World/Dungeon/Thaw/Check");
-            Touch("World/Tool Rack/Torch", thaw);
+            Touch(Torch, thaw, Flame);
             yield return Until(() => Progress(thaw) > 0.1f, 4f);
             Assert.AreEqual(SkillClock.Advancing, State(thaw));
 
             // Both at once: the cancelling tag wins.
-            Touch("World/Tool Rack/Ice", thaw);
+            // Held to one side, out of reach of the torch: cold at the torch would put it out.
+            Touch(Lolly, thaw, "Tip", Vector3.right * 0.4f);
             yield return Until(() => State(thaw) == SkillClock.Regressing, 2f);
             Assert.AreEqual(SkillClock.Regressing, State(thaw), "with fire and cold both on it, it goes backwards");
             Assert.AreEqual(-0.5f, (float)thaw.GetProgramVariable("_rate"), 0.001f, "at the cancelling rate");
 
-            Rest("World/Tool Rack/Ice");
+            Rest(Lolly);
             yield return Until(() => State(thaw) == SkillClock.Advancing, 2f);
             Assert.AreEqual(SkillClock.Advancing, State(thaw), "the cold gone, the fire carries on");
         }
@@ -192,10 +195,11 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator ThePlanksBurnAndStayBurntPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour planks = Check("World/Dungeon/Planks");
             Assert.IsTrue(GameObject.Find("World/Dungeon/Planks/Blocker").activeInHierarchy, "the door is boarded up");
 
-            Touch("World/Tool Rack/Torch", planks);
+            Touch(Torch, planks, Flame);
             yield return Until(() => State(planks) == SkillClock.Complete, 8f);
             Assert.AreEqual(SkillClock.Complete, State(planks), "five seconds of fire and they are gone");
             Assert.IsFalse(Shown("World/Dungeon/Planks/Blocker"), "nothing blocks the door");
@@ -203,8 +207,8 @@ namespace Wirenook.World.UnityTests
             Assert.IsTrue(Shown("World/Dungeon/Planks/Ash"), "ash is");
             Assert.AreEqual(true, planks.GetProgramVariable("_latched"));
 
-            Rest("World/Tool Rack/Torch");
-            Touch("World/Tool Rack/Water", planks);
+            Rest(Torch);
+            Touch(Can, planks);
             yield return Seconds(1f);
             Assert.AreEqual(SkillClock.Complete, State(planks), "burnt is burnt: neither taking the fire away nor water brings them back");
         }
@@ -246,11 +250,12 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TwoBraziersMustBurnAtOncePlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour west = Check("World/Dungeon/Brazier West");
             UdonBehaviour east = Check("World/Dungeon/Brazier East");
             UdonBehaviour twin = Check("World/Dungeon/Twin");
 
-            Touch("World/Tool Rack/Torch", west);
+            Touch(Torch, west, Flame);
             yield return Until(() => State(west) == SkillClock.Complete, 4f);
             yield return Seconds(0.5f);
             Assert.AreEqual(SkillClock.Complete, State(west));
@@ -261,7 +266,7 @@ namespace Wirenook.World.UnityTests
             yield return Until(() => State(twin) == SkillClock.Complete, 4f);
             Assert.AreEqual(SkillClock.Complete, State(twin), "both alight at the same moment");
 
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             UnityEngine.Object.Destroy(flame);
             yield return Until(() => State(west) == SkillClock.Idle && State(east) == SkillClock.Idle, 5f);
             Assert.AreEqual(SkillClock.Idle, State(west), "the braziers go out again");
@@ -314,12 +319,12 @@ namespace Wirenook.World.UnityTests
             UnityEngine.Object.Destroy(both);
             yield return Until(() => Contacts(repair) == 0, 3f);
 
-            Touch("World/Tool Rack/Wrench", repair);
+            Touch(Wrench, repair);
             yield return Until(() => Contacts(repair) == 1, 2f);
             yield return Seconds(0.5f);
             Assert.AreEqual(0f, Progress(repair), 0.0001f, "the wrench alone does nothing: it runs hot");
 
-            Touch("World/Tool Rack/Fan", repair);
+            Touch(Fan, repair);
             yield return Until(() => State(repair) == SkillClock.Advancing, 2f);
             Assert.AreEqual(SkillClock.Advancing, State(repair), "wrench and fan together, from two sources");
             Assert.AreEqual(1f / 8f, (float)repair.GetProgramVariable("_rate"), 0.001f);
@@ -337,14 +342,14 @@ namespace Wirenook.World.UnityTests
         private static IEnumerator NearerTheMiddleIsFasterPlayed()
         {
             UdonBehaviour steady = Check("World/Dungeon/Lock/Check");
-            Touch("World/Tool Rack/Wrench", steady);
+            Touch(Wrench, steady);
             yield return Until(() => State(steady) == SkillClock.Advancing, 2f);
             yield return Seconds(0.5f);
             float middle = (float)steady.GetProgramVariable("_rate");
             Assert.AreEqual(1f / 5f, middle, 0.001f, "dead centre earns the whole rate");
 
             // Off to the side but still touching: the receiver is 0.2 across, the wrench's tip 0.12.
-            Touch("World/Tool Rack/Wrench", steady, "Tip", Vector3.right * 0.22f);
+            Touch(Wrench, steady, "Tip", Vector3.right * 0.22f);
             yield return Seconds(0.8f);
             float edge = (float)steady.GetProgramVariable("_rate");
             Debug.Log($"[test] steady: rate {middle} at the centre, {edge} at 0.22 m out");
@@ -362,16 +367,17 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TheCrucibleMustBeHeldInItsBandPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour heat = Check("World/Dungeon/Crucible/Heat");
             UdonBehaviour temper = Check("World/Dungeon/Crucible/Temper");
 
             // Overshoot: straight through the band and out of the top of it.
-            Touch("World/Tool Rack/Torch", heat);
+            Touch(Torch, heat, Flame);
             yield return Until(() => Progress(heat) > 0.9f, 8f);
             Assert.Greater(Progress(heat), 0.9f);
             yield return Seconds(0.3f);
             Assert.Less(Progress(temper), 1f, "passing through the band on the way up is not holding it there");
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Until(() => Progress(heat) < 0.8f, 4f);
 
             // Now do it properly: feed it when it sinks towards the lower mark, starve it near the upper.
@@ -382,12 +388,12 @@ namespace Wirenook.World.UnityTests
                 float now = Progress(heat);
                 if (!feeding && now < 0.62f)
                 {
-                    Touch("World/Tool Rack/Torch", heat);
+                    Touch(Torch, heat, Flame);
                     feeding = true;
                 }
                 else if (feeding && now > 0.72f)
                 {
-                    Rest("World/Tool Rack/Torch");
+                    Rest(Torch);
                     feeding = false;
                 }
                 yield return null;
@@ -452,12 +458,13 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TheLanternsLightOnlySmallestFirstPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour small = Check("World/Dungeon/Lantern Small/Check");
             UdonBehaviour middle = Check("World/Dungeon/Lantern Middle/Check");
             UdonBehaviour large = Check("World/Dungeon/Lantern Large/Check");
 
             // Out of order: fire on the largest does nothing at all.
-            Touch("World/Tool Rack/Torch", large);
+            Touch(Torch, large, Flame);
             yield return Until(() => Contacts(large) == 1, 2f);
             yield return Seconds(1f);
             Assert.AreEqual(0f, Progress(large), 0.0001f, "the largest lantern does not take while the others are dark");
@@ -466,9 +473,9 @@ namespace Wirenook.World.UnityTests
             // The hint that says so is under dust until wind has been at it.
             UdonBehaviour dust = Check("World/Dungeon/Dust");
             Assert.IsTrue(Shown("World/Dungeon/Dust/Cover"), "the niche starts under the dust");
-            Touch("World/Tool Rack/Fan", dust);
+            Touch(Fan, dust);
             yield return Until(() => State(dust) == SkillClock.Complete, 4f);
-            Rest("World/Tool Rack/Fan");
+            Rest(Fan);
             yield return Until(() => !Shown("World/Dungeon/Dust/Cover"), 1f);
             Assert.IsFalse(Shown("World/Dungeon/Dust/Cover"), "the fan blows the dust off it");
 
@@ -477,14 +484,14 @@ namespace Wirenook.World.UnityTests
             for (int i = 0; i < order.Length; i++)
             {
                 UdonBehaviour lantern = order[i];
-                Touch("World/Tool Rack/Torch", lantern);
+                Touch(Torch, lantern, Flame);
                 yield return Until(() => State(lantern) == SkillClock.Complete, 4f);
                 Assert.AreEqual(SkillClock.Complete, State(lantern), lights[i] + " lights in its turn");
                 yield return Until(() => Shown("World/Dungeon/" + lights[i] + "/Light"), 1f);
                 Assert.IsTrue(Shown("World/Dungeon/" + lights[i] + "/Light"), "and shows its flame");
             }
 
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Seconds(0.5f);
             Assert.AreEqual(SkillClock.Complete, State(small), "once lit they stay lit");
         }
@@ -508,7 +515,7 @@ namespace Wirenook.World.UnityTests
             Assert.Less(vine.localScale.y, 0.1f, "the beanstalk starts as a shoot");
 
             // Water grows it; fire burns it back faster than water grew it.
-            Touch("World/Tool Rack/Water", sprout);
+            Touch(Can, sprout);
             yield return Until(() => Progress(sprout) > 0.3f, 4f);
             Assert.Greater(Progress(sprout), 0.3f, "water grows the beanstalk");
             Assert.Greater(vine.localScale.y, 0.2f, "and it is seen growing");
@@ -520,7 +527,7 @@ namespace Wirenook.World.UnityTests
 
             yield return Until(() => State(sprout) == SkillClock.Complete, 9f);
             Assert.AreEqual(SkillClock.Complete, State(sprout), "watered for long enough, it is grown");
-            Rest("World/Tool Rack/Water");
+            Rest(Can);
             yield return Until(() => Shown("World/Dungeon/Garden/Stalk/Bud"), 1f);
             Assert.IsTrue(Shown("World/Dungeon/Garden/Stalk/Bud"), "and bears its fruit");
             yield return Until(() => Shown("World/Dungeon/Hoard Door/Lamp 0"), 1f);
@@ -539,31 +546,32 @@ namespace Wirenook.World.UnityTests
         }
 
         [UnityTest]
-        public IEnumerator TheCrownFromTheHoardCrownsPolyBunyn()
+        public IEnumerator TheCrownFromTheHoardCrownsTheBunny()
         {
             OpenWorld();
             yield return new EnterPlayMode();
             yield return WaitForClientSim();
-            yield return TheCrownFromTheHoardCrownsPolyBunynPlayed();
+            yield return TheCrownFromTheHoardCrownsTheBunnyPlayed();
         }
 
-        private static IEnumerator TheCrownFromTheHoardCrownsPolyBunynPlayed()
+        private static IEnumerator TheCrownFromTheHoardCrownsTheBunnyPlayed()
         {
-            UdonBehaviour crowning = Check("World/Hub/Poly Bunyn/Crowning");
-            Assert.IsFalse(Shown("World/Hub/Poly Bunyn/Crowned"), "he starts bare-headed");
+            yield return LightTorch(Torch);
+            UdonBehaviour crowning = Check("World/Hub/Stanford Bunny/Crowning");
+            Assert.IsFalse(Shown("World/Hub/Stanford Bunny/Crowned"), "he starts bare-headed");
 
             // A torch is not a crown.
-            Touch("World/Tool Rack/Torch", crowning);
+            Touch(Torch, crowning, Flame);
             yield return Seconds(1f);
             Assert.AreEqual(0f, Progress(crowning), 0.0001f);
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
 
             Touch("World/Dungeon/Crown", crowning, "Jewel");
             yield return Until(() => State(crowning) == SkillClock.Complete, 3f);
             Assert.AreEqual(SkillClock.Complete, State(crowning), "the crown held up to him is his");
             Rest("World/Dungeon/Crown");
-            yield return Until(() => Shown("World/Hub/Poly Bunyn/Crowned"), 1f);
-            Assert.IsTrue(Shown("World/Hub/Poly Bunyn/Crowned"), "and he wears one from then on");
+            yield return Until(() => Shown("World/Hub/Stanford Bunny/Crowned"), 1f);
+            Assert.IsTrue(Shown("World/Hub/Stanford Bunny/Crowned"), "and he wears one from then on");
         }
 
         [UnityTest]
@@ -626,20 +634,20 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator AMirrorIsOnlyOnForWhoeverSwitchedItPlayed()
         {
-            foreach (string mirror in new[] { "World/Dungeon/Dressing ", "World/Light Rooms/Mirror Hall/" })
+            foreach (string mirror in new[] { "World/Avatar Hall/", "World/Light Rooms/Mirror Hall/" })
             {
                 Assert.IsFalse(Shown(mirror + "Mirror"), "a mirror starts off: it draws the world twice");
-                Press(mirror + (mirror.EndsWith("/", StringComparison.Ordinal) ? "Mirror Switch" : "Switch"));
+                Press(mirror + "Mirror Switch");
                 yield return Until(() => Shown(mirror + "Mirror"), 1f);
                 Assert.IsTrue(Shown(mirror + "Mirror"), "its switch turns it on");
 
                 // It is seen from its -Z side, so that side has to be the one people stand on.
                 Transform glass = GameObject.Find(mirror + "Mirror").transform;
-                Vector3 stood = mirror.StartsWith("World/Dungeon", StringComparison.Ordinal)
-                    ? glass.position + Vector3.back * 2f
+                Vector3 stood = mirror.StartsWith("World/Avatar Hall", StringComparison.Ordinal)
+                    ? glass.position + Vector3.right * 4f
                     : glass.parent.position;
                 Assert.Less(Vector3.Dot(glass.forward, stood - glass.position), 0f, "the mirror faces where people stand");
-                Press(mirror + (mirror.EndsWith("/", StringComparison.Ordinal) ? "Mirror Switch" : "Switch"));
+                Press(mirror + "Mirror Switch");
                 yield return Until(() => !Shown(mirror + "Mirror"), 1f);
                 Assert.IsFalse(Shown(mirror + "Mirror"), "and off again");
             }
@@ -744,33 +752,35 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TheCrackedWallComesDownUnderAMalletPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour wall = Check("World/Dungeon/Cracked Wall/Check");
             Assert.IsTrue(Shown("World/Dungeon/Cracked Wall/Whole/Slab"), "the wall starts standing");
 
             // Fire is not force.
-            Touch("World/Tool Rack/Torch", wall);
+            Touch(Torch, wall, Flame);
             yield return Seconds(1f);
             Assert.AreEqual(0f, Progress(wall), 0.0001f);
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
 
             // A blow, a rest, another: what was done stays done in between.
-            Touch("World/Tool Rack/Mallet", wall);
+            Touch(Mallet, wall);
             yield return Until(() => Progress(wall) > 0.3f, 3f);
-            Rest("World/Tool Rack/Mallet");
+            Rest(Mallet);
             yield return Seconds(0.6f);
             float held = Progress(wall);
             Assert.Greater(held, 0.3f, "the wall keeps its damage between blows");
-            Touch("World/Tool Rack/Mallet", wall);
+            Touch(Mallet, wall);
             yield return Until(() => State(wall) == SkillClock.Complete, 5f);
             Assert.AreEqual(SkillClock.Complete, State(wall), "three seconds of mallet in all and it is through");
-            Rest("World/Tool Rack/Mallet");
+            Rest(Mallet);
             yield return Until(() => !Shown("World/Dungeon/Cracked Wall/Whole/Slab"), 1f);
             Assert.IsFalse(Shown("World/Dungeon/Cracked Wall/Whole/Slab"), "the wall is gone");
             Assert.IsTrue(Shown("World/Dungeon/Cracked Wall/Fallen"), "and lies in pieces");
 
             // Behind it: a second flame, which is what two people need for the braziers.
             UdonBehaviour east = Check("World/Dungeon/Brazier East");
-            Touch("World/Dungeon/Store Stand/Spare Torch", east);
+            yield return LightTorch(Spare);
+            Touch(Spare, east, Flame);
             yield return Until(() => State(east) == SkillClock.Complete, 4f);
             Assert.AreEqual(SkillClock.Complete, State(east), "the spare torch lights a brazier");
         }
@@ -788,20 +798,21 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator ThePattyCooksOnlyOverLitCoalsPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour coals = Check("World/Grill/Hearth");
             UdonBehaviour patty = Check("World/Grill/Patty");
             yield return Seconds(0.5f);
             Assert.AreEqual(0f, Progress(patty), 0.0001f, "on cold coals nothing cooks");
             Assert.IsTrue(Shown("World/Grill/Patty/Raw"));
 
-            Touch("World/Tool Rack/Torch", coals);
+            Touch(Torch, coals, Flame);
             yield return Until(() => State(coals) == SkillClock.Complete, 4f);
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Until(() => State(patty) == SkillClock.Advancing, 2f);
             Assert.AreEqual(SkillClock.Complete, State(coals), "once lit the coals stay lit by themselves");
             Assert.AreEqual(1f / GrillRules.SecondsToCharcoal, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty cooks, touched by nobody");
 
-            Touch("World/Tool Rack/Water", coals);
+            Touch(Can, coals);
             yield return Until(() => State(patty) != SkillClock.Advancing, 4f);
             Assert.AreNotEqual(SkillClock.Complete, State(coals), "water puts the coals out");
             Assert.AreEqual(0f, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty stops where it was");
@@ -840,16 +851,17 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TheBoardLightsALampForEachTagThatTouchesPlayed()
         {
+            yield return LightTorch(Torch);
             Transform plate = GameObject.Find("World/Contact Lab/Board/Plate").transform;
             Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Fire"), "nothing touching, nothing lit");
 
-            Touch("World/Tool Rack/Torch", plate.position);
+            Touch(Torch, plate.position, Flame);
             yield return Until(() => Shown("World/Contact Lab/Board/Lamp Fire"), 2f);
             Assert.IsTrue(Shown("World/Contact Lab/Board/Lamp Fire"));
             Assert.IsTrue(Shown("World/Contact Lab/Board/Lamp Hot"));
             Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Cold"));
 
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Until(() => !Shown("World/Contact Lab/Board/Lamp Fire"), 2f);
             Assert.IsFalse(Shown("World/Contact Lab/Board/Lamp Fire"), "taken away, the lamp goes out");
         }
@@ -865,20 +877,21 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator TheCampfireEmitsWhileItBurnsAndNotWhenItIsOutPlayed()
         {
+            yield return LightTorch(Torch);
             UdonBehaviour fire = Check("World/Contact Lab/Emitters/Campfire/Hearth");
             yield return Seconds(0.5f);
             Assert.AreEqual(SkillClock.Complete, State(fire), "the campfire starts lit");
             Assert.IsTrue(Shown("World/Contact Lab/Emitters/Campfire/Emitter"), "and emits");
 
-            Touch("World/Tool Rack/Ice", fire);
+            Touch(Lolly, fire);
             yield return Until(() => State(fire) == SkillClock.Idle, 6f);
             Assert.AreEqual(SkillClock.Idle, State(fire), "ice puts it out");
             Assert.IsFalse(Shown("World/Contact Lab/Emitters/Campfire/Emitter"), "and an unlit fire emits nothing");
 
-            Rest("World/Tool Rack/Ice");
-            Touch("World/Tool Rack/Torch", fire);
+            Rest(Lolly);
+            Touch(Torch, fire, Flame);
             yield return Until(() => State(fire) == SkillClock.Complete, 5f);
-            Rest("World/Tool Rack/Torch");
+            Rest(Torch);
             yield return Seconds(1f);
             Assert.AreEqual(SkillClock.Complete, State(fire), "relit, it keeps itself going");
         }
@@ -973,6 +986,130 @@ namespace Wirenook.World.UnityTests
             Press(kiosk + "Button none");
             yield return Until(() => !lit("Cold") && !lit("Technician"), 2f);
             Assert.IsFalse(lit("Cold") || lit("Technician"), "put down");
+        }
+
+        // ---- the tools and where they live ----
+
+        private const string Torch = "World/Camp/Torch", Spare = "World/Dungeon/Store Stand/Spare Torch", Flame = "Flame/Heat";
+        private const string Lolly = "World/Ice Cart/Ice Lolly", Can = "World/Garden/Watering Can", Fan = "World/Garden/Paper Fan";
+        private const string Wrench = "World/Workshop/Wrench", Mallet = "World/Workshop/Mallet";
+
+        /// <summary>Holds a torch's wick in the campfire until it burns: the torches start unlit.</summary>
+        private static IEnumerator LightTorch(string torch)
+        {
+            UdonBehaviour wick = Check(torch + "/Wick");
+            Touch(torch, GameObject.Find("World/Camp/Heat").transform.position, "Wick");
+            yield return Until(() => State(wick) == SkillClock.Complete, 4f);
+            Assert.AreEqual(SkillClock.Complete, State(wick), "the campfire lights " + torch);
+            yield return Until(() => Shown(torch + "/" + Flame), 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator AnUnlitTorchBurnsNothingAndWaterPutsALitOneOut()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return AnUnlitTorchBurnsNothingAndWaterPutsALitOneOutPlayed();
+        }
+
+        private static IEnumerator AnUnlitTorchBurnsNothingAndWaterPutsALitOneOutPlayed()
+        {
+            UdonBehaviour planks = Check("World/Dungeon/Planks");
+            UdonBehaviour wick = Check(Torch + "/Wick");
+            Assert.IsFalse(Shown(Torch + "/Flame"), "the torch in its stand is unlit");
+            Touch(Torch, planks, Flame);
+            yield return Seconds(1f);
+            Assert.AreEqual(0f, Progress(planks), 0.0001f, "an unlit torch burns nothing");
+            Rest(Torch);
+
+            yield return LightTorch(Torch);
+            Rest(Torch);
+            yield return Seconds(1f);
+            Assert.AreEqual(SkillClock.Complete, State(wick), "out of the fire it keeps burning");
+
+            Touch(Can, wick);
+            yield return Until(() => !Shown(Torch + "/Flame"), 4f);
+            Assert.IsFalse(Shown(Torch + "/Flame"), "water puts it out");
+            Rest(Can);
+            yield return Seconds(1f);
+            Assert.AreNotEqual(SkillClock.Complete, State(wick), "and it stays out");
+        }
+
+        [UnityTest]
+        public IEnumerator TheDungeonHearsTraitsFromTheWorldAlone()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheDungeonHearsTraitsFromTheWorldAlonePlayed();
+        }
+
+        private static IEnumerator TheDungeonHearsTraitsFromTheWorldAlonePlayed()
+        {
+            // An avatar's tester carries the same traits as the tools. The dungeon's receivers that
+            // carry a trait take world contacts only; the ones that take avatars carry only the
+            // master key's tag and the torsos the ring counts.
+            int worldOnly = 0;
+            foreach (VRCContactReceiver receiver in GameObject.Find("World/Dungeon").GetComponentsInChildren<VRCContactReceiver>(true))
+            {
+                bool traits = receiver.collisionTags.Any(tag => WorldBuild.Traits.Contains(tag) || tag == SkillTags.Technician);
+                if (traits)
+                {
+                    Assert.AreEqual(DynamicsUsageFlags.World, receiver.contentTypes, receiver.name + " hears traits from the world alone");
+                    worldOnly++;
+                }
+                else
+                {
+                    CollectionAssert.IsSubsetOf(receiver.collisionTags, new[] { SkillTags.GameMaster, SkillTags.Torso }, receiver.name + " hears avatars only for the key and torsos");
+                }
+            }
+            Assert.Greater(worldOnly, 10, "every puzzle has a receiver for the world's tools");
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator LeavingTheLabPutsTheBadgeDown()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return LeavingTheLabPutsTheBadgeDownPlayed();
+        }
+
+        private static IEnumerator LeavingTheLabPutsTheBadgeDownPlayed()
+        {
+            const string kiosk = "World/Contact Lab/Kiosk/";
+            Networking.LocalPlayer.TeleportTo(new Vector3(14f, 0.1f, -1f), Quaternion.identity);
+            yield return Seconds(0.5f);
+            Press(kiosk + "Button Fire");
+            yield return Until(() => Shown(kiosk + "Lamp Fire"), 2f);
+            Assert.IsTrue(Shown(kiosk + "Lamp Fire"), "carrying fire from the kiosk");
+
+            Networking.LocalPlayer.TeleportTo(new Vector3(0f, 0.1f, -8.5f), Quaternion.identity);
+            yield return Until(() => !Shown(kiosk + "Lamp Fire"), 3f);
+            Assert.IsFalse(Shown(kiosk + "Lamp Fire"), "out of the lab, it is put down");
+        }
+
+        [UnityTest]
+        public IEnumerator AToolLeftLyingGoesHome()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return AToolLeftLyingGoesHomePlayed();
+        }
+
+        private static IEnumerator AToolLeftLyingGoesHomePlayed()
+        {
+            GameObject wrench = GameObject.Find(Wrench);
+            Vector3 home = wrench.transform.position;
+            UdonBehaviour tether = wrench.GetComponents<UdonBehaviour>().First(udon => udon.TryGetProgramVariable("wait", out object _));
+            // Two minutes is a long test: the same rule at one second.
+            tether.SetProgramVariable("wait", 1f);
+            wrench.transform.position = home + new Vector3(0f, 0f, -6f);
+            yield return Until(() => Vector3.Distance(wrench.transform.position, home) < 0.1f, 5f);
+            Assert.Less(Vector3.Distance(wrench.transform.position, home), 0.1f, "left lying away from the workshop, it goes back");
         }
 
         // ---- helpers ----

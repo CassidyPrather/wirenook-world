@@ -143,13 +143,14 @@ namespace Wirenook.World.Editor
             SkillCheck check = SkillCheckBuilder.Check(target, spec, signals);
             _kept[target].Add(typeof(SkillCheck));
             _kept[target].Add(typeof(UdonBehaviour));
-            if (check.receiver != null)
+            // One receiver, or two when the check hears some tags from the world's own senders only.
+            foreach (VRCContactReceiver receiver in SkillCheckBuilder.Receivers(check))
             {
                 _kept[target].Add(typeof(VRCContactReceiver));
-                check.receiver.shapeType = ContactBase.ShapeType.Sphere;
-                check.receiver.radius = radius;
-                check.receiver.position = Vector3.zero;
-                EditorUtility.SetDirty(check.receiver);
+                receiver.shapeType = ContactBase.ShapeType.Sphere;
+                receiver.radius = radius;
+                receiver.position = Vector3.zero;
+                EditorUtility.SetDirty(receiver);
             }
             return check;
         }

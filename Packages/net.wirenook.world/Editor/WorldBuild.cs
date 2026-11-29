@@ -28,7 +28,8 @@ namespace Wirenook.World.Editor
     /// changes nothing leaves no diff, and ids a build stored in the scene survive.
     ///
     /// The areas are in the other parts of this class, one file each: the hub and its stalls, the
-    /// contact lab, the grill, the lighting rooms, the render-queue gallery, the dungeon.
+    /// contact lab, the grill, the lighting rooms, the render-queue gallery, the dungeon, the
+    /// tools and their homes, the avatar hall, the yard.
     /// </summary>
     public static partial class WorldBuild
     {
@@ -38,7 +39,7 @@ namespace Wirenook.World.Editor
         private const string SerializedPrograms = "Assets/SerializedUdonPrograms";
 
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
-        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking) };
+        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -66,7 +67,6 @@ namespace Wirenook.World.Editor
             EnsureProject(report);
             EnsurePrograms(report);
             WorldArt.Textures();
-            WorldArt.Sounds();
             BuildScene(report);
             AllowSerializedPrograms();
 
@@ -209,6 +209,8 @@ namespace Wirenook.World.Editor
             Dungeon(kit, world);
             Wilds(kit, world);
             Camp(kit, world);
+            Tools(kit, world);
+            Hall(kit, world);
             Yard(kit, world);
             Review(kit, world);
 

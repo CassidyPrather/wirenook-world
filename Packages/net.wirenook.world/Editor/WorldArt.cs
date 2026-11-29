@@ -227,6 +227,33 @@ namespace Wirenook.World.Editor
 
         }
 
+        /// <summary>
+        /// A picture drawn outside Unity (scripts/hall-pictures.py: the feature table, the menu boards,
+        /// the presence diagram, the bunny's plaque), imported to be read at a distance: smoothed,
+        /// with smaller copies of itself, compressed, no larger than 2048.
+        /// </summary>
+        public static Texture2D Composed(string name)
+        {
+            string path = $"{Root}/Textures/{name}.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new ArgumentException("no picture at " + path + "; run scripts/world.sh features");
+            if (importer.filterMode != FilterMode.Trilinear || !importer.mipmapEnabled || importer.wrapMode != TextureWrapMode.Clamp ||
+                importer.textureCompression != TextureImporterCompression.Compressed || importer.maxTextureSize != 2048 ||
+                importer.npotScale != TextureImporterNPOTScale.None || !importer.sRGBTexture || importer.alphaIsTransparency)
+            {
+                importer.filterMode = FilterMode.Trilinear;
+                importer.mipmapEnabled = true;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.textureCompression = TextureImporterCompression.Compressed;
+                importer.maxTextureSize = 2048;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.sRGBTexture = true;
+                importer.alphaIsTransparency = false;
+                importer.SaveAndReimport();
+            }
+            return Load(name);
+        }
+
         public static Texture2D Load(string name)
         {
             return AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Textures/{name}.png");
@@ -280,24 +307,13 @@ namespace Wirenook.World.Editor
 
         // ---- sounds ----
 
-        public static void Sounds()
-        {
-            // A loop that reads as "working": a fifth with a slow wobble.
-            Sound("advance", 1f, t => 0.25f * (Mathf.Sin(t * 2f * Mathf.PI * 330f) + 0.6f * Mathf.Sin(t * 2f * Mathf.PI * 495f)) *
-                                      (0.7f + 0.3f * Mathf.Sin(t * 2f * Mathf.PI * 4f)));
-            // Lower and duller: "undoing".
-            Sound("regress", 1f, t => 0.3f * Mathf.Sin(t * 2f * Mathf.PI * 165f) * (0.6f + 0.4f * Mathf.Sin(t * 2f * Mathf.PI * 6f)));
-            // Two rising notes.
-            Sound("complete", 0.6f, t => 0.4f * Mathf.Sin(t * 2f * Mathf.PI * (t < 0.2f ? 660f : 990f)) * Mathf.Clamp01((0.6f - t) * 4f));
-            // One falling note.
-            Sound("undone", 0.4f, t => 0.4f * Mathf.Sin(t * 2f * Mathf.PI * (440f - 500f * t)) * Mathf.Clamp01((0.4f - t) * 5f));
-            // A knock.
-            Sound("knock", 0.15f, t => 0.6f * Mathf.Sin(t * 2f * Mathf.PI * 140f) * Mathf.Clamp01((0.15f - t) * 12f));
-        }
-
+        /// <summary>
+        /// One of the sounds every check makes (advance, regress, complete, undone, knock): short cuts
+        /// of CC0 recordings (scripts/make-recorded-sounds.py), like the world's other sounds.
+        /// </summary>
         public static AudioClip Clip(string name)
         {
-            return AssetDatabase.LoadAssetAtPath<AudioClip>($"{Root}/Sounds/{name}.wav");
+            return Recorded(name);
         }
 
         /// <summary>
@@ -326,44 +342,6 @@ namespace Wirenook.World.Editor
             }
 
             return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-        }
-
-        private static void Sound(string name, float seconds, Func<float, float> wave)
-        {
-            const int rate = 22050;
-            int samples = (int)(seconds * rate);
-            using (var stream = new MemoryStream())
-            using (var writer = new BinaryWriter(stream))
-            {
-                writer.Write(new[] { 'R', 'I', 'F', 'F' });
-                writer.Write(36 + samples * 2);
-                writer.Write(new[] { 'W', 'A', 'V', 'E', 'f', 'm', 't', ' ' });
-                writer.Write(16);
-                writer.Write((short)1);
-                writer.Write((short)1);
-                writer.Write(rate);
-                writer.Write(rate * 2);
-                writer.Write((short)2);
-                writer.Write((short)16);
-                writer.Write(new[] { 'd', 'a', 't', 'a' });
-                writer.Write(samples * 2);
-                for (int i = 0; i < samples; i++)
-                {
-                    float value = Mathf.Clamp(wave((float)i / rate), -1f, 1f);
-                    writer.Write((short)Mathf.RoundToInt(value * 32000f));
-                }
-                writer.Flush();
-
-                string path = $"{Root}/Sounds/{name}.wav";
-                if (WriteIfChanged(path, stream.ToArray())) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-                var importer = (AudioImporter)AssetImporter.GetAtPath(path);
-                if (!importer.loadInBackground || !importer.forceToMono)
-                {
-                    importer.loadInBackground = true;
-                    importer.forceToMono = true;
-                    importer.SaveAndReimport();
-                }
-            }
         }
 
         // ---- meshes ----

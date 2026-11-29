@@ -19,6 +19,23 @@ Diagrams (regenerate with `python docs/layout/make_diagrams.py --png`):
 Coordinates are world metres as the generator uses them: the plaza's
 centre is the origin, +x is east, +z is north.
 
+**As built (28 November 2026).** All eight stages are in the generator.
+Where the build differs from the plan below:
+
+- The plaza is 22 m in radius, not 11 (`WorldKit.Tube` takes radii): the
+  benches stand 7.6 m from the bunny, and the ice cart is on the paving at
+  (-12, -9.4), not on the rim.
+- The avatars' pedestals stand at the nave's edge before their bays, not
+  in the bays' mouths: a 6 m bay holds two plinths at most, the gaits' has
+  three.
+- One torch at the camp, one behind the cracked wall. A torch does not
+  burn out by itself; one sent home after two minutes alone goes out.
+- Twenty menu boards, the atlas's whole capacity; no board for the probe.
+- The hall's room tone is the low crickets, very quiet.
+- Not done: the render-based check of every new place from 5, 15 and 40 m
+  separately (the flicker finder runs every review view and eleven new
+  flicker views), and the Long Walk's stripes are flat boxes on the lane.
+
 ## The plan in one paragraph
 
 The plaza is a place to meet, with the real Stanford bunny on the orange

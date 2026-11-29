@@ -2,6 +2,12 @@
 # folder; only the programs of our own behaviours are kept in git.
 /*
 !/.gitignore
+# BadgeBounds
+!/3706daddd463fce44be6e2fe17d40eae.asset
+!/3706daddd463fce44be6e2fe17d40eae.asset.meta
+# HomeTether
+!/e1cadfcbaddfa92449558748672aebba.asset
+!/e1cadfcbaddfa92449558748672aebba.asset.meta
 # LocalSwitch
 !/245113193d452b046b9791fc1cf5c7be.asset
 !/245113193d452b046b9791fc1cf5c7be.asset.meta

@@ -5,6 +5,9 @@
 #
 #   scripts/world.sh setup      install the VPM packages Packages/vpm-manifest.json locks (vrc-get)
 #   scripts/world.sh compile    every C# assembly and every UdonSharp program compiles
+#   scripts/world.sh features   copy the avatars' features, menus and pictures from cass-avatar
+#                               (CASS_AVATAR, default ../..) and draw the hall's feature table and
+#                               menu boards from them (scripts/hall-pictures.py; needs Pillow)
 #   scripts/world.sh rebuild    generate the program assets and Assets/Scenes/Wirenook.unity
 #   scripts/world.sh check      rebuild, then fail if that changed any file: the generator is idempotent;
 #                               then fail if any two faces flicker against each other (WorldFlicker)
@@ -88,6 +91,12 @@ case "$step" in
         # What is drawn, not the geometry: two faces that trade pixels as the depth buffer rounds
         # (WorldFlicker) fail the check.
         batch WorldFlicker.Find
+        ;;
+    features)
+        # What the avatar hall shows, taken from the cass-avatar checkout that mounts this
+        # repository (its Wirenook.Cass.Editor.CassFeatures.Write leaves docs/features.json,
+        # docs/menus.json and dist/features/icons), so the world builds without it afterwards.
+        scripts/hall-pictures.py --take "${CASS_AVATAR:-../..}"
         ;;
     validate) batch WorldChecks.Validate ;;
     test)

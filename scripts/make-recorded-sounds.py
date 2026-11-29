@@ -18,6 +18,7 @@ import numpy
 WORLD = pathlib.Path(__file__).resolve().parent.parent
 ROOT = WORLD.parent.parent
 LIBRARY = ROOT / "dist/cc0-library/opengameart"
+KENNEY = ROOT / "dist/cc0-library"
 NIGHT = ROOT / "dist/cc0-night"
 OUT = WORLD / "Packages/net.wirenook.world/Sounds/recorded"
 RATE = 44100
@@ -34,7 +35,49 @@ LOOPS = {
     # so that the three together take minutes to come round.
     "night-crickets-low": (NIGHT / "crickets_1.mp3", 0.2, 11.0, 1.5, 5.0, "asetrate=44100*0.93,aresample=44100,"),
     "night-crickets-high": (NIGHT / "crickets_1.mp3", 0.2, 11.0, 1.3, 4.0, "asetrate=44100*1.07,aresample=44100,"),
+    # A check at work: a machine's murmur, raised a fifth; undoing, the same lowered.
+    "advance": (KENNEY / "kenney-sci-fi-sounds/computerNoise_001.ogg", 0.5, 3.0, 0.5, -15.0, "asetrate=44100*1.5,aresample=44100,"),
+    "regress": (KENNEY / "kenney-sci-fi-sounds/computerNoise_001.ogg", 0.5, 3.0, 0.5, -15.0, "asetrate=44100*0.67,aresample=44100,"),
+    # The kiosk's hum, low and quiet.
+    "kiosk-hum": (KENNEY / "kenney-sci-fi-sounds/computerNoise_000.ogg", 0.5, 4.0, 1.0, -14.0, "lowpass=f=900,"),
+    # A patty on the grill: the burner's roar taken high and thin, and the fire's snaps.
+    "sizzle": (KENNEY / "kenney-sci-fi-sounds/thrusterFire_000.ogg", 0.5, 4.0, 1.0, 8.0, "highpass=f=1800,"),
 }
+
+# One-shots: a stretch of a recording, its end faded out, no louder than the loops.
+# name: (source, start seconds, length seconds, fade-out seconds, gain dB)
+SHOTS = {
+    "complete": (KENNEY / "kenney-interface-sounds/confirmation_002.ogg", 0.0, 0.54, 0.08, 0.0),
+    "undone": (KENNEY / "kenney-interface-sounds/back_002.ogg", 0.0, 0.07, 0.02, 0.0),
+    "knock": (KENNEY / "kenney-impact-sounds/impactPlank_medium_000.ogg", 0.0, 0.6, 0.15, 0.0),
+}
+
+# A loop laid out from short recordings: a well's drips, four drops at their own times in 3.2 s.
+# name: (seconds, [(source, at seconds, gain dB)])
+LAID = {
+    "well-drips": (3.2, [
+        (KENNEY / "kenney-interface-sounds/drop_001.ogg", 0.15, -10.0),
+        (KENNEY / "kenney-interface-sounds/drop_003.ogg", 1.05, -13.0),
+        (KENNEY / "kenney-interface-sounds/drop_002.ogg", 1.9, -11.0),
+        (KENNEY / "kenney-interface-sounds/drop_004.ogg", 2.6, -15.0),
+    ]),
+}
+
+MIRROR = "http://cc0.cor.home/packs/"
+
+
+def fetch_missing():
+    """The Kenney packs the loops above use, from the local CC0 mirror, where they are not yet on disk."""
+    import urllib.request
+    wanted = [source for source, *_ in LOOPS.values()] + [source for source, *_ in SHOTS.values()]
+    wanted += [source for _, parts in LAID.values() for source, _, _ in parts]
+    for source in wanted:
+        if source.exists() or KENNEY not in source.parents or LIBRARY in source.parents:
+            continue
+        pack = source.parent.name
+        source.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(MIRROR + pack + "/Audio/" + source.name, timeout=60) as response:
+            source.write_bytes(response.read())
 
 
 def decode(path, start=0.0, length=None, filters=""):
@@ -57,6 +100,35 @@ def rms(samples):
     return float(numpy.sqrt(numpy.mean(samples * samples)))
 
 
+def write(samples, target):
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+         "-c:a", "libvorbis", "-q:a", "4", str(target)],
+        input=samples.astype(numpy.float32).tobytes(), check=True)
+
+
+fetch_missing()
+
+for name, (source, start, length, fade, gain) in SHOTS.items():
+    sound = decode(source, start, length) * (10.0 ** (gain / 20.0))
+    count = min(len(sound), int(fade * RATE))
+    sound[-count:] *= numpy.linspace(1.0, 0.0, count)
+    peak = float(numpy.max(numpy.abs(sound)))
+    if peak > 0.89:
+        sound *= 0.89 / peak
+    write(sound, OUT / (name + ".ogg"))
+    print(f"shot `{name}.ogg`: {len(sound) / RATE:.2f} s, peak {db(numpy.max(numpy.abs(sound))):.1f} dB")
+
+for name, (seconds, parts) in LAID.items():
+    laid = numpy.zeros(int(seconds * RATE))
+    for source, at, gain in parts:
+        drop = decode(source) * (10.0 ** (gain / 20.0))
+        first = int(at * RATE)
+        end = min(len(laid), first + len(drop))
+        laid[first:end] += drop[:end - first]
+    write(laid, OUT / (name + ".ogg"))
+    print(f"laid `{name}.ogg`: {seconds:.1f} s, level {db(rms(laid)):.1f} dB")
+
 rows = []
 for name, (source, start, length, fade, gain, filters) in LOOPS.items():
     sound = decode(source, start, length, filters) * (10.0 ** (gain / 20.0))
@@ -70,10 +142,7 @@ for name, (source, start, length, fade, gain, filters) in LOOPS.items():
         joined *= 0.89 / peak
 
     target = OUT / (name + ".ogg")
-    subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
-         "-c:a", "libvorbis", "-q:a", "4", str(target)],
-        input=joined.astype(numpy.float32).tobytes(), check=True)
+    write(joined, target)
 
     # Measured on what was written, decoded again.
     written = decode(target)

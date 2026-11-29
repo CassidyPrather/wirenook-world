@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 
@@ -211,15 +213,38 @@ namespace Wirenook.World.Editor
             { "table", Table }, { "stool", Stool },
             { "pedestal", s => Pedestal(s, "ice") }, { "pedestal-empty", s => Pedestal(s, "lilac-1") },
             { "plinth", Plinth }, { "disc", Disc },
+            { "grill", Grill }, { "cooler", Cooler }, { "picnic-table", PicnicTable }, { "fan", PaperFan },
+            { "watering-can", WateringCan }, { "basin", Basin }, { "bleacher", Bleacher }, { "torch-stand", TorchStand },
+        };
+
+        /// <summary>
+        /// Props read from files in Meshes~ that scripts/import-props.py (the CC0 mirror's packs) and
+        /// scripts/make-bunny.py (the Stanford bunny) write, each at the size it is drawn: faces with a
+        /// palette colour each, nothing else. CREDITS.md says where each came from.
+        /// </summary>
+        private static readonly Dictionary<string, (string file, float scale)> Imported = new Dictionary<string, (string, float)>
+        {
+            { "stanford-bunny", ("stanford-bunny.obj", 2.6f) },
+            { "torch-hand", ("cc0-torch.obj", 0.55f) }, { "lolly", ("cc0-popsicle.obj", 0.62f) },
+            { "wrench", ("cc0-wrench.obj", 0.5f) }, { "mallet", ("cc0-mallet.obj", 0.5f) },
+            { "workbench", ("cc0-workbench.obj", 3.1f) }, { "anvil", ("cc0-anvil.obj", 0.55f) },
+            { "well", ("cc0-well.obj", 1.8f) }, { "cart", ("cc0-cart.obj", 2.2f) },
+            { "patty-raw", ("cc0-patty-raw.obj", 0.21f) }, { "patty-cooked", ("cc0-patty-cooked.obj", 0.21f) },
+            { "patty-burnt", ("cc0-patty-burnt.obj", 0.21f) }, { "gazebo", ("cc0-gazebo.obj", 2.4f) },
+            { "hedge", ("cc0-hedge.obj", 4f) }, { "pot", ("cc0-pot.obj", 2.5f) },
+            { "flower-purple", ("cc0-flower-purple.obj", 2f) }, { "flower-red", ("cc0-flower-red.obj", 2f) },
+            { "log-stack", ("cc0-log-stack.obj", 2f) }, { "stump", ("cc0-stump.obj", 2.1f) },
+            { "bucket", ("cc0-bucket.obj", 1.85f) }, { "tent", ("cc0-tent.obj", 3.6f) },
         };
 
         /// <summary>The prop of that name, built on first asking in a run.</summary>
         public static Mesh Get(string name)
         {
             if (Made.TryGetValue(name, out Mesh known) && known != null) return known;
-            if (!Builders.TryGetValue(name, out Action<Shape> build)) throw new ArgumentException("not a prop: " + name);
             var shape = new Shape();
-            build(shape);
+            if (Imported.TryGetValue(name, out (string file, float scale) imported)) Read(shape, imported.file, imported.scale);
+            else if (Builders.TryGetValue(name, out Action<Shape> build)) build(shape);
+            else throw new ArgumentException("not a prop: " + name);
             Mesh mesh = shape.Save("prop-" + name);
             Made[name] = mesh;
             return mesh;
@@ -228,6 +253,56 @@ namespace Wirenook.World.Editor
         public static void Forget()
         {
             Made.Clear();
+        }
+
+        /// <summary>
+        /// The faces of one of the world's own OBJ files in Meshes~: `usemtl` names the palette colour
+        /// of the faces after it, x is mirrored into Unity's left-handed space, and the winding (the
+        /// OBJ's, anticlockwise outward) says which side of each face is out.
+        /// </summary>
+        private static void Read(Shape shape, string file, float scale)
+        {
+            string path = WorldArt.Root + "/Meshes~/" + file;
+            var positions = new List<Vector3>();
+            string colour = "grey-mid";
+            foreach (string raw in File.ReadAllLines(path))
+            {
+                string[] parts = raw.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length == 0) continue;
+                if (parts[0] == "usemtl") colour = parts[1];
+                else if (parts[0] == "v")
+                {
+                    positions.Add(new Vector3(
+                        -float.Parse(parts[1], CultureInfo.InvariantCulture),
+                        float.Parse(parts[2], CultureInfo.InvariantCulture),
+                        float.Parse(parts[3], CultureInfo.InvariantCulture)) * scale);
+                }
+                else if (parts[0] == "f")
+                {
+                    var corners = new Vector3[parts.Length - 1];
+                    Vector3 centroid = Vector3.zero;
+                    for (int c = 1; c < parts.Length; c++)
+                    {
+                        int index = int.Parse(parts[c].Split('/')[0], CultureInfo.InvariantCulture);
+                        corners[c - 1] = positions[index > 0 ? index - 1 : positions.Count + index];
+                        centroid += corners[c - 1];
+                    }
+
+                    centroid /= corners.Length;
+                    // Newell's sum over every edge; mirrored on reading, the winding is turned round.
+                    Vector3 normal = Vector3.zero;
+                    for (int c = 0; c < corners.Length; c++)
+                    {
+                        Vector3 here = corners[c], next = corners[(c + 1) % corners.Length];
+                        normal += new Vector3((here.y - next.y) * (here.z + next.z), (here.z - next.z) * (here.x + next.x), (here.x - next.x) * (here.y + next.y));
+                    }
+                    if (normal.sqrMagnitude < 1e-16f) continue;
+                    normal = -normal.normalized;
+                    shape.Face(corners, centroid - normal * 0.01f, colour);
+                }
+            }
+
+            if (positions.Count == 0) throw new InvalidOperationException("no faces in " + path);
         }
 
         // A sconce: its back is on the wall at z = 0 and it reaches out towards -Z.
@@ -553,6 +628,116 @@ namespace Wirenook.World.Editor
         {
             s.Prism(24, Vector3.zero, 2.2f, 2.2f, 0.47f, "ice", 0f, 7.5f, 0f, 1u, "ice");
             s.Prism(24, new Vector3(0f, 0.47f, 0f), 2.25f, 2.25f, 0.06f, "orange", 0f, 7.5f);
+        }
+
+        // A kettle grill, standing on the floor: three legs, an ash pan, the bowl, its grate and the
+        // lid propped open on its hinge behind. The coals and the patty are the grill's own objects,
+        // laid in the bowl at 0.86 m. Nothing in the CC0 packs is a grill.
+        private static void Grill(Shape s)
+        {
+            for (int leg = 0; leg < 3; leg++)
+            {
+                float angle = (leg * 120f + 30f) * Mathf.Deg2Rad;
+                var foot = new Vector3(Mathf.Sin(angle) * 0.36f, 0f, Mathf.Cos(angle) * 0.36f);
+                s.At(foot, new Vector3(0f, leg * 120f + 30f, 9f));
+                s.Box(new Vector3(0f, 0.36f, 0f), new Vector3(0.05f, 0.72f, 0.05f), "grey-dark");
+                s.Home();
+            }
+            s.Prism(10, new Vector3(0f, 0.28f, 0f), 0.24f, 0.24f, 0.04f, "grey-mid", 0f, 18f);
+            s.Prism(12, new Vector3(0f, 0.62f, 0f), 0.2f, 0.44f, 0.22f, "orange", 0f, 15f, 0f, 1u, "soot");
+            for (int bar = -3; bar <= 3; bar++)
+                s.Box(new Vector3(bar * 0.11f, 0.885f, 0f), new Vector3(0.015f, 0.015f, 0.8f - Mathf.Abs(bar) * 0.06f), "silver");
+            // The lid, a dome on its back behind the bowl, and its handle.
+            s.At(new Vector3(0f, 0.9f, 0.46f), new Vector3(-100f, 0f, 0f));
+            s.Prism(12, Vector3.zero, 0.46f, 0.12f, 0.3f, "orange", 0f, 15f, 0f, 1u, "orange");
+            s.Box(new Vector3(0f, 0.34f, 0f), new Vector3(0.18f, 0.04f, 0.04f), "wood-dark");
+            s.Home();
+            s.Box(new Vector3(0.5f, 0.7f, 0f), new Vector3(0.22f, 0.03f, 0.3f), "wood");
+        }
+
+        // A cool box: a lid of another colour on a box, a handle across.
+        private static void Cooler(Shape s)
+        {
+            s.Box(new Vector3(0f, 0.2f, 0f), new Vector3(0.6f, 0.4f, 0.38f), "teal");
+            s.Box(new Vector3(0f, 0.43f, 0f), new Vector3(0.62f, 0.06f, 0.4f), "ice");
+            s.Box(new Vector3(0f, 0.49f, 0f), new Vector3(0.34f, 0.04f, 0.05f), "grey-dark");
+        }
+
+        // A picnic table with its benches, all one: the table runs along x.
+        private static void PicnicTable(Shape s)
+        {
+            s.Box(new Vector3(0f, 0.74f, 0f), new Vector3(1.8f, 0.06f, 0.8f), "wood");
+            for (int side = -1; side <= 1; side += 2)
+            {
+                s.Box(new Vector3(0f, 0.44f, side * 0.66f), new Vector3(1.8f, 0.05f, 0.3f), "wood");
+                foreach (float x in new[] { -0.7f, 0.7f })
+                {
+                    s.At(new Vector3(x, 0.38f, side * 0.3f), new Vector3(side * 28f, 0f, 0f));
+                    s.Box(Vector3.zero, new Vector3(0.07f, 0.84f, 0.07f), "wood-dark");
+                    s.Home();
+                }
+            }
+            foreach (float x in new[] { -0.7f, 0.7f })
+                s.Box(new Vector3(x, 0.41f, 0f), new Vector3(0.06f, 0.05f, 1.6f), "wood-dark");
+        }
+
+        // A folding paper fan held by its handle at the origin, open upwards, read from -Z.
+        private static void PaperFan(Shape s)
+        {
+            s.Box(new Vector3(0f, -0.06f, 0f), new Vector3(0.03f, 0.16f, 0.02f), "wood-dark");
+            const int folds = 9;
+            for (int i = 0; i < folds; i++)
+            {
+                float a0 = Mathf.Lerp(-60f, 60f, i / (float)folds) * Mathf.Deg2Rad, a1 = Mathf.Lerp(-60f, 60f, (i + 1) / (float)folds) * Mathf.Deg2Rad;
+                Vector3 inner0 = new Vector3(Mathf.Sin(a0), Mathf.Cos(a0), 0f) * 0.08f, inner1 = new Vector3(Mathf.Sin(a1), Mathf.Cos(a1), 0f) * 0.08f;
+                Vector3 outer0 = new Vector3(Mathf.Sin(a0), Mathf.Cos(a0), 0f) * 0.3f, outer1 = new Vector3(Mathf.Sin(a1), Mathf.Cos(a1), 0f) * 0.3f;
+                // Pleats: every other fold stands a little forward.
+                var lift = new Vector3(0f, 0f, i % 2 == 0 ? -0.012f : 0.012f);
+                s.Face(new[] { inner0, outer0 + lift, outer1 - lift, inner1 }, new Vector3(0f, 0.15f, 1f), i % 2 == 0 ? "pink" : "magenta", 0f, true);
+            }
+            s.Box(new Vector3(0f, 0.04f, 0f), new Vector3(0.05f, 0.05f, 0.03f), "brass");
+        }
+
+        // A watering can held by its handle at the origin: body, handle over, spout and rose forward (-Z).
+        private static void WateringCan(Shape s)
+        {
+            s.Prism(10, new Vector3(0f, -0.2f, 0f), 0.13f, 0.12f, 0.2f, "teal", 0f, 18f, 0f, 1u, "teal");
+            s.Box(new Vector3(0f, 0.03f, 0.04f), new Vector3(0.03f, 0.03f, 0.2f), "harbour");
+            s.Box(new Vector3(0f, -0.04f, 0.13f), new Vector3(0.03f, 0.14f, 0.03f), "harbour");
+            s.At(new Vector3(0f, -0.1f, -0.2f), new Vector3(-50f, 0f, 0f));
+            s.Prism(6, Vector3.zero, 0.025f, 0.02f, 0.26f, "teal", 0f, 30f);
+            s.Prism(8, new Vector3(0f, 0.26f, 0f), 0.03f, 0.06f, 0.04f, "silver", 0f, 22.5f, 0f, 1u, "grey-light");
+            s.Home();
+        }
+
+        // A round stone basin for a fountain, 1.6 m across.
+        private static void Basin(Shape s)
+        {
+            // The water, low in it, and a rim of sixteen blocks standing round it: no face of one lies on another's.
+            s.Prism(16, Vector3.zero, 1.5f, 1.5f, 0.3f, "harbour", 0f, 11.25f, 0f, 1u, "harbour");
+            for (int i = 0; i < 16; i++)
+            {
+                float angle = (i * 22.5f + 11.25f) * Mathf.Deg2Rad;
+                s.At(new Vector3(Mathf.Sin(angle) * 1.52f, 0f, Mathf.Cos(angle) * 1.52f), new Vector3(0f, i * 22.5f + 11.25f, 0f));
+                s.Box(new Vector3(0f, 0.225f, 0f), new Vector3(0.62f, 0.45f, 0.2f), i % 2 == 0 ? "grey-light" : "lilac-0");
+                s.Home();
+            }
+            s.Prism(8, new Vector3(0f, 0.3f, 0f), 0.22f, 0.16f, 0.7f, "lilac-0", 0f, 22.5f, 0f, 1u, "grey-light");
+        }
+
+        // Three steps of seats for an audience, 4 m long along x, rising to +Z.
+        private static void Bleacher(Shape s)
+        {
+            for (int step = 0; step < 3; step++)
+                s.Box(new Vector3(0f, 0.2f * (step + 1), step * 0.6f), new Vector3(4f, 0.4f * (step + 1), 0.6f), step % 2 == 0 ? "lilac-0" : "lilac-1");
+        }
+
+        // A stand that holds a torch upright in its ring, 1.1 m up.
+        private static void TorchStand(Shape s)
+        {
+            s.Prism(6, Vector3.zero, 0.22f, 0.16f, 0.06f, "grey-dark", 0f, 30f);
+            s.Prism(6, new Vector3(0f, 0.06f, 0f), 0.035f, 0.03f, 1.0f, "grey-dark", 0f, 30f);
+            s.Prism(8, new Vector3(0f, 1.0f, 0f), 0.07f, 0.07f, 0.05f, "brass", 0f, 22.5f);
         }
 
         // A flat disc a metre across, facing up: a shadow on the floor under something round.

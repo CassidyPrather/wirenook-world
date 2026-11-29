@@ -11,53 +11,45 @@ namespace Wirenook.World.Editor
     public static partial class WorldBuild
     {
         /// <summary>
-        /// Cassidy's grill, north-east of the plaza. It works: fire lights the coals, and while
-        /// they burn the patty cooks whether anyone is watching or not. There is a window in which
-        /// it is done. Nothing stops it at the end of the window.
+        /// Cassidy's grill, far out in the trees to the south-east: a clearing with a kettle grill, a
+        /// picnic table and a cool box, found by the thin column of smoke over the trees and the
+        /// stepping stones that run out to it from the gallery. It works: fire lights the coals, and
+        /// while they burn the patty cooks whether anyone is watching or not, raw, then done, then a
+        /// cinder. There is a window in which it is done. Nothing stops it at the end of the window.
         /// </summary>
         private static void Grill(WorldKit kit, GameObject world)
         {
-            GameObject grill = kit.Node(world, "Grill", new Vector3(14f, 0f, 9.4f), Facing(-1f, -1f));
-            kit.Stone("patio", "checker-warm", 5f / 6f, null, WorldKit.LiftFloor);
-            kit.Tube(grill, "Patio", "patio", new Vector3(0f, 0.03f, 0f), new Vector3(6f, 0.06f, 6f));
-
-            kit.Box(grill, "Leg A", "grey-dark", new Vector3(-0.6f, 0.4f, 0.25f), new Vector3(0.08f, 0.8f, 0.08f), default, false);
-            kit.Box(grill, "Leg B", "grey-dark", new Vector3(0.6f, 0.4f, 0.25f), new Vector3(0.08f, 0.8f, 0.08f), default, false);
-            kit.Box(grill, "Leg C", "grey-dark", new Vector3(-0.6f, 0.4f, -0.25f), new Vector3(0.08f, 0.8f, 0.08f), default, false);
-            kit.Box(grill, "Leg D", "grey-dark", new Vector3(0.6f, 0.4f, -0.25f), new Vector3(0.08f, 0.8f, 0.08f), default, false);
-            kit.Box(grill, "Shadow", "violet", new Vector3(0.08f, 0.9f, 0.08f), new Vector3(1.5f, 0.3f, 0.8f), default, false);
-            kit.Box(grill, "Firebox", "soot", new Vector3(0f, 0.95f, 0f), new Vector3(1.5f, 0.3f, 0.8f));
-            kit.Box(grill, "Lid", "orange", new Vector3(0f, 1.55f, 0.42f), new Vector3(1.5f, 0.9f, 0.06f), new Vector3(-15f, 0f, 0f), false);
-            kit.Tube(grill, "Chimney", "soot", new Vector3(0.6f, 2.1f, 0.5f), new Vector3(0.14f, 0.5f, 0.14f));
-            GameObject coals = kit.Box(grill, "Coals", "soot", new Vector3(0f, 1.105f, 0f), new Vector3(1.4f, 0.02f, 0.7f), default, false);
-            for (int bar = 0; bar < 7; bar++)
-                kit.Box(grill, "Grate " + bar, "silver", new Vector3(-0.6f + bar * 0.2f, 1.14f, 0f), new Vector3(0.02f, 0.02f, 0.72f), default, false);
+            GameObject grill = kit.Node(world, "Grill", new Vector3(62f, 0f, -58f), new Vector3(0f, 225f, 0f));
+            kit.Tube(grill, "Clearing", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(6.5f, 0.02f, 6.5f));
+            kit.Prop(grill, "Kettle", "grill", Vector3.zero, default, 1f, true);
+            FloorShadow(kit, grill, "Shadow", new Vector3(0.07f, 0.023f, 0.07f), 0.5f);
+            GameObject coals = kit.Tube(grill, "Coals", "soot", new Vector3(0f, 0.84f, 0f), new Vector3(0.42f, 0.04f, 0.42f));
 
             // The coals: lit by fire, put out by cold and water, and once lit they stay lit.
-            GameObject hearth = kit.Node(grill, "Hearth", new Vector3(0f, 1.1f, 0f));
+            GameObject hearth = kit.Node(grill, "Hearth", new Vector3(0f, 0.86f, 0f));
             var burning = Keyed(new CheckSpec { AdvanceRate = 0.5f, CancelRate = 0.5f, IdleRate = -0.2f, CompleteRate = 0f })
                 .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
             burning.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer, SkillTags.Water, SkillTags.Wet);
             SkillCheck lit = kit.Check(hearth, burning, 0.5f);
             Glow(kit, hearth, lit, "soot", "glow-orange", coals);
             Voice(kit, hearth, lit);
+            // While the coals burn there is a sizzle, and a glow on the grass.
+            GameObject cooking = kit.Node(grill, "Cooking");
+            kit.Ambience(cooking, "Sizzle", WorldArt.Recorded("sizzle", true), new Vector3(0f, 0.95f, 0f), 0.4f, 1f, 8f);
+            kit.Halo(cooking, "Glow", "glow-orange", new Vector3(0f, 0.04f, 0f), 3f, new Vector3(90f, 0f, 0f), 0.6f);
+            Shows(kit, hearth, lit, new[] { cooking }, null);
 
             // The patty: nobody touches it. It cooks while the coals are lit, and that is all.
-            GameObject patty = kit.Node(grill, "Patty", new Vector3(0f, 1.19f, 0f));
-            var cooking = Keyed(new CheckSpec { AdvanceRate = 1f / GrillRules.SecondsToCharcoal, Latch = true })
+            GameObject patty = kit.Node(grill, "Patty", new Vector3(0f, 0.9f, 0f));
+            var cookingSpec = Keyed(new CheckSpec { AdvanceRate = 1f / GrillRules.SecondsToCharcoal, Latch = true })
                 .Need(TagGroup.AnyOf("@lit"))
                 .Signal(SignalSpec.WhenComplete("@lit"));
-            SkillCheck cooked = kit.Check(patty, cooking, 0.3f, lit);
-
-            kit.Lit("patty-raw", new Color(0.93f, 0.55f, 0.6f, 1f));
-            kit.Lit("patty-done", WorldArt.Colour("wood-dark"));
-            GameObject raw = kit.Tube(patty, "Raw", "patty-raw", Vector3.zero, new Vector3(0.36f, 0.06f, 0.36f));
-            GameObject done = kit.Tube(patty, "Done", "patty-done", Vector3.zero, new Vector3(0.34f, 0.07f, 0.34f));
+            SkillCheck cooked = kit.Check(patty, cookingSpec, 0.3f, lit);
+            GameObject raw = kit.Prop(patty, "Raw", "patty-raw", Vector3.zero);
+            GameObject done = kit.Prop(patty, "Done", "patty-cooked", Vector3.zero);
             GameObject burnt = kit.Node(patty, "Burnt");
-            kit.Tube(burnt, "Cinder", "soot", Vector3.zero, new Vector3(0.28f, 0.05f, 0.28f));
-            kit.Facet(burnt, "Smoke A", "grey-mid", new Vector3(0.05f, 0.5f, 0f), new Vector3(0.3f, 0.3f, 0.3f));
-            kit.Facet(burnt, "Smoke B", "grey-light", new Vector3(-0.1f, 0.95f, 0.05f), new Vector3(0.42f, 0.4f, 0.42f), new Vector3(0f, 40f, 0f));
-            kit.Facet(burnt, "Smoke C", "grey-light", new Vector3(0.08f, 1.5f, 0f), new Vector3(0.55f, 0.5f, 0.55f), new Vector3(0f, 80f, 0f));
+            kit.Prop(burnt, "Cinder", "patty-burnt", Vector3.zero);
+            kit.Motes(burnt, "Smoke", "grey-mid", new Vector3(0f, 0.1f, 0f), true, new Vector3(8f, 0.1f, 0f), 2.5f, 0.5f, 0.25f, 16, 5f, 0.2f);
 
             // No sign says how it is doing: the patty does, pink, then brown, then a cinder under smoke.
             SkillToggle stages = Shows(kit, patty, cooked, null, null);
@@ -70,10 +62,10 @@ namespace Wirenook.World.Editor
             kit.Done(stages);
 
             // The thermometer on the lid, and the bell that serves whatever is on the grill.
-            GameObject dial = kit.Node(grill, "Thermometer", new Vector3(-0.45f, 1.55f, 0.36f), new Vector3(-15f, 0f, 0f));
-            kit.Tube(dial, "Face", "paper", Vector3.zero, new Vector3(0.3f, 0.01f, 0.3f), new Vector3(90f, 0f, 0f));
-            GameObject needle = kit.Node(dial, "Needle", new Vector3(0f, 0f, -0.02f));
-            kit.Box(needle, "Hand", "glow-red", new Vector3(0f, 0.06f, 0f), new Vector3(0.015f, 0.12f, 0.01f), default, false);
+            GameObject dial = kit.Node(grill, "Thermometer", new Vector3(0f, 1.12f, 0.62f), new Vector3(-10f, 0f, 0f));
+            kit.Tube(dial, "Face", "paper", Vector3.zero, new Vector3(0.12f, 0.01f, 0.12f), new Vector3(90f, 0f, 0f));
+            GameObject needle = kit.Node(dial, "Needle", new Vector3(0f, 0f, -0.012f));
+            kit.Box(needle, "Hand", "glow-red", new Vector3(0f, 0.04f, 0f), new Vector3(0.012f, 0.08f, 0.008f), default, false);
             var turn = kit.Udon<SkillMotion>(dial);
             turn.check = cooked;
             turn.target = needle.transform;
@@ -84,12 +76,37 @@ namespace Wirenook.World.Editor
             turn.speed = 0f;
             kit.Done(turn);
 
-            GameObject bell = kit.Tube(grill, "Bell", "brass", new Vector3(1.05f, 1.0f, -0.2f), new Vector3(0.2f, 0.12f, 0.2f), default, true);
-            kit.Box(grill, "Bell Shelf", "wood", new Vector3(1.05f, 0.9f, -0.2f), new Vector3(0.4f, 0.05f, 0.4f), default, false);
+            GameObject bell = kit.Tube(grill, "Bell", "brass", new Vector3(0.5f, 0.78f, 0f), new Vector3(0.09f, 0.08f, 0.09f), default, true);
             var serve = kit.Udon<SkillButton>(bell);
             serve.checks = new[] { cooked };
             serve.completes = false;
             kit.Done(serve, "Serve it (new patty)");
+
+            // Somewhere to eat it, something to keep the drinks in, and a hook for a spatula that is
+            // in the dungeon's vault.
+            kit.Prop(grill, "Picnic Table", "picnic-table", new Vector3(-2.6f, 0.02f, 0.4f), new Vector3(0f, 90f, 0f), 1f, true);
+            kit.Prop(grill, "Cooler", "cooler", new Vector3(1.6f, 0.02f, -1.2f), new Vector3(0f, 30f, 0f), 1f, true);
+            GameObject hook = kit.Node(grill, "Spatula Hook", new Vector3(-0.45f, 0f, 0.35f));
+            kit.Box(hook, "Pole", kit.Grain("grey-dark"), new Vector3(0f, 0.7f, 0f), new Vector3(0.04f, 1.4f, 0.04f));
+            kit.Box(hook, "Hook", kit.Grain("brass"), new Vector3(0.06f, 1.32f, 0f), new Vector3(0.12f, 0.03f, 0.03f));
+
+            // The fire, heard a few steps off, and smoke above the trees: the only clue it is here.
+            kit.Ambience(grill, "Fire", WorldArt.Recorded("torch-b", true), new Vector3(0f, 0.9f, 0f), 0.35f, 1f, 8f);
+            kit.Motes(grill, "Smoke Column", "grey-light", new Vector3(0f, 1.2f, 0f), true, new Vector3(5f, 0.2f, 0f), 6f, 2f, 1.1f, 20, 3.4f, 0.3f);
+            LanternPost(kit, grill, "Lantern", new Vector3(3.2f, 0f, 2.4f));
+
+            // The way out to it: flat stones from the gallery's south-east corner.
+            GameObject stones = kit.Node(world, "Stepping Stones");
+            var from = new Vector3(24f, 0f, -21f);
+            var to = new Vector3(58f, 0f, -54f);
+            int count = Mathf.CeilToInt(Vector3.Distance(from, to) / 1.6f);
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 at = Vector3.Lerp(from, to, (i + 0.5f) / count);
+                float sway = (Shape.Hash((uint)i, 401u) - 0.5f) * 0.9f;
+                at += new Vector3(-(to - from).normalized.z, 0f, (to - from).normalized.x) * sway;
+                kit.Tube(stones, "Stone " + i, kit.Grain("lilac-1"), new Vector3(at.x, 0.03f, at.z), new Vector3(0.42f + Shape.Hash((uint)i, 402u) * 0.12f, 0.06f, 0.38f), new Vector3(0f, Shape.Hash((uint)i, 403u) * 360f, 0f));
+            }
         }
 
         // ---- rooms for looking at light ----

@@ -79,21 +79,12 @@ namespace Wirenook.World.Editor
             LanternPost(kit, wilds, "Lantern East", new Vector3(4.8f, 0f, -11.4f));
             LanternPost(kit, wilds, "Lantern Camp", new Vector3(-13.6f, 0f, 9.4f));
 
-            // Two benches by where people arrive, looking at the rabbit.
-            float[] benches = { 160f, 200f };
-            for (int i = 0; i < benches.Length; i++)
-            {
-                float angle = benches[i] * Mathf.Deg2Rad;
-                Bench(kit, wilds, "Bench " + i, new Vector3(Mathf.Sin(angle) * 9.6f, PlazaTop, Mathf.Cos(angle) * 9.6f), new Vector3(0f, benches[i], 0f));
-            }
-
             // A few things nearer to hand, by the dungeon's front.
             kit.Prop(wilds, "Dungeon Rock West", "rock-a", new Vector3(-20.6f, 0f, 19f), new Vector3(0f, 40f, 0f), 1.2f, true);
-            kit.Prop(wilds, "Dungeon Rock East", "rock-b", new Vector3(10.6f, 0f, 12f), new Vector3(0f, 200f, 0f), 1.3f, true);
+            kit.Prop(wilds, "Dungeon Rock East", "rock-b", new Vector3(12.4f, 0f, 12.1f), new Vector3(0f, 200f, 0f), 1.3f, true);
             kit.Prop(wilds, "Dungeon Bush West", "bush", new Vector3(-19.6f, 0f, 19.2f), new Vector3(0f, 80f, 0f), 1f);
-            kit.Prop(wilds, "Dungeon Bush East", "bush", new Vector3(8.9f, 0f, 12.2f), new Vector3(0f, 10f, 0f), 1f);
             kit.Prop(wilds, "Dungeon Mushrooms West", "mushroom-magenta", new Vector3(-21.6f, 0f, 19.2f), new Vector3(0f, 30f, 0f), 1.6f);
-            kit.Prop(wilds, "Dungeon Mushrooms East", "mushroom-cyan", new Vector3(6.9f, 0f, 12.2f), new Vector3(0f, 140f, 0f), 1.8f);
+            kit.Prop(wilds, "Dungeon Mushrooms East", "mushroom-cyan", new Vector3(11.6f, 0f, 12.7f), new Vector3(0f, 140f, 0f), 1.8f);
         }
 
         /// <summary>Whether a place is inside what the world builds on, or within <paramref name="margin"/> of it.</summary>
@@ -115,7 +106,8 @@ namespace Wirenook.World.Editor
             bool workshop = Within(at, 3f, 11f, 9.6f, 13f, margin);
             bool grill = (at - new Vector3(62f, 0f, -58f)).magnitude < 6f + margin;
             bool stones = DistanceToSegment(at, new Vector3(24f, 0f, -21f), new Vector3(58f, 0f, -54f)) < 1.5f + margin;
-            return town || dungeon || course || camp || yard || hall || walk || garden || workshop || grill || stones;
+            bool stage = DistanceToSegment(at, StagePathFrom, StagePathTo) < 1.5f + margin;
+            return town || dungeon || course || camp || yard || hall || walk || garden || workshop || grill || stones || stage;
         }
 
         private static bool Within(Vector3 at, float west, float east, float south, float north, float margin)

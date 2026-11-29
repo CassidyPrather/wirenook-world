@@ -30,7 +30,7 @@ namespace Wirenook.World.Editor
         /// <summary>
         /// The contact lab, east of the plaza: along its north side a thing that emits each of the
         /// standard traits; along its south side things that feel them (a board with a lamp per
-        /// tag, a dummy, targets); and by its gate the kiosk and the rack of tools.
+        /// tag, a dummy, targets); and by its gate the kiosk.
         /// </summary>
         private static void Lab(WorldKit kit, GameObject world)
         {
@@ -55,7 +55,7 @@ namespace Wirenook.World.Editor
             Range(kit, lab);
             Kiosk(kit, lab);
             Course(kit, lab);
-            ToolRack(kit, world);
+            LabBounds(kit, lab);
         }
 
         /// <summary>
@@ -348,6 +348,8 @@ namespace Wirenook.World.Editor
             GameObject kiosk = kit.Node(lab, "Kiosk", new Vector3(-6.6f, 0f, -3.6f), Facing(-1f, 1f));
             kit.Box(kiosk, "Shadow", "violet", new Vector3(0.08f, 0.6f, 0.1f), new Vector3(2.2f, 1.2f, 0.5f), default, false);
             kit.Box(kiosk, "Body", kit.Grain("ink"), new Vector3(0f, 0.65f, 0f), new Vector3(2.2f, 1.3f, 0.5f));
+            // A low hum, heard only standing at it.
+            kit.Ambience(kiosk, "Hum", WorldArt.Recorded("kiosk-hum", true), new Vector3(0f, 0.8f, 0f), 0.35f, 0.8f, 3f);
             var brain = kit.Udon<SkillLoadoutKiosk>(kiosk);
             brain.badge = badge;
             brain.lamps = new GameObject[offer.Tags.Count];
@@ -366,55 +368,6 @@ namespace Wirenook.World.Editor
                 brain.lamps[i].SetActive(false);
             }
             kit.Done(brain);
-        }
-
-        // ---- tools ----
-
-        private static GameObject Tool(WorldKit kit, GameObject rack, string name, float x, string text, float reach, params string[] tags)
-        {
-            GameObject tool = kit.Node(rack, name, new Vector3(x, 1.25f, 0f));
-            var grip = kit.Get<BoxCollider>(tool);
-            grip.center = new Vector3(0f, 0f, 0f);
-            grip.size = new Vector3(0.12f, 0.45f, 0.12f);
-            kit.Pickup(tool, text);
-            GameObject tip = kit.Node(tool, "Tip", new Vector3(0f, reach, 0f));
-            kit.Sender(tip, 0.12f, tags);
-            return tool;
-        }
-
-        /// <summary>The rack of things to carry into the dungeon, on the way to its door. Nothing says what they are for.</summary>
-        private static void ToolRack(WorldKit kit, GameObject world)
-        {
-            GameObject rack = kit.Node(world, "Tool Rack", new Vector3(5.2f, 0f, 9.6f), Facing(-1f, -1f));
-            kit.Box(rack, "Shadow", "violet", new Vector3(0.08f, 0.4f, 0.1f), new Vector3(3f, 0.8f, 0.5f), default, false);
-            kit.Box(rack, "Bench", kit.Grain("wood-dark"), new Vector3(0f, 0.45f, 0f), new Vector3(3f, 0.9f, 0.5f));
-            kit.Box(rack, "Top", "wood", new Vector3(0f, 0.93f, 0f), new Vector3(3.1f, 0.06f, 0.6f), default, false);
-
-            GameObject torch = Tool(kit, rack, "Torch", -1.25f, "Torch", 0.3f, SkillTags.Fire, SkillTags.Hot);
-            kit.Tube(torch, "Handle", "wood", new Vector3(0f, 0f, 0f), new Vector3(0.05f, 0.45f, 0.05f));
-            kit.Facet(torch, "Flame", "glow-orange", new Vector3(0f, 0.32f, 0f), new Vector3(0.14f, 0.24f, 0.14f));
-
-            GameObject lolly = Tool(kit, rack, "Ice", -0.75f, "Ice lolly", 0.28f, SkillTags.Cold, SkillTags.Freezer);
-            kit.Tube(lolly, "Stick", "cream", new Vector3(0f, -0.08f, 0f), new Vector3(0.03f, 0.3f, 0.03f));
-            kit.Box(lolly, "Lolly", "ice-block", new Vector3(0f, 0.22f, 0f), new Vector3(0.14f, 0.3f, 0.07f), default, false);
-
-            GameObject can = Tool(kit, rack, "Water", -0.25f, "Watering can", 0.28f, SkillTags.Water, SkillTags.Wet);
-            kit.Tube(can, "Can", "teal", new Vector3(0f, 0f, 0f), new Vector3(0.18f, 0.24f, 0.18f));
-            kit.Tube(can, "Spout", "teal", new Vector3(0f, 0.2f, 0f), new Vector3(0.04f, 0.26f, 0.04f));
-            kit.Tube(can, "Rose", "silver", new Vector3(0f, 0.33f, 0f), new Vector3(0.1f, 0.03f, 0.1f));
-
-            GameObject handFan = Tool(kit, rack, "Fan", 0.25f, "Paper fan", 0.3f, SkillTags.Wind);
-            kit.Tube(handFan, "Handle", "wood", new Vector3(0f, -0.1f, 0f), new Vector3(0.03f, 0.22f, 0.03f));
-            kit.Box(handFan, "Leaf", "pink", new Vector3(0f, 0.2f, 0f), new Vector3(0.34f, 0.34f, 0.015f), new Vector3(0f, 0f, 45f), false);
-
-            GameObject wrench = Tool(kit, rack, "Wrench", 0.75f, "Wrench", 0.26f, SkillTags.Technician);
-            kit.Box(wrench, "Shaft", "silver", new Vector3(0f, 0f, 0f), new Vector3(0.05f, 0.42f, 0.02f), default, false);
-            kit.Box(wrench, "Jaw", "silver", new Vector3(0f, 0.25f, 0f), new Vector3(0.14f, 0.1f, 0.02f), default, false);
-
-            // A wooden mallet: a tool, and blunt. The dungeon has a wall for it.
-            GameObject mallet = Tool(kit, rack, "Mallet", 1.25f, "Mallet", 0.26f, SkillTags.Damage, SkillTags.DamageBlunt, SkillTags.Weapon);
-            kit.Tube(mallet, "Handle", "wood", new Vector3(0f, -0.02f, 0f), new Vector3(0.04f, 0.44f, 0.04f));
-            kit.Box(mallet, "Head", "wood-dark", new Vector3(0f, 0.24f, 0f), new Vector3(0.24f, 0.13f, 0.13f), default, false);
         }
     }
 }

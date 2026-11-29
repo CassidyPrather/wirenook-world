@@ -112,8 +112,9 @@ namespace Wirenook.World.Editor
         internal const string CrownTag = "Crown";
 
         /// <summary>
-        /// The plaza people arrive on: Poly Bunyn on a target in the middle, the avatars in a ring
-        /// round it, a welcome board behind the spawn. Returns the spawn point.
+        /// The plaza people arrive on: the Stanford bunny on the orange plinth in the middle, benches
+        /// round it, a welcome board behind the spawn. The avatars stand in the hall in the west
+        /// (WorldBuild.Hall.cs). Returns the spawn point.
         /// </summary>
         private static GameObject Hub(WorldKit kit, GameObject world)
         {
@@ -128,51 +129,33 @@ namespace Wirenook.World.Editor
             kit.Stone("plaza", "paving", 0.5f, null, WorldKit.LiftPaving);
             kit.Tube(hub, "Plaza", "plaza", new Vector3(0f, PlazaTop * 0.5f, 0f), new Vector3(22f, PlazaTop, 22f));
             kit.Tube(hub, "Plaza Rim", kit.Grain("lavender", WorldKit.LiftRim), new Vector3(0f, 0.0075f, 0f), new Vector3(23f, 0.015f, 23f));
-            kit.Card(hub, "Target", kit.Picture("target"), new Vector3(0f, PlazaTop + 0.004f, 0f), new Vector2(7f, 7f), new Vector3(90f, 0f, 0f));
 
-            // Poly Bunyn: a faceted rabbit on a plinth with a hard violet shadow on the paving.
-            kit.Lit("bunyn", Color.white, "dither", 0f, new Vector2(3f, 3f));
-            GameObject bunyn = kit.Node(hub, "Poly Bunyn", new Vector3(0f, 0f, 0f));
-            Hull(kit, kit.Prop(bunyn, "Plinth", "plinth", Vector3.zero));
-            FloorShadow(kit, bunyn, "Plinth Shadow", new Vector3(0.12f, PlazaTop + 0.003f, -0.12f), 2.12f);
-            kit.Facet(bunyn, "Body", "bunyn", new Vector3(0f, 1.15f, 0f), new Vector3(1.3f, 1.4f, 1.2f));
-            kit.Facet(bunyn, "Head", "bunyn", new Vector3(0f, 2.15f, -0.1f), new Vector3(1.05f, 0.95f, 1f), new Vector3(0f, 20f, 0f));
-            kit.Facet(bunyn, "Ear Left", "bunyn", new Vector3(-0.32f, 3.05f, -0.05f), new Vector3(0.34f, 1.25f, 0.3f), new Vector3(0f, 0f, 16f));
-            kit.Facet(bunyn, "Ear Right", "bunyn", new Vector3(0.32f, 3.05f, -0.05f), new Vector3(0.34f, 1.25f, 0.3f), new Vector3(0f, 0f, -16f));
-            kit.Facet(bunyn, "Tail", "white", new Vector3(0f, 0.85f, 0.65f), new Vector3(0.4f, 0.4f, 0.4f));
-            kit.Facet(bunyn, "Foot Left", "bunyn", new Vector3(-0.38f, 0.62f, -0.45f), new Vector3(0.45f, 0.25f, 0.7f));
-            kit.Facet(bunyn, "Foot Right", "bunyn", new Vector3(0.38f, 0.62f, -0.45f), new Vector3(0.45f, 0.25f, 0.7f));
-            kit.Ball(bunyn, "Eye Left", "ink", new Vector3(-0.22f, 2.22f, -0.52f), Vector3.one * 0.11f);
-            kit.Ball(bunyn, "Eye Right", "ink", new Vector3(0.22f, 2.22f, -0.52f), Vector3.one * 0.11f);
+            // The Stanford bunny (the Stanford 3D Scanning Repository's, made low-poly by
+            // scripts/make-bunny.py) on a plinth with a hard violet shadow on the paving, and a
+            // plaque on the plinth's front saying whose it is.
+            GameObject bunny = kit.Node(hub, "Stanford Bunny", new Vector3(0f, 0f, 0f));
+            Hull(kit, kit.Prop(bunny, "Plinth", "plinth", Vector3.zero));
+            FloorShadow(kit, bunny, "Plinth Shadow", new Vector3(0.12f, PlazaTop + 0.003f, -0.12f), 2.12f);
+            kit.Prop(bunny, "Bunny", "stanford-bunny", new Vector3(0f, 0.53f, 0f), BunnyFacing);
+            WorldArt.Composed("credit-bunny");
+            kit.Card(bunny, "Plaque", kit.Picture("credit-bunny"), new Vector3(0f, 0.27f, -2.215f), new Vector2(1.6f, 0.4f));
 
-            // The dungeon's hoard has a crown in it that can be carried out. Held up to Poly Bunyn,
-            // it is his from then on (a master key takes it back off).
+            // The dungeon's hoard has a crown in it that can be carried out. Held up to the bunny,
+            // it is the bunny's from then on (a master key takes it back off).
             var crowning = Keyed(new CheckSpec { AdvanceRate = 1f, Latch = true }).Need(TagGroup.AnyOf(CrownTag));
-            SkillCheck crowned = kit.Check(kit.Node(bunyn, "Crowning", new Vector3(0f, 2.25f, -0.35f)), crowning, 0.85f);
-            GameObject worn = kit.Node(bunyn, "Crowned");
-            kit.Prop(worn, "Crown", "crown", new Vector3(0f, 2.6f, -0.12f), new Vector3(-8f, 0f, 0f), 3.4f);
-            kit.Halo(worn, "Glory", "glow-warm", new Vector3(0f, 2.7f, 0.45f), 4.2f, default, 0.5f);
+            SkillCheck crowned = kit.Check(kit.Node(bunny, "Crowning", BunnyHead), crowning, 0.85f);
+            GameObject worn = kit.Node(bunny, "Crowned");
+            kit.Prop(worn, "Crown", "crown", BunnyHead + new Vector3(0f, 0.35f, 0f), new Vector3(-8f, 0f, 0f), 3.4f);
+            kit.Halo(worn, "Glory", "glow-warm", BunnyHead + new Vector3(0f, 0.45f, 0.6f), 4.2f, default, 0.5f);
             Shows(kit, crowned.gameObject, crowned, new[] { worn }, null);
             Voice(kit, crowned.gameObject, crowned, false);
 
-            // The avatars, in a ring that leaves the south open for arriving.
-            PedestalSpec[] everyone = ReadPedestals();
-            PedestalSpec[] pedestals = everyone.Where(pedestal => string.IsNullOrEmpty(pedestal.place)).ToArray();
-            GameObject ring = kit.Node(hub, "Avatars");
-            for (int i = 0; i < pedestals.Length; i++)
+            // Six logs to sit on, round the bunny, the south pair either side of where people arrive.
+            for (int i = 0; i < 6; i++)
             {
-                float angle = Mathf.Lerp(-140f, 140f, pedestals.Length == 1 ? 0.5f : (float)i / (pedestals.Length - 1)) * Mathf.Deg2Rad;
-                var position = new Vector3(Mathf.Sin(angle) * 6.4f, PlazaTop, Mathf.Cos(angle) * 6.4f);
-                Pedestal(kit, ring, pedestals[i], position, Facing(-position.x, -position.z));
+                float bearing = 30f + i * 60f, angle = bearing * Mathf.Deg2Rad;
+                Bench(kit, hub, "Bench " + i, new Vector3(Mathf.Sin(angle) * 7.6f, PlazaTop, Mathf.Cos(angle) * 7.6f), new Vector3(0f, bearing, 0f));
             }
-
-            // The game master's avatars, in a row on the forecourt before the dungeon's front, west of
-            // its door: the first in the file nearest the door.
-            kit.Box(hub, "Forecourt", "plaza", new Vector3(-1.2f, 0.02f, 11.3f), new Vector3(24.4f, 0.04f, 3.6f), default, false);
-            PedestalSpec[] masters = everyone.Where(pedestal => pedestal.place == "dungeon").ToArray();
-            GameObject row = kit.Node(hub, "Game Masters");
-            for (int i = 0; i < masters.Length; i++)
-                Pedestal(kit, row, masters[i], new Vector3(-3.4f - 2.25f * i, 0.04f, 10.9f), default);
 
             // Arriving: the board behind the spawn has the rabbit on it, the world's name, and where
             // its source is. Nothing in the world says where anything is or what it is for, the
@@ -185,6 +168,12 @@ namespace Wirenook.World.Editor
             kit.Words(board, "Source", spec.source, new Vector3(0.65f, -0.5f, -0.03f), 0.15f, "blue");
             return spawn;
         }
+
+        /// <summary>Which way the bunny on the plinth looks: at whoever arrives, in the south.</summary>
+        private static readonly Vector3 BunnyFacing = new Vector3(0f, 90f, 0f);
+
+        /// <summary>Where the bunny's head is, from the middle of the plinth's foot: what the crown is held up to and sits on.</summary>
+        private static readonly Vector3 BunnyHead = new Vector3(0.16f, 2.39f, -0.93f);
 
         /// <summary>
         /// An avatar on a plinth. With an id, a VRC Avatar Pedestal that changes the visitor into
@@ -227,7 +216,8 @@ namespace Wirenook.World.Editor
 
             GameObject street = kit.Node(world, "Packages", new Vector3(-12f, 0f, 0f));
             kit.Stone("street", "checker", 0.5f, null, WorldKit.LiftFloor);
-            kit.Box(street, "Street", "street", new Vector3(-11.5f, 0.02f, 0f), new Vector3(25f, 0.04f, 6f), default, false);
+            // From the plaza to the hall's gateway, 34 m on.
+            kit.Box(street, "Street", "street", new Vector3(-16.5f, 0.02f, 0f), new Vector3(35f, 0.04f, 6f), default, false);
 
             for (int i = 0; i < stalls.Length; i++)
             {
@@ -260,8 +250,8 @@ namespace Wirenook.World.Editor
                 }
             }
 
-            // The end of the street: where all of it is installed from.
-            GameObject listing = kit.Sign(street, "Listing", new Vector3(-25.5f, 1.9f, 0f), new Vector2(5.6f, 1.3f), Facing(1f, 0f), "banana");
+            // The end of the street, beside the hall's gateway: where all of it is installed from.
+            GameObject listing = kit.Sign(street, "Listing", new Vector3(-31f, 1.9f, 3.9f), new Vector2(5.6f, 1.3f), default, "banana");
             kit.Card(listing, "Rabbit", kit.Picture("rabbit"), new Vector3(-2.1f, 0f, -0.04f), new Vector2(1f, 1f));
             kit.Words(listing, "Address", spec.listing, new Vector3(0.55f, 0f, -0.03f), 0.2f, "blue");
         }

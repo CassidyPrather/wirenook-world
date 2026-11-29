@@ -1,0 +1,25 @@
+{
+  "$comment": "The menu boards in the avatar hall, in the order of their atlas (scripts/hall-pictures.py draws them from Spec/menus.json, which `scripts/world.sh features` copies from cass-avatar). Each is one submenu of one avatar's expressions menu, given by its path, and drawn with the menu's own icons and words; the note is one line of what the menu does not say. A renamed menu entry breaks the build until its path here is renamed too. `bay` names the bay of Spec/pedestals.json (place hall:<bay>) whose back wall the board hangs on, in the order given.",
+  "boards": [
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Presence"], "note": "You load as a Ghost: nobody but backstage sees or hears you. The lit preset is the one in force." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Presence", "Settings"], "note": "One of each lit: who sees you, who hears you. See the audience starts on, seen by the audience off." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Presence", "Choose"], "note": "Aim with your head and hold Mark on someone until the reticle shows a green disc." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Presence", "Signal"], "note": "A shape over your head, for two and a half seconds, that only tragedians see." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Dash"], "note": "Jump while moving and you are carried that way. Try it on the long walk outside, north." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Tragedian"], "note": "Block obnoxious effects greys and darkens everything within 25 m. Try it at the fountain." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Tragedian", "Pause"], "note": "A ring where you stand. Inside it the world beyond goes dark; outside, a sign says paused." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Tragedian", "Zones", "Zone 1"], "note": "Aim with one hand, turn it over to turn it, and push the other hand into the red button to set it down." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Tragedian", "Dice"], "note": "Each roll is a button, and everyone is shown the same numbers, over your head." },
+    { "bay": "tragedian", "slug": "meta-tragedian", "path": ["Tragedian", "Portal"], "note": "Set the door down and it leads to you, or to the way out once you set that down too." },
+    { "bay": "audience", "slug": "meta-audience", "path": ["Presence"], "note": "You load seen and heard by the audience alone. Players see you only once you choose everyone." },
+    { "bay": "bot", "slug": "wirenook-bot", "path": ["Afflictions"], "note": "The tracker over your head counts what a tragedian's hand puts on you. Three and you are out." },
+    { "bay": "bot", "slug": "wirenook-bot", "path": ["Campfire"], "note": "A fire to set down, a match to light it, a marshmallow to toast. A burnt one lights the fire too." },
+    { "bay": "cass", "slug": "cass", "path": ["Tricks"], "note": "A mallet, a vanishing act, a censor for your head or all of you, and a busy sign." },
+    { "bay": "adventure", "slug": "cass-adv", "path": ["More", "Stations"], "note": "A cloud to carry a friend on, a portal for whoever fell behind, and seats to set down." },
+    { "bay": "adventure", "slug": "cass-adv", "path": ["More", "Tools"], "note": "Point at the shelf up there, call across the hall, light the dark bay next door." },
+    { "bay": "lights", "slug": "cass-flashlight", "path": ["More", "Tools"], "note": "Nothing lights this bay but what you carry." },
+    { "bay": "contacts", "slug": "cass-contacts", "path": ["Contacts", "Tester"], "note": "Choose a head and a shot, then fire at the targets. The contact lab, east of the plaza, has the rest." },
+    { "bay": "contacts", "slug": "cass-contacts", "path": ["Shape Course"], "note": "Place a pyramid, a cube and a ball, open the course, and take them in that order." },
+    { "bay": "gaits", "slug": "cass-gaits", "path": ["Walk style"], "note": "Walk the nave towards the mirror at its end to watch each style." }
+  ]
+}
