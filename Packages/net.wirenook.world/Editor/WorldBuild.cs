@@ -39,7 +39,7 @@ namespace Wirenook.World.Editor
         private const string SerializedPrograms = "Assets/SerializedUdonPrograms";
 
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
-        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds) };
+        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()

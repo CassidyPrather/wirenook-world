@@ -111,7 +111,7 @@ namespace Wirenook.World.Editor
 
         // ---- rooms for looking at light ----
 
-        private static GameObject Room(WorldKit kit, GameObject parent, string name, float x, string wall, string floor, string title, string about)
+        private static GameObject Room(WorldKit kit, GameObject parent, string name, float x, string wall, string floor, string title)
         {
             GameObject room = kit.Node(parent, name, new Vector3(x, 0f, 0f));
             kit.Box(room, "Floor", floor, new Vector3(0f, 0.03f, 0f), new Vector3(5f, 0.06f, 5f), default, false);
@@ -137,9 +137,9 @@ namespace Wirenook.World.Editor
             for (int i = 0; i < 4; i++)
                 kit.Box(room, "Merlon " + i, "dungeon-wall", new Vector3(-2.1f + 1.4f * i, 3.55f, 2.45f), new Vector3(0.7f, 0.4f, 0.36f), default, false);
 
-            GameObject sign = kit.Sign(room, "Sign", new Vector3(0f, 3.75f, 2.72f), new Vector2(3.6f, 0.8f), Facing(0f, 1f), "banana");
-            kit.Words(sign, "Title", title, new Vector3(0f, 0.14f, -0.03f), 0.24f, "ink");
-            kit.Words(sign, "About", about, new Vector3(0f, -0.2f, -0.03f), 0.11f, "violet");
+            // The name alone: what the room is for is on the board inside it.
+            GameObject sign = kit.Sign(room, "Sign", new Vector3(0f, 3.75f, 2.72f), new Vector2(3.6f, 0.6f), Facing(0f, 1f), "banana");
+            kit.Words(sign, "Title", title, new Vector3(0f, 0f, -0.03f), 0.24f, "ink");
 
             foreach (GameObject part in new[] { "Floor", "Ceiling", "Wall South", "Wall West", "Wall East", "Wall North Left", "Wall North Right", "Lintel" }
                          .Select(child => room.transform.Find(child).gameObject))
@@ -187,18 +187,18 @@ namespace Wirenook.World.Editor
 
             // 0. The volume room: the studio over again, with its baked light also kept in a light volume.
             //    Whatever reads light volumes (many avatar shaders do) is lit here part by part.
-            GameObject volumed = Room(kit, rooms, "Volume Room", -13.75f, "paper", "lilac-4", "VOLUME ROOM", "the studio's baked light, kept in a VRC Light Volume");
+            GameObject volumed = Room(kit, rooms, "Volume Room", -13.75f, "paper", "lilac-4", "VOLUME ROOM");
             StudioSet(kit, volumed, "They read the room's light volume:\neach part takes the light where it is.");
             kit.Tube(volumed, "Carry Stand", "ink", new Vector3(-1.7f, 0.43f, 1.95f), new Vector3(0.06f, 0.84f, 0.06f));
             GameObject carry = kit.Ball(volumed, "Carry Ball", "volume-chalk", new Vector3(-1.7f, 1.02f, 1.95f), Vector3.one * 0.32f, true);
             kit.Pickup(carry, "Carry it: lit by the volume in here, by light probes outside");
 
             // 1. The studio: nothing but baked light. What an avatar shows here comes from light probes alone.
-            GameObject studio = Room(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO", "baked light, light probes, one reflection probe: no light volume");
+            GameObject studio = Room(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO");
             StudioSet(kit, studio, "No light volume here. Light probes give\neach of them one light for the whole of it.");
 
             // 2. The darkroom: black walls and one red lamp, and a light volume.
-            GameObject dark = Room(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM", "almost no light: one baked red lamp, in a light volume");
+            GameObject dark = Room(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM");
             Lamp(kit, dark, "Safelight", new Vector3(0f, 2.7f, -1.5f), "glow-red", 0.5f, 4f, LightmapBakeType.Baked);
             kit.Box(dark, "Bench", "grey-dark", new Vector3(0f, 0.45f, -2f), new Vector3(3f, 0.9f, 0.7f));
             kit.Box(dark, "Tray A", "silver", new Vector3(-0.8f, 0.93f, -2f), new Vector3(0.5f, 0.05f, 0.4f), default, false);
@@ -207,7 +207,7 @@ namespace Wirenook.World.Editor
             Probe(kit, dark, "Reflection", new Vector3(0f, 1.6f, 0f), new Vector3(5f, 3.2f, 5f));
 
             // 3. The colour room: three strong realtime lights, so a shader's answer to each can be told apart.
-            GameObject colour = Room(kit, rooms, "Colour Room", 2.75f, "grey-dark", "grey-dark", "COLOUR ROOM", "three realtime point lights: magenta, cyan, orange");
+            GameObject colour = Room(kit, rooms, "Colour Room", 2.75f, "grey-dark", "grey-dark", "COLOUR ROOM");
             Lamp(kit, colour, "Magenta", new Vector3(-1.8f, 2.2f, -1.6f), "glow-magenta", 3.2f, 5f, LightmapBakeType.Realtime);
             Lamp(kit, colour, "Cyan", new Vector3(1.8f, 2.2f, -1.6f), "glow-cyan", 3.2f, 5f, LightmapBakeType.Realtime);
             Lamp(kit, colour, "Orange", new Vector3(0f, 0.5f, 1.2f), "glow-orange", 3.2f, 5f, LightmapBakeType.Realtime);
@@ -215,7 +215,7 @@ namespace Wirenook.World.Editor
             kit.Words(colour, "Mark Words", "stand here", new Vector3(0f, 0.1f, -0.6f), 0.1f, "ink", new Vector3(90f, 180f, 0f));
 
             // 4. The hall of mirrors: one mirror, off until whoever wants it switches it on for themselves.
-            GameObject hall = Room(kit, rooms, "Mirror Hall", 8.25f, "ice", "lilac-4", "HALL OF MIRRORS", "a VRChat mirror; the switch is yours alone");
+            GameObject hall = Room(kit, rooms, "Mirror Hall", 8.25f, "ice", "lilac-4", "HALL OF MIRRORS");
             // On the south wall, looking north into the room: a quad is seen from its -Z side, so it is turned round.
             GameObject mirror = Mirror(kit, hall, "Mirror", new Vector3(0f, 1.6f, -2.4f), new Vector3(0f, 180f, 0f), new Vector2(4f, 2.6f));
             kit.Box(hall, "Mirror Frame", "violet", new Vector3(0f, 1.6f, -2.46f), new Vector3(4.2f, 2.8f, 0.04f), default, false);
@@ -302,10 +302,8 @@ namespace Wirenook.World.Editor
             // It stops at the backdrop's face: run on under it, its edge lay a hair inside the stone behind.
             kit.Box(gallery, "Floor", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(20f, 0.04f, 8.7f), default, false);
             kit.Box(gallery, "Path", "plaza", new Vector3(-8.5f, 0.02f, 6.2f), new Vector3(3f, 0.04f, 8f), new Vector3(0f, -45f, 0f), false);
-            GameObject title = kit.Sign(gallery, "Title", new Vector3(0f, 3.6f, 4.3f), new Vector2(8.4f, 1f), Facing(0f, 1f), "banana");
-            kit.Words(title, "Words", "RENDER QUEUES", new Vector3(0f, 0.15f, -0.03f), 0.38f, "ink");
-            kit.Words(title, "About", "the same pane, drawn at different times in different ways. walk round them. hold things behind them.",
-                new Vector3(0f, -0.28f, -0.03f), 0.1f, "violet");
+            GameObject title = kit.Sign(gallery, "Title", new Vector3(0f, 3.6f, 4.3f), new Vector2(8.4f, 0.8f), Facing(0f, 1f), "banana");
+            kit.Words(title, "Words", "RENDER QUEUES", new Vector3(0f, 0f, -0.03f), 0.38f, "ink");
             kit.Box(gallery, "Backdrop", "night-4", new Vector3(0f, 1.6f, -4.4f), new Vector3(20f, 3.2f, 0.1f));
             // The backdrop is the test's and stays as it is; what holds it up is the town's.
             kit.Prop(gallery, "Pillar West", "pillar", new Vector3(-10.35f, 0f, -4.4f), default, 0.8f, true);

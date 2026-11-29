@@ -200,6 +200,16 @@ namespace Wirenook.World.Editor
             component.ChangeAvatarsOnUse = true;
             component.scale = 1f;
             EditorUtility.SetDirty(component);
+
+            // The pedestal shows the avatar and does no more by itself: something has to be
+            // clicked. A box round where the avatar stands, and a behaviour that asks the
+            // pedestal to change whoever used it.
+            var box = kit.Get<BoxCollider>(avatar);
+            box.center = new Vector3(0f, 0.9f, 0f);
+            box.size = new Vector3(0.9f, 1.8f, 0.9f);
+            var use = kit.Udon<PedestalUse>(avatar);
+            use.pedestal = component;
+            kit.Done(use, "Wear " + spec.label);
         }
 
         /// <summary>
