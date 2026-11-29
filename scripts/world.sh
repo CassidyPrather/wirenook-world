@@ -6,7 +6,8 @@
 #   scripts/world.sh setup      install the VPM packages Packages/vpm-manifest.json locks (vrc-get)
 #   scripts/world.sh compile    every C# assembly and every UdonSharp program compiles
 #   scripts/world.sh rebuild    generate the program assets and Assets/Scenes/Wirenook.unity
-#   scripts/world.sh check      rebuild, then fail if that changed any file: the generator is idempotent
+#   scripts/world.sh check      rebuild, then fail if that changed any file: the generator is idempotent;
+#                               then fail if any two faces flicker against each other (WorldFlicker)
 #   scripts/world.sh validate   the conditions the SDK refuses to build without
 #   scripts/world.sh test       scripts/test.sh (plain dotnet), then scripts/test-playmode.sh (ClientSim)
 #   scripts/world.sh build      the SDK's own .vrcw export, with nobody signed in; leaves nothing behind
@@ -84,6 +85,9 @@ case "$step" in
             exit 1
         fi
         echo "world: the rebuild changed nothing; the generated files are the ones on disk"
+        # What is drawn, not the geometry: two faces that trade pixels as the depth buffer rounds
+        # (WorldFlicker) fail the check.
+        batch WorldFlicker.Find
         ;;
     validate) batch WorldChecks.Validate ;;
     test)

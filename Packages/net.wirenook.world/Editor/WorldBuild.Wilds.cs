@@ -30,6 +30,9 @@ namespace Wirenook.World.Editor
                 float angle = (i * 360f / 11f + Shape.Hash(i, 201u) * 18f) * Mathf.Deg2Rad;
                 float reach = 104f + Shape.Hash(i, 202u) * 16f;
                 float wide = 62f + Shape.Hash(i, 203u) * 46f;
+                // A mountain whose foot reaches what is built (or planned: the hall in the west)
+                // goes further out until it does not.
+                while (Built(centre + new Vector3(Mathf.Sin(angle) * reach, 0f, Mathf.Cos(angle) * reach), wide * 0.5f + 4f)) reach += 2f;
                 GameObject mountain = kit.Prop(wilds, "Mountain " + i, "mountain",
                     centre + new Vector3(Mathf.Sin(angle) * reach, -0.5f, Mathf.Cos(angle) * reach),
                     new Vector3(0f, Shape.Hash(i, 204u) * 360f, 0f),
@@ -81,7 +84,7 @@ namespace Wirenook.World.Editor
             for (int i = 0; i < benches.Length; i++)
             {
                 float angle = benches[i] * Mathf.Deg2Rad;
-                Bench(kit, wilds, "Bench " + i, new Vector3(Mathf.Sin(angle) * 9.6f, 0.04f, Mathf.Cos(angle) * 9.6f), new Vector3(0f, benches[i], 0f));
+                Bench(kit, wilds, "Bench " + i, new Vector3(Mathf.Sin(angle) * 9.6f, PlazaTop, Mathf.Cos(angle) * 9.6f), new Vector3(0f, benches[i], 0f));
             }
 
             // A few things nearer to hand, by the dungeon's front.
@@ -103,7 +106,29 @@ namespace Wirenook.World.Editor
             bool course = at.x > 16f - margin && at.x < 32f + margin && at.z > 10f - margin && at.z < 20f + margin;
             bool camp = (at - CampAt).magnitude < 6.5f + margin;
             bool yard = Mathf.Abs(at.x - YardAt.x) < 10.5f + margin && Mathf.Abs(at.z - YardAt.z) < 11f + margin;
-            return town || dungeon || course || camp || yard;
+            // Kept clear for what docs/layout/LAYOUT.md plans: the avatar hall in the west, the long
+            // walk and its pillar north of it, the garden, the workshop, the grill's clearing far
+            // out in the south-east and the stepping stones to it from the gallery.
+            bool hall = Within(at, -90f, -46f, -14f, 14f, margin);
+            bool walk = Within(at, -95f, -54f, 14f, 21f, margin);
+            bool garden = Within(at, -36f, -13f, -12f, -6f, margin);
+            bool workshop = Within(at, 3f, 11f, 9.6f, 13f, margin);
+            bool grill = (at - new Vector3(62f, 0f, -58f)).magnitude < 6f + margin;
+            bool stones = DistanceToSegment(at, new Vector3(24f, 0f, -21f), new Vector3(58f, 0f, -54f)) < 1.5f + margin;
+            return town || dungeon || course || camp || yard || hall || walk || garden || workshop || grill || stones;
+        }
+
+        private static bool Within(Vector3 at, float west, float east, float south, float north, float margin)
+        {
+            return at.x > west - margin && at.x < east + margin && at.z > south - margin && at.z < north + margin;
+        }
+
+        private static float DistanceToSegment(Vector3 at, Vector3 from, Vector3 to)
+        {
+            Vector3 along = to - from;
+            float t = Mathf.Clamp01(Vector3.Dot(at - from, along) / along.sqrMagnitude);
+            Vector3 nearest = from + along * t;
+            return new Vector2(at.x - nearest.x, at.z - nearest.z).magnitude;
         }
 
         /// <summary>A lantern on a post, with its pool of light on the ground under it.</summary>
@@ -158,7 +183,8 @@ namespace Wirenook.World.Editor
         private static void Camp(WorldKit kit, GameObject world)
         {
             GameObject camp = kit.Node(world, "Camp", CampAt);
-            kit.Tube(camp, "Ground", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.015f, 0f), new Vector3(9.4f, 0.03f, 9.4f));
+            // Two centimetres high: a centimetre under the plaza's paving, which runs over its edge.
+            kit.Tube(camp, "Ground", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(9.4f, 0.02f, 9.4f));
             kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);
             kit.Halo(camp, "Firelight", "glow-orange", new Vector3(0f, 0.05f, 0f), 10f, new Vector3(90f, 0f, 0f), 0.95f);
             kit.Sender(kit.Node(camp, "Heat", new Vector3(0f, 0.5f, 0f)), 0.6f, SkillTags.Fire, SkillTags.Hot);

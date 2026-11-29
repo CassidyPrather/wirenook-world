@@ -507,24 +507,90 @@ namespace Wirenook.World.Editor
                 EditorUtility.SetDirty(_text);
             }
 
+            string shown = wrap > 0 ? Wrap(text, wrap) : text;
+
+            // On a sign, the words are made no bigger than fits 92% of its face from where they
+            // stand: measured with the font's own advances, not counted in characters.
+            Transform face = parent != null ? parent.transform.Find("Face") : null;
+            // A long line the caller did not break is broken into two or three if that lets it be bigger.
+            if (face != null)
+            {
+                Vector2 room = Room(face, position, anchor) * 0.92f;
+                float Fitted(string candidate)
+                {
+                    Vector2 size = Measure(candidate, height);
+                    return height * Mathf.Min(1f, room.x / Mathf.Max(size.x, 1e-4f), room.y / Mathf.Max(size.y, 1e-4f));
+                }
+
+                float best = Fitted(shown);
+                if (wrap == 0 && !text.Contains("\n") && best < height * 0.75f)
+                {
+                    for (int lines = 2; lines <= 3; lines++)
+                    {
+                        string broken = Wrap(text, Mathf.CeilToInt(text.Length / (float)lines) + 2);
+                        float fitted = Fitted(broken);
+                        if (fitted > best * 1.1f)
+                        {
+                            best = fitted;
+                            shown = broken;
+                        }
+                    }
+                }
+
+                height = best;
+            }
+
             GameObject words = Node(parent, name, position, angles);
             var mesh = Get<TextMesh>(words);
-            const int fontSize = 80;
             mesh.font = _font;
-            mesh.fontSize = fontSize;
-            mesh.characterSize = height * 10f / fontSize;
-            mesh.text = wrap > 0 ? Wrap(text, wrap) : text;
+            mesh.fontSize = FontSize;
+            mesh.characterSize = height * 10f / FontSize;
+            mesh.text = shown;
             mesh.anchor = anchor;
             mesh.alignment = anchor == TextAnchor.UpperLeft || anchor == TextAnchor.MiddleLeft || anchor == TextAnchor.LowerLeft
                 ? TextAlignment.Left
                 : TextAlignment.Center;
             mesh.color = WorldArt.Colour(colour);
             mesh.richText = false;
-            MeshRenderer shown = Get<MeshRenderer>(words);
-            shown.sharedMaterial = _text;
-            shown.shadowCastingMode = ShadowCastingMode.Off;
-            shown.receiveShadows = false;
+            MeshRenderer renderer = Get<MeshRenderer>(words);
+            renderer.sharedMaterial = _text;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
             return words;
+        }
+
+        /// <summary>The size words are drawn at, in the font's pixels; a line of them is <c>height</c> metres.</summary>
+        internal const int FontSize = 80;
+
+        /// <summary>How wide and how tall words come out at a line height, in metres, from the font's own advances.</summary>
+        internal static Vector2 Measure(string text, float height)
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font.RequestCharactersInTexture(text.Replace("\n", ""), FontSize, FontStyle.Normal);
+            float widest = 0f;
+            string[] lines = text.Split('\n');
+            foreach (string line in lines)
+            {
+                float across = 0f;
+                foreach (char c in line)
+                    if (font.GetCharacterInfo(c, out CharacterInfo info, FontSize, FontStyle.Normal)) across += info.advance;
+                widest = Mathf.Max(widest, across);
+            }
+
+            float perPixel = height / FontSize;
+            float lineHeight = font.lineHeight * ((float)FontSize / Mathf.Max(1, font.fontSize));
+            return new Vector2(widest * perPixel, lines.Length * lineHeight * perPixel);
+        }
+
+        /// <summary>The room words have on a sign's face from where they stand, by how they are anchored.</summary>
+        internal static Vector2 Room(Transform face, Vector3 position, TextAnchor anchor)
+        {
+            float halfWidth = face.localScale.x * 0.5f, halfHeight = face.localScale.y * 0.5f;
+            float x = position.x - face.localPosition.x, y = position.y - face.localPosition.y;
+            bool left = anchor == TextAnchor.UpperLeft || anchor == TextAnchor.MiddleLeft || anchor == TextAnchor.LowerLeft;
+            float across = left ? halfWidth - x : 2f * (halfWidth - Mathf.Abs(x));
+            float up = 2f * (halfHeight - Mathf.Abs(y));
+            return new Vector2(Mathf.Max(0f, across), Mathf.Max(0f, up));
         }
 
         public static string Wrap(string text, int width)
@@ -556,17 +622,35 @@ namespace Wirenook.World.Editor
         /// <summary>
         /// A sign in the site's sticker treatment: a pale face with an ink edge and a hard violet
         /// shadow down and to the right. Returns the object to put words on; they go at z = -0.03.
+        /// The sign is one closed ink slab, its edge on every side and its whole back, with the face
+        /// laid on its front; the shadow is a card just behind the slab that faces the front only,
+        /// so from behind or from the side there is the slab and nothing else.
         /// </summary>
         public GameObject Sign(GameObject parent, string name, Vector3 position, Vector2 size, Vector3 angles = default, string face = "ice")
         {
             GameObject sign = Node(parent, name, position, angles);
-            Box(sign, "Shadow", "violet", new Vector3(0.09f, -0.09f, 0.04f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.04f), default, false);
             Box(sign, "Edge", "ink", new Vector3(0f, 0f, 0.01f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.05f), default, false);
             // The face is unlit: a sign is read from whichever side the moon is not on, too.
             // It stands a centimetre proud of its edge, which is not far: it is lifted over it as well.
             GameObject front = Box(sign, "Face", face, new Vector3(0f, 0f, -0.005f), new Vector3(size.x, size.y, 0.04f), default, false);
             front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face, LiftLaid);
+            // Lifted the least there is: a sign hung on a wall has its shadow a few millimetres off the
+            // wall, and nothing it could win against wrongly is nearer than the slab, five centimetres off.
+            Card(sign, "Shadow", Flat("violet", LiftRim), new Vector3(0.09f, -0.09f, 0.0365f), new Vector2(size.x + 0.08f, size.y + 0.08f));
             return sign;
+        }
+
+        /// <summary>A mesh of the world's own (WorldProps) drawn with a material of its own, not the props'.</summary>
+        public GameObject Drawn(GameObject parent, string name, Mesh mesh, Material material, Vector3 position, Vector3 angles = default, Vector3? scale = null)
+        {
+            GameObject drawn = Node(parent, name, position, angles, scale);
+            Get<MeshFilter>(drawn).sharedMesh = mesh;
+            MeshRenderer renderer = Get<MeshRenderer>(drawn);
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.lightProbeUsage = LightProbeUsage.Off;
+            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return drawn;
         }
 
         // ---- sound that is simply there ----

@@ -217,7 +217,17 @@ namespace Wirenook.World.Editor
             descriptor.spawnOrder = VRC_SceneDescriptor.SpawnOrder.Random;
             descriptor.spawnRadius = 1.5f;
             descriptor.RespawnHeightY = -20f;
-            descriptor.ReferenceCamera = null;
+            // The camera VRChat takes its near and far planes from. Five centimetres near (the most
+            // VRChat allows) gives the depth buffer five times the precision a centimetre does, at
+            // every distance; 600 m far takes in the hills on the horizon.
+            GameObject reference = kit.Node(world, "Reference Camera", new Vector3(0f, 1.7f, -8.5f));
+            var lens = kit.Get<Camera>(reference);
+            lens.enabled = false;
+            lens.nearClipPlane = 0.05f;
+            lens.farClipPlane = 600f;
+            lens.clearFlags = CameraClearFlags.Skybox;
+            lens.allowHDR = false;
+            descriptor.ReferenceCamera = reference;
             // The descriptor brings a Pipeline Manager with it, and the world's id lives there. It
             // comes from Spec/world.json, so a scene made afresh is still the same world on VRChat.
             var pipeline = kit.Get<VRC.Core.PipelineManager>(world);
@@ -241,6 +251,10 @@ namespace Wirenook.World.Editor
 
             int count = kit.Count;
             int removed = kit.Sweep();
+
+            string[] overflowing = WorldChecks.Overflowing(scene);
+            if (overflowing.Length > 0)
+                throw new InvalidOperationException("words leave their signs:\n  " + string.Join("\n  ", overflowing));
 
             EditorSceneManager.MarkSceneDirty(scene);
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
@@ -270,29 +284,7 @@ namespace Wirenook.World.Editor
             light.shadowStrength = 0.6f;
             light.lightmapBakeType = LightmapBakeType.Realtime;
 
-            // Not "sky.mat": that is the palette colour of the same name, which the kit makes a lit
-            // material for whenever something is painted with it. The two shared a file once, and
-            // the world had a Standard material for a sky, which is black.
-            string path = WorldArt.Root + "/Materials/night-sky.mat";
-            Shader panorama = Shader.Find("Skybox/Panoramic");
-            if (panorama == null) throw new InvalidOperationException("Unity has no Skybox/Panoramic shader");
-            var sky = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (sky == null)
-            {
-                sky = new Material(panorama) { name = "night-sky" };
-                AssetDatabase.CreateAsset(sky, path);
-            }
-            if (sky.shader != panorama) sky.shader = panorama;
-            sky.SetTexture("_MainTex", WorldArt.Load("sky"));
-            sky.SetFloat("_Mapping", 1f);
-            sky.EnableKeyword("_MAPPING_LATITUDE_LONGITUDE_LAYOUT");
-            sky.SetFloat("_ImageType", 0f);
-            sky.SetColor("_Tint", new Color(0.5f, 0.5f, 0.5f, 0.5f));
-            sky.SetFloat("_Rotation", 90f);
-            sky.SetFloat("_Exposure", 1f);
-            EditorUtility.SetDirty(sky);
-
-            RenderSettings.skybox = sky;
+            Sky(kit, world);
             RenderSettings.sun = light;
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = Color.Lerp(WorldArt.Colour("lilac-1"), WorldArt.Colour("lavender"), 0.5f) * 0.9f;

@@ -69,6 +69,29 @@ namespace Wirenook.World.Editor
             Still(kit, review, "22 colour room", new Vector3(-14.25f, 1.6f, -15f), new Vector3(-14.25f, 1.2f, -19.3f), 70f);
             Still(kit, review, "23 gallery", new Vector3(13.5f, 2f, -10.5f), new Vector3(17.5f, 1.2f, -17f));
             Still(kit, review, "24 panes", new Vector3(12.8f, 1.5f, -14f), new Vector3(12.8f, 1.2f, -17f));
+
+            // Views for the flicker finder only (WorldFlicker), never taken as stills: the places a
+            // client showed flicker or seams, from near, middling and far, and from behind.
+            GameObject flicker = kit.Node(world, "Flicker");
+            flicker.tag = "EditorOnly";
+            Still(kit, flicker, "f avatars 5m", new Vector3(-1.5f, 1.7f, -1.5f), new Vector3(-5.2f, 0.4f, 3.5f));
+            Still(kit, flicker, "f avatars 15m", new Vector3(3f, 2.4f, -14f), new Vector3(0f, 0.3f, 2f));
+            Still(kit, flicker, "f avatars 40m", new Vector3(8f, 9f, -38f), new Vector3(0f, 0.3f, 2f));
+            Still(kit, flicker, "f pedestal backs", new Vector3(9.5f, 1.6f, 7.5f), new Vector3(4.5f, 0.4f, 4f));
+            Still(kit, flicker, "f pedestal backs 15m", new Vector3(16f, 3f, 14f), new Vector3(3f, 0.3f, 3f));
+            Still(kit, flicker, "f game masters", new Vector3(-8f, 1.7f, 5.5f), new Vector3(-8f, 0.4f, 11f));
+            Still(kit, flicker, "f booth backs north", new Vector3(-20f, 1.7f, 11f), new Vector3(-20f, 1.6f, 5.3f), 70f);
+            Still(kit, flicker, "f booth backs north 25m", new Vector3(-24f, 6f, 30f), new Vector3(-24f, 1.5f, 5f));
+            Still(kit, flicker, "f booth backs south", new Vector3(-20f, 1.7f, -8.4f), new Vector3(-20f, 1.6f, -5.3f), 75f);
+            Still(kit, flicker, "f street 15m", new Vector3(-6f, 2.5f, 0f), new Vector3(-30f, 1f, 0f));
+            Still(kit, flicker, "f range 5m", new Vector3(23f, 1.6f, -0.5f), new Vector3(23.2f, 1.1f, -5.8f));
+            Still(kit, flicker, "f range 15m", new Vector3(21f, 3f, 9f), new Vector3(23f, 0.8f, -5f));
+            Still(kit, flicker, "f lab 25m", new Vector3(-2f, 5f, -18f), new Vector3(19f, 0.5f, 0f));
+            Still(kit, flicker, "f lab floor", new Vector3(12f, 1.7f, 4f), new Vector3(20f, 0f, -3f));
+            Still(kit, flicker, "f plaza floor 40m", new Vector3(0f, 6f, -45f), new Vector3(0f, 0f, 0f));
+            Still(kit, flicker, "f sign back close", new Vector3(-5.6f, 1.25f, -6.7f), new Vector3(-3.7f, 0.55f, -4.4f), 50f);
+            Still(kit, flicker, "f stall sign back", new Vector3(-14.2f, 1.7f, 4.2f), new Vector3(-14.2f, 2.45f, 2.88f), 70f);
+            Still(kit, flicker, "f sky", new Vector3(0f, 1.7f, -8.5f), new Vector3(0f, 30f, 60f), 90f);
         }
 
         private static void Still(WorldKit kit, GameObject review, string name, Vector3 from, Vector3 at, float fieldOfView = 60f)
@@ -78,7 +101,7 @@ namespace Wirenook.World.Editor
             var camera = kit.Get<Camera>(holder);
             camera.enabled = false;
             camera.fieldOfView = fieldOfView;
-            camera.nearClipPlane = 0.1f;
+            camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 400f;
             camera.clearFlags = CameraClearFlags.Skybox;
             camera.allowHDR = false;
@@ -110,7 +133,9 @@ namespace Wirenook.World.Editor
 
             Camera[] cameras = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<Camera>(true))
-                .Where(camera => camera.transform.parent != null && camera.transform.parent.name == "Review" && camera.name.Contains(only))
+                // The flicker views are taken as stills too when asked for by their names ("f ").
+                .Where(camera => camera.transform.parent != null && camera.name.Contains(only) &&
+                                 (camera.transform.parent.name == "Review" || (camera.transform.parent.name == "Flicker" && only.StartsWith("f ", System.StringComparison.Ordinal))))
                 .OrderBy(camera => camera.name, System.StringComparer.Ordinal)
                 .ToArray();
 

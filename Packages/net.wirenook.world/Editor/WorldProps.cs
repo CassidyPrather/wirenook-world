@@ -209,6 +209,8 @@ namespace Wirenook.World.Editor
             { "planter", Planter }, { "vine", Vine }, { "bud", Bud }, { "banner", Banner }, { "mountain", Mountain },
             { "rubble", Rubble }, { "shelf", Shelf }, { "campfire", Campfire }, { "log", Log },
             { "table", Table }, { "stool", Stool },
+            { "pedestal", s => Pedestal(s, "ice") }, { "pedestal-empty", s => Pedestal(s, "lilac-1") },
+            { "plinth", Plinth }, { "disc", Disc },
         };
 
         /// <summary>The prop of that name, built on first asking in a run.</summary>
@@ -537,6 +539,32 @@ namespace Wirenook.World.Editor
             s.Prism(8, new Vector3(0f, 0.06f, 0f), 0.16f, 0.12f, 0.64f, "wood-dark", 0f, 22.5f);
             s.Prism(10, new Vector3(0f, 0.7f, 0f), 1.02f, 1.05f, 0.08f, "wood", 0f, 18f, 0f, 1u, "wood");
             s.Prism(10, new Vector3(0f, 0.66f, 0f), 0.9f, 0.9f, 0.04f, "brass", 0f, 18f);
+        }
+
+        // An avatar's pedestal, base and top in one closed shape: 2.2 m across, its top 0.26 m up.
+        private static void Pedestal(Shape s, string top)
+        {
+            s.Prism(20, Vector3.zero, 1.1f, 1.1f, 0.2f, "ink", 0f, 9f, 0f, 1u, "ink");
+            s.Prism(20, new Vector3(0f, 0.2f, 0f), 1f, 1f, 0.06f, top, 0f, 9f);
+        }
+
+        // The plinth in the middle of the plaza: pale, with an orange band round its top, which is the top.
+        private static void Plinth(Shape s)
+        {
+            s.Prism(24, Vector3.zero, 2.2f, 2.2f, 0.47f, "ice", 0f, 7.5f, 0f, 1u, "ice");
+            s.Prism(24, new Vector3(0f, 0.47f, 0f), 2.25f, 2.25f, 0.06f, "orange", 0f, 7.5f);
+        }
+
+        // A flat disc a metre across, facing up: a shadow on the floor under something round.
+        private static void Disc(Shape s)
+        {
+            var corners = new Vector3[20];
+            for (int i = 0; i < corners.Length; i++)
+            {
+                float angle = (9f + i * 18f) * Mathf.Deg2Rad;
+                corners[i] = new Vector3(Mathf.Sin(angle), 0f, Mathf.Cos(angle));
+            }
+            s.Face(corners, Vector3.down, "violet");
         }
 
         // A length of trunk stood on end, to sit on: its top is 0.44 m up.

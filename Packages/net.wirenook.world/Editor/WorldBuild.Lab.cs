@@ -39,7 +39,12 @@ namespace Wirenook.World.Editor
             kit.Box(lab, "Floor", "lab-floor", new Vector3(0f, 0.02f, 0f), new Vector3(18f, 0.04f, 14f), default, false);
             // The grid is the lab's own and stays. What it stands in is the town's: a paved rim,
             // two pillars for a gate, a lantern at each corner.
-            kit.Box(lab, "Floor Rim", "plaza", new Vector3(0f, 0.02f, 0f), new Vector3(19.4f, 0.04f, 15.4f), default, false);
+            // The rim is a frame round the grid, edge to edge with it; it once lay under the whole
+            // floor, the two told apart by one step of lift, and the range flickered.
+            kit.Box(lab, "Floor Rim North", "plaza", new Vector3(0f, 0.02f, 7.35f), new Vector3(19.4f, 0.04f, 0.7f), default, false);
+            kit.Box(lab, "Floor Rim South", "plaza", new Vector3(0f, 0.02f, -7.35f), new Vector3(19.4f, 0.04f, 0.7f), default, false);
+            kit.Box(lab, "Floor Rim West", "plaza", new Vector3(-9.35f, 0.02f, 0f), new Vector3(0.7f, 0.04f, 14f), default, false);
+            kit.Box(lab, "Floor Rim East", "plaza", new Vector3(9.35f, 0.02f, 0f), new Vector3(0.7f, 0.04f, 14f), default, false);
             kit.Prop(lab, "Gate Left", "pillar", new Vector3(-8.2f, 0f, -2.75f), default, 0.76f, true);
             kit.Prop(lab, "Gate Right", "pillar", new Vector3(-8.2f, 0f, 2.75f), default, 0.76f, true);
             for (int corner = 0; corner < 4; corner++)

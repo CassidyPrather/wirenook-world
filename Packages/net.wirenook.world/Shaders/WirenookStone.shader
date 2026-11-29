@@ -30,12 +30,15 @@ Shader "Wirenook/World/Stone"
         struct Input
         {
             float3 worldPos;
-            float3 worldNormal;
         };
 
         void surf(Input IN, inout SurfaceOutput o)
         {
-            float3 n = abs(IN.worldNormal);
+            // Which way the face looks, from the face itself (how its position changes across the
+            // screen), not from the normal the mesh carries: on a round thing that normal turns
+            // across a face, and the texture would switch from one projection to another partway
+            // over it, drawing a line there.
+            float3 n = abs(normalize(cross(ddx(IN.worldPos), ddy(IN.worldPos))));
             float2 uv = n.y >= n.x && n.y >= n.z ? IN.worldPos.xz : (n.x >= n.z ? IN.worldPos.zy : IN.worldPos.xy);
             o.Albedo = tex2D(_MainTex, uv * _Density).rgb * _Color.rgb;
             o.Alpha = 1;

@@ -136,6 +136,32 @@ namespace Wirenook.World.Editor
                 .ToArray();
         }
 
+        /// <summary>
+        /// The words on a sign that leave its face, measured with the font's own advances the way
+        /// WorldKit.Words fits them (it shrinks words to fit; this catches what it could not, such
+        /// as lines stacked past the face's top or bottom). One line for each, empty when none.
+        /// </summary>
+        public static string[] Overflowing(Scene scene)
+        {
+            var found = new List<string>();
+            foreach (TextMesh words in InScene<TextMesh>(scene))
+            {
+                Transform face = words.transform.parent != null ? words.transform.parent.Find("Face") : null;
+                if (face == null) continue;
+                float height = words.characterSize * WorldKit.FontSize / 10f;
+                Vector2 size = WorldKit.Measure(words.text, height);
+                Vector3 at = words.transform.localPosition - face.localPosition;
+                string anchor = words.anchor.ToString();
+                float left = anchor.EndsWith("Left") ? at.x : anchor.EndsWith("Right") ? at.x - size.x : at.x - size.x * 0.5f;
+                float top = anchor.StartsWith("Upper") ? at.y : anchor.StartsWith("Lower") ? at.y + size.y : at.y + size.y * 0.5f;
+                float halfWidth = face.localScale.x * 0.5f * 1.01f, halfHeight = face.localScale.y * 0.5f * 1.01f;
+                if (left < -halfWidth || left + size.x > halfWidth || top > halfHeight || top - size.y < -halfHeight)
+                    found.Add($"{PathOf(words.transform)}: \"{words.text.Replace("\n", " / ")}\" is {size.x:0.00} by {size.y:0.00} m at ({at.x:0.00}, {at.y:0.00}) on a face {face.localScale.x:0.00} by {face.localScale.y:0.00}");
+            }
+
+            return found.ToArray();
+        }
+
         /// <summary>The EditorPrefs the SDK's exporter writes. They are per machine, not per project.</summary>
         private static readonly string[] ExporterPrefs =
         {

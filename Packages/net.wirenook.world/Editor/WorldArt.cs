@@ -225,42 +225,6 @@ namespace Wirenook.World.Editor
                 return Colour("banana");
             });
 
-            Sky();
-        }
-
-        /// <summary>The night sky as a panorama: a gradient up from the horizon, stars, and the rabbit's moon in the north.</summary>
-        private static void Sky()
-        {
-            const int width = 1024, height = 512;
-            Color low = Colour("indigo"), middle = Colour("night-2"), high = Colour("night-0");
-            var stars = new Dictionary<int, float>();
-            uint seed = 20261125u;
-            for (int i = 0; i < 700; i++)
-            {
-                seed = seed * 1664525u + 1013904223u;
-                int sx = (int)(seed >> 8) % width;
-                seed = seed * 1664525u + 1013904223u;
-                int sy = height / 2 + (int)((seed >> 8) % (uint)(height / 2 - 4));
-                seed = seed * 1664525u + 1013904223u;
-                stars[sy * width + sx] = 0.4f + ((seed >> 8) % 100u) / 160f;
-            }
-
-            Texture("sky", width, height, false, (x, y, w, h) =>
-            {
-                float up = (float)y / (h - 1) * 2f - 1f; // -1 straight down, 0 horizon, 1 straight up
-                Color colour = up < 0f
-                    ? Color.Lerp(low, Colour("night-1"), Mathf.Clamp01(-up * 3f))
-                    : up < 0.35f ? Color.Lerp(low, middle, up / 0.35f) : Color.Lerp(middle, high, (up - 0.35f) / 0.65f);
-                if (stars.TryGetValue(y * w + x, out float star)) colour = Color.Lerp(colour, Colour("panel-strong"), star);
-
-                // The moon: north is the middle of the panorama; 28 degrees up.
-                float mx = (x - w * 0.5f) / (w / 360f), my = (y - h * 0.5f) / (h / 180f) - 28f;
-                float moon = Mathf.Sqrt(mx * mx + my * my) / 9f;
-                if (moon < 1.25f && moon > 1.15f) colour = Color.Lerp(colour, Colour("panel-strong"), 0.8f);
-                if (moon < 1f)
-                    colour = InRabbit(mx / 9f * 4.2f, my / 9f * 4.2f - 0.8f) ? Colour("lilac-0") : Colour("banana");
-                return colour;
-            }, false);
         }
 
         public static Texture2D Load(string name)

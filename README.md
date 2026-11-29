@@ -57,11 +57,50 @@ other, passing over the ones nobody can see (inside something solid) or
 that cannot flicker (the two sides of a switch, two glows that write no
 depth, a pair told apart by a lift). The world as it was uploaded on 27
 November had 324 such pairs; now it has none, and `Validate` fails a
-scene with one. What lies on a surface (paving over the ground, a floor over
-paving, a carpet, a sign's face, a picture, a glow, words) is drawn with
-a **lift**: its shader pulls it towards the eye by steps of the depth
-buffer, which holds at any distance where no gap does (`WorldKit`'s
-`Lift*` constants, the `_Lift` property of the stone and pane shaders).
+scene with one. What lies on a surface (a carpet, a sign's face, a
+picture, a glow, words, a shadow on the floor) is drawn with a **lift**:
+its shader pulls it towards the eye by steps of the depth buffer
+(`WorldKit`'s `Lift*` constants, the `_Lift` property of the stone and
+pane shaders).
+
+That was not enough: the next client still flickered at the lab's range
+and round the avatars, because a check of geometry is not a look at what
+is drawn. **`WorldFlicker` looks.** Every review view, and fifteen more at
+the places a client showed trouble (`World/Flicker`), is drawn into an id
+picture, each draw in a colour of its own with its material's own cull,
+depth write and lift, three times with near planes a percent apart, at
+0.01 m and at 0.05 m. Moving the near plane moves nothing on the screen,
+only how depth rounds, so a pixel that changes hands is two faces the
+depth buffer cannot tell apart. It found the lab's grid over a paved
+floor under all of it, told apart by one step of lift (18,000 pixels
+trading places in one view of the range), and the plaza under every path
+that runs onto it. Floors now never share a plane: they meet edge to
+edge (the lab's rim is a frame round its grid), or one is a centimetre
+under the other (the plaza's paving is three centimetres high, the
+paths and places on it four), the higher also lifted more. Faces of one
+material that lays its texture by where it is (two walls of one brick
+meeting at a corner) may trade pixels, which shows nothing; the report
+lists those apart and does not fail on them. `scripts/world.sh check`
+runs it and fails on any other pair; `WorldFlicker.Probe "<view>" x y`
+says which draw wins one pixel at each near plane.
+
+The world's reference camera (`World/Reference Camera`) sets the near
+plane VRChat draws with to 0.05 m, the most it allows, which gives the
+depth buffer five times the precision of 0.01 m at every distance, and
+the far plane to 600 m, past the hills on the horizon.
+
+Every sign is one closed ink slab, its edge on every side and its whole
+back, with its face laid on the front and its violet shadow a card just
+behind that faces the front only: from behind or the side there is the
+slab and nothing else (the shadow was a second solid box, and from
+behind it was a violet slab with a strip of ink round two edges, which
+read as lines from a distance). A pedestal is one closed shape, base and
+top, with its shadow a disc on the floor. A stall's back runs its whole
+width and its sides stop at the back's front face. Words on a sign are
+measured with the font's own advances and made no bigger than fits 92%
+of the face from where they stand, broken onto two or three lines when
+that lets them be bigger, and the build fails if any leave their face
+(`WorldChecks.Overflowing`).
 
 Two looks meet in it. The signs, the stalls, the lab's grid and what is
 inside the test rooms are the site's: primitives and a twenty-sided ball
@@ -89,12 +128,23 @@ The same glow, small, is the sparks off the campfire and the fireflies
 over the grass (`WorldKit.Motes`, four particle systems, 124 particles at
 most between them).
 
+The sky is a shader (`Shaders/WirenookNightSky.shader`) that works each
+pixel out from the direction it looks in, with no picture wrapped round
+the world, so it has no seam and does not pinch overhead: a gradient up
+from the horizon, stars from a hash of a 3D lattice of cells (which has
+no poles and no edge), and the rabbit's moon in the north. Past the
+mountains a ring of low hills closes the horizon, the ground runs on a
+metre lower out under them, and ten clouds drift round about a turn in
+three hours, turned by their shader (`Shaders/WirenookDistant.shader`),
+all three one mesh each in `Editor/WorldBuild.Sky.cs`. The clouds are
+KayKit's (CC0), read from their OBJ files in `Meshes~`.
+
 The textures (checkers, grid, dots, bricks, flagstones, planks, paving,
-a carpet, target rings, the rabbit, the sky) and the five sounds every
+a carpet, target rings, the rabbit, the moon) and the five sounds every
 check makes are written by arithmetic in `Editor/WorldArt.cs`. The sound
 that is simply there is recordings, all CC0 (`Sounds/recorded/`,
 [CREDITS.md](CREDITS.md)); see [What it sounds like](#what-it-sounds-like).
-They are the only third-party assets in the repository; the one
+They and the two clouds are the only third-party assets in the repository; the one
 third-party package the world uses, VRC Light Volumes, is installed by
 `scripts/world.sh setup` like the SDK.
 
