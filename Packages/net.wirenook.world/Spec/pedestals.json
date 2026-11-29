@@ -61,37 +61,30 @@
       "id": "avtr_9b9a2c67-0e43-4e29-b752-e10c5f7f6292"
     },
     {
-      "slug": "meta-director",
-      "label": "director",
-      "description": "The game master's kit: dice, a pause, zones, a pointer, a portal, a skeleton key.",
+      "slug": "meta-tragedian",
+      "label": "tragedian",
+      "description": "The whole kit, for anyone behind the scenes: dice, a pause, zones, a pointer, a portal, a skeleton key. Loads unseen.",
       "id": "avtr_94f7f812-36b3-4923-82be-c684d4e14d71",
       "place": "dungeon"
     },
     {
-      "slug": "meta-tragedian",
-      "label": "tragedian",
-      "description": "A ghost. Only those backstage see and hear it, unless it chooses otherwise.",
+      "slug": "meta-audience",
+      "label": "audience",
+      "description": "For watching: seen by the audience and by tragedians who look, never by players unless it says so.",
       "id": "avtr_93dc487a-4fa4-4e4e-a672-95bfc3f15673",
       "place": "dungeon"
     },
     {
-      "slug": "meta",
-      "label": "meta",
-      "description": "The hooded base the others are built on: low-poly, faceless, in a hue of your own.",
-      "id": "avtr_ac7b2354-77c3-4ae5-9890-fc467fdb1d46",
-      "place": "dungeon"
-    },
-    {
-      "slug": "meta-director-crypt",
-      "label": "crypt director",
-      "description": "The Sunken Crypt's game master: hazards, a barricade, a rift to seal. PC only.",
+      "slug": "meta-tragedian-crypt",
+      "label": "crypt tragedian",
+      "description": "The Sunken Crypt's tragedian: hazards, a barricade, a rift to seal. PC only.",
       "id": "avtr_c79c13b2-b311-4857-ae25-4d19fde60b2b",
       "place": "dungeon"
     },
     {
-      "slug": "meta-director-desktop",
-      "label": "desktop director",
-      "description": "The director's kit, aimed with the head, for a desktop.",
+      "slug": "meta-tragedian-desktop",
+      "label": "desktop tragedian",
+      "description": "The tragedian's kit, aimed with the head, for a desktop.",
       "id": "avtr_42ad4287-43c1-466e-83b3-8667c479a561",
       "place": "dungeon"
     },
