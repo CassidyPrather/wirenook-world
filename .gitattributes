@@ -22,3 +22,7 @@
 LightingData.asset binary
 *.exr       binary
 *.lighting  text eol=lf
+
+# The editor rewrites one setting back and forth on its own; a clean filter
+# keeps it at one value in git (scripts/setup-git.sh configures it).
+ProjectSettings/ProjectSettings.asset filter=unity-settings
