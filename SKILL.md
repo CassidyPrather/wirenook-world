@@ -118,6 +118,7 @@ No flowers (leaves, mushrooms and a beanstalk are fine). No goth: no skulls, bon
 - Nothing proprietary and nothing licence-incompatible enters this repository.
 - Unity editor stays on 2022.3.22f1, the version VRChat supports.
 - Version lives in `package.json`.
+- `main` is the only long-lived branch. Commit to it; work that runs beside other work (a cloud session, a parallel task) goes on a short-lived branch of its own and comes back by pull request, and GitHub deletes the branch once it is merged.
 - The linking exception in `LICENSE_ADDENDUM` is load-bearing legal text. Don't reword it casually.
 - **Uploading goes through an editor that is signed in**, which this project never is: `scripts/world.sh upload` builds here and hands the bundle to the avatar project's editor (`Assets/DevTools/WorldUpload` in cass-avatar, over its bridge). The world's id is `id` in `Spec/world.json`; the generator writes it into the scene. Every batch run names its build target (`WIRENOOK_TARGET`, PC by default), because Unity remembers the last one.
 - Uploading asks whoever uploads to confirm they hold the rights to the content, once per world id and editor session. That confirmation is the owner's. They gave it in writing for this world on 2026-11-27, to be recorded on their behalf (`VRCCopyrightAgreement.Agree`, see the header of `scripts/world.sh`); without their word for it, do not record it.
