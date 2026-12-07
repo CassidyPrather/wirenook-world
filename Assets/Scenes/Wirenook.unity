@@ -49970,7 +49970,7 @@ GameObject:
   m_Component:
   - component: {fileID: 438280972}
   m_Layer: 0
-  m_Name: Pedestal meta-tragedian-crypt
+  m_Name: Pedestal tragedian-crypt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112035,7 +112035,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1006463280}
   m_Layer: 0
-  m_Name: Pedestal meta-probe
+  m_Name: Pedestal tragedian-probe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138103,7 +138103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1237973243}
   m_Layer: 0
-  m_Name: Pedestal meta-tragedian-desktop
+  m_Name: Pedestal tragedian-desktop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -188902,7 +188902,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1626401339}
   m_Layer: 0
-  m_Name: Pedestal meta-audience
+  m_Name: Pedestal audience
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -235415,7 +235415,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2018775412}
   m_Layer: 0
-  m_Name: Pedestal meta-tragedian
+  m_Name: Pedestal tragedian
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

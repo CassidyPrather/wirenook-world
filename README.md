@@ -244,7 +244,7 @@ fade to light probes over a quarter of a metre.
 
 ## The yard
 
-The `meta-tragedian` and `meta-tragedian-crypt` avatars set things down
+The `tragedian` and `tragedian-crypt` avatars set things down
 in the world by pointing at it: zones, a pause, a barricade, a pendulum, a
 chest and its key, a rift. The yard is 19 m by 20 m of flagged floor west
 of the dungeon and north of the campfire, reached by a paved path from

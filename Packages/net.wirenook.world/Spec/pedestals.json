@@ -1,28 +1,28 @@
 {
   "pedestals": [
     {
-      "slug": "meta-tragedian",
+      "slug": "tragedian",
       "label": "tragedian",
       "description": "The whole kit, for anyone behind the scenes: dice, a pause, zones, a pointer, a portal, a skeleton key. Loads unseen.",
       "id": "avtr_94f7f812-36b3-4923-82be-c684d4e14d71",
       "place": "hall:tragedian"
     },
     {
-      "slug": "meta-tragedian-crypt",
+      "slug": "tragedian-crypt",
       "label": "crypt tragedian",
       "description": "The Sunken Crypt's tragedian: hazards, a barricade, a rift to seal. PC only.",
       "id": "avtr_c79c13b2-b311-4857-ae25-4d19fde60b2b",
       "place": "hall:tragedian"
     },
     {
-      "slug": "meta-tragedian-desktop",
+      "slug": "tragedian-desktop",
       "label": "desktop tragedian",
       "description": "The tragedian's kit, aimed with the head, for a desktop.",
       "id": "avtr_42ad4287-43c1-466e-83b3-8667c479a561",
       "place": "hall:tragedian"
     },
     {
-      "slug": "meta-audience",
+      "slug": "audience",
       "label": "audience",
       "description": "For watching: seen by the audience and by tragedians who look, never by players unless it says so.",
       "id": "avtr_93dc487a-4fa4-4e4e-a672-95bfc3f15673",
@@ -43,7 +43,7 @@
       "place": "hall:bot"
     },
     {
-      "slug": "meta-probe",
+      "slug": "tragedian-probe",
       "label": "probe",
       "description": "A test rig with a lamp for each mechanism under the others. PC and Android.",
       "id": "avtr_99fab1f6-5c12-4b74-880d-7aa79c40d2f0",
