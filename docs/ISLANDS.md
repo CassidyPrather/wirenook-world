@@ -28,6 +28,12 @@ The generator code is in `Packages/net.wirenook.world/Editor/WorldBuild.*.cs`.
 A wall nobody can see runs round every island's edge, with gaps only where a bridge
 leaves. Anyone who falls anyway respawns at the Index (`RespawnHeightY` -40).
 
+`validate` checks that the islands reached on foot can be walked to. It bakes a
+navmesh from the scene's colliders for a person-sized walker, and asks for a path from
+the spawn to a spot on each (`WorldChecks.Walks`). A gap left in the wrong place
+fails the build. `Wirenook.World.Editor.WorldChecks.Reach` (through
+`scripts/unity-batch.sh`) prints how far each walk is.
+
 ## The sky
 
 - **Sky and night.** `Shaders/WirenookSky.shader`: the site's blue by day, the press

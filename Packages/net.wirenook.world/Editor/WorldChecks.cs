@@ -60,6 +60,9 @@ namespace Wirenook.World.Editor
                     $"exactly one pipeline manager, on the descriptor's object (found {managers.Length})");
             }
 
+            foreach ((string place, bool walked, string line) in Walks(scene))
+                Check(walked, "somebody arriving can walk to " + place + (walked ? "" : " (" + line + ")"));
+
             Check(UpdateLayers.AreLayersSetup(), "the VRChat layers are set up");
             Check(UpdateLayers.IsCollisionLayerMatrixSetup(), "the VRChat collision matrix is set up");
             Check(ClientSimProjectSettingsSetup.IsUsingCorrectAudioSettings(), "the audio spatializer is OculusSpatializer");
@@ -215,6 +218,78 @@ namespace Wirenook.World.Editor
         public static string Build()
         {
             return Build(false, false);
+        }
+
+        /// <summary>
+        /// Whether somebody arriving can walk to each island that is reached on foot. A navmesh is
+        /// baked from the scene's colliders for a person-sized walker (the islands' floors, the
+        /// bridges, and the walls nobody sees round every edge), and a path is asked for from the
+        /// spawn to a spot on each island. A gap left in the wrong place, or a bridge that stops
+        /// short, leaves an island with no path. Islands reached only by a portal or a pad (the
+        /// posts, the range, the seized page) and the grill's stepping stones, which are jumped,
+        /// are not asked about.
+        /// </summary>
+        public static string Reach()
+        {
+            Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            List<(string place, bool walked, string line)> walks = Walks(scene);
+            string report = string.Join("\n", walks.Select(walk => walk.line));
+            string[] stranded = walks.Where(walk => !walk.walked).Select(walk => walk.place).ToArray();
+            if (stranded.Length > 0) throw new InvalidOperationException(report + "\nreach: no way on foot to " + string.Join(", ", stranded));
+            return report + $"\nreach: all {walks.Count} places walked to";
+        }
+
+        /// <summary>The walks <see cref="Reach"/> asks for, each with whether it was walked and a line saying how far.</summary>
+        private static List<(string place, bool walked, string line)> Walks(Scene scene)
+        {
+            var bounds = new Bounds(new Vector3(-10f, 5f, 5f), new Vector3(250f, 30f, 170f));
+            var sources = new List<UnityEngine.AI.NavMeshBuildSource>();
+            UnityEngine.AI.NavMeshBuilder.CollectSources(bounds, ~0, UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders, 0,
+                new List<UnityEngine.AI.NavMeshBuildMarkup>(), sources);
+            UnityEngine.AI.NavMeshBuildSettings settings = UnityEngine.AI.NavMesh.GetSettingsByID(0);
+            settings.agentRadius = 0.25f;
+            settings.agentHeight = 1.6f;
+            settings.agentClimb = 0.4f;
+            settings.agentSlope = 45f;
+            settings.overrideVoxelSize = true;
+            settings.voxelSize = 0.12f;
+            settings.overrideTileSize = true;
+            settings.tileSize = 128;
+            UnityEngine.AI.NavMeshData data = UnityEngine.AI.NavMeshBuilder.BuildNavMeshData(settings, sources, bounds, Vector3.zero, Quaternion.identity);
+            UnityEngine.AI.NavMeshDataInstance baked = UnityEngine.AI.NavMesh.AddNavMeshData(data);
+            try
+            {
+                Vector3 spawn = InScene<VRCSceneDescriptor>(scene).First().spawns[0].position;
+                (string name, Vector3 at)[] places =
+                {
+                    ("the blog", WorldBuild.BlogAt + new Vector3(0f, 0f, -7f)),
+                    ("the theater", WorldBuild.TheaterAt + new Vector3(0f, 0f, 10f)),
+                    ("the VRChat island", WorldBuild.VrchatAt + new Vector3(15f, 0f, 0f)),
+                    ("Lazuli, behind the stalls", WorldBuild.VrchatAt + new Vector3(-6f, 0f, 7.2f)),
+                    ("the licenses board", WorldBuild.VrchatAt + new Vector3(-12f, 0f, -3.5f)),
+                    ("Утопия", WorldBuild.UtopiyaAt + new Vector3(0f, 0f, 4f)),
+                    ("the avatars", WorldBuild.AvatarsAt + new Vector3(12f, 0f, 0f)),
+                    ("the tests", WorldBuild.TestsAt + new Vector3(-30f, 0f, 1.5f)),
+                };
+                bool spawnOn = UnityEngine.AI.NavMesh.SamplePosition(spawn, out UnityEngine.AI.NavMeshHit from, 1.5f, UnityEngine.AI.NavMesh.AllAreas);
+                var walks = new List<(string place, bool walked, string line)>();
+                foreach ((string name, Vector3 at) in places)
+                {
+                    var path = new UnityEngine.AI.NavMeshPath();
+                    bool onIt = UnityEngine.AI.NavMesh.SamplePosition(at, out UnityEngine.AI.NavMeshHit to, 1.5f, UnityEngine.AI.NavMesh.AllAreas);
+                    bool walked = spawnOn && onIt && UnityEngine.AI.NavMesh.CalculatePath(from.position, to.position, UnityEngine.AI.NavMesh.AllAreas, path)
+                        && path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete;
+                    float length = 0f;
+                    for (int i = 1; walked && i < path.corners.Length; i++) length += Vector3.Distance(path.corners[i - 1], path.corners[i]);
+                    string how = walked ? $", {length:0} m on foot" : !spawnOn ? ": the spawn is not on the navmesh" : onIt ? ": no path" : ": not on the navmesh";
+                    walks.Add((name, walked, "reach: " + name + how));
+                }
+                return walks;
+            }
+            finally
+            {
+                baked.Remove();
+            }
         }
 
         /// <summary>
