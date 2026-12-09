@@ -45,9 +45,9 @@ namespace Wirenook.World.Editor
                 new[] { "shot-dart", "shot-floater", "shot-lob" },
             };
             Material ghost = kit.PropMaterial();
-            Mesh palm = Part("range-palm", s => s.Box(new Vector3(0f, 0f, 0.05f), new Vector3(0.09f, 0.03f, 0.1f), "ice", 0.5f));
-            Mesh finger = Part("range-finger", s => s.Box(new Vector3(0f, 0f, 0.04f), new Vector3(0.018f, 0.02f, 0.08f), "ice", 0.5f));
-            Mesh thumbShape = Part("range-thumb", s => s.Box(new Vector3(0.03f, 0f, 0.025f), new Vector3(0.02f, 0.015f, 0.06f), "ice", 0.5f));
+            Mesh palm = Part("range-palm", s => s.Box(new Vector3(0f, 0f, 0.05f), new Vector3(0.09f, 0.03f, 0.1f), "violet", 0.5f));
+            Mesh finger = Part("range-finger", s => s.Box(new Vector3(0f, 0f, 0.04f), new Vector3(0.018f, 0.02f, 0.08f), "violet", 0.5f));
+            Mesh thumbShape = Part("range-thumb", s => s.Box(new Vector3(0.03f, 0f, 0.025f), new Vector3(0.02f, 0.015f, 0.06f), "violet", 0.5f));
             Mesh toolShape = Part("range-tool", s =>
             {
                 s.Box(new Vector3(0f, 0.035f, 0.05f), new Vector3(0.024f, 0.05f, 0.16f), "lavender");
@@ -67,7 +67,8 @@ namespace Wirenook.World.Editor
                 GameObject holder = kit.Node(range, "Lane " + (lane + 1), new Vector3(x, 0f, 0f));
                 kit.Box(holder, "Stripe", kit.Grain("lavender", WorldKit.LiftRaised), new Vector3(0f, 0.01f, 0.5f), new Vector3(0.12f, 0.02f, 13f), default, false);
 
-                // The ghost: a hand four times life size, at eye height, seen from behind; its
+                // The ghost: a hand four times life size, at eye height, seen from behind, in violet so
+                // that it shows against the pale sky behind it; its
                 // pouch hangs low enough to reach and clear of the floor.
                 GameObject body = kit.Node(holder, "Ghost", new Vector3(-0.6f, 1.65f, -3.5f), default, Vector3.one * 4f);
                 GameObject hand = kit.Drawn(body, "Hand", palm, ghost, Vector3.zero);
