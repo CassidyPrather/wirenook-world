@@ -48,6 +48,12 @@ namespace Wirenook.World.Editor
         /// <summary>A flat face on those corners (convex, in order either way round), seen from the side away from <paramref name="inside"/>.</summary>
         public void Face(Vector3[] corners, Vector3 inside, string colour, float glow = 0f, bool bothSides = false)
         {
+            Face(corners, inside, WorldArt.Colour(colour), glow, bothSides);
+        }
+
+        /// <summary>As the other, in a colour made from the palette's (a blend of two of them).</summary>
+        public void Face(Vector3[] corners, Vector3 inside, Color colour, float glow = 0f, bool bothSides = false)
+        {
             var placed = new Vector3[corners.Length];
             for (int i = 0; i < corners.Length; i++) placed[i] = _at.MultiplyPoint3x4(corners[i]);
             Vector3 within = _at.MultiplyPoint3x4(inside);
@@ -65,7 +71,7 @@ namespace Wirenook.World.Editor
             _face++;
             float lit = 0.84f + 0.16f * (0.5f + 0.5f * Vector3.Dot(normal, new Vector3(0.24f, 0.93f, -0.28f)));
             lit *= 0.96f + 0.04f * Hash(_face, 77u);
-            Color tint = WorldArt.Colour(colour).linear * (glow > 0f ? 1f : lit);
+            Color tint = colour.linear * (glow > 0f ? 1f : lit);
             tint.a = 1f;
 
             for (int side = 0; side < (bothSides ? 2 : 1); side++)
@@ -91,6 +97,12 @@ namespace Wirenook.World.Editor
 
         /// <summary>A box about a centre. <paramref name="taper"/> scales its top face in x and z.</summary>
         public void Box(Vector3 centre, Vector3 size, string colour, float glow = 0f, float taper = 1f)
+        {
+            Box(centre, size, WorldArt.Colour(colour), glow, taper);
+        }
+
+        /// <summary>As the other, in a colour made from the palette's (a blend of two of them).</summary>
+        public void Box(Vector3 centre, Vector3 size, Color colour, float glow = 0f, float taper = 1f)
         {
             Vector3 h = size * 0.5f;
             Vector3 P(float x, float y, float z)

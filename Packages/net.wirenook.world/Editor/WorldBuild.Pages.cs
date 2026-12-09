@@ -179,6 +179,7 @@ namespace Wirenook.World.Editor
 
             Material cardSkin = AtlasMaterial(kit, "posts", "site/posts", 2048);
             var order = Enumerable.Range(0, site.posts.Length).OrderByDescending(i => Day(site.posts[i].date)).ThenBy(i => i).ToArray();
+            float[] drift = Drift(order.Select(i => site.posts[i].section == "cohost").ToArray(), ArchiveFade);
 
             // Where you arrive back on the hub: south of the rack, facing it.
             Transform home = Arrival(kit, hub, "Arrive", new Vector3(0f, 0.05f, -2f), 0f).transform;
@@ -215,7 +216,7 @@ namespace Wirenook.World.Editor
 
             // The posts' islands: in rings round the hub's north side, older further out.
             var floors = new Shape();
-            // Posts from cohost, which the site prints in cohost's own colours: their floors apart.
+            // The posts more than halfway into the cohost era (see Drift), on cohost's floor.
             var cohostFloors = new Shape();
             var trim = new Shape();
             var fences = new Shape();
@@ -236,8 +237,7 @@ namespace Wirenook.World.Editor
                 Vector3 centre = BlogAt + new Vector3(Mathf.Sin(a) * distance, rise, Mathf.Cos(a) * distance);
                 int index = order[k];
                 SiteEntry post = site.posts[index];
-                bool cohost = post.section == "cohost";
-                if (cohost && _cohostView == Vector3.zero)
+                if (drift[k] >= 1f && _cohostView == Vector3.zero)
                 {
                     Quaternion seen = Quaternion.Euler(0f, Mathf.Atan2((BlogAt - centre).x, (BlogAt - centre).z) * Mathf.Rad2Deg, 0f);
                     _cohostView = centre + seen * new Vector3(0.8f, 1.7f, 3.4f);
@@ -255,7 +255,7 @@ namespace Wirenook.World.Editor
                 {
                     float p = i * Mathf.PI * 2f / segments, q = (i + 1) * Mathf.PI * 2f / segments;
                     Vector3 dp = new Vector3(Mathf.Sin(p), 0f, Mathf.Cos(p)), dq = new Vector3(Mathf.Sin(q), 0f, Mathf.Cos(q));
-                    (cohost ? cohostFloors : floors).Face(new[] { centre, centre + dq * postRadius, centre + dp * postRadius }, centre + Vector3.down, "white");
+                    (drift[k] >= 0.5f ? cohostFloors : floors).Face(new[] { centre, centre + dq * postRadius, centre + dp * postRadius }, centre + Vector3.down, "white");
                     Vector3 down = Vector3.down * 0.5f;
                     trim.Face(new[] { centre + dp * postRadius, centre + dq * postRadius, centre + dq * postRadius + down, centre + dp * postRadius + down }, centre + down * 0.5f, "blue");
                     trim.Face(new[] { centre + dp * postRadius + down, centre + dq * postRadius + down, centre + down }, centre, "sky");
@@ -273,7 +273,9 @@ namespace Wirenook.World.Editor
                 // The card on its lectern, at the far side, facing the hub.
                 Vector3 back = centre - turn * Vector3.forward * 1.6f;
                 trim.At(back, new Vector3(0f, facing, 0f));
-                string board = cohost ? "cohost-cherry" : "violet";
+                // The lectern drifts from wirenook's violet into cohost's cherry and back, as
+                // the cards on the site's feed do.
+                Color board = Color.Lerp(WorldArt.Colour("violet"), WorldArt.Colour("cohost-cherry"), drift[k]);
                 trim.Box(new Vector3(0f, 0.55f, -0.1f), new Vector3(0.18f, 1.1f, 0.18f), board);
                 trim.Box(new Vector3(0f, 1.38f, -0.04f), new Vector3(2.5f, 0.86f, 0.06f), board);
                 trim.Home();
@@ -324,7 +326,32 @@ namespace Wirenook.World.Editor
         /// <summary>Where the review stands to see the broadsheet's island, and what it looks at; set as the blog is built.</summary>
         private static Vector3 _broadsheetView, _broadsheetLook;
 
-        /// <summary>The same, for the first of the posts from cohost.</summary>
+        /// <summary>The site's <c>blog.archiveFade</c> (hugo.toml): how many posts the drift takes to arrive, and to leave.</summary>
+        private const int ArchiveFade = 8;
+
+        /// <summary>
+        /// How far each post, newest first, has fallen back into the cohost era, from 0 (wirenook
+        /// as it is) to 1 (cohost as it was): the site's layouts/partials/blog/drift.html. The
+        /// era runs from the newest cohost post to the oldest, and everything in it drifts. The
+        /// drift arrives over <paramref name="fade"/> posts from the first, and leaves over as
+        /// many after the last. The site counts its reviews in the feed too; the world's posts are
+        /// posts only, so the ramp lands a little differently here.
+        /// </summary>
+        private static float[] Drift(bool[] fromCohost, int fade)
+        {
+            int first = Array.IndexOf(fromCohost, true), last = Array.LastIndexOf(fromCohost, true);
+            var drift = new float[fromCohost.Length];
+            if (first < 0) return drift;
+            float steps = Mathf.Max(2, fade);
+            for (int i = first; i < drift.Length; i++)
+            {
+                float arrived = Mathf.Min(1f, (Mathf.Min(i, last) - first + 1) / steps);
+                drift[i] = i > last ? Mathf.Max(0f, arrived - (i - last) / steps) : arrived;
+            }
+            return drift;
+        }
+
+        /// <summary>The same, for the first post wholly in the cohost era (see Drift).</summary>
         private static Vector3 _cohostView, _cohostLook;
 
         private static void Broadsheet(WorldKit kit, GameObject islands, Vector3 centre, Quaternion turn, float facing, Newsprint head)

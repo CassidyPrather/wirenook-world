@@ -74,7 +74,12 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   loose pages that blow across every couple of minutes. Everyone sees them at the same
   time. The seizure notice behind the theater, `/adam-carpenter/`, is the same story.
 - **cohost** (the 25 posts in `content/blog/cohost/`, which the site prints in
-  `assets/cohost.css`): cohost's warm off-white floor and a cherry lectern.
+  `assets/cohost.css`). The site's blog feed drifts into cohost's look and out again over
+  `blog.archiveFade` (8) posts at the era's ends (`layouts/partials/blog/drift.html`), and
+  so do the islands, newest first. Each lectern blends from violet to cohost's cherry, and
+  each floor turns cohost's warm off-white once its post is more than halfway in. The
+  site's feed counts reviews too and the islands don't, so the ramp lands a little
+  differently. `ArchiveFade` in `WorldBuild.Pages.cs` follows hugo.toml by hand.
 - **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): an island
   of its own. The pages' black, with a grid underfoot that stays still, and on the wall
   behind the page a grid that drifts as the page's background does. The page is a black
