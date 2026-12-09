@@ -55,3 +55,10 @@ swatches = [
 swatches = [
   ["newsprint", "#f4efe3"], ["newsprint-shade", "#e6dcc7"], ["newsprint-ink", "#16120d"], ["newsprint-hot", "#8f1d12"],
 ]
+
+# Утопия (/arms-derby/, /omninet-elegy/, static/lancer/utopiya.css): COMP/CON's colours, as
+# the pages copy them, and the grid's lines.
+[[row]]
+swatches = [
+  ["utopiya", "#991e2a"], ["utopiya-block", "#c8c8c8"], ["utopiya-black", "#0b0b0c"], ["utopiya-line", "#2c2c31"], ["utopiya-ink", "#000000"],
+]

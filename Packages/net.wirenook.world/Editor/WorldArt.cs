@@ -33,6 +33,8 @@ namespace Wirenook.World.Editor
             { "glow-warm", "#ffd27a" }, { "glow-cyan", "#73f4ff" }, { "glow-magenta", "#ff00e6" }, { "glow-white", "#ffffff" },
             { "glow-red", "#ff3b3b" }, { "glow-green", "#4dff7a" }, { "glow-orange", "#ff8a3d" }, { "glow-lavender", "#b9a8ff" },
             { "newsprint", "#f4efe3" }, { "newsprint-shade", "#e6dcc7" }, { "newsprint-ink", "#16120d" }, { "newsprint-hot", "#8f1d12" },
+            // Утопия (/arms-derby/, /omninet-elegy/): COMP/CON's colours, as the pages copy them.
+            { "utopiya", "#991e2a" }, { "utopiya-block", "#c8c8c8" }, { "utopiya-black", "#0b0b0c" }, { "utopiya-line", "#2c2c31" }, { "utopiya-ink", "#000000" },
         };
 
         public static Color Colour(string name)
@@ -183,6 +185,11 @@ namespace Wirenook.World.Editor
             // A broadsheet's page, too far down to read: eight columns of set type with rules
             // between them, a heading now and then, paragraphs that end short, and a halftone
             // plate. One tile is one island's floor, so it never shows a repeat.
+            // Утопия's grid: the pages' black, a faint line every quarter and a crimson one at the edge.
+            Texture("utopiya-grid", 64, 64, true, (x, y, w, h) =>
+                x == 0 || y == 0 ? Colour("utopiya") : x % 16 == 0 || y % 16 == 0 ? Colour("utopiya-line") : Colour("utopiya-black"),
+                false, true);
+
             Texture("newsprint", 256, 256, true, (x, y, w, h) =>
             {
                 int column = x / 32, across = x % 32, row = (h - 1 - y) / 3, inRow = (h - 1 - y) % 3;

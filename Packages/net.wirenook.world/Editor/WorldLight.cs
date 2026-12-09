@@ -35,6 +35,7 @@ namespace Wirenook.World.Editor
                 (RangeAt, 15f, 7f),
                 (GrillAt, GrillRadius - 1f, GrillRadius - 1f),
                 (SeizedAt, 8f, 8f),
+                (UtopiyaAt, 11f, 7f),
             };
             foreach ((Vector3 at, float halfX, float halfZ) in islands)
             {

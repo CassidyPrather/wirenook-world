@@ -18,6 +18,7 @@ The generator code is in `Packages/net.wirenook.world/Editor/WorldBuild.*.cs`.
 | Reviews | `/blog/reviews/` | a pier east from the blog, about 300 m | walk; a pad at the far end takes you back | `WorldBuild.Pages.cs` |
 | Theater | none yet (`/playlists/` is a draft) | south, (0, -1.5, -60), r 13 | bridge from the Index | `WorldBuild.Pages.cs` |
 | VRChat | `/vrchat/` | west, (-54, 0, 0), 40 x 16 | bridge from the Index | `WorldBuild.Site.cs` |
+| Утопия | `/arms-derby/`; `/omninet-elegy/` on the back of its wall | south of VRChat, (-56, 0, -34), 24 x 16 | bridge from VRChat | `WorldBuild.Utopiya.cs` |
 | Avatars | `/avatars/` | west of VRChat, (-108, 1, 0), r 17 | bridge from VRChat | `WorldBuild.Avatars.cs` |
 | Tests | only in VRChat | east, (70, 0, -1.5), 72 x 48 | bridge from the Index | `WorldBuild.Site.cs` |
 | Range | only in VRChat | (60, 2, -76), 32 x 16 | the pad on the Tests island, under the tester icon | `WorldBuild.Range.cs` |
@@ -72,6 +73,14 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   (nameplate, motto, folio line, headline, deck, byline, as the post gives them), and
   loose pages that blow across every couple of minutes. Everyone sees them at the same
   time. The seizure notice behind the theater, `/adam-carpenter/`, is the same story.
+- **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): an island
+  of its own. The pages' black, with a grid underfoot that stays still, and on the wall
+  behind the page a grid that drifts as the page's background does. The page is a black
+  panel with its crimson heading and the grey block of the invitation, in the page's own
+  words and colours, unlit. The back of the wall faces out toward the theater and carries
+  the elegy's heading and its first word. The site lists the elegy nowhere either. The
+  grid is drawn here, not copied: the site's `grid-bg.png` is GPL-3.0, derived from
+  COMP/CON.
 
 ## Performance
 
@@ -97,7 +106,7 @@ Some pages are in one and missing from the other, on purpose:
 
 - Only in the world: the tests, the range, the grill's island, the winter cabbages.
 - Only on the site so far: `/guestbook/`, `/licenses/`, `/style/` (press kit),
-  `/attendee-guide/`, `/arms-derby/`, `/lazuli-aether/`, `/omninet-elegy/`,
+  `/attendee-guide/`, `/lazuli-aether/`,
   `/apartment/`, `/webring-widget/`, `/cohost/`. Each could become an island, or
   stay a page the world only hints at.
 - The seized page has no link back on the site, and no way back in the world.

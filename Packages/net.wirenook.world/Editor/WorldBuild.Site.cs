@@ -759,7 +759,7 @@ namespace Wirenook.World.Editor
         {
             float east = VrchatAt.x + VrchatSize.x * 0.5f;
             GameObject page = Slab(kit, world, "VRChat", VrchatAt, VrchatSize, "site-floor",
-                new[] { new Vector3(VrchatSize.x * 0.5f, 0f, 0f), new Vector3(-VrchatSize.x * 0.5f, 0f, 0f) });
+                new[] { new Vector3(VrchatSize.x * 0.5f, 0f, 0f), new Vector3(-VrchatSize.x * 0.5f, 0f, 0f), new Vector3(UtopiyaAt.x - VrchatAt.x, 0f, -VrchatSize.y * 0.5f) });
             // The street is laid from its east end 12 m west of where the stalls' node stands.
             GameObject holder = kit.Node(page, "Street", new Vector3(VrchatSize.x * 0.5f - 0.5f + 12f, 0f, 0f));
             Stalls(kit, holder);

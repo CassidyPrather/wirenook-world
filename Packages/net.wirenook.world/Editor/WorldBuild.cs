@@ -209,6 +209,7 @@ namespace Wirenook.World.Editor
             Theater(kit, world);
             Tools(kit, world);
             Vrchat(kit, world);
+            Utopiya(kit, world);
             Avatars(kit, world);
             Tests(kit, world);
             GrillIsland(kit, world);
