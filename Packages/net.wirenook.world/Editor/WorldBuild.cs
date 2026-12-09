@@ -215,6 +215,7 @@ namespace Wirenook.World.Editor
             Drifters(kit, world);
             Cabbages(kit, world);
             QuantumBunny(kit, world);
+            FireLights(kit, world);
             Review(kit, world);
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);

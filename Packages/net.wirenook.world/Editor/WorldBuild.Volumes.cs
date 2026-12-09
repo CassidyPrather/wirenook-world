@@ -1,3 +1,5 @@
+using System;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using VRCLightVolumes;
@@ -56,6 +58,55 @@ namespace Wirenook.World.Editor
             }
 
             manager.LightVolumeInstances = volumes;
+            kit.Done(manager);
+        }
+
+        /// <summary>
+        /// Point light volumes at the fires: warm light that reaches avatars whose shaders read
+        /// light volumes (lilToon, Poiyomi and others), which a baked light cannot. They do nothing
+        /// for anything else. Brightness at a distance d is about Intensity x size^2 / d^2, so a
+        /// fire a quarter-metre across at 30 is bright at arm's length and gone by ten metres.
+        ///
+        /// The package fills in a light's derived numbers (its reach, its colour times its
+        /// intensity) from its editor, through PointLightVolumeEditorUtility.Sync, which is
+        /// internal: it is called by name here, as the package's own tests call it. At runtime
+        /// each light also registers itself with the manager as it is enabled.
+        /// </summary>
+        private static void FireLights(WorldKit kit, GameObject world)
+        {
+            var manager = world.GetComponentInChildren<LightVolumeManager>(true);
+            if (manager == null) throw new InvalidOperationException("no light volume manager to give the fires' lights to");
+            (string at, Vector3 offset, string colour, float intensity, float size)[] fires =
+            {
+                ("Camp", new Vector3(0f, 0.45f, 0f), "glow-warm", 30f, 0.25f),
+                ("Grill Island/Grill", new Vector3(0f, 1f, 0f), "glow-orange", 12f, 0.2f),
+            };
+            MethodInfo sync = typeof(LightVolumeTools).Assembly.GetType("VRCLightVolumes.PointLightVolumeEditorUtility")
+                ?.GetMethod("Sync", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            if (sync == null) throw new InvalidOperationException("Light Volumes no longer has PointLightVolumeEditorUtility.Sync");
+
+            var lights = new PointLightVolumeInstance[fires.Length];
+            for (int i = 0; i < fires.Length; i++)
+            {
+                Transform parent = world.transform.Find(fires[i].at);
+                if (parent == null) throw new InvalidOperationException("no " + fires[i].at + " for its fire's light");
+                GameObject node = kit.Node(parent.gameObject, "Fire Light", fires[i].offset);
+                var light = kit.Udon<PointLightVolumeInstance>(node);
+                light.IsDynamic = false;
+                light.LightType = 0; // point
+                light.ProjectionMode = 0; // parametric
+                light.Projection = 0;
+                light.Color = WorldArt.Colour(fires[i].colour);
+                light.Intensity = fires[i].intensity;
+                light.LightSourceSize = fires[i].size;
+                light.ShadingStrength = 1f;
+                light.LightVolumeManager = manager;
+                light.RegistryOrder = i;
+                sync.Invoke(null, new object[] { light, false, false, false });
+                kit.Done(light);
+                lights[i] = light;
+            }
+            manager.PointLightVolumeInstances = lights;
             kit.Done(manager);
         }
 

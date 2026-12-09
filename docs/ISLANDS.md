@@ -82,7 +82,8 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   reference camera's far clip culls everything else.
 - **Light.** Light probes sit on a grid of about 10 m over each island, at foot and head
   height, with finer grids in the light rooms. Light volumes are only in the volume
-  room and the darkroom. `scripts/world.sh bake` measures them; run it again
+  room and the darkroom. Point light volumes at the campfire and the grill give their
+  warm light to avatars whose shaders read light volumes. `scripts/world.sh bake` measures them; run it again
   whenever an island moves.
 - **Post-processing** (PC only): a day and a night profile on layer 22, switched by
   `DayNight`.

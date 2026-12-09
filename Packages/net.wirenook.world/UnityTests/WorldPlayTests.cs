@@ -97,6 +97,7 @@ namespace Wirenook.World.UnityTests
             // was open. Only what the manager's Udon program does once the world starts should count.
             Shader.SetGlobalFloat("_UdonLightVolumeCount", 0f);
             Shader.SetGlobalFloat("_UdonLightVolumeEnabled", 0f);
+            Shader.SetGlobalFloat("_UdonPointLightVolumeCount", 0f);
             yield return new EnterPlayMode();
             yield return WaitForClientSim();
             yield return TheLightVolumesAreSwitchedOnAsTheWorldStartsPlayed();
@@ -108,6 +109,7 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonLightVolumeCount"), "the volume room's and the darkroom's");
             Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonLightVolumeEnabled"), "shaders are told light volumes are on");
             Assert.IsNotNull(Shader.GetGlobalTexture("_UdonLightVolume"), "the baked atlas is handed to shaders");
+            Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the campfire's and the grill's lights");
         }
 
         // ---- a check, and what is sent about it ----
