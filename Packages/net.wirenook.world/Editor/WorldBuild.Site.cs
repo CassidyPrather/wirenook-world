@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -790,7 +791,67 @@ namespace Wirenook.World.Editor
             GameObject holder = kit.Node(page, "Street", new Vector3(VrchatSize.x * 0.5f - 0.5f + 12f, 0f, 0f));
             Stalls(kit, holder);
             Lazuli(kit, page);
+            Licenses(kit, page);
             Bridge(kit, world, "Bridge VRChat", Edge(IndexAt, IndexRadius, 270f), new Vector3(east, 0f, 0f));
+        }
+
+        private const string LicensesOpening = "It is my goal, in everything I make, to maximize the availability of source code.";
+
+        /// <summary>
+        /// /licenses/ at the VRChat island's west end, past the last stall: the page's title and
+        /// its first sentence, then whose work the world carries and under what terms, read from
+        /// CREDITS.md as it is built so the board says what the file says.
+        /// </summary>
+        private static void Licenses(WorldKit kit, GameObject page)
+        {
+            List<string> credits = Credits("CREDITS.md");
+            // The rest is the world's own, under the repository's licence (CREDITS.md's first line).
+            credits.Insert(0, "Source: " + ReadWorld().source + " (AGPL-3.0-or-later)");
+            GameObject stand = kit.Node(page, "Licenses", new Vector3(-12f, 0f, -5.6f), Facing(0f, 1f));
+            foreach (float side in new[] { -1.1f, 1.1f })
+                kit.Box(stand, "Leg " + (side < 0f ? "Left" : "Right"), kit.Grain("ink"), new Vector3(side, 0.35f, 0.1f), new Vector3(0.08f, 0.7f, 0.08f));
+            float height = 0.5f + credits.Count * 0.085f;
+            GameObject board = kit.Sign(stand, "Board", new Vector3(0f, 0.75f + height * 0.5f, 0f), new Vector2(2.5f, height), default, "ice");
+            float top = height * 0.5f;
+            kit.Words(board, "Title", "Licenses", new Vector3(0f, top - 0.1f, -0.03f), 0.1f, "ink");
+            kit.Words(board, "Opening", LicensesOpening, new Vector3(0f, top - 0.24f, -0.03f), 0.05f, "ink", default, TextAnchor.MiddleCenter, 70);
+            for (int i = 0; i < credits.Count; i++)
+                kit.Words(board, "Credit " + i, credits[i], new Vector3(-1.15f, top - 0.4f - i * 0.085f, -0.03f), 0.05f, "ink", default, TextAnchor.MiddleLeft);
+        }
+
+        /// <summary>
+        /// "Author: licence" for each line of CREDITS.md's table that is not Cassidy's own, each once,
+        /// in the file's order: links become their text, and parentheses and backticks go.
+        /// </summary>
+        internal static List<string> Credits(string path)
+        {
+            string Clean(string text)
+            {
+                text = System.Text.RegularExpressions.Regex.Replace(text, @"\[([^\]]*)\]\([^)]*\)", "$1");
+                text = text.Replace("**", "").Replace("`", "");
+                return System.Text.RegularExpressions.Regex.Replace(text, @"\s*\([^)]*\)", "").Trim();
+            }
+
+            var credits = new List<string>();
+            foreach (string line in System.IO.File.ReadAllLines(path))
+            {
+                if (!line.StartsWith("| ", StringComparison.Ordinal) || line.StartsWith("| Asset", StringComparison.Ordinal) || line.StartsWith("| ---", StringComparison.Ordinal)) continue;
+                string[] cells = line.Trim().Trim('|').Split(new[] { " | " }, StringSplitOptions.None);
+                if (cells.Length < 4) continue;
+                string[] authors = cells[cells.Length - 2].Split(';'), licences = cells[cells.Length - 1].Split(';');
+                var pairs = authors.Length == licences.Length
+                    ? authors.Zip(licences, (author, licence) => (author, licence))
+                    : new[] { (author: cells[cells.Length - 2], licence: cells[cells.Length - 1]) };
+                foreach ((string author, string licence) in pairs)
+                {
+                    string who = Clean(author), terms = Clean(licence);
+                    if (terms.StartsWith("font ", StringComparison.Ordinal)) terms = terms.Substring(5);
+                    if (who == "Cassidy Prather") continue;
+                    string credit = who + ": " + terms;
+                    if (!credits.Contains(credit)) credits.Add(credit);
+                }
+            }
+            return credits;
         }
 
         private const string LazuliHello = "Hey there! Been a minute, hasn't it? Wild that anyone still has a link to this webpage.";
