@@ -421,6 +421,7 @@ namespace Wirenook.World.Editor
             kit.Card(index, "Logo", logo, new Vector3(0f, 12f, 30f), new Vector2(14f, 14f));
 
             Signposts(kit, index);
+            AttendeeGuide(kit, index);
 
             // The home page's "Index" panel opens on a poem; here it is cut in a tablet at the
             // north-west edge, facing the middle.
@@ -481,6 +482,30 @@ namespace Wirenook.World.Editor
                 float end = i % 2 == 0 ? -0.86f : 0.86f;
                 kit.Card(button, "Rabbit", rabbit, new Vector3(end, 0.08f, -0.035f), new Vector2(0.62f, 0.62f));
             }
+        }
+
+        /// <summary>
+        /// /attendee-guide/ beside where everyone arrives, opposite the night switch: a big event
+        /// arrives here. The page's words, each step a panel; the page's screenshots are VRChat's
+        /// and are not carried, so a step that led into one ends with a full stop here.
+        /// </summary>
+        private static void AttendeeGuide(WorldKit kit, GameObject index)
+        {
+            string[] steps =
+            {
+                "All settings are available in the main (expanded) menu.",
+                "On the shield tab, set the \"shield level\" to \"normal\".",
+                "On the cogwheel (settings) tab, in the Audio & Voice section, set tight limits for earmuffs to make it easier to hear the person you're talking to in noisy rooms.",
+                "On the cogwheel (settings) tab, in the Avatar section, set tight limits for Avatar Optimizations and Avatar Culling.",
+            };
+            GameObject stand = kit.Node(index, "Attendee Guide", new Vector3(-3.4f, 0f, -12.2f), Facing(3.4f, -1.8f));
+            foreach (float side in new[] { -0.9f, 0.9f })
+                kit.Box(stand, "Leg " + (side < 0f ? "Left" : "Right"), kit.Grain("ink"), new Vector3(side, 0.42f, 0.1f), new Vector3(0.08f, 0.84f, 0.08f));
+            GameObject board = kit.Sign(stand, "Board", new Vector3(0f, 1.5f, 0f), new Vector2(2.1f, 1.3f), new Vector3(6f, 0f, 0f), "ice");
+            kit.Words(board, "Title", "VRChat Attendee's Guide for Large Events", new Vector3(0f, 0.53f, -0.03f), 0.085f, "ink");
+            float[] at = { 0.33f, 0.16f, -0.1f, -0.42f };
+            for (int i = 0; i < steps.Length; i++)
+                kit.Words(board, "Step " + (i + 1), steps[i], new Vector3(-0.95f, at[i], -0.03f), 0.06f, "ink", default, TextAnchor.MiddleLeft, 56);
         }
 
         /// <summary>The poem the home page's "Index" panel opens on, as the site gives it (layouts/partials/home/ozymandias.html).</summary>
