@@ -193,6 +193,16 @@ namespace Wirenook.World.UnityTests
                 yield return Until(() => !Shown(mirror + "Mirror"), 1f);
                 Assert.IsFalse(Shown(mirror + "Mirror"), "and off again");
             }
+
+            // Beside the hall's mirror: post-processing off for whoever presses it, and on again.
+            const string hall = "World/Tests/Rooms/Light Rooms/Mirror Hall/";
+            Assert.IsTrue(Shown("World/Post Processing"), "post-processing starts on");
+            Press(hall + "Post Switch");
+            yield return Until(() => !Shown("World/Post Processing"), 1f);
+            Assert.IsFalse(Shown("World/Post Processing"), "its switch turns post-processing off");
+            Press(hall + "Post Switch");
+            yield return Until(() => Shown("World/Post Processing"), 1f);
+            Assert.IsTrue(Shown("World/Post Processing"), "and on again");
         }
 
         [UnityTest]

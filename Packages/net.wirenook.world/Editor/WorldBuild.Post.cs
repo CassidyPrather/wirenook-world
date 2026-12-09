@@ -70,6 +70,27 @@ namespace Wirenook.World.Editor
             dayNight.dayOnly = new[] { dayVolume };
             dayNight.nightOnly = new[] { nightVolume };
             kit.Done(dayNight);
+            PostSwitch(kit, world, looks);
+        }
+
+        /// <summary>
+        /// In the hall of mirrors, under the mirror's switch: post-processing off and on again, for
+        /// whoever presses it, to compare an avatar with and without it. The rooms are built
+        /// before this, so the hall is found by name.
+        /// </summary>
+        private static void PostSwitch(WorldKit kit, GameObject world, GameObject looks)
+        {
+            Transform hall = null;
+            foreach (Transform each in world.GetComponentsInChildren<Transform>(true))
+            {
+                if (each.name == "Mirror Hall") { hall = each; break; }
+            }
+            if (hall == null) throw new System.InvalidOperationException("post switch: no Mirror Hall to put it in");
+            GameObject button = kit.Box(hall.gameObject, "Post Switch", "glow-cyan", new Vector3(2.2f, 1.2f, 0.9f), new Vector3(0.2f, 0.2f, 0.08f), new Vector3(0f, 90f, 0f));
+            var flip = kit.Udon<LocalSwitch>(button);
+            flip.targets = new[] { looks };
+            kit.Done(flip, "Post-processing on / off (for you)");
+            kit.Words(hall.gameObject, "Post Switch Words", "post", new Vector3(2.44f, 1.45f, 0.9f), 0.08f, "ink", Facing(-1f, 0f));
         }
 
         private static GameObject Volume(WorldKit kit, GameObject parent, string name, PostProcessProfile profile)
