@@ -67,8 +67,9 @@ namespace Wirenook.World.Editor
                 GameObject holder = kit.Node(range, "Lane " + (lane + 1), new Vector3(x, 0f, 0f));
                 kit.Box(holder, "Stripe", kit.Grain("lavender", WorldKit.LiftRaised), new Vector3(0f, 0.01f, 0.5f), new Vector3(0.12f, 0.02f, 13f), default, false);
 
-                // The ghost: a hand three times life size, at shoulder height, seen from behind.
-                GameObject body = kit.Node(holder, "Ghost", new Vector3(-0.6f, 1.3f, -3.5f), default, Vector3.one * 3f);
+                // The ghost: a hand four times life size, at eye height, seen from behind; its
+                // pouch hangs low enough to reach and clear of the floor.
+                GameObject body = kit.Node(holder, "Ghost", new Vector3(-0.6f, 1.65f, -3.5f), default, Vector3.one * 4f);
                 GameObject hand = kit.Drawn(body, "Hand", palm, ghost, Vector3.zero);
                 var pivots = new Transform[4];
                 for (int f = 0; f < 4; f++)
