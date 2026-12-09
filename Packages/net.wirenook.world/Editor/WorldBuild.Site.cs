@@ -419,6 +419,8 @@ namespace Wirenook.World.Editor
             Material logo = kit.Pane("site-logo", Color.white, "site/logo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
             kit.Card(index, "Logo", logo, new Vector3(0f, 12f, 30f), new Vector2(14f, 14f));
 
+            Signposts(kit, index);
+
             // The home page's "Index" panel opens on a poem; here it is cut in a tablet at the
             // north-west edge, facing the middle.
             Vector3 tabletAt = Edge(Vector3.zero, IndexRadius - 3f, 335f);
@@ -453,6 +455,31 @@ namespace Wirenook.World.Editor
             }
 
             return spawn;
+        }
+
+        /// <summary>
+        /// Beside each bridge's mouth, a button like the home page's rail: indigo, a word, and the
+        /// rabbit sticker at one end, the ends taking turns as they do down the rail. The words
+        /// are the pages' own names, one each.
+        /// </summary>
+        private static void Signposts(WorldKit kit, GameObject index)
+        {
+            GameObject posts = kit.Node(index, "Signposts");
+            Material rabbit = kit.Picture("rabbit");
+            (string word, float bearing, float aside)[] ways =
+            {
+                ("Blog", 0f, 9f), ("Tests", 90f, 9f), ("Theater", 180f, 9f), ("VRChat", 270f, 9f), ("Grill", 315f, -9f),
+            };
+            for (int i = 0; i < ways.Length; i++)
+            {
+                Vector3 at = Edge(Vector3.zero, IndexRadius - 2.4f, ways[i].bearing + ways[i].aside);
+                GameObject post = kit.Node(posts, ways[i].word, at, Facing(-at.x, -at.z));
+                kit.Box(post, "Post", kit.Grain("ink"), new Vector3(0f, 0.7f, 0.125f), new Vector3(0.1f, 1.4f, 0.1f));
+                GameObject button = kit.Sign(post, "Button", new Vector3(0f, 1.62f, 0f), new Vector2(1.7f, 0.5f), default, "indigo");
+                kit.Words(button, "Word", ways[i].word, new Vector3(0.12f * (i % 2 == 0 ? 1f : -1f), 0f, -0.03f), 0.3f, "ice");
+                float end = i % 2 == 0 ? -0.86f : 0.86f;
+                kit.Card(button, "Rabbit", rabbit, new Vector3(end, 0.08f, -0.035f), new Vector2(0.62f, 0.62f));
+            }
         }
 
         /// <summary>The poem the home page's "Index" panel opens on, as the site gives it (layouts/partials/home/ozymandias.html).</summary>
