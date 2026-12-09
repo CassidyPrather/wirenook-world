@@ -120966,7 +120966,7 @@ MonoBehaviour:
   OuterAngleTan: 0
   SpotCookieAspect: 1
   Height: 1
-  SquaredRange: 1
+  SquaredRange: 24.579836
   SquaredScale: 1.0000002
   LightVolumeManager: {fileID: 1945213788}
   RegistryOrder: 1
@@ -121011,7 +121011,7 @@ MonoBehaviour:
   ShadowMapTextureIsCubemap: 0
   ShadowMapTextureHasDepthSlices: 0
   ShadowMapUsesCubemap: 0
-  IsRangeDirty: 1
+  IsRangeDirty: 0
   AreaCookieMirror: 1
   ShadowBakeResolution: 0
 --- !u!1 &1261428745
@@ -187770,7 +187770,7 @@ MonoBehaviour:
   OuterAngleTan: 0
   SpotCookieAspect: 1
   Height: 1
-  SquaredRange: 1
+  SquaredRange: 96.10871
   SquaredScale: 1
   LightVolumeManager: {fileID: 1945213788}
   RegistryOrder: 0
@@ -187815,7 +187815,7 @@ MonoBehaviour:
   ShadowMapTextureIsCubemap: 0
   ShadowMapTextureHasDepthSlices: 0
   ShadowMapUsesCubemap: 0
-  IsRangeDirty: 1
+  IsRangeDirty: 0
   AreaCookieMirror: 1
   ShadowBakeResolution: 0
 --- !u!4 &1967713402
