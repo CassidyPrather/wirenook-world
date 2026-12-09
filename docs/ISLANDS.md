@@ -106,10 +106,13 @@ Some pages are in one and missing from the other, on purpose:
 
 - Only in the world: the tests, the range, the grill's island, the winter cabbages.
 - Only on the site so far: `/guestbook/`, `/licenses/`, `/style/` (press kit),
-  `/attendee-guide/`, `/lazuli-aether/`,
+  `/attendee-guide/`,
   `/apartment/`, `/webring-widget/`, `/cohost/`. Each could become an island, or
   stay a page the world only hints at.
 - The seized page has no link back on the site, and no way back in the world.
+- `/lazuli-aether/`, which the site lists nowhere, is behind the VRChat island's north
+  row of stalls: its heading, its hello, and its button, which draws a blood type with
+  the page's own weights for whoever presses it (`BloodType`).
 
 ## Open questions for Cassidy
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -763,7 +764,40 @@ namespace Wirenook.World.Editor
             // The street is laid from its east end 12 m west of where the stalls' node stands.
             GameObject holder = kit.Node(page, "Street", new Vector3(VrchatSize.x * 0.5f - 0.5f + 12f, 0f, 0f));
             Stalls(kit, holder);
+            Lazuli(kit, page);
             Bridge(kit, world, "Bridge VRChat", Edge(IndexAt, IndexRadius, 270f), new Vector3(east, 0f, 0f));
+        }
+
+        private const string LazuliHello = "Hey there! Been a minute, hasn't it? Wild that anyone still has a link to this webpage.";
+        private static readonly (string type, int weight)[] BloodTypes =
+        {
+            ("A+", 35), ("A-", 6), ("B+", 25), ("B-", 3), ("AB+", 4), ("AB-", 1), ("O+", 25), ("O-", 6),
+        };
+
+        /// <summary>
+        /// /lazuli-aether/, which the site lists nowhere: behind the north row of stalls, where
+        /// only somebody wandering finds it. Its heading, its hello, and its button, which draws a
+        /// blood type with the page's own weights for whoever presses it.
+        /// </summary>
+        private static void Lazuli(WorldKit kit, GameObject page)
+        {
+            GameObject corner = kit.Node(page, "Lazuli", new Vector3(-6f, 0f, 6.1f), Facing(0f, 1f));
+            kit.Box(corner, "Post", kit.Grain("ink"), new Vector3(0f, 0.5f, 0.1f), new Vector3(0.1f, 1f, 0.1f));
+            GameObject sheet = kit.Sign(corner, "Sheet", new Vector3(0f, 1.3f, 0f), new Vector2(1.5f, 1.1f), new Vector3(20f, 0f, 0f), "ice");
+            kit.Words(sheet, "Title", "Lazuli Calliope (Aether)", new Vector3(0f, 0.42f, -0.03f), 0.09f, "ink");
+            kit.Words(sheet, "Hello", LazuliHello, new Vector3(0f, 0.17f, -0.03f), 0.055f, "ink", default, TextAnchor.MiddleCenter, 40);
+            kit.Words(sheet, "Button Words", "Weighted random blood type generator :)", new Vector3(0f, -0.12f, -0.03f), 0.045f, "ink");
+
+            GameObject button = kit.Box(sheet, "Button", "glow-magenta", new Vector3(0f, -0.25f, -0.05f), new Vector3(0.2f, 0.08f, 0.06f));
+            var draw = kit.Udon<BloodType>(button);
+            draw.weights = BloodTypes.Select(each => each.weight).ToArray();
+            draw.results = BloodTypes.Select(each =>
+            {
+                GameObject result = kit.Words(sheet, "Result " + each.type, "Random Blood Type: " + each.type, new Vector3(0f, -0.4f, -0.03f), 0.06f, "violet");
+                result.SetActive(false);
+                return result;
+            }).ToArray();
+            kit.Done(draw, "Blood type");
         }
 
         /// <summary>The graphics tests, east: the contact lab, the light rooms and the render-queue gallery, as they were.</summary>

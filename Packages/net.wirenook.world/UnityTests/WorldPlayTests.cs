@@ -203,6 +203,17 @@ namespace Wirenook.World.UnityTests
             Press(hall + "Post Switch");
             yield return Until(() => Shown("World/Post Processing"), 1f);
             Assert.IsTrue(Shown("World/Post Processing"), "and on again");
+
+            // Behind the stalls, Lazuli's button: one blood type shown, whichever is drawn.
+            const string sheet = "World/VRChat/Lazuli/Sheet/";
+            string[] types = { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+            Assert.AreEqual(0, types.Count(type => Shown(sheet + "Result " + type)), "no blood type is shown before the button is pressed");
+            for (int press = 0; press < 3; press++)
+            {
+                Press(sheet + "Button");
+                yield return Until(() => types.Count(type => Shown(sheet + "Result " + type)) == 1, 1f);
+                Assert.AreEqual(1, types.Count(type => Shown(sheet + "Result " + type)), "each press shows exactly one blood type");
+            }
         }
 
         [UnityTest]
