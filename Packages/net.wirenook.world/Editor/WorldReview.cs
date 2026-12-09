@@ -76,6 +76,8 @@ namespace Wirenook.World.Editor
             Still(kit, review, "55 lazuli", VrchatAt + new Vector3(-6.4f, 1.6f, 7.7f), VrchatAt + new Vector3(-6f, 1.2f, 6.1f), 60f);
             Still(kit, review, "57 attendee guide", new Vector3(-1.6f, 1.65f, -15.2f), new Vector3(-3.4f, 1.4f, -12.2f), 60f);
             Still(kit, review, "58 licenses", VrchatAt + new Vector3(-12.4f, 1.6f, -2.2f), VrchatAt + new Vector3(-12f, 1.4f, -5.6f), 60f);
+            Still(kit, review, "59 night utopiya", UtopiyaAt + new Vector3(1.5f, 1.7f, 4.5f), UtopiyaAt + new Vector3(0f, 3.2f, -5.4f), 60f);
+            if (_cohostView != Vector3.zero) Still(kit, review, "60 night cohost post", _cohostView, _cohostLook, 70f);
             Still(kit, review, "26 volume room", t + new Vector3(-30.75f, 1.6f, -15f), t + new Vector3(-30.75f, 1.3f, -19.3f), 70f);
             Still(kit, review, "29 chrome", t + new Vector3(-30.3f, 1.35f, -17.0f), t + new Vector3(-31.55f, 1.2f, -18.2f), 50f);
             Still(kit, review, "30 panes", t + new Vector3(12.8f, 1.5f, -14f), t + new Vector3(12.8f, 1.2f, -17f));
