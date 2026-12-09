@@ -1,8 +1,9 @@
 # Wirenook World
 
-The wirenook.net VRChat world: a small test and social world for
-wirenook.net's packages, generated from code and built, played and checked
-from the command line with nobody in the editor.
+The wirenook.net VRChat world: the site's pages as islands in its own
+sky, with wirenook.net's packages to try and its avatars to wear. It is
+generated from code, and built, played and checked from the command line
+with nobody in the editor.
 
 Unity 2022.3.22f1, VRChat Worlds SDK 3.10.6 (which carries UdonSharp and
 ClientSim) and [VRC Light Volumes](https://github.com/REDSIM/VRCLightVolumes)
@@ -19,34 +20,35 @@ See [Uploading](#uploading).
 
 ## What is in it
 
-A plaza at night under the rabbit's moon, in a ring of low-poly mountains
-and pines, and round it:
+Each page of wirenook.net is an island in the site's own sky, and the home
+page's, the Index, is the biggest. Bridges, portals and pads join them.
+The night switch by the spawn turns the sky, the sun and the
+post-processing to night for whoever presses it.
+[docs/ISLANDS.md](docs/ISLANDS.md) is the map: where each page is, how to
+get there and which file builds it. It also covers the themed islands, the
+couplings with the site, and the open questions. The pages' titles, dates
+and words come from `Spec/site.json`, which `scripts/site-pages.py` reads
+out of the site's repository.
 
-| Where | What |
-| --- | --- |
-| The plaza | The **Stanford bunny** on the orange plinth, a plaque saying whose it is (it takes a crown, if somebody brings it the one in the dungeon); six logs to sit on round it; a welcome board with the source address; a **cart with the ice lolly** on its south-west side |
-| North-west: the campfire | Six logs round a fire, **two seats on each**. The fire carries `Fire` and `Hot`, so an avatar's marshmallow toasts on it, and **the torch** in its stand lights in it. It crackles |
-| West: the package street | A **stall per repository** (nine: the avatar, the seven packages, this world) with its name and the avatar that shows it off before it, running on to the avatar hall's gateway, where a board has the address of the **VCC listing** to add to the Creator Companion or ALCOM: `https://wirenook.net/vpm/listing.json` |
-| South of the street: the garden | Beds of flowers, hedges, a **well with the watering can** by it, and a gazebo with **the paper fan** on its tea table |
-| Far west: the avatar hall | Every public avatar on a pedestal, in **bays by family**, each bay with **menu boards** for what its avatars do (drawn from their menus as built); the **feature table** at the door (every avatar against every feature); a **mirror** across the far end of the nave, off until you switch it on for yourself; the presence diagram and a slow, colourful fountain in the tragedian's bay, whose north door has a path to the yard. See [The avatar hall](#the-avatar-hall) |
-| North of the hall: the long walk | A straight lane with a stripe every five metres, for Dash, and past its end a pillar with a ledge five metres up, for Flight |
-| East: the contact lab | Eleven stations that **emit** VRChat's standard traits (a campfire, ice, a tap, a fan, ammunition, snacks, a drink, a brush, paint, a mallet, a spike); a **board with a lamp per tag** that lights for whatever touches its plate; a dummy and **targets** that fall to `Projectile` and `Damage*` and get up again, one riding a rail; the **loadout kiosk** |
-| North of the lab | The **shape course**: a pyramid, a cube and a ball taken in order by walking into them; then the gate opens. Built by `ShapeCourse.Build` in [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts), out of skill checks; the world only says where it stands and what it looks like. (An avatar lays the same game out anywhere with the shape collector of `net.wirenook.party-tricks`) |
-| Against the dungeon's front, east of its door | The **workshop**, a lean-to: the **wrench** on its workbench, the **mallet** on its anvil |
-| Far out in the south-east | **Cassidy's grill**, in a clearing in the trees: a kettle grill, a picnic table, a cool box. Smoke over the trees is the only clue; stepping stones run out to it from the gallery's corner. Fire lights the coals; the patty cooks for as long as they burn, raw, done, then a cinder; there is a window in which it is done |
-| West of the dungeon: the yard | A walled floor **made to set a game out in**, for the tragedians. See [The yard](#the-yard) |
-| North: the dungeon | Boarded up, behind an arch and battlements. Six puzzles in two rooms and a vault; two wings nobody has to enter, a garden and a hall of lanterns, with three more; a cracked wall with a store behind it; and a hoard behind a door that looks like wall. **Solved with the world's tools**, which live where they belong (the torch by the campfire, the can by the well, the fan in the gazebo, the lolly in its cart, the wrench and mallet in the workshop) and go home by themselves when left lying for two minutes. The dungeon hears fire, cold, water, wind and blows from the world's senders only, so an avatar's contact tester does not solve it, and the lab's kiosk tag is put down on leaving the lab. [docs/DUNGEON.md](docs/DUNGEON.md) is the solution |
-| South-west: the light rooms | A **volume room** (baked light kept in a VRC Light Volume) and a **photo studio** with the same lamps and no volume (baked light and light probes), to walk between; a **darkroom** (one baked red lamp, in a light volume); a **colour room** (three strong realtime lights); a **hall of mirrors** (a mirror each visitor switches for themselves). See [The light rooms](#the-light-rooms) |
-| South-east: the gallery | Eight **panes that differ only in render queue, blend and ZWrite**, a water plane and a particle fountain, free-standing so avatar effects can be held in front of and behind each |
+The world was rewritten as islands on 8 and 9 December 2026. Some of what
+follows still describes the plaza world before it: the night plaza and its
+mountains, the dungeon, the yard and the hall's nave. Each of those
+sections says so where it starts. What they say about how things are drawn
+and checked still holds.
 
 **Hardly anything is labelled.** The first evening anyone walked round it,
 it was found labelled all over, and labelled again: a sign for every
 place, a sentence under every name, a hint on every puzzle. Now the
-only words are those the test rooms need to be tests (the light rooms'
-and the gallery's signs, the lamp board's tags), a package's name on
-its stall, an avatar's name on its plinth, and the world's name and the
-two addresses. None in the dungeon. A puzzle or a gadget says what it wants by what it looks
-like and does. `WorldChecks.Validate` fails a scene with words anywhere
+only words are the site's own and a few others:
+- the titles, dates and text of the pages an island carries;
+- labels of a word or two (a signpost's page name);
+- what the test rooms need to be tests (the light rooms' and the
+  gallery's signs, the lamp board's tags);
+- a package's name on its stall, an avatar's name on its plinth;
+- the world's name and the two addresses.
+
+A puzzle or a gadget says what it wants by what it looks like and does,
+and the range teaches with a ghost hand and icons. `WorldChecks.Validate` fails a scene with words anywhere
 else (`WorldChecks.Words`). Pictures are not labels: the avatar hall's
 feature table and menu boards, and the bunny's plaque, have words in them
 because they explain what nothing else can.
@@ -106,7 +108,7 @@ of the face from where they stand, broken onto two or three lines when
 that lets them be bigger, and the build fails if any leave their face
 (`WorldChecks.Overflowing`).
 
-Two looks meet in it. The signs, the stalls, the lab's grid and what is
+*Before the islands.* Two looks meet in it. The signs, the stalls, the lab's grid and what is
 inside the test rooms are the site's: primitives and a twenty-sided ball
 in flat palette colours. The dungeon, the yard, the edge of the map and
 the outside of nearly everything else are the `meta` avatars': low-poly
@@ -132,7 +134,7 @@ The same glow, small, is the sparks off the campfire and the fireflies
 over the grass (`WorldKit.Motes`, four particle systems, 124 particles at
 most between them).
 
-The sky is a shader (`Shaders/WirenookNightSky.shader`) that works each
+*Before the islands.* The sky is a shader (`Shaders/WirenookNightSky.shader`) that works each
 pixel out from the direction it looks in, with no picture wrapped round
 the world, so it has no seam and does not pinch overhead: a gradient up
 from the horizon, stars from a hash of a 3D lattice of cells (which has
@@ -174,6 +176,10 @@ variants nor `meta`, a base that is never uploaded. The listing address
 on the board is `listing` in `Spec/world.json`.
 
 ## The avatar hall
+
+*Before the islands.* The avatars now stand round the Avatars island
+(`Editor/WorldBuild.Avatars.cs`; see docs/ISLANDS.md). The hall below
+is how they stood in the plaza world.
 
 West of the package street, through a gateway between two pillars: a
 walled, roofless hall of the dungeon's stone, 44 m by 28 m
@@ -244,6 +250,10 @@ fade to light probes over a quarter of a metre.
 
 ## The yard
 
+*Before the islands.* `Editor/WorldBuild.Yard.cs` is kept but no longer
+built. Whether it comes back, as an island of its own, is an open
+question in docs/ISLANDS.md.
+
 The `tragedian` and `tragedian-crypt` avatars set things down
 in the world by pointing at it: zones, a pause, a barricade, a pendulum, a
 chest and its key, a rift. The yard is 19 m by 20 m of flagged floor west
@@ -276,6 +286,12 @@ the sizes above by casting rays (`TheYardFitsThePiecesItIsFor`); no
 avatar has set anything down in it.
 
 ## What it sounds like
+
+*Partly before the islands.* The world now has a wind that is the air
+everywhere (a 24 s gust loop drawn in `WorldArt.Wind`, heard everywhere,
+at volume 0.1), the campfire, the grill's fire and the lab's hum. The
+crickets, the dungeon's air and the beds of the plaza below are gone with
+the plaza. The levels and the way each is set still hold for what is left.
 
 Quiet: every bed and every fire is set well under a speaking voice.
 "Level" is the loop's own (its RMS, in dB below full scale), "at" is what
