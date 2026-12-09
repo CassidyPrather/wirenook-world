@@ -83,7 +83,8 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   `assets/cohost.css`). The site's blog feed drifts into cohost's look and out again over
   `blog.archiveFade` (8) posts at the era's ends (`layouts/partials/blog/drift.html`), and
   so do the islands, newest first. Each lectern blends from violet to cohost's cherry, and
-  each floor turns cohost's warm off-white once its post is more than halfway in. The
+  each floor turns cohost's warm off-white once its post is more than halfway in. In the
+  blog's rack, each card has a plate behind it that blends the same way. The
   site's feed counts reviews too and the islands don't, so the ramp lands a little
   differently. `ArchiveFade` in `WorldBuild.Pages.cs` follows hugo.toml by hand.
 - **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): an island

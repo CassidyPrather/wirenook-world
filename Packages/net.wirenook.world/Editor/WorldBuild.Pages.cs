@@ -209,6 +209,11 @@ namespace Wirenook.World.Editor
                 Vector3 at = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * rackRadius + Vector3.up * (0.45f + (rows - row) * 0.42f);
                 Quaternion turn = Quaternion.Euler(0f, bearing, 0f);
                 rackCards.Add(at, turn, new Vector2(1.06f, 0.33f), Cell(atlas.posts, index));
+                // Behind each card, showing above and below it, a plate in the card's place on the
+                // drift from wirenook into the cohost era (see Drift), as the site's feed shows it.
+                rackFrame.At(at + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * 0.035f, new Vector3(0f, bearing, 0f));
+                rackFrame.Box(Vector3.zero, new Vector3(1.0f, 0.39f, 0.02f), Color.Lerp(WorldArt.Colour("violet"), WorldArt.Colour("cohost-cherry"), drift[k]));
+                rackFrame.Home();
             }
             kit.Drawn(rackHolder, "Frame", rackFrame.Save("blog-rack"), kit.PropMaterial(), Vector3.zero);
             GameObject shownCards = kit.Drawn(rackHolder, "Cards", rackCards.Save("blog-rack-cards"), cardSkin, Vector3.zero);
