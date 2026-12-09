@@ -112,7 +112,14 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   nobody signed in. The theater's screen has its own shader
   (`WirenookVideoScreen.shader`), because USharpVideo's does not compile for GLES3.
 - **Post-processing** (PC only): a day and a night profile on layer 22, switched by
-  `DayNight`.
+  `DayNight`. A switch in the hall of mirrors turns it off and on for whoever presses
+  it, to compare an avatar with and without it.
+- **What it asks to draw** (`Wirenook.World.Editor.WorldChecks.Census`, 9 December):
+  1196 mesh renderers as the world starts, 149 of them words, 90,503 triangles, 124
+  materials in 220 kinds of mesh and material (what GPU instancing draws in one go),
+  and 4 realtime lights, 1 with shadows. Words are a mesh each and are not instanced.
+  These are counts from the scene, not a measurement in a client: the frame rate on
+  Quest with 48 post islands in view is still to be seen.
 
 ## Couplings with the site
 
