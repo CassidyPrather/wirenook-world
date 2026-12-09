@@ -217,6 +217,65 @@ namespace Wirenook.World.UnityTests
         }
 
         [UnityTest]
+        public IEnumerator ACardTakesYouToItsPostAndThePadBringsYouBack()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return ACardTakesYouToItsPostAndThePadBringsYouBackPlayed();
+        }
+
+        private static IEnumerator ACardTakesYouToItsPostAndThePadBringsYouBackPlayed()
+        {
+            // The newest post's card in the blog's rack: pressed, it takes you to its island.
+            Vector3 arrive = GameObject.Find("World/Posts/Post 0/Arrive").transform.position;
+            Press("World/Blog/Rack/Card 0");
+            yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), arrive) < 1f, 2f);
+            Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), arrive), 1f, "the card takes you to its post's island");
+
+            // Stepping onto the island's glowing pad takes you back to the blog, facing the rack.
+            Vector3 home = GameObject.Find("World/Blog/Arrive").transform.position;
+            Transform pad = GameObject.Find("World/Posts/Post 0/Pad").transform;
+            Networking.LocalPlayer.TeleportTo(pad.position + Vector3.down * 0.4f, Quaternion.identity);
+            yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), home) < 1f, 3f);
+            Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), home), 1f, "the pad takes you back to the blog");
+        }
+
+        [UnityTest]
+        public IEnumerator EachWayInTakesYouWhereItSays()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return EachWayInTakesYouWhereItSaysPlayed();
+        }
+
+        private static IEnumerator EachWayInTakesYouWhereItSaysPlayed()
+        {
+            // Each pad or doorway that is walked into, and where it should leave you.
+            (string way, string arrive)[] ways =
+            {
+                ("World/Reviews/Pad", "World/Reviews/Arrive Back"),
+                ("World/Theater/Back Door", "World/Notice of Seizure/Arrive"),
+                ("World/Tests/Range Pad", "World/Range/Arrive"),
+                ("World/Range/Pad", "World/Tests/Arrive From Range"),
+                ("World/Posts/Post 47/Pad", "World/Blog/Arrive"),
+            };
+            foreach ((string way, string arrive) in ways)
+            {
+                GameObject found = GameObject.Find(way);
+                Assert.IsNotNull(found, "no way in at " + way);
+                GameObject there = GameObject.Find(arrive);
+                Assert.IsNotNull(there, "no arrival at " + arrive);
+                Bounds trigger = found.GetComponent<BoxCollider>().bounds;
+                Networking.LocalPlayer.TeleportTo(new Vector3(trigger.center.x, found.transform.position.y - 0.4f, trigger.center.z), Quaternion.identity);
+                Vector3 to = there.transform.position;
+                yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), to) < 1f, 3f);
+                Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), to), 1f, "walking into " + way + " leaves you at " + arrive);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator TheWorldIsNotSilent()
         {
             OpenWorld();
