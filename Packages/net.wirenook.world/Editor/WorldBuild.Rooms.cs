@@ -19,7 +19,7 @@ namespace Wirenook.World.Editor
         /// </summary>
         private static void Grill(WorldKit kit, GameObject world)
         {
-            GameObject grill = kit.Node(world, "Grill", new Vector3(62f, 0f, -58f), new Vector3(0f, 225f, 0f));
+            GameObject grill = kit.Node(world, "Grill", Vector3.zero, new Vector3(0f, 135f, 0f));
             kit.Tube(grill, "Clearing", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(6.5f, 0.02f, 6.5f));
             kit.Prop(grill, "Kettle", "grill", Vector3.zero, default, 1f, true);
             FloorShadow(kit, grill, "Shadow", new Vector3(0.07f, 0.023f, 0.07f), 0.5f);
@@ -82,31 +82,17 @@ namespace Wirenook.World.Editor
             serve.completes = false;
             kit.Done(serve, "Serve it (new patty)");
 
-            // Somewhere to eat it, something to keep the drinks in, and a hook for a spatula that is
-            // in the dungeon's vault.
+            // Somewhere to eat it, something to keep the drinks in, and a hook for a spatula.
             kit.Prop(grill, "Picnic Table", "picnic-table", new Vector3(-2.6f, 0.02f, 0.4f), new Vector3(0f, 90f, 0f), 1f, true);
             kit.Prop(grill, "Cooler", "cooler", new Vector3(1.6f, 0.02f, -1.2f), new Vector3(0f, 30f, 0f), 1f, true);
             GameObject hook = kit.Node(grill, "Spatula Hook", new Vector3(-0.45f, 0f, 0.35f));
             kit.Box(hook, "Pole", kit.Grain("grey-dark"), new Vector3(0f, 0.7f, 0f), new Vector3(0.04f, 1.4f, 0.04f));
             kit.Box(hook, "Hook", kit.Grain("brass"), new Vector3(0.06f, 1.32f, 0f), new Vector3(0.12f, 0.03f, 0.03f));
 
-            // The fire, heard a few steps off, and smoke above the trees: the only clue it is here.
+            // The fire, heard a few steps off, and its smoke.
             kit.Ambience(grill, "Fire", WorldArt.Recorded("torch-b", true), new Vector3(0f, 0.9f, 0f), 0.35f, 1f, 8f);
             kit.Motes(grill, "Smoke Column", "grey-light", new Vector3(0f, 1.2f, 0f), true, new Vector3(5f, 0.2f, 0f), 6f, 2f, 1.1f, 20, 3.4f, 0.3f);
             LanternPost(kit, grill, "Lantern", new Vector3(3.2f, 0f, 2.4f));
-
-            // The way out to it: flat stones from the gallery's south-east corner.
-            GameObject stones = kit.Node(world, "Stepping Stones");
-            var from = new Vector3(24f, 0f, -21f);
-            var to = new Vector3(58f, 0f, -54f);
-            int count = Mathf.CeilToInt(Vector3.Distance(from, to) / 1.6f);
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 at = Vector3.Lerp(from, to, (i + 0.5f) / count);
-                float sway = (Shape.Hash((uint)i, 401u) - 0.5f) * 0.9f;
-                at += new Vector3(-(to - from).normalized.z, 0f, (to - from).normalized.x) * sway;
-                kit.Tube(stones, "Stone " + i, kit.Grain("lilac-1"), new Vector3(at.x, 0.03f, at.z), new Vector3(0.42f + Shape.Hash((uint)i, 402u) * 0.12f, 0.06f, 0.38f), new Vector3(0f, Shape.Hash((uint)i, 403u) * 360f, 0f));
-            }
         }
 
         // ---- rooms for looking at light ----

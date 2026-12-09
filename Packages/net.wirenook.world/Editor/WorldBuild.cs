@@ -39,7 +39,8 @@ namespace Wirenook.World.Editor
         private const string SerializedPrograms = "Assets/SerializedUdonPrograms";
 
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
-        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse) };
+        private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse),
+            typeof(DayNight), typeof(NightSwitch), typeof(Drifter), typeof(WinterCabbage), typeof(Quantum), typeof(Spin) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -199,30 +200,26 @@ namespace Wirenook.World.Editor
             var kit = new WorldKit(scene);
             GameObject world = kit.Node(null, "World");
 
-            Surroundings(kit, world);
-            GameObject spawn = Hub(kit, world);
-            Stalls(kit, world);
-            Lab(kit, world);
-            Grill(kit, world);
-            Rooms(kit, world);
-            Gallery(kit, world);
-            Dungeon(kit, world);
-            Wilds(kit, world);
+            DayNight dayNight = SkyAndSun(kit, world);
+            GameObject spawn = Index(kit, world, dayNight);
             Camp(kit, world);
             Tools(kit, world);
-            Hall(kit, world);
-            Yard(kit, world);
+            Vrchat(kit, world);
+            Tests(kit, world);
+            GrillIsland(kit, world);
+            Drifters(kit, world);
+            Cabbages(kit, world);
             Review(kit, world);
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);
             descriptor.spawns = new[] { spawn.transform };
             descriptor.spawnOrder = VRC_SceneDescriptor.SpawnOrder.Random;
             descriptor.spawnRadius = 1.5f;
-            descriptor.RespawnHeightY = -20f;
+            descriptor.RespawnHeightY = -40f;
             // The camera VRChat takes its near and far planes from. Five centimetres near (the most
             // VRChat allows) gives the depth buffer five times the precision a centimetre does, at
-            // every distance; 600 m far takes in the hills on the horizon.
-            GameObject reference = kit.Node(world, "Reference Camera", new Vector3(0f, 1.7f, -8.5f));
+            // every distance; 600 m far takes in everything that drifts by.
+            GameObject reference = kit.Node(world, "Reference Camera", new Vector3(0f, 1.7f, -14f));
             var lens = kit.Get<Camera>(reference);
             lens.enabled = false;
             lens.nearClipPlane = 0.05f;
@@ -265,33 +262,6 @@ namespace Wirenook.World.Editor
 
             report.Add($"scene: {(existed ? "updated" : "created")} {ScenePath}, {count} objects" +
                        (removed > 0 ? $", {removed} removed" : ""));
-        }
-
-        /// <summary>The ground, the night sky with the rabbit's moon in the north, and the light everything outdoors is seen by.</summary>
-        private static void Surroundings(WorldKit kit, GameObject world)
-        {
-            // The town's stone, for whichever part of the world asks first.
-            kit.Stone("dungeon-wall", "bricks", 0.5f);
-
-            // Out to the mountains (WorldBuild.Wilds): two metres to a tile, a metre to a square.
-            kit.Lit("ground", Color.white, "checker-night", 0f, new Vector2(140f, 140f));
-            kit.Box(world, "Ground", "ground", new Vector3(0f, -0.25f, 8f), new Vector3(280f, 0.5f, 280f));
-
-            GameObject moonlight = kit.Node(world, "Moonlight", new Vector3(0f, 20f, 0f), new Vector3(52f, 24f, 0f));
-            var light = kit.Get<Light>(moonlight);
-            light.type = LightType.Directional;
-            light.color = WorldArt.Colour("panel-strong");
-            light.intensity = 0.85f;
-            light.shadows = LightShadows.Soft;
-            light.shadowStrength = 0.6f;
-            light.lightmapBakeType = LightmapBakeType.Realtime;
-
-            Sky(kit, world);
-            RenderSettings.sun = light;
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = Color.Lerp(WorldArt.Colour("lilac-1"), WorldArt.Colour("lavender"), 0.5f) * 0.9f;
-            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-            RenderSettings.fog = false;
         }
 
         // ---- shared pieces ----

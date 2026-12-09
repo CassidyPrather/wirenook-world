@@ -225,6 +225,176 @@ namespace Wirenook.World.Editor
                 return Colour("banana");
             });
 
+            // ---- the site's own surfaces ----
+
+            // A page's floor: the panel's pale blue with the press kit's lavender dot grid, a dot every
+            // half metre at two metres to the tile.
+            Texture("site-dots", 32, 32, true, (x, y, w, h) =>
+            {
+                bool dot = x % 8 >= 3 && x % 8 <= 4 && y % 8 >= 3 && y % 8 <= 4;
+                if (dot) return lavender;
+                return Noise(x, y, 71u) > 0.97f ? Colour("panel-strong") : Colour("panel");
+            }, true, true);
+            // The night's version is drawn by the same material darkened; this one is for the edges of
+            // a page: the site's diagonal stripes of its panels, blue on sky.
+            Texture("site-stripes", 16, 16, true, (x, y, w, h) => (x + y) % 16 < 7 ? Colour("blue") : Colour("sky"), true, true);
+            // Paths between pages: the site's checker in ice and lavender.
+            Texture("site-checker", 2, 2, true, (x, y, w, h) => (x + y) % 2 == 0 ? Colour("panel-strong") : Colour("lavender"));
+
+            // Noise that tiles, smooth, for the clouds of the sky shaders: four octaves of value noise
+            // on lattices that divide the picture evenly, so its edges meet.
+            Texture("cloud-noise", 128, 128, true, (x, y, w, h) =>
+            {
+                float sum = 0f, weight = 0f, amplitude = 1f;
+                for (int octave = 0; octave < 4; octave++)
+                {
+                    int cells = 4 << octave;
+                    float fx = (float)x / w * cells, fy = (float)y / h * cells;
+                    int ix = Mathf.FloorToInt(fx), iy = Mathf.FloorToInt(fy);
+                    float tx = fx - ix, ty = fy - iy;
+                    tx = tx * tx * (3f - 2f * tx);
+                    ty = ty * ty * (3f - 2f * ty);
+                    float Corner(int cx, int cy) => Shape.Hash((uint)(((cx % cells) + cells) % cells * 131 + ((cy % cells) + cells) % cells), 900u + (uint)octave);
+                    float value = Mathf.Lerp(Mathf.Lerp(Corner(ix, iy), Corner(ix + 1, iy), tx), Mathf.Lerp(Corner(ix, iy + 1), Corner(ix + 1, iy + 1), tx), ty);
+                    sum += value * amplitude;
+                    weight += amplitude;
+                    amplitude *= 0.5f;
+                }
+                float v = sum / weight;
+                return new Color(v, v, v, 1f);
+            }, false, false);
+        }
+
+        // ---- the winter cabbages ----
+
+        /// <summary>
+        /// The picture of a Calabi–Yau manifold (the surface z1^n + z2^n = 1, drawn as Andrew Hanson
+        /// drew it; the arithmetic is net.wirenook.assets' CalabiYauCurve), a metre across, for
+        /// Shaders/WirenookDither.shader with _Manifold on. The real parts of z1 and z2 lie flat;
+        /// the imaginary parts go in the second texture coordinate, and the shader mixes them at an
+        /// angle that turns, so the surface folds through itself as it drifts. One side only: the
+        /// material draws both.
+        /// </summary>
+        public static Mesh Manifold(int degree, int across, int along)
+        {
+            string path = $"{Root}/Meshes/manifold-{degree}.asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            bool fresh = mesh == null;
+            if (fresh) mesh = new Mesh { name = "manifold-" + degree };
+
+            var vertices = new List<Vector3>();
+            var imaginary = new List<Vector2>();
+            var colours = new List<Color>();
+            var triangles = new List<int>();
+            string[] swatches = { "lavender", "sky", "pink", "cyan", "ice" };
+            const float rim = 1.1f;
+            float scale = 0.5f / 1.6f;
+            for (int k1 = 0; k1 < degree; k1++)
+            {
+                for (int k2 = 0; k2 < degree; k2++)
+                {
+                    int start = vertices.Count;
+                    Color colour = Colour(swatches[(k1 * degree + k2) % swatches.Length]);
+                    for (int j = 0; j <= along; j++)
+                    {
+                        for (int i = 0; i <= across; i++)
+                        {
+                            double x = Math.PI / 2.0 * i / across;
+                            double y = -rim + 2.0 * rim * j / along;
+                            (double r1, double i1, double r2, double i2) = ManifoldPoint(degree, k1, k2, x, y);
+                            vertices.Add(new Vector3((float)r1, 0f, (float)r2) * scale);
+                            imaginary.Add(new Vector2((float)i1, (float)i2) * scale);
+                            colours.Add(colour);
+                        }
+                    }
+                    for (int j = 0; j < along; j++)
+                    {
+                        for (int i = 0; i < across; i++)
+                        {
+                            int a = start + j * (across + 1) + i, b = a + 1, c = a + across + 1, d = c + 1;
+                            triangles.AddRange(new[] { a, c, b, b, c, d });
+                        }
+                    }
+                }
+            }
+
+            mesh.Clear();
+            mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(1, imaginary);
+            mesh.SetColors(colours);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            // The shader moves every point up and down by as much as the surface reaches either way.
+            mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1.4f);
+            if (fresh) AssetDatabase.CreateAsset(mesh, path);
+            else EditorUtility.SetDirty(mesh);
+            return mesh;
+        }
+
+        /// <summary>z1 = e^(2 pi i k1/n) cos(x+iy)^(2/n), z2 = e^(2 pi i k2/n) sin(x+iy)^(2/n): their real and imaginary parts.</summary>
+        private static (double, double, double, double) ManifoldPoint(int n, int k1, int k2, double x, double y)
+        {
+            // cos(x+iy) = cos x cosh y - i sin x sinh y; sin(x+iy) = sin x cosh y + i cos x sinh y.
+            double cr = Math.Cos(x) * Math.Cosh(y), ci = -Math.Sin(x) * Math.Sinh(y);
+            double sr = Math.Sin(x) * Math.Cosh(y), si = Math.Cos(x) * Math.Sinh(y);
+            (double, double) Root(double re, double im, int k)
+            {
+                double length = Math.Pow(Math.Sqrt(re * re + im * im), 2.0 / n);
+                double phase = Math.Atan2(im, re) * 2.0 / n + 2.0 * Math.PI * k / n;
+                return (length * Math.Cos(phase), length * Math.Sin(phase));
+            }
+            (double r1, double i1) = Root(cr, ci, k1);
+            (double r2, double i2) = Root(sr, si, k2);
+            return (r1, i1, r2, i2);
+        }
+
+        /// <summary>
+        /// The tone a telephone line makes when it is powered and nothing is dialled: 350 Hz and
+        /// 440 Hz together (the North American dial tone), two seconds that loop without a seam
+        /// (700 and 880 whole cycles). Made by arithmetic, so it is nobody's recording.
+        /// </summary>
+        public static AudioClip DialTone()
+        {
+            const int rate = 22050, seconds = 2;
+            int samples = rate * seconds;
+            using (var stream = new MemoryStream())
+            using (var writer = new BinaryWriter(stream))
+            {
+                writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));
+                writer.Write(36 + samples * 2);
+                writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));
+                writer.Write(16);
+                writer.Write((short)1);
+                writer.Write((short)1);
+                writer.Write(rate);
+                writer.Write(rate * 2);
+                writer.Write((short)2);
+                writer.Write((short)16);
+                writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
+                writer.Write(samples * 2);
+                for (int i = 0; i < samples; i++)
+                {
+                    double t = (double)i / rate;
+                    double value = 0.22 * (Math.Sin(2 * Math.PI * 350 * t) + Math.Sin(2 * Math.PI * 440 * t));
+                    writer.Write((short)Math.Round(value * 32767));
+                }
+                writer.Flush();
+                string path = $"{Root}/Sounds/dial-tone.wav";
+                if (WriteIfChanged(path, stream.ToArray())) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var importer = (AudioImporter)AssetImporter.GetAtPath(path);
+                AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+                if (!importer.forceToMono || settings.loadType != AudioClipLoadType.DecompressOnLoad || settings.compressionFormat != AudioCompressionFormat.Vorbis)
+                {
+                    importer.forceToMono = true;
+                    settings.loadType = AudioClipLoadType.DecompressOnLoad;
+                    settings.compressionFormat = AudioCompressionFormat.Vorbis;
+                    settings.quality = 0.4f;
+                    importer.defaultSampleSettings = settings;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            }
         }
 
         /// <summary>

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: dither
+  m_Shader: {fileID: 4800000, guid: 79e94f153faf34e4595855425f51ad6e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2450
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Cull: 2
+    - _Fade: 0
+    - _Manifold: 0
+    - _Pixel: 2
+    - _Rate: 0.25
+    - _Sway: 35
+    - _Turn: 45
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Light: {r: 0.84313726, g: 0.9843137, b: 1, a: 1}
+    - _LightDir: {r: 0.4, g: 0.8, b: -0.3, a: 0}
+    - _NightLight: {r: 0.45, g: 0.39999998, b: 0.95, a: 1}
+    - _NightShadow: {r: 0.02, g: 0.02, b: 0.079999976, a: 1}
+    - _Shadow: {r: 0.37254903, g: 0.21568628, b: 0.74509805, a: 1}
+  m_BuildTextureStacks: []

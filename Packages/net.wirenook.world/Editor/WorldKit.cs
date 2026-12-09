@@ -368,7 +368,7 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>The one material every prop is drawn with: colours from the mesh, a pixel grain over them.</summary>
-        private Material PropMaterial()
+        internal Material PropMaterial()
         {
             if (_materials.TryGetValue("prop", out Material known)) return known;
             Material material = Asset("prop", Shader.Find("Wirenook/World/Prop"));
