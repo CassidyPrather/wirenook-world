@@ -1,7 +1,7 @@
 {
   "$comment": "The menu boards in the avatar hall, in the order of their atlas (scripts/hall-pictures.py draws them from Spec/menus.json, which `scripts/world.sh features` copies from cass-avatar). Each is one submenu of one avatar's expressions menu, given by its path, and drawn with the menu's own icons and words; the note is one line of what the menu does not say. A renamed menu entry breaks the build until its path here is renamed too. `bay` names the bay of Spec/pedestals.json (place hall:<bay>) whose back wall the board hangs on, in the order given.",
   "boards": [
-    { "bay": "tragedian", "slug": "tragedian", "path": ["Presence"], "note": "You load as a Ghost: nobody but backstage sees or hears you. The lit preset is the one in force." },
+    { "bay": "tragedian", "slug": "tragedian", "path": ["Presence"], "note": "You load Backstage: nobody but backstage sees or hears you. The lit preset is the one in force." },
     { "bay": "tragedian", "slug": "tragedian", "path": ["Presence", "Settings"], "note": "One of each lit: who sees you, who hears you. See the audience starts on, seen by the audience off." },
     { "bay": "tragedian", "slug": "tragedian", "path": ["Presence", "Choose"], "note": "Aim with your head and hold Mark on someone until the reticle shows a green disc." },
     { "bay": "tragedian", "slug": "tragedian", "path": ["Dash"], "note": "Jump while moving and you are carried that way. Try it on the long walk outside, north." },

@@ -23,7 +23,7 @@
     {
       "icon": "locomotion",
       "group": "moving",
-      "label": "Weighty locomotion / Walk styles to choose between / Machine locomotion"
+      "label": "Weighty locomotion / Walk styles to choose between / Machine locomotion / Flying"
     },
     {
       "icon": "ring",
@@ -299,6 +299,7 @@
         "ios"
       ],
       "cells": {
+        "locomotion": "all",
         "presence": "all",
         "flight": "pc"
       }
@@ -311,6 +312,7 @@
         "ios"
       ],
       "cells": {
+        "locomotion": "all",
         "presence": "all",
         "game-master": "all",
         "megaphone": "pc",
@@ -325,6 +327,7 @@
         "pc"
       ],
       "cells": {
+        "locomotion": "pc",
         "presence": "pc",
         "game-master": "pc",
         "megaphone": "pc",
@@ -341,6 +344,7 @@
         "ios"
       ],
       "cells": {
+        "locomotion": "all",
         "presence": "all",
         "game-master": "all",
         "megaphone": "pc",
@@ -356,6 +360,7 @@
         "android"
       ],
       "cells": {
+        "locomotion": "all",
         "info": "all"
       }
     }

@@ -106,7 +106,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -136,36 +136,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -173,36 +173,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -278,7 +278,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -308,36 +308,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -345,36 +345,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -459,7 +459,7 @@
           {
             "name": "Tools",
             "type": "SubMenu",
-            "icon": "more",
+            "icon": "tools",
             "entries": [
               {
                 "name": "Laser Pointer",
@@ -518,37 +518,37 @@
                   {
                     "name": "Follow me",
                     "type": "Toggle",
-                    "icon": "catch-up",
+                    "icon": "notice-follow",
                     "entries": null
                   },
                   {
                     "name": "Wait up",
                     "type": "Toggle",
-                    "icon": "info",
+                    "icon": "notice-wait",
                     "entries": null
                   },
                   {
                     "name": "Regroup",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   },
                   {
                     "name": "Look here",
                     "type": "Toggle",
-                    "icon": "laser-pointer",
+                    "icon": "notice-look",
                     "entries": null
                   },
                   {
                     "name": "Back soon",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "notice-back-soon",
                     "entries": null
                   },
                   {
                     "name": "All clear",
                     "type": "Toggle",
-                    "icon": "wirenook",
+                    "icon": "notice-all-clear",
                     "entries": null
                   }
                 ]
@@ -612,7 +612,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -642,36 +642,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -679,36 +679,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -768,7 +768,7 @@
           {
             "name": "Tools",
             "type": "SubMenu",
-            "icon": "more",
+            "icon": "tools",
             "entries": [
               {
                 "name": "Laser Pointer",
@@ -796,7 +796,7 @@
                   {
                     "name": "Place",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "place",
                     "entries": null
                   }
                 ]
@@ -821,37 +821,37 @@
                   {
                     "name": "Follow me",
                     "type": "Toggle",
-                    "icon": "catch-up",
+                    "icon": "notice-follow",
                     "entries": null
                   },
                   {
                     "name": "Wait up",
                     "type": "Toggle",
-                    "icon": "info",
+                    "icon": "notice-wait",
                     "entries": null
                   },
                   {
                     "name": "Regroup",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   },
                   {
                     "name": "Look here",
                     "type": "Toggle",
-                    "icon": "laser-pointer",
+                    "icon": "notice-look",
                     "entries": null
                   },
                   {
                     "name": "Back soon",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "notice-back-soon",
                     "entries": null
                   },
                   {
                     "name": "All clear",
                     "type": "Toggle",
-                    "icon": "wirenook",
+                    "icon": "notice-all-clear",
                     "entries": null
                   }
                 ]
@@ -915,7 +915,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -945,36 +945,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -982,36 +982,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1071,7 +1071,7 @@
           {
             "name": "Tools",
             "type": "SubMenu",
-            "icon": "more",
+            "icon": "tools",
             "entries": [
               {
                 "name": "Laser Pointer",
@@ -1099,7 +1099,7 @@
                   {
                     "name": "Place",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "place",
                     "entries": null
                   }
                 ]
@@ -1124,37 +1124,37 @@
                   {
                     "name": "Follow me",
                     "type": "Toggle",
-                    "icon": "catch-up",
+                    "icon": "notice-follow",
                     "entries": null
                   },
                   {
                     "name": "Wait up",
                     "type": "Toggle",
-                    "icon": "info",
+                    "icon": "notice-wait",
                     "entries": null
                   },
                   {
                     "name": "Regroup",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   },
                   {
                     "name": "Look here",
                     "type": "Toggle",
-                    "icon": "laser-pointer",
+                    "icon": "notice-look",
                     "entries": null
                   },
                   {
                     "name": "Back soon",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "notice-back-soon",
                     "entries": null
                   },
                   {
                     "name": "All clear",
                     "type": "Toggle",
-                    "icon": "wirenook",
+                    "icon": "notice-all-clear",
                     "entries": null
                   }
                 ]
@@ -1218,7 +1218,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -1248,36 +1248,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1285,36 +1285,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1475,47 +1475,59 @@
       {
         "name": "Shape Course",
         "type": "SubMenu",
-        "icon": "tricks",
+        "icon": "shape-course",
         "entries": [
           {
             "name": "Place",
             "type": "SubMenu",
-            "icon": "drop",
+            "icon": "place",
             "entries": [
               {
                 "name": "Triangle",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-triangle",
                 "entries": null
               },
               {
                 "name": "Square",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-square",
                 "entries": null
               },
               {
                 "name": "Circle",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-circle",
                 "entries": null
               },
               {
                 "name": "Gate Left",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "gate-left",
                 "entries": null
               },
               {
                 "name": "Gate Right",
+                "type": "Toggle",
+                "icon": "gate-right",
+                "entries": null
+              },
+              {
+                "name": "Sign",
+                "type": "Toggle",
+                "icon": "sign",
+                "entries": null
+              },
+              {
+                "name": "Set down",
                 "type": "Button",
                 "icon": "drop",
                 "entries": null
               },
               {
-                "name": "Sign",
-                "type": "Button",
-                "icon": "drop",
+                "name": "Turn it",
+                "type": "RadialPuppet",
+                "icon": "turn",
                 "entries": null
               }
             ]
@@ -1523,7 +1535,7 @@
           {
             "name": "Open Course",
             "type": "Toggle",
-            "icon": "world-anchor",
+            "icon": "course-live",
             "entries": null
           },
           {
@@ -1535,7 +1547,7 @@
           {
             "name": "Clear All",
             "type": "Button",
-            "icon": "pick-up",
+            "icon": "clear-all",
             "entries": null
           }
         ]
@@ -1589,7 +1601,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -1619,36 +1631,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1656,36 +1668,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1768,37 +1780,37 @@
           {
             "name": "Weighty",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-weighty",
             "entries": null
           },
           {
             "name": "Light",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-light",
             "entries": null
           },
           {
             "name": "Sway",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-sway",
             "entries": null
           },
           {
             "name": "Bouncy",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-bouncy",
             "entries": null
           },
           {
             "name": "Swagger",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-swagger",
             "entries": null
           },
           {
             "name": "Dainty",
             "type": "Toggle",
-            "icon": "locomotion",
+            "icon": "gait-dainty",
             "entries": null
           }
         ]
@@ -1864,7 +1876,7 @@
           {
             "name": "Shuffle",
             "type": "Toggle",
-            "icon": "reset",
+            "icon": "shuffle",
             "entries": null
           }
         ]
@@ -1894,36 +1906,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -1931,36 +1943,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -2023,36 +2035,36 @@
               {
                 "name": "Head",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-head",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -2060,36 +2072,36 @@
               {
                 "name": "Whole Body",
                 "type": "SubMenu",
-                "icon": "censor",
+                "icon": "censor-body",
                 "entries": [
                   {
                     "name": "Always",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-always",
                     "entries": null
                   },
                   {
                     "name": "In Mirrors",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors",
                     "entries": null
                   },
                   {
                     "name": "In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors Or Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-or-photos",
                     "entries": null
                   },
                   {
                     "name": "Mirrors In Photos",
                     "type": "Toggle",
-                    "icon": "censor",
+                    "icon": "when-mirrors-in-photos",
                     "entries": null
                   }
                 ]
@@ -2274,47 +2286,59 @@
       {
         "name": "Shape Course",
         "type": "SubMenu",
-        "icon": "tricks",
+        "icon": "shape-course",
         "entries": [
           {
             "name": "Place",
             "type": "SubMenu",
-            "icon": "drop",
+            "icon": "place",
             "entries": [
               {
                 "name": "Triangle",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-triangle",
                 "entries": null
               },
               {
                 "name": "Square",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-square",
                 "entries": null
               },
               {
                 "name": "Circle",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "shape-circle",
                 "entries": null
               },
               {
                 "name": "Gate Left",
-                "type": "Button",
-                "icon": "drop",
+                "type": "Toggle",
+                "icon": "gate-left",
                 "entries": null
               },
               {
                 "name": "Gate Right",
+                "type": "Toggle",
+                "icon": "gate-right",
+                "entries": null
+              },
+              {
+                "name": "Sign",
+                "type": "Toggle",
+                "icon": "sign",
+                "entries": null
+              },
+              {
+                "name": "Set down",
                 "type": "Button",
                 "icon": "drop",
                 "entries": null
               },
               {
-                "name": "Sign",
-                "type": "Button",
-                "icon": "drop",
+                "name": "Turn it",
+                "type": "RadialPuppet",
+                "icon": "turn",
                 "entries": null
               }
             ]
@@ -2322,7 +2346,7 @@
           {
             "name": "Open Course",
             "type": "Toggle",
-            "icon": "world-anchor",
+            "icon": "course-live",
             "entries": null
           },
           {
@@ -2334,7 +2358,7 @@
           {
             "name": "Clear All",
             "type": "Button",
-            "icon": "pick-up",
+            "icon": "clear-all",
             "entries": null
           }
         ]
@@ -2369,12 +2393,6 @@
         "entries": null
       },
       {
-        "name": "Invisible",
-        "type": "Toggle",
-        "icon": "unseen",
-        "entries": null
-      },
-      {
         "name": "Presence",
         "type": "SubMenu",
         "icon": "presence",
@@ -2382,31 +2400,31 @@
           {
             "name": "Shown to everyone",
             "type": "Toggle",
-            "icon": "seen",
+            "icon": "shown-everyone",
             "entries": null
           },
           {
             "name": "Shown to the audience",
             "type": "Toggle",
-            "icon": "unseen",
+            "icon": "shown-audience",
             "entries": null
           },
           {
             "name": "Heard by everyone",
             "type": "Toggle",
-            "icon": "sound",
+            "icon": "heard-everyone",
             "entries": null
           },
           {
             "name": "Heard by the audience",
             "type": "Toggle",
-            "icon": "sound-off",
+            "icon": "heard-audience",
             "entries": null
           },
           {
             "name": "Mask",
             "type": "Toggle",
-            "icon": "expressions",
+            "icon": "mask",
             "entries": null
           }
         ]
@@ -2435,12 +2453,6 @@
         "entries": null
       },
       {
-        "name": "Invisible",
-        "type": "Toggle",
-        "icon": "unseen",
-        "entries": null
-      },
-      {
         "name": "Presence",
         "type": "SubMenu",
         "icon": "presence",
@@ -2448,66 +2460,66 @@
           {
             "name": "Everyone",
             "type": "Toggle",
-            "icon": "seen",
+            "icon": "on-stage",
             "entries": null
           },
           {
-            "name": "Ghost",
+            "name": "Backstage",
             "type": "Toggle",
-            "icon": "presence",
+            "icon": "backstage",
             "entries": null
           },
           {
             "name": "Narrate",
             "type": "Toggle",
-            "icon": "megaphone",
+            "icon": "narrate",
             "entries": null
           },
           {
             "name": "Whisper",
             "type": "Toggle",
-            "icon": "sound",
+            "icon": "whisper",
             "entries": null
           },
           {
             "name": "Appear",
             "type": "Toggle",
-            "icon": "target",
+            "icon": "appear",
             "entries": null
           },
           {
             "name": "Choose",
             "type": "SubMenu",
-            "icon": "target",
+            "icon": "choose",
             "entries": [
               {
                 "name": "Aim",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "aim",
                 "entries": null
               },
               {
                 "name": "Mark (hold)",
                 "type": "Button",
-                "icon": "ping",
+                "icon": "mark",
                 "entries": null
               },
               {
                 "name": "Unmark (hold)",
                 "type": "Button",
-                "icon": "back",
+                "icon": "unmark",
                 "entries": null
               },
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "reset",
+                "icon": "clear-all",
                 "entries": null
               },
               {
                 "name": "Fists as buttons",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "fists",
                 "entries": null
               }
             ]
@@ -2520,49 +2532,49 @@
               {
                 "name": "Shown to everyone",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "shown-everyone",
                 "entries": null
               },
               {
                 "name": "Shown to no one",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "shown-no-one",
                 "entries": null
               },
               {
                 "name": "Shown to the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "shown-chosen",
                 "entries": null
               },
               {
                 "name": "Heard by everyone",
                 "type": "Toggle",
-                "icon": "sound",
+                "icon": "heard-everyone",
                 "entries": null
               },
               {
                 "name": "Heard by no one",
                 "type": "Toggle",
-                "icon": "sound-off",
+                "icon": "heard-no-one",
                 "entries": null
               },
               {
                 "name": "Heard by the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "heard-chosen",
                 "entries": null
               },
               {
                 "name": "See the audience",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "see-audience",
                 "entries": null
               },
               {
                 "name": "Seen by the audience",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "seen-by-audience",
                 "entries": null
               }
             ]
@@ -2570,7 +2582,7 @@
           {
             "name": "Mask",
             "type": "Toggle",
-            "icon": "expressions",
+            "icon": "mask",
             "entries": null
           }
         ]
@@ -2594,37 +2606,37 @@
               {
                 "name": "1d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d6",
                 "entries": null
               },
               {
                 "name": "2d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d6",
                 "entries": null
               },
               {
                 "name": "1d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d20",
                 "entries": null
               },
               {
                 "name": "2d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d20",
                 "entries": null
               },
               {
                 "name": "Roll in secret",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "roll-secret",
                 "entries": null
               },
               {
                 "name": "Backstage sees secrets",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "secrets-backstage",
                 "entries": null
               },
               {
@@ -2638,12 +2650,12 @@
           {
             "name": "Pause",
             "type": "SubMenu",
-            "icon": "pause",
+            "icon": "pause-zone",
             "entries": [
               {
                 "name": "Pause here",
                 "type": "Button",
-                "icon": "pause",
+                "icon": "pause-here",
                 "entries": null
               },
               {
@@ -2655,7 +2667,7 @@
               {
                 "name": "Size",
                 "type": "RadialPuppet",
-                "icon": "zone",
+                "icon": "size",
                 "entries": null
               }
             ]
@@ -2663,23 +2675,23 @@
           {
             "name": "Block obnoxious effects",
             "type": "Toggle",
-            "icon": "censor",
+            "icon": "block-effects",
             "entries": null
           },
           {
             "name": "Zones",
             "type": "SubMenu",
-            "icon": "zone",
+            "icon": "zones",
             "entries": [
               {
                 "name": "Zone 1",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-1",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -2691,13 +2703,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -2705,12 +2717,12 @@
               {
                 "name": "Zone 2",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-2",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -2722,13 +2734,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -2736,12 +2748,12 @@
               {
                 "name": "Zone 3",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-3",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -2753,13 +2765,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -2769,7 +2781,7 @@
           {
             "name": "Pointer",
             "type": "SubMenu",
-            "icon": "finger-light",
+            "icon": "pointer",
             "entries": [
               {
                 "name": "Finger light",
@@ -2786,7 +2798,7 @@
               {
                 "name": "Light when I point",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "point-light",
                 "entries": null
               }
             ]
@@ -2799,25 +2811,25 @@
               {
                 "name": "Aim the door",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "aim-door",
                 "entries": null
               },
               {
                 "name": "Door open",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "door-open",
                 "entries": null
               },
               {
                 "name": "Aim the way out",
                 "type": "Toggle",
-                "icon": "teleport-pair",
+                "icon": "aim-exit",
                 "entries": null
               },
               {
                 "name": "Leads there (off: to me)",
                 "type": "Toggle",
-                "icon": "catch-up",
+                "icon": "portal-leads",
                 "entries": null
               }
             ]
@@ -2830,18 +2842,18 @@
               {
                 "name": "Skeleton key",
                 "type": "Toggle",
-                "icon": "key",
+                "icon": "skeleton-key",
                 "entries": null
               },
               {
                 "name": "Send",
                 "type": "SubMenu",
-                "icon": "contacts",
+                "icon": "send",
                 "entries": [
                   {
                     "name": "Heat",
                     "type": "SubMenu",
-                    "icon": "trait-fire",
+                    "icon": "heat",
                     "entries": [
                       {
                         "name": "Fire",
@@ -2852,7 +2864,7 @@
                       {
                         "name": "Hot",
                         "type": "Toggle",
-                        "icon": "trait-fire",
+                        "icon": "trait-hot",
                         "entries": null
                       }
                     ]
@@ -2871,7 +2883,7 @@
                       {
                         "name": "Freezer",
                         "type": "Toggle",
-                        "icon": "trait-ice",
+                        "icon": "trait-freezer",
                         "entries": null
                       }
                     ]
@@ -2890,7 +2902,7 @@
                       {
                         "name": "Wet",
                         "type": "Toggle",
-                        "icon": "trait-water",
+                        "icon": "trait-wet",
                         "entries": null
                       }
                     ]
@@ -2904,12 +2916,12 @@
                   {
                     "name": "Harm",
                     "type": "SubMenu",
-                    "icon": "trait-bonk",
+                    "icon": "harm",
                     "entries": [
                       {
                         "name": "Damage",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-damage",
                         "entries": null
                       },
                       {
@@ -2921,19 +2933,19 @@
                       {
                         "name": "DamageSharp",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-sharp",
                         "entries": null
                       },
                       {
                         "name": "Weapon",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-weapon",
                         "entries": null
                       },
                       {
                         "name": "Projectile",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-projectile",
                         "entries": null
                       }
                     ]
@@ -2941,7 +2953,7 @@
                   {
                     "name": "Gear",
                     "type": "SubMenu",
-                    "icon": "shield",
+                    "icon": "equipment",
                     "entries": [
                       {
                         "name": "Shield",
@@ -2952,7 +2964,7 @@
                       {
                         "name": "Ammunition",
                         "type": "Toggle",
-                        "icon": "shield",
+                        "icon": "trait-ammunition",
                         "entries": null
                       }
                     ]
@@ -2960,7 +2972,7 @@
                   {
                     "name": "Food",
                     "type": "SubMenu",
-                    "icon": "trait-snack",
+                    "icon": "food",
                     "entries": [
                       {
                         "name": "Consumable",
@@ -2971,13 +2983,13 @@
                       {
                         "name": "ConsumableFood",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-food",
                         "entries": null
                       },
                       {
                         "name": "ConsumableDrink",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-drink",
                         "entries": null
                       }
                     ]
@@ -2985,7 +2997,7 @@
                   {
                     "name": "Craft",
                     "type": "SubMenu",
-                    "icon": "trait-brush",
+                    "icon": "craft",
                     "entries": [
                       {
                         "name": "Brush",
@@ -2996,7 +3008,7 @@
                       {
                         "name": "Dye",
                         "type": "Toggle",
-                        "icon": "trait-brush",
+                        "icon": "trait-dye",
                         "entries": null
                       }
                     ]
@@ -3013,48 +3025,48 @@
               {
                 "name": "Say",
                 "type": "SubMenu",
-                "icon": "notice",
+                "icon": "say",
                 "entries": [
                   {
                     "name": "Cards up",
                     "type": "Toggle",
-                    "icon": "notice",
+                    "icon": "say-cards-up",
                     "entries": null
                   },
                   {
                     "name": "Cards down",
                     "type": "Toggle",
-                    "icon": "away",
+                    "icon": "say-cards-down",
                     "entries": null
                   },
                   {
                     "name": "Your turn",
                     "type": "Toggle",
-                    "icon": "target",
+                    "icon": "say-your-turn",
                     "entries": null
                   },
                   {
                     "name": "One at a time",
                     "type": "Toggle",
-                    "icon": "megaphone",
+                    "icon": "say-one-at-a-time",
                     "entries": null
                   },
                   {
                     "name": "Time passes",
                     "type": "Toggle",
-                    "icon": "nap",
+                    "icon": "say-time-passes",
                     "entries": null
                   },
                   {
                     "name": "Short break",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "say-short-break",
                     "entries": null
                   },
                   {
                     "name": "Gather round",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   }
                 ]
@@ -3062,7 +3074,7 @@
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "pick-up",
+                "icon": "clear-all",
                 "entries": null
               }
             ]
@@ -3089,19 +3101,19 @@
           {
             "name": "Dash on jump",
             "type": "Toggle",
-            "icon": "run",
+            "icon": "dash-jump",
             "entries": null
           },
           {
             "name": "Hold to dash",
             "type": "Button",
-            "icon": "run",
+            "icon": "dash-hold",
             "entries": null
           },
           {
             "name": "Dash speed",
             "type": "RadialPuppet",
-            "icon": "run",
+            "icon": "dash-speed",
             "entries": null
           }
         ]
@@ -3124,12 +3136,6 @@
         "entries": null
       },
       {
-        "name": "Invisible",
-        "type": "Toggle",
-        "icon": "unseen",
-        "entries": null
-      },
-      {
         "name": "Presence",
         "type": "SubMenu",
         "icon": "presence",
@@ -3137,66 +3143,66 @@
           {
             "name": "Everyone",
             "type": "Toggle",
-            "icon": "seen",
+            "icon": "on-stage",
             "entries": null
           },
           {
-            "name": "Ghost",
+            "name": "Backstage",
             "type": "Toggle",
-            "icon": "presence",
+            "icon": "backstage",
             "entries": null
           },
           {
             "name": "Narrate",
             "type": "Toggle",
-            "icon": "megaphone",
+            "icon": "narrate",
             "entries": null
           },
           {
             "name": "Whisper",
             "type": "Toggle",
-            "icon": "sound",
+            "icon": "whisper",
             "entries": null
           },
           {
             "name": "Appear",
             "type": "Toggle",
-            "icon": "target",
+            "icon": "appear",
             "entries": null
           },
           {
             "name": "Choose",
             "type": "SubMenu",
-            "icon": "target",
+            "icon": "choose",
             "entries": [
               {
                 "name": "Aim",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "aim",
                 "entries": null
               },
               {
                 "name": "Mark (hold)",
                 "type": "Button",
-                "icon": "ping",
+                "icon": "mark",
                 "entries": null
               },
               {
                 "name": "Unmark (hold)",
                 "type": "Button",
-                "icon": "back",
+                "icon": "unmark",
                 "entries": null
               },
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "reset",
+                "icon": "clear-all",
                 "entries": null
               },
               {
                 "name": "Fists as buttons",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "fists",
                 "entries": null
               }
             ]
@@ -3209,49 +3215,49 @@
               {
                 "name": "Shown to everyone",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "shown-everyone",
                 "entries": null
               },
               {
                 "name": "Shown to no one",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "shown-no-one",
                 "entries": null
               },
               {
                 "name": "Shown to the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "shown-chosen",
                 "entries": null
               },
               {
                 "name": "Heard by everyone",
                 "type": "Toggle",
-                "icon": "sound",
+                "icon": "heard-everyone",
                 "entries": null
               },
               {
                 "name": "Heard by no one",
                 "type": "Toggle",
-                "icon": "sound-off",
+                "icon": "heard-no-one",
                 "entries": null
               },
               {
                 "name": "Heard by the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "heard-chosen",
                 "entries": null
               },
               {
                 "name": "See the audience",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "see-audience",
                 "entries": null
               },
               {
                 "name": "Seen by the audience",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "seen-by-audience",
                 "entries": null
               }
             ]
@@ -3259,7 +3265,7 @@
           {
             "name": "Mask",
             "type": "Toggle",
-            "icon": "expressions",
+            "icon": "mask",
             "entries": null
           }
         ]
@@ -3284,19 +3290,19 @@
           {
             "name": "Dash on jump",
             "type": "Toggle",
-            "icon": "run",
+            "icon": "dash-jump",
             "entries": null
           },
           {
             "name": "Hold to dash",
             "type": "Button",
-            "icon": "run",
+            "icon": "dash-hold",
             "entries": null
           },
           {
             "name": "Dash speed",
             "type": "RadialPuppet",
-            "icon": "run",
+            "icon": "dash-speed",
             "entries": null
           }
         ]
@@ -3320,37 +3326,37 @@
               {
                 "name": "1d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d6",
                 "entries": null
               },
               {
                 "name": "2d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d6",
                 "entries": null
               },
               {
                 "name": "1d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d20",
                 "entries": null
               },
               {
                 "name": "2d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d20",
                 "entries": null
               },
               {
                 "name": "Roll in secret",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "roll-secret",
                 "entries": null
               },
               {
                 "name": "Backstage sees secrets",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "secrets-backstage",
                 "entries": null
               },
               {
@@ -3364,12 +3370,12 @@
           {
             "name": "Pause",
             "type": "SubMenu",
-            "icon": "pause",
+            "icon": "pause-zone",
             "entries": [
               {
                 "name": "Pause here",
                 "type": "Button",
-                "icon": "pause",
+                "icon": "pause-here",
                 "entries": null
               },
               {
@@ -3381,7 +3387,7 @@
               {
                 "name": "Size",
                 "type": "RadialPuppet",
-                "icon": "zone",
+                "icon": "size",
                 "entries": null
               }
             ]
@@ -3389,23 +3395,23 @@
           {
             "name": "Block obnoxious effects",
             "type": "Toggle",
-            "icon": "censor",
+            "icon": "block-effects",
             "entries": null
           },
           {
             "name": "Zones",
             "type": "SubMenu",
-            "icon": "zone",
+            "icon": "zones",
             "entries": [
               {
                 "name": "Zone 1",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-1",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -3417,13 +3423,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -3431,12 +3437,12 @@
               {
                 "name": "Zone 2",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-2",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -3448,13 +3454,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -3462,12 +3468,12 @@
               {
                 "name": "Zone 3",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-3",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -3479,13 +3485,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -3495,7 +3501,7 @@
           {
             "name": "Pointer",
             "type": "SubMenu",
-            "icon": "finger-light",
+            "icon": "pointer",
             "entries": [
               {
                 "name": "Finger light",
@@ -3512,7 +3518,7 @@
               {
                 "name": "Light when I point",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "point-light",
                 "entries": null
               }
             ]
@@ -3525,25 +3531,25 @@
               {
                 "name": "Aim the door",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "aim-door",
                 "entries": null
               },
               {
                 "name": "Door open",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "door-open",
                 "entries": null
               },
               {
                 "name": "Aim the way out",
                 "type": "Toggle",
-                "icon": "teleport-pair",
+                "icon": "aim-exit",
                 "entries": null
               },
               {
                 "name": "Leads there (off: to me)",
                 "type": "Toggle",
-                "icon": "catch-up",
+                "icon": "portal-leads",
                 "entries": null
               }
             ]
@@ -3556,18 +3562,18 @@
               {
                 "name": "Skeleton key",
                 "type": "Toggle",
-                "icon": "key",
+                "icon": "skeleton-key",
                 "entries": null
               },
               {
                 "name": "Send",
                 "type": "SubMenu",
-                "icon": "contacts",
+                "icon": "send",
                 "entries": [
                   {
                     "name": "Heat",
                     "type": "SubMenu",
-                    "icon": "trait-fire",
+                    "icon": "heat",
                     "entries": [
                       {
                         "name": "Fire",
@@ -3578,7 +3584,7 @@
                       {
                         "name": "Hot",
                         "type": "Toggle",
-                        "icon": "trait-fire",
+                        "icon": "trait-hot",
                         "entries": null
                       }
                     ]
@@ -3597,7 +3603,7 @@
                       {
                         "name": "Freezer",
                         "type": "Toggle",
-                        "icon": "trait-ice",
+                        "icon": "trait-freezer",
                         "entries": null
                       }
                     ]
@@ -3616,7 +3622,7 @@
                       {
                         "name": "Wet",
                         "type": "Toggle",
-                        "icon": "trait-water",
+                        "icon": "trait-wet",
                         "entries": null
                       }
                     ]
@@ -3630,12 +3636,12 @@
                   {
                     "name": "Harm",
                     "type": "SubMenu",
-                    "icon": "trait-bonk",
+                    "icon": "harm",
                     "entries": [
                       {
                         "name": "Damage",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-damage",
                         "entries": null
                       },
                       {
@@ -3647,19 +3653,19 @@
                       {
                         "name": "DamageSharp",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-sharp",
                         "entries": null
                       },
                       {
                         "name": "Weapon",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-weapon",
                         "entries": null
                       },
                       {
                         "name": "Projectile",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-projectile",
                         "entries": null
                       }
                     ]
@@ -3667,7 +3673,7 @@
                   {
                     "name": "Gear",
                     "type": "SubMenu",
-                    "icon": "shield",
+                    "icon": "equipment",
                     "entries": [
                       {
                         "name": "Shield",
@@ -3678,7 +3684,7 @@
                       {
                         "name": "Ammunition",
                         "type": "Toggle",
-                        "icon": "shield",
+                        "icon": "trait-ammunition",
                         "entries": null
                       }
                     ]
@@ -3686,7 +3692,7 @@
                   {
                     "name": "Food",
                     "type": "SubMenu",
-                    "icon": "trait-snack",
+                    "icon": "food",
                     "entries": [
                       {
                         "name": "Consumable",
@@ -3697,13 +3703,13 @@
                       {
                         "name": "ConsumableFood",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-food",
                         "entries": null
                       },
                       {
                         "name": "ConsumableDrink",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-drink",
                         "entries": null
                       }
                     ]
@@ -3711,7 +3717,7 @@
                   {
                     "name": "Craft",
                     "type": "SubMenu",
-                    "icon": "trait-brush",
+                    "icon": "craft",
                     "entries": [
                       {
                         "name": "Brush",
@@ -3722,7 +3728,7 @@
                       {
                         "name": "Dye",
                         "type": "Toggle",
-                        "icon": "trait-brush",
+                        "icon": "trait-dye",
                         "entries": null
                       }
                     ]
@@ -3739,40 +3745,40 @@
               {
                 "name": "Crypt",
                 "type": "SubMenu",
-                "icon": "game-master",
+                "icon": "crypt",
                 "entries": [
                   {
                     "name": "Course is live",
                     "type": "Toggle",
-                    "icon": "seen",
+                    "icon": "course-live",
                     "entries": null
                   },
                   {
                     "name": "Elements",
                     "type": "SubMenu",
-                    "icon": "zone",
+                    "icon": "elements",
                     "entries": [
                       {
                         "name": "Hot",
                         "type": "SubMenu",
-                        "icon": "trait-fire",
+                        "icon": "trait-hot",
                         "entries": [
                           {
                             "name": "Aim",
                             "type": "Toggle",
-                            "icon": "drop",
+                            "icon": "aim",
                             "entries": null
                           },
                           {
                             "name": "Set out",
                             "type": "Toggle",
-                            "icon": "seen",
+                            "icon": "set-out",
                             "entries": null
                           },
                           {
                             "name": "Size",
                             "type": "RadialPuppet",
-                            "icon": "zone",
+                            "icon": "size",
                             "entries": null
                           }
                         ]
@@ -3785,19 +3791,19 @@
                           {
                             "name": "Aim",
                             "type": "Toggle",
-                            "icon": "drop",
+                            "icon": "aim",
                             "entries": null
                           },
                           {
                             "name": "Set out",
                             "type": "Toggle",
-                            "icon": "seen",
+                            "icon": "set-out",
                             "entries": null
                           },
                           {
                             "name": "Size",
                             "type": "RadialPuppet",
-                            "icon": "zone",
+                            "icon": "size",
                             "entries": null
                           }
                         ]
@@ -3805,24 +3811,24 @@
                       {
                         "name": "Windy",
                         "type": "SubMenu",
-                        "icon": "trait-wind",
+                        "icon": "windy",
                         "entries": [
                           {
                             "name": "Aim",
                             "type": "Toggle",
-                            "icon": "drop",
+                            "icon": "aim",
                             "entries": null
                           },
                           {
                             "name": "Set out",
                             "type": "Toggle",
-                            "icon": "seen",
+                            "icon": "set-out",
                             "entries": null
                           },
                           {
                             "name": "Size",
                             "type": "RadialPuppet",
-                            "icon": "zone",
+                            "icon": "size",
                             "entries": null
                           }
                         ]
@@ -3832,36 +3838,36 @@
                   {
                     "name": "Danger",
                     "type": "SubMenu",
-                    "icon": "target",
+                    "icon": "danger",
                     "entries": [
                       {
                         "name": "Aim",
                         "type": "Toggle",
-                        "icon": "drop",
+                        "icon": "aim",
                         "entries": null
                       },
                       {
                         "name": "Set out",
                         "type": "Toggle",
-                        "icon": "seen",
+                        "icon": "set-out",
                         "entries": null
                       },
                       {
                         "name": "Size",
                         "type": "RadialPuppet",
-                        "icon": "zone",
+                        "icon": "size",
                         "entries": null
                       },
                       {
                         "name": "Strike once",
                         "type": "Button",
-                        "icon": "target",
+                        "icon": "strike",
                         "entries": null
                       },
                       {
                         "name": "Keep striking",
                         "type": "Toggle",
-                        "icon": "target",
+                        "icon": "strike-repeat",
                         "entries": null
                       }
                     ]
@@ -3869,18 +3875,18 @@
                   {
                     "name": "Barricade",
                     "type": "SubMenu",
-                    "icon": "shield",
+                    "icon": "barricade",
                     "entries": [
                       {
                         "name": "Aim",
                         "type": "Toggle",
-                        "icon": "drop",
+                        "icon": "aim",
                         "entries": null
                       },
                       {
                         "name": "Set out",
                         "type": "Toggle",
-                        "icon": "seen",
+                        "icon": "set-out",
                         "entries": null
                       }
                     ]
@@ -3888,30 +3894,30 @@
                   {
                     "name": "Chest",
                     "type": "SubMenu",
-                    "icon": "key",
+                    "icon": "chest",
                     "entries": [
                       {
                         "name": "Aim",
                         "type": "Toggle",
-                        "icon": "drop",
+                        "icon": "aim",
                         "entries": null
                       },
                       {
                         "name": "Set out",
                         "type": "Toggle",
-                        "icon": "seen",
+                        "icon": "set-out",
                         "entries": null
                       },
                       {
                         "name": "Aim its key",
                         "type": "Toggle",
-                        "icon": "key",
+                        "icon": "aim-key",
                         "entries": null
                       },
                       {
                         "name": "Key set out",
                         "type": "Toggle",
-                        "icon": "key",
+                        "icon": "key-set-out",
                         "entries": null
                       }
                     ]
@@ -3919,18 +3925,18 @@
                   {
                     "name": "Pendulum",
                     "type": "SubMenu",
-                    "icon": "hammer",
+                    "icon": "pendulum",
                     "entries": [
                       {
                         "name": "Aim",
                         "type": "Toggle",
-                        "icon": "drop",
+                        "icon": "aim",
                         "entries": null
                       },
                       {
                         "name": "Set out",
                         "type": "Toggle",
-                        "icon": "seen",
+                        "icon": "set-out",
                         "entries": null
                       }
                     ]
@@ -3938,18 +3944,18 @@
                   {
                     "name": "Rift",
                     "type": "SubMenu",
-                    "icon": "ring",
+                    "icon": "rift",
                     "entries": [
                       {
                         "name": "Aim",
                         "type": "Toggle",
-                        "icon": "drop",
+                        "icon": "aim",
                         "entries": null
                       },
                       {
                         "name": "Set out",
                         "type": "Toggle",
-                        "icon": "seen",
+                        "icon": "set-out",
                         "entries": null
                       }
                     ]
@@ -3959,48 +3965,48 @@
               {
                 "name": "Say",
                 "type": "SubMenu",
-                "icon": "notice",
+                "icon": "say",
                 "entries": [
                   {
                     "name": "Cards up",
                     "type": "Toggle",
-                    "icon": "notice",
+                    "icon": "say-cards-up",
                     "entries": null
                   },
                   {
                     "name": "Cards down",
                     "type": "Toggle",
-                    "icon": "away",
+                    "icon": "say-cards-down",
                     "entries": null
                   },
                   {
                     "name": "Your turn",
                     "type": "Toggle",
-                    "icon": "target",
+                    "icon": "say-your-turn",
                     "entries": null
                   },
                   {
                     "name": "One at a time",
                     "type": "Toggle",
-                    "icon": "megaphone",
+                    "icon": "say-one-at-a-time",
                     "entries": null
                   },
                   {
                     "name": "Time passes",
                     "type": "Toggle",
-                    "icon": "nap",
+                    "icon": "say-time-passes",
                     "entries": null
                   },
                   {
                     "name": "Short break",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "say-short-break",
                     "entries": null
                   },
                   {
                     "name": "Gather round",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   }
                 ]
@@ -4008,7 +4014,7 @@
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "pick-up",
+                "icon": "clear-all",
                 "entries": null
               }
             ]
@@ -4033,12 +4039,6 @@
         "entries": null
       },
       {
-        "name": "Invisible",
-        "type": "Toggle",
-        "icon": "unseen",
-        "entries": null
-      },
-      {
         "name": "Presence",
         "type": "SubMenu",
         "icon": "presence",
@@ -4046,66 +4046,66 @@
           {
             "name": "Everyone",
             "type": "Toggle",
-            "icon": "seen",
+            "icon": "on-stage",
             "entries": null
           },
           {
-            "name": "Ghost",
+            "name": "Backstage",
             "type": "Toggle",
-            "icon": "presence",
+            "icon": "backstage",
             "entries": null
           },
           {
             "name": "Narrate",
             "type": "Toggle",
-            "icon": "megaphone",
+            "icon": "narrate",
             "entries": null
           },
           {
             "name": "Whisper",
             "type": "Toggle",
-            "icon": "sound",
+            "icon": "whisper",
             "entries": null
           },
           {
             "name": "Appear",
             "type": "Toggle",
-            "icon": "target",
+            "icon": "appear",
             "entries": null
           },
           {
             "name": "Choose",
             "type": "SubMenu",
-            "icon": "target",
+            "icon": "choose",
             "entries": [
               {
                 "name": "Aim",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "aim",
                 "entries": null
               },
               {
                 "name": "Mark (hold)",
                 "type": "Button",
-                "icon": "ping",
+                "icon": "mark",
                 "entries": null
               },
               {
                 "name": "Unmark (hold)",
                 "type": "Button",
-                "icon": "back",
+                "icon": "unmark",
                 "entries": null
               },
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "reset",
+                "icon": "clear-all",
                 "entries": null
               },
               {
                 "name": "Fists as buttons",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "fists",
                 "entries": null
               }
             ]
@@ -4118,49 +4118,49 @@
               {
                 "name": "Shown to everyone",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "shown-everyone",
                 "entries": null
               },
               {
                 "name": "Shown to no one",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "shown-no-one",
                 "entries": null
               },
               {
                 "name": "Shown to the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "shown-chosen",
                 "entries": null
               },
               {
                 "name": "Heard by everyone",
                 "type": "Toggle",
-                "icon": "sound",
+                "icon": "heard-everyone",
                 "entries": null
               },
               {
                 "name": "Heard by no one",
                 "type": "Toggle",
-                "icon": "sound-off",
+                "icon": "heard-no-one",
                 "entries": null
               },
               {
                 "name": "Heard by the chosen",
                 "type": "Toggle",
-                "icon": "target",
+                "icon": "heard-chosen",
                 "entries": null
               },
               {
                 "name": "See the audience",
                 "type": "Toggle",
-                "icon": "seen",
+                "icon": "see-audience",
                 "entries": null
               },
               {
                 "name": "Seen by the audience",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "seen-by-audience",
                 "entries": null
               }
             ]
@@ -4168,7 +4168,7 @@
           {
             "name": "Mask",
             "type": "Toggle",
-            "icon": "expressions",
+            "icon": "mask",
             "entries": null
           }
         ]
@@ -4192,37 +4192,37 @@
               {
                 "name": "1d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d6",
                 "entries": null
               },
               {
                 "name": "2d6",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d6",
                 "entries": null
               },
               {
                 "name": "1d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-d20",
                 "entries": null
               },
               {
                 "name": "2d20",
                 "type": "Button",
-                "icon": "dice",
+                "icon": "roll-2d20",
                 "entries": null
               },
               {
                 "name": "Roll in secret",
                 "type": "Toggle",
-                "icon": "unseen",
+                "icon": "roll-secret",
                 "entries": null
               },
               {
                 "name": "Backstage sees secrets",
                 "type": "Toggle",
-                "icon": "presence",
+                "icon": "secrets-backstage",
                 "entries": null
               },
               {
@@ -4236,12 +4236,12 @@
           {
             "name": "Pause",
             "type": "SubMenu",
-            "icon": "pause",
+            "icon": "pause-zone",
             "entries": [
               {
                 "name": "Pause here",
                 "type": "Button",
-                "icon": "pause",
+                "icon": "pause-here",
                 "entries": null
               },
               {
@@ -4253,7 +4253,7 @@
               {
                 "name": "Size",
                 "type": "RadialPuppet",
-                "icon": "zone",
+                "icon": "size",
                 "entries": null
               }
             ]
@@ -4261,23 +4261,23 @@
           {
             "name": "Block obnoxious effects",
             "type": "Toggle",
-            "icon": "censor",
+            "icon": "block-effects",
             "entries": null
           },
           {
             "name": "Zones",
             "type": "SubMenu",
-            "icon": "zone",
+            "icon": "zones",
             "entries": [
               {
                 "name": "Zone 1",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-1",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -4289,7 +4289,7 @@
                   {
                     "name": "Turn it",
                     "type": "RadialPuppet",
-                    "icon": "reset",
+                    "icon": "turn",
                     "entries": null
                   },
                   {
@@ -4301,13 +4301,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -4315,12 +4315,12 @@
               {
                 "name": "Zone 2",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-2",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -4332,7 +4332,7 @@
                   {
                     "name": "Turn it",
                     "type": "RadialPuppet",
-                    "icon": "reset",
+                    "icon": "turn",
                     "entries": null
                   },
                   {
@@ -4344,13 +4344,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -4358,12 +4358,12 @@
               {
                 "name": "Zone 3",
                 "type": "SubMenu",
-                "icon": "zone",
+                "icon": "zone-3",
                 "entries": [
                   {
                     "name": "Aim",
                     "type": "Toggle",
-                    "icon": "drop",
+                    "icon": "aim",
                     "entries": null
                   },
                   {
@@ -4375,7 +4375,7 @@
                   {
                     "name": "Turn it",
                     "type": "RadialPuppet",
-                    "icon": "reset",
+                    "icon": "turn",
                     "entries": null
                   },
                   {
@@ -4387,13 +4387,13 @@
                   {
                     "name": "Backstage only",
                     "type": "Toggle",
-                    "icon": "presence",
+                    "icon": "backstage-only",
                     "entries": null
                   },
                   {
                     "name": "Size",
                     "type": "RadialPuppet",
-                    "icon": "zone",
+                    "icon": "size",
                     "entries": null
                   }
                 ]
@@ -4403,7 +4403,7 @@
           {
             "name": "Pointer",
             "type": "SubMenu",
-            "icon": "finger-light",
+            "icon": "pointer",
             "entries": [
               {
                 "name": "Finger light",
@@ -4420,7 +4420,7 @@
               {
                 "name": "Light when I point",
                 "type": "Toggle",
-                "icon": "gestures",
+                "icon": "point-light",
                 "entries": null
               }
             ]
@@ -4433,25 +4433,25 @@
               {
                 "name": "Aim the door",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "aim-door",
                 "entries": null
               },
               {
                 "name": "Door open",
                 "type": "Toggle",
-                "icon": "teleport",
+                "icon": "door-open",
                 "entries": null
               },
               {
                 "name": "Aim the way out",
                 "type": "Toggle",
-                "icon": "teleport-pair",
+                "icon": "aim-exit",
                 "entries": null
               },
               {
                 "name": "Leads there (off: to me)",
                 "type": "Toggle",
-                "icon": "catch-up",
+                "icon": "portal-leads",
                 "entries": null
               },
               {
@@ -4463,7 +4463,7 @@
               {
                 "name": "Turn it",
                 "type": "RadialPuppet",
-                "icon": "reset",
+                "icon": "turn",
                 "entries": null
               }
             ]
@@ -4476,18 +4476,18 @@
               {
                 "name": "Skeleton key",
                 "type": "Toggle",
-                "icon": "key",
+                "icon": "skeleton-key",
                 "entries": null
               },
               {
                 "name": "Send",
                 "type": "SubMenu",
-                "icon": "contacts",
+                "icon": "send",
                 "entries": [
                   {
                     "name": "Heat",
                     "type": "SubMenu",
-                    "icon": "trait-fire",
+                    "icon": "heat",
                     "entries": [
                       {
                         "name": "Fire",
@@ -4498,7 +4498,7 @@
                       {
                         "name": "Hot",
                         "type": "Toggle",
-                        "icon": "trait-fire",
+                        "icon": "trait-hot",
                         "entries": null
                       }
                     ]
@@ -4517,7 +4517,7 @@
                       {
                         "name": "Freezer",
                         "type": "Toggle",
-                        "icon": "trait-ice",
+                        "icon": "trait-freezer",
                         "entries": null
                       }
                     ]
@@ -4536,7 +4536,7 @@
                       {
                         "name": "Wet",
                         "type": "Toggle",
-                        "icon": "trait-water",
+                        "icon": "trait-wet",
                         "entries": null
                       }
                     ]
@@ -4550,12 +4550,12 @@
                   {
                     "name": "Harm",
                     "type": "SubMenu",
-                    "icon": "trait-bonk",
+                    "icon": "harm",
                     "entries": [
                       {
                         "name": "Damage",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-damage",
                         "entries": null
                       },
                       {
@@ -4567,19 +4567,19 @@
                       {
                         "name": "DamageSharp",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-sharp",
                         "entries": null
                       },
                       {
                         "name": "Weapon",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-weapon",
                         "entries": null
                       },
                       {
                         "name": "Projectile",
                         "type": "Toggle",
-                        "icon": "trait-bonk",
+                        "icon": "trait-projectile",
                         "entries": null
                       }
                     ]
@@ -4587,7 +4587,7 @@
                   {
                     "name": "Gear",
                     "type": "SubMenu",
-                    "icon": "shield",
+                    "icon": "equipment",
                     "entries": [
                       {
                         "name": "Shield",
@@ -4598,7 +4598,7 @@
                       {
                         "name": "Ammunition",
                         "type": "Toggle",
-                        "icon": "shield",
+                        "icon": "trait-ammunition",
                         "entries": null
                       }
                     ]
@@ -4606,7 +4606,7 @@
                   {
                     "name": "Food",
                     "type": "SubMenu",
-                    "icon": "trait-snack",
+                    "icon": "food",
                     "entries": [
                       {
                         "name": "Consumable",
@@ -4617,13 +4617,13 @@
                       {
                         "name": "ConsumableFood",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-food",
                         "entries": null
                       },
                       {
                         "name": "ConsumableDrink",
                         "type": "Toggle",
-                        "icon": "trait-snack",
+                        "icon": "trait-drink",
                         "entries": null
                       }
                     ]
@@ -4631,7 +4631,7 @@
                   {
                     "name": "Craft",
                     "type": "SubMenu",
-                    "icon": "trait-brush",
+                    "icon": "craft",
                     "entries": [
                       {
                         "name": "Brush",
@@ -4642,7 +4642,7 @@
                       {
                         "name": "Dye",
                         "type": "Toggle",
-                        "icon": "trait-brush",
+                        "icon": "trait-dye",
                         "entries": null
                       }
                     ]
@@ -4659,48 +4659,48 @@
               {
                 "name": "Say",
                 "type": "SubMenu",
-                "icon": "notice",
+                "icon": "say",
                 "entries": [
                   {
                     "name": "Cards up",
                     "type": "Toggle",
-                    "icon": "notice",
+                    "icon": "say-cards-up",
                     "entries": null
                   },
                   {
                     "name": "Cards down",
                     "type": "Toggle",
-                    "icon": "away",
+                    "icon": "say-cards-down",
                     "entries": null
                   },
                   {
                     "name": "Your turn",
                     "type": "Toggle",
-                    "icon": "target",
+                    "icon": "say-your-turn",
                     "entries": null
                   },
                   {
                     "name": "One at a time",
                     "type": "Toggle",
-                    "icon": "megaphone",
+                    "icon": "say-one-at-a-time",
                     "entries": null
                   },
                   {
                     "name": "Time passes",
                     "type": "Toggle",
-                    "icon": "nap",
+                    "icon": "say-time-passes",
                     "entries": null
                   },
                   {
                     "name": "Short break",
                     "type": "Toggle",
-                    "icon": "seat",
+                    "icon": "say-short-break",
                     "entries": null
                   },
                   {
                     "name": "Gather round",
                     "type": "Toggle",
-                    "icon": "teleport-pair",
+                    "icon": "regroup",
                     "entries": null
                   }
                 ]
@@ -4708,7 +4708,7 @@
               {
                 "name": "Clear all",
                 "type": "Button",
-                "icon": "pick-up",
+                "icon": "clear-all",
                 "entries": null
               }
             ]
@@ -4735,19 +4735,19 @@
           {
             "name": "Dash on jump",
             "type": "Toggle",
-            "icon": "run",
+            "icon": "dash-jump",
             "entries": null
           },
           {
             "name": "Hold to dash",
             "type": "Button",
-            "icon": "run",
+            "icon": "dash-hold",
             "entries": null
           },
           {
             "name": "Dash speed",
             "type": "RadialPuppet",
-            "icon": "run",
+            "icon": "dash-speed",
             "entries": null
           }
         ]
@@ -4778,54 +4778,54 @@
       {
         "name": "Selective Probe",
         "type": "SubMenu",
-        "icon": "info",
+        "icon": "probe",
         "entries": [
           {
             "name": "Lamps",
             "type": "Toggle",
-            "icon": "info",
+            "icon": "lamps",
             "entries": null
           },
           {
             "name": "Aim",
             "type": "Toggle",
-            "icon": "target",
+            "icon": "aim",
             "entries": null
           },
           {
             "name": "Mark (hold)",
             "type": "Button",
-            "icon": "ping",
+            "icon": "mark",
             "entries": null
           },
           {
             "name": "Unmark (hold)",
             "type": "Button",
-            "icon": "back",
+            "icon": "unmark",
             "entries": null
           },
           {
             "name": "Clear all",
             "type": "Button",
-            "icon": "reset",
+            "icon": "clear-all",
             "entries": null
           },
           {
             "name": "Fists as buttons",
             "type": "Toggle",
-            "icon": "gestures",
+            "icon": "fists",
             "entries": null
           },
           {
             "name": "Synced lamp",
             "type": "Toggle",
-            "icon": "ping",
+            "icon": "lamp-synced",
             "entries": null
           },
           {
             "name": "Strand me",
             "type": "Toggle",
-            "icon": "unseen",
+            "icon": "strand",
             "entries": null
           }
         ]
