@@ -103,6 +103,34 @@ namespace Wirenook.World.Editor
             return found;
         }
 
+        /// <summary>
+        /// A prefab from another package (the theater's video player), placed as it comes: the
+        /// instance is found again on the next run, and everything in it, with all it carries, stays.
+        /// </summary>
+        public GameObject Instance(GameObject parent, string name, string prefabPath, Vector3 position = default, Vector3 angles = default)
+        {
+            Transform child = parent.transform.Find(name);
+            GameObject found = child != null && PrefabUtility.IsAnyPrefabInstanceRoot(child.gameObject) ? child.gameObject : null;
+            if (child != null && found == null) Object.DestroyImmediate(child.gameObject);
+            if (found == null)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+                if (prefab == null) throw new InvalidOperationException("no prefab at " + prefabPath);
+                found = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent.transform);
+                found.name = name;
+            }
+
+            found.transform.localPosition = position;
+            found.transform.localRotation = Quaternion.Euler(angles);
+            found.transform.localScale = Vector3.one;
+            foreach (Transform part in found.GetComponentsInChildren<Transform>(true))
+            {
+                if (_kept.ContainsKey(part.gameObject)) throw new InvalidOperationException($"two objects are both called {Path(part.gameObject)}");
+                _kept[part.gameObject] = new HashSet<Type>(part.GetComponents<Component>().Where(component => component != null).Select(component => component.GetType()));
+            }
+            return found;
+        }
+
         /// <summary>A component of that type on the object: found, or added.</summary>
         public T Get<T>(GameObject target) where T : Component
         {
@@ -416,7 +444,7 @@ namespace Wirenook.World.Editor
         /// <summary>A cut-out picture (the rabbit, a target) with nothing where the picture is clear. It lies on whatever it is put on.</summary>
         public Material Picture(string texture)
         {
-            string name = "picture-" + texture;
+            string name = "picture-" + texture.Replace('/', '-');
             if (_materials.TryGetValue(name, out Material known)) return known;
             return Pane(name, Color.white, texture, (int)RenderQueue.AlphaTest, BlendMode.One, BlendMode.Zero, true, 0.5f, true, null, null, LiftPicture);
         }
@@ -630,14 +658,14 @@ namespace Wirenook.World.Editor
         public GameObject Sign(GameObject parent, string name, Vector3 position, Vector2 size, Vector3 angles = default, string face = "ice")
         {
             GameObject sign = Node(parent, name, position, angles);
-            Box(sign, "Edge", "ink", new Vector3(0f, 0f, 0.01f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.05f), default, false);
+            Box(sign, "Edge", "ink", new Vector3(0f, 0f, 0.013f), new Vector3(size.x + 0.08f, size.y + 0.08f, 0.056f), default, false);
             // The face is unlit: a sign is read from whichever side the moon is not on, too.
             // It stands a centimetre proud of its edge, which is not far: it is lifted over it as well.
             GameObject front = Box(sign, "Face", face, new Vector3(0f, 0f, -0.005f), new Vector3(size.x, size.y, 0.04f), default, false);
             front.GetComponent<MeshRenderer>().sharedMaterial = Flat(face, LiftLaid);
             // Lifted the least there is: a sign hung on a wall has its shadow a few millimetres off the
             // wall, and nothing it could win against wrongly is nearer than the slab, five centimetres off.
-            Card(sign, "Shadow", Flat("violet", LiftRim), new Vector3(0.09f, -0.09f, 0.0365f), new Vector2(size.x + 0.08f, size.y + 0.08f));
+            Card(sign, "Shadow", Flat("violet", LiftRim), new Vector3(0.09f, -0.09f, 0.0425f), new Vector2(size.x + 0.08f, size.y + 0.08f));
             return sign;
         }
 

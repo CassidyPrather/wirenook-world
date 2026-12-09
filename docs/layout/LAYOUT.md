@@ -1,5 +1,8 @@
 # wirenook.net: the layout, boxed out
 
+> Superseded in December 2026 by the islands (`docs/ISLANDS.md`): this describes the town
+> that came before. Its rules on words, flicker and seams still hold.
+
 A design for the next version of the world. It answers the notes on the
 world from the evening of 2026-11-28 (the "World" section) and is written
 for whoever builds it. Nothing here is built yet. The world as it stands

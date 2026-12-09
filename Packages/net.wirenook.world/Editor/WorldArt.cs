@@ -32,6 +32,7 @@ namespace Wirenook.World.Editor
             { "wood", "#a9774d" }, { "wood-dark", "#6f4a34" }, { "brass", "#e0b65a" }, { "leaf", "#6fcf8f" },
             { "glow-warm", "#ffd27a" }, { "glow-cyan", "#73f4ff" }, { "glow-magenta", "#ff00e6" }, { "glow-white", "#ffffff" },
             { "glow-red", "#ff3b3b" }, { "glow-green", "#4dff7a" }, { "glow-orange", "#ff8a3d" }, { "glow-lavender", "#b9a8ff" },
+            { "newsprint", "#f4efe3" }, { "newsprint-shade", "#e6dcc7" }, { "newsprint-ink", "#16120d" }, { "newsprint-hot", "#8f1d12" },
         };
 
         public static Color Colour(string name)
@@ -178,6 +179,25 @@ namespace Wirenook.World.Editor
                 float value = speck < 0.1f ? 0.82f : speck > 0.88f ? 1f : 0.93f;
                 return new Color(value, value, value, 1f);
             }, true, true);
+
+            // A broadsheet's page, too far down to read: eight columns of set type with rules
+            // between them, a heading now and then, paragraphs that end short, and a halftone
+            // plate. One tile is one island's floor, so it never shows a repeat.
+            Texture("newsprint", 256, 256, true, (x, y, w, h) =>
+            {
+                int column = x / 32, across = x % 32, row = (h - 1 - y) / 3, inRow = (h - 1 - y) % 3;
+                if (across == 31) return new Color(0.82f, 0.82f, 0.82f, 1f);
+                if (across >= 29) return Color.white;
+                bool plate = (column == 2 || column == 3) && row >= 30 && row < 46 || column == 6 && row >= 60 && row < 72;
+                if (plate) return (x + y) % 2 == 0 ? new Color(0.62f, 0.62f, 0.62f, 1f) : new Color(0.8f, 0.8f, 0.8f, 1f);
+                bool heading = row % 29 == 0 || row % 29 == 1;
+                if (heading) return inRow < 2 && (across + row) % 9 < 7 ? new Color(0.52f, 0.52f, 0.52f, 1f) : Color.white;
+                if (inRow != 0) return Color.white;
+                float end = Noise(column, row, 9u) < 0.14f ? 6f + Noise(column, row, 10u) * 18f : 29f;
+                if (across >= end) return Color.white;
+                int shifted = across + (int)(Noise(column, row, 5u) * 7f);
+                return shifted % 7 < 5 ? new Color(0.72f, 0.72f, 0.72f, 1f) : Color.white;
+            }, false, true);
 
             // Contour lines: the level sets of a few overlapping bumps.
             Texture("contour", 64, 64, true, (x, y, w, h) =>
@@ -357,7 +377,54 @@ namespace Wirenook.World.Editor
         public static AudioClip DialTone()
         {
             const int rate = 22050, seconds = 2;
-            int samples = rate * seconds;
+            var values = new double[rate * seconds];
+            for (int i = 0; i < values.Length; i++)
+            {
+                double t = (double)i / rate;
+                values[i] = 0.22 * (Math.Sin(2 * Math.PI * 350 * t) + Math.Sin(2 * Math.PI * 440 * t));
+            }
+            return Wave("dial-tone", rate, values, true);
+        }
+
+        /// <summary>
+        /// Sounds/wind.wav: twenty-four seconds of wind high up, for the whole sky to be heard in.
+        /// Noise, low-passed twice, in gusts that rise and fall a whole number of times in the loop;
+        /// its last two seconds are faded into its first, so it loops with no seam.
+        /// </summary>
+        public static AudioClip Wind()
+        {
+            const int rate = 22050, seconds = 24, fade = 2;
+            int length = rate * seconds, extra = rate * fade;
+            var raw = new double[length + extra];
+            var random = new System.Random(1337);
+            double low = 0, lower = 0, hiss = 0;
+            for (int i = 0; i < raw.Length; i++)
+            {
+                double white = random.NextDouble() * 2 - 1;
+                low += (white - low) * 0.06;
+                lower += (low - lower) * 0.08;
+                hiss += (white - hiss) * 0.35;
+                double t = (double)(i % length) / length * 2 * Math.PI;
+                double gust = 0.55 + 0.25 * Math.Sin(t * 2 + 0.7) + 0.15 * Math.Sin(t * 5 + 2.1) + 0.05 * Math.Sin(t * 11);
+                raw[i] = (lower * 3.2 + (hiss - low) * 0.05 * gust) * gust;
+            }
+            var values = new double[length];
+            for (int i = 0; i < length; i++) values[i] = raw[i];
+            for (int i = 0; i < extra; i++)
+            {
+                double k = (double)i / extra;
+                values[i] = raw[i] * Math.Sqrt(k) + raw[length + i] * Math.Sqrt(1 - k);
+            }
+            double peak = 0;
+            foreach (double value in values) peak = Math.Max(peak, Math.Abs(value));
+            for (int i = 0; i < length; i++) values[i] *= 0.6 / Math.Max(peak, 1e-6);
+            return Wave("wind", rate, values, false);
+        }
+
+        /// <summary>Writes Sounds/&lt;name&gt;.wav, mono 16-bit, from values between -1 and 1, and imports it mono and compressed.</summary>
+        private static AudioClip Wave(string name, int rate, double[] values, bool decompress)
+        {
+            int samples = values.Length;
             using (var stream = new MemoryStream())
             using (var writer = new BinaryWriter(stream))
             {
@@ -374,20 +441,17 @@ namespace Wirenook.World.Editor
                 writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
                 writer.Write(samples * 2);
                 for (int i = 0; i < samples; i++)
-                {
-                    double t = (double)i / rate;
-                    double value = 0.22 * (Math.Sin(2 * Math.PI * 350 * t) + Math.Sin(2 * Math.PI * 440 * t));
-                    writer.Write((short)Math.Round(value * 32767));
-                }
+                    writer.Write((short)Math.Round(Math.Max(-1.0, Math.Min(1.0, values[i])) * 32767));
                 writer.Flush();
-                string path = $"{Root}/Sounds/dial-tone.wav";
+                string path = $"{Root}/Sounds/{name}.wav";
                 if (WriteIfChanged(path, stream.ToArray())) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                 var importer = (AudioImporter)AssetImporter.GetAtPath(path);
                 AudioImporterSampleSettings settings = importer.defaultSampleSettings;
-                if (!importer.forceToMono || settings.loadType != AudioClipLoadType.DecompressOnLoad || settings.compressionFormat != AudioCompressionFormat.Vorbis)
+                AudioClipLoadType load = decompress ? AudioClipLoadType.DecompressOnLoad : AudioClipLoadType.CompressedInMemory;
+                if (!importer.forceToMono || settings.loadType != load || settings.compressionFormat != AudioCompressionFormat.Vorbis)
                 {
                     importer.forceToMono = true;
-                    settings.loadType = AudioClipLoadType.DecompressOnLoad;
+                    settings.loadType = load;
                     settings.compressionFormat = AudioCompressionFormat.Vorbis;
                     settings.quality = 0.4f;
                     importer.defaultSampleSettings = settings;
@@ -400,22 +464,22 @@ namespace Wirenook.World.Editor
         /// <summary>
         /// A picture drawn outside Unity (scripts/hall-pictures.py: the feature table, the menu boards,
         /// the presence diagram, the bunny's plaque), imported to be read at a distance: smoothed,
-        /// with smaller copies of itself, compressed, no larger than 2048.
+        /// with smaller copies of itself, compressed, no larger than <paramref name="largest"/>.
         /// </summary>
-        public static Texture2D Composed(string name)
+        public static Texture2D Composed(string name, int largest = 2048)
         {
             string path = $"{Root}/Textures/{name}.png";
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new ArgumentException("no picture at " + path + "; run scripts/world.sh features");
             if (importer.filterMode != FilterMode.Trilinear || !importer.mipmapEnabled || importer.wrapMode != TextureWrapMode.Clamp ||
-                importer.textureCompression != TextureImporterCompression.Compressed || importer.maxTextureSize != 2048 ||
+                importer.textureCompression != TextureImporterCompression.Compressed || importer.maxTextureSize != largest ||
                 importer.npotScale != TextureImporterNPOTScale.None || !importer.sRGBTexture || importer.alphaIsTransparency)
             {
                 importer.filterMode = FilterMode.Trilinear;
                 importer.mipmapEnabled = true;
                 importer.wrapMode = TextureWrapMode.Clamp;
                 importer.textureCompression = TextureImporterCompression.Compressed;
-                importer.maxTextureSize = 2048;
+                importer.maxTextureSize = largest;
                 importer.npotScale = TextureImporterNPOTScale.None;
                 importer.sRGBTexture = true;
                 importer.alphaIsTransparency = false;

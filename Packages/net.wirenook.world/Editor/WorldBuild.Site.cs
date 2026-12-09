@@ -51,9 +51,9 @@ namespace Wirenook.World.Editor
             // Materials other parts of the world ask for by name.
             kit.Stone("dungeon-wall", "bricks", 0.5f);
             kit.Stone("plaza", "paving", 0.5f, null, WorldKit.LiftPaving);
-            kit.Stone("site-floor", "site-dots", 0.5f, null, WorldKit.LiftPaving);
+            kit.Stone("site-floor", "site-dots", 0.5f, "lilac-4", WorldKit.LiftPaving);
             kit.Stone("site-edge", "site-stripes", 1f);
-            kit.Stone("site-path", "site-checker", 1f, null, WorldKit.LiftPaving);
+            kit.Stone("site-path", "site-checker", 1f, null, WorldKit.LiftRaised);
 
             Material sky = kit.Shaded("sky-dome", "Wirenook/World/Sky");
             foreach (string name in sky.GetTexturePropertyNames())
@@ -64,8 +64,9 @@ namespace Wirenook.World.Editor
             sky.SetColor("_Star", WorldArt.Colour("panel-strong"));
             sky.SetFloat("_StarCells", 150f);
             sky.SetFloat("_StarShare", 0.12f);
-            sky.SetVector("_MoonDir", new Vector4(0f, Mathf.Sin(28f * Mathf.Deg2Rad), Mathf.Cos(28f * Mathf.Deg2Rad), 0f));
-            sky.SetFloat("_MoonSize", 9f / 0.82f * Mathf.Deg2Rad);
+            // The moon in the north-west, 28 degrees up: clear of the logo, which hangs in the north.
+            sky.SetVector("_MoonDir", new Vector4(-Mathf.Sin(50f * Mathf.Deg2Rad) * Mathf.Cos(28f * Mathf.Deg2Rad), Mathf.Sin(28f * Mathf.Deg2Rad), Mathf.Cos(50f * Mathf.Deg2Rad) * Mathf.Cos(28f * Mathf.Deg2Rad), 0f));
+            sky.SetFloat("_MoonSize", 4.5f * Mathf.Deg2Rad);
             sky.SetColor("_MoonGlow", WorldArt.Colour("indigo") * 0.35f);
             sky.SetFloat("_SeaDepth", 180f);
             EditorUtility.SetDirty(sky);
@@ -86,6 +87,9 @@ namespace Wirenook.World.Editor
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
             RenderSettings.fog = false;
 
+            // Wind, high up, everywhere: from nowhere in particular, quiet enough to talk over.
+            kit.Ambience(world, "Wind", WorldArt.Wind(), Vector3.zero, 0.1f, 400f, 600f, false);
+
             GameObject turning = kit.Node(world, "Day and Night");
             var dayNight = kit.Udon<DayNight>(turning);
             dayNight.sun = sun;
@@ -94,8 +98,8 @@ namespace Wirenook.World.Editor
             dayNight.daySunIntensity = 1.1f;
             dayNight.nightSunIntensity = 0.35f;
             dayNight.daySunAngles = new Vector3(50f, 30f, 0f);
-            // The moon is in the north, 28 degrees up: its light comes from there.
-            dayNight.nightSunAngles = new Vector3(40f, 180f, 0f);
+            // Its light comes from the moon, in the north-west.
+            dayNight.nightSunAngles = new Vector3(40f, 130f, 0f);
             dayNight.dayAmbient = dayAmbient;
             dayNight.nightAmbient = Color.Lerp(WorldArt.Colour("night-1"), WorldArt.Colour("indigo"), 0.35f) * 0.9f;
             dayNight.turn = 1.6f;
@@ -167,24 +171,23 @@ namespace Wirenook.World.Editor
             var corners = new[] { new Vector3(-hx, 0f, -hz), new Vector3(-hx, 0f, hz), new Vector3(hx, 0f, hz), new Vector3(hx, 0f, -hz) };
             var top = new Shape();
             top.Face(corners, Vector3.down * 10f, "white");
-            var edge = new Shape();
             var rim = new Shape();
             Vector3 up = Vector3.up * 0.06f;
             for (int i = 0; i < 4; i++)
             {
                 Vector3 a = corners[i], b = corners[(i + 1) % 4];
-                edge.Face(new[] { a, b, b + down, a + down }, Vector3.down * 0.4f, "white");
                 Vector3 inward = -new Vector3(a.x + b.x, 0f, a.z + b.z).normalized * 0.22f;
                 rim.Face(new[] { a + up, b + up, b + up + inward, a + up + inward }, Vector3.zero, "panel-strong", 0.35f);
                 rim.Face(new[] { a, b, b + up, a + up }, Vector3.zero, "panel-strong", 0.35f);
             }
-            edge.Face(new[] { corners[0] + down, corners[1] + down, corners[2] + down, corners[3] + down }, Vector3.up, "white");
 
             string key = Key(name);
             GameObject floorShown = kit.Drawn(island, "Floor", top.Save("island-" + key + "-floor"), kit.Mat(floor), Vector3.zero);
             floorShown.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
             kit.Get<MeshCollider>(floorShown).sharedMesh = floorShown.GetComponent<MeshFilter>().sharedMesh;
-            kit.Drawn(island, "Edge", edge.Save("island-" + key + "-edge"), kit.Mat("site-edge"), Vector3.zero);
+            // The body is a box, solid: its top lies under the floor (which is lifted), and it is
+            // what stands under the feet of whatever stands on the floor, as the ground did.
+            kit.Box(island, "Body", "site-edge", down * 0.5f, new Vector3(size.x, IslandDepth, size.y), default, false);
             kit.Drawn(island, "Rim", rim.Save("island-" + key + "-rim"), kit.PropMaterial(), Vector3.zero);
 
             // The grid pyramid under it: its four edges, and lines across its faces.
@@ -349,8 +352,8 @@ namespace Wirenook.World.Editor
             float pitch = -Mathf.Asin(along.y / length) * Mathf.Rad2Deg;
             float bearing = Mathf.Atan2(along.x, along.z) * Mathf.Rad2Deg;
             GameObject bridge = kit.Node(parent, name, (from + to) * 0.5f, new Vector3(pitch, bearing, 0f));
-            // Run a little onto each island so the joins are under the floors, not open.
-            kit.Box(bridge, "Deck", "site-path", new Vector3(0f, -0.16f, 0f), new Vector3(width, 0.3f, length + 0.6f));
+            // Run a little onto each island, a centimetre over its floor and lifted over it.
+            kit.Box(bridge, "Deck", "site-path", new Vector3(0f, -0.14f, 0f), new Vector3(width, 0.3f, length + 0.6f));
             kit.Box(bridge, "Underside", "site-edge", new Vector3(0f, -0.5f, 0f), new Vector3(width * 0.7f, 0.4f, length), default, false);
             foreach (int side in new[] { -1, 1 })
             {
@@ -360,7 +363,7 @@ namespace Wirenook.World.Editor
                 for (int i = 0; i < posts; i++)
                 {
                     float z = -length * 0.5f + length * i / (posts - 1);
-                    kit.Box(bridge, "Post " + which + " " + i, "panel-strong", new Vector3(side * (width * 0.5f - 0.05f), 0.47f, z), new Vector3(0.06f, 0.94f, 0.06f), default, false);
+                    kit.Box(bridge, "Post " + which + " " + i, "panel-strong", new Vector3(side * (width * 0.5f - 0.05f), 0.47f, z), new Vector3(0.12f, 0.94f, 0.12f), default, false);
                 }
                 GameObject wall = kit.Node(bridge, "Wall " + which, new Vector3(side * (width * 0.5f), 0.75f, 0f));
                 kit.Get<BoxCollider>(wall).size = new Vector3(0.2f, 1.5f, length);
@@ -369,7 +372,7 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>The point on a round island's edge at that bearing (degrees from north).</summary>
-        private static Vector3 Edge(Vector3 centre, float radius, float bearing)
+        internal static Vector3 Edge(Vector3 centre, float radius, float bearing)
         {
             float a = bearing * Mathf.Deg2Rad;
             return centre + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * radius;
@@ -385,7 +388,8 @@ namespace Wirenook.World.Editor
         /// </summary>
         private static GameObject Index(WorldKit kit, GameObject world, DayNight dayNight)
         {
-            GameObject index = Island(kit, world, "Index", IndexAt, IndexRadius, "site-floor", WindowRadius, new[] { 90f, 270f, 315f });
+            GameObject index = Island(kit, world, "Index", IndexAt, IndexRadius, "site-floor", WindowRadius, new[] { 0f, 90f, 180f, 270f, 315f });
+            Webring(kit, index);
 
             // The pylon: a wire pyramid standing on the window, the icosahedron turning over it.
             var pyramid = new Shape();
@@ -415,6 +419,13 @@ namespace Wirenook.World.Editor
             Material logo = kit.Pane("site-logo", Color.white, "site/logo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
             kit.Card(index, "Logo", logo, new Vector3(0f, 12f, 30f), new Vector2(14f, 14f));
 
+            // The home page's "Index" panel opens on a poem; here it is cut in a tablet at the
+            // north-west edge, facing the middle.
+            Vector3 tabletAt = Edge(Vector3.zero, IndexRadius - 3f, 335f);
+            GameObject tablet = kit.Sign(index, "Ozymandias", tabletAt + Vector3.up * 1.55f, new Vector2(2.3f, 2.3f), new Vector3(-6f, 335f, 0f), "lilac-4");
+            kit.Words(tablet, "Poem", Ozymandias, new Vector3(0f, 0.04f, -0.03f), 0.1f, "ink");
+            kit.Box(index, "Ozymandias Plinth", kit.Grain("lilac-3"), tabletAt + Vector3.up * 0.2f + Quaternion.Euler(0f, 335f, 0f) * Vector3.forward * 0.15f, new Vector3(2.6f, 0.4f, 0.7f), new Vector3(0f, 335f, 0f));
+
             // Arriving: on the south side, facing the pylon.
             GameObject spawn = kit.Node(index, "Spawn", new Vector3(0f, 0.05f, -14f));
 
@@ -443,6 +454,25 @@ namespace Wirenook.World.Editor
 
             return spawn;
         }
+
+        /// <summary>The poem the home page's "Index" panel opens on, as the site gives it (layouts/partials/home/ozymandias.html).</summary>
+        private const string Ozymandias =
+            "I met a traveller from an antique land\n" +
+            "Who said: Two vast and trunkless legs of stone\n" +
+            "Stand in the desart. Near them, on the sand,\n" +
+            "Half sunk, a shattered visage lies, whose frown,\n" +
+            "And wrinkled lip, and sneer of cold command,\n" +
+            "Tell that its sculptor well those passions read\n" +
+            "Which yet survive, stamped on these lifeless things,\n" +
+            "The hand that mocked them and the heart that fed:\n" +
+            "And on the pedestal these words appear:\n" +
+            "\"My name is Ozymandias, King of Kings:\n" +
+            "Look on my works, ye Mighty, and despair!\"\n" +
+            "Nothing beside remains. Round the decay\n" +
+            "Of that colossal wreck, boundless and bare\n" +
+            "The lone and level sands stretch far away.\n" +
+            "\n" +
+            "\u2014 Percy Shelley, \"Ozymandias\", 1819 edition";
 
         /// <summary>A bench in the site's colours: a seat for two facing its -Z side (towards the middle, turned so).</summary>
         private static void Sofa(WorldKit kit, GameObject parent, string name, Vector3 at, Vector3 angles)
@@ -660,6 +690,41 @@ namespace Wirenook.World.Editor
             }
         }
 
+        /// <summary>
+        /// A little dithered bunny that is only ever where somebody last saw it: unwatched (by
+        /// anyone's eyes, a camera or a mirror), it goes to another island. Keeping it in one place
+        /// takes a watcher, or a camera left looking at it.
+        /// </summary>
+        private static void QuantumBunny(WorldKit kit, GameObject world)
+        {
+            GameObject holder = kit.Node(world, "Quantum Bunny");
+            GameObject places = kit.Node(holder, "Places");
+            (string name, Vector3 at, float turn)[] spots =
+            {
+                ("Index", new Vector3(-7.5f, 0f, 6.5f), 140f),
+                ("Blog", BlogAt + new Vector3(5f, 0f, -5f), 200f),
+                ("Avatars", AvatarsAt + new Vector3(2.5f, 0f, -9f), 60f),
+                ("Theater", TheaterAt + new Vector3(7f, 0f, 3f), 300f),
+                ("Grill", GrillAt + new Vector3(-2.5f, 0f, 2.5f), 100f),
+                ("Range", RangeAt + new Vector3(14f, 0f, -6f), 0f),
+            };
+            var spotted = new Transform[spots.Length];
+            for (int i = 0; i < spots.Length; i++)
+                spotted[i] = kit.Node(places, spots[i].name, spots[i].at, new Vector3(0f, spots[i].turn, 0f)).transform;
+
+            GameObject body = kit.Node(holder, "Body", spots[0].at, new Vector3(0f, spots[0].turn, 0f));
+            GameObject figure = kit.Node(body, "Figure", Vector3.zero, default, Vector3.one * 0.25f);
+            kit.Get<MeshFilter>(figure).sharedMesh = WorldProps.Get("stanford-bunny");
+            MeshRenderer shown = kit.Get<MeshRenderer>(figure);
+            shown.sharedMaterial = kit.Shaded("dither", "Wirenook/World/Dither");
+            var quantum = kit.Udon<Quantum>(holder);
+            quantum.body = body.transform;
+            quantum.shown = shown;
+            quantum.places = spotted;
+            quantum.patience = 1.2f;
+            kit.Done(quantum);
+        }
+
         // ---- the other pages ----
 
         /// <summary>/vrchat/: the street of the packages' stalls, west of the Index.</summary>
@@ -667,7 +732,7 @@ namespace Wirenook.World.Editor
         {
             float east = VrchatAt.x + VrchatSize.x * 0.5f;
             GameObject page = Slab(kit, world, "VRChat", VrchatAt, VrchatSize, "site-floor",
-                new[] { new Vector3(VrchatSize.x * 0.5f, 0f, 0f) });
+                new[] { new Vector3(VrchatSize.x * 0.5f, 0f, 0f), new Vector3(-VrchatSize.x * 0.5f, 0f, 0f) });
             // The street is laid from its east end 12 m west of where the stalls' node stands.
             GameObject holder = kit.Node(page, "Street", new Vector3(VrchatSize.x * 0.5f - 0.5f + 12f, 0f, 0f));
             Stalls(kit, holder);
@@ -686,6 +751,7 @@ namespace Wirenook.World.Editor
             Rooms(kit, origin);
             Gallery(kit, origin);
             Bridge(kit, world, "Bridge Tests", Edge(IndexAt, IndexRadius, 90f), new Vector3(west, 0f, 0f));
+            Range(kit, world, page);
         }
     }
 }

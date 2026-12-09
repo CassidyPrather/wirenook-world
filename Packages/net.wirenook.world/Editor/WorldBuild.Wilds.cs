@@ -64,16 +64,16 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>
-        /// Somewhere to sit: a campfire north-west of the plaza, between the stalls and the
-        /// dungeon, with six logs round it and two seats on each. The fire carries `Fire` and
+        /// Somewhere to sit: a campfire on the Index, north-east of the pylon, with six logs round
+        /// it and two seats on each. The fire carries `Fire` and
         /// `Hot`, so anything that reacts to those (an avatar's marshmallow, a torch that wants
         /// lighting) reacts to it.
         /// </summary>
         private static void Camp(WorldKit kit, GameObject world)
         {
             GameObject camp = kit.Node(world, "Camp", CampAt);
-            // Two centimetres high: a centimetre under the plaza's paving, which runs over its edge.
-            kit.Tube(camp, "Ground", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(9.4f, 0.02f, 9.4f));
+            // A hearth rug two centimetres high on the Index's floor.
+            kit.Tube(camp, "Ground", kit.Grain("lilac-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(4.6f, 0.02f, 4.6f));
             kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);
             kit.Halo(camp, "Firelight", "glow-orange", new Vector3(0f, 0.05f, 0f), 10f, new Vector3(90f, 0f, 0f), 0.95f);
             kit.Sender(kit.Node(camp, "Heat", new Vector3(0f, 0.5f, 0f)), 0.6f, SkillTags.Fire, SkillTags.Hot);

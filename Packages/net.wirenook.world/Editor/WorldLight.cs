@@ -15,19 +15,38 @@ namespace Wirenook.World.Editor
     public static partial class WorldBuild
     {
         /// <summary>
-        /// Where light is measured for things that move (avatars above all): a coarse grid over the
-        /// whole world, and a finer one inside each light room, where it changes within a step.
-        /// Nothing is measured until WorldLight.Bake has run.
+        /// Where light is measured for things that move (avatars above all): a coarse grid over
+        /// each island people walk on, at foot and head height, and a finer one inside each light
+        /// room, where it changes within a step. Between islands there is only sky, which the
+        /// ambient light already is. Nothing is measured until WorldLight.Bake has run.
         /// </summary>
         private static void Probes(WorldKit kit, GameObject world, Vector3[] rooms)
         {
             var positions = new List<Vector3>();
-            for (float x = -44f; x <= 34f; x += 13f)
+            // Each island's floor centre and the half sizes of the square it fits in.
+            (Vector3 at, float halfX, float halfZ)[] islands =
             {
-                for (float z = -28f; z <= 50f; z += 13f)
+                (IndexAt, IndexRadius - 1f, IndexRadius - 1f),
+                (BlogAt, BlogRadius - 1f, BlogRadius - 1f),
+                (TheaterAt, TheaterRadius - 1f, TheaterRadius - 1f),
+                (VrchatAt, 19f, 7f),
+                (AvatarsAt, AvatarsRadius - 1f, AvatarsRadius - 1f),
+                (TestsAt, 35f, 23f),
+                (RangeAt, 15f, 7f),
+                (GrillAt, GrillRadius - 1f, GrillRadius - 1f),
+                (SeizedAt, 8f, 8f),
+            };
+            foreach ((Vector3 at, float halfX, float halfZ) in islands)
+            {
+                int nx = Mathf.Max(1, Mathf.CeilToInt(halfX * 2f / 10f)), nz = Mathf.Max(1, Mathf.CeilToInt(halfZ * 2f / 10f));
+                for (int ix = 0; ix <= nx; ix++)
                 {
-                    positions.Add(new Vector3(x, 0.4f, z));
-                    positions.Add(new Vector3(x, 3.4f, z));
+                    for (int iz = 0; iz <= nz; iz++)
+                    {
+                        var spot = at + new Vector3(-halfX + ix * halfX * 2f / nx, 0f, -halfZ + iz * halfZ * 2f / nz);
+                        positions.Add(spot + Vector3.up * 0.4f);
+                        positions.Add(spot + Vector3.up * 3.4f);
+                    }
                 }
             }
 

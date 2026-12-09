@@ -25,6 +25,12 @@
    "theme": ""
   },
   {
+   "path": "/avatars/",
+   "title": "Avatars",
+   "layout": "avatars",
+   "theme": ""
+  },
+  {
    "path": "/cohost/",
    "title": "@CassidyCo on cohost",
    "layout": "profile",
@@ -55,6 +61,12 @@
    "theme": ""
   },
   {
+   "path": "/playlists/",
+   "title": "Playlists",
+   "layout": "",
+   "theme": ""
+  },
+  {
    "path": "/style/",
    "title": "Press kit",
    "layout": "style",
@@ -79,336 +91,395 @@
    "title": "New Account",
    "date": "2022-12-18",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/a-people-oriented-bulletin-board/",
    "title": "A People-Oriented Bulletin Board",
    "date": "2023-07-07",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/saying-ignorance/",
    "title": "saying-ignorance",
    "date": "2023-07-07",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/tarot/",
    "title": "Tarot",
    "date": "2023-07-08",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/those-close/",
    "title": "Those Close",
    "date": "2023-07-08",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/new-outfit/",
    "title": "New Outfit!",
    "date": "2023-07-09",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/i-started-using-spotify/",
    "title": "i-started-using-spotify",
    "date": "2023-07-10",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/knife-goat/",
    "title": "🔪🐐",
    "date": "2023-07-16",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/having-a-weird-brass-craving/",
    "title": "having-a-weird-brass-craving",
    "date": "2023-07-21",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/highly-illegal-vket-tour/",
    "title": "Highly Illegal VKET Tour",
    "date": "2023-07-31",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/reading-poetry/",
    "title": "Reading Poetry",
    "date": "2023-08-04",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/autonomy-is-trash/",
    "title": "Autonomy is Trash",
    "date": "2023-09-08",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/growing-old/",
    "title": "Growing Old",
    "date": "2023-11-03",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/youtube-content-churn/",
    "title": "YouTube Content Churn",
    "date": "2024-01-07",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/surrounded-by-beauty/",
    "title": "Surrounded by Beauty",
    "date": "2024-02-26",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/you-cant-make-this-up/",
    "title": "You can't make this up",
    "date": "2024-02-26",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/vrchat-a-case-study-in-accessibility/",
    "title": "VRChat: A Case Study in Accessibility",
    "date": "2024-03-29",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/cohost-fiscals/",
    "title": "cohost fiscals",
    "date": "2024-04-08",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/sportsmanship/",
    "title": "Sportsmanship",
    "date": "2024-05-19",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/again/",
    "title": "AGAIN?!",
    "date": "2024-06-24",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/mythology-aesthetics/",
    "title": "Mythology Aesthetics",
    "date": "2024-07-18",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/how-i-like-to-buy-commissions/",
    "title": "How I Like to Buy Commissions",
    "date": "2024-08-07",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/rudolphing/",
    "title": "Rudolphing",
    "date": "2024-08-07",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/whelp-cohost-shutting-down/",
    "title": "whelp-cohost-shutting-down",
    "date": "2024-09-13",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/bye-everyone-and-thank-you/",
    "title": "bye-everyone-and-thank-you",
    "date": "2024-10-01",
    "section": "cohost",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/welcome-to-my-blog/",
    "title": "Welcome to my blog!",
    "date": "2026-07-21",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/prove-it/",
    "title": "Thinking Scientifically about Using Technology",
    "date": "2026-07-28",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/ai-learning/",
    "title": "AI and Learning",
    "date": "2026-08-09",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/cli-legibility/",
    "title": "CLI Legibility",
    "date": "2026-08-09",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/social-agents/",
    "title": "Social Agents",
    "date": "2026-08-15",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/agency-vs-replayability/",
    "title": "Agency vs. Replayability",
    "date": "2026-08-16",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/agreeable-policies/",
    "title": "Cassidy's List of Agreeable Policies",
    "date": "2026-08-16",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/vrc-dev-stack/",
    "title": "VRChat Development Stack: August 2026",
    "date": "2026-08-18",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": "wirenook-vrchat"
   },
   {
    "path": "/blog/moloch/",
    "title": "Moloch",
    "date": "2026-08-19",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": "fake-news",
+   "newsprint": {
+    "paper": "The Independent Tribunal",
+    "motto": "LET THERE BE LIGHT",
+    "edition": "Vol. CXLI · No. 44,102",
+    "place": "Austin, Texas",
+    "date": "Wednesday, November 4, 2026",
+    "price": "$10.00",
+    "headline": "AI ELECTED GOVERNOR",
+    "deck": "Carpenter takes Texas with 51.1% on record turnout, Greenfield calls fraud",
+    "byline": "Election report"
+   }
   },
   {
    "path": "/blog/waymo-safety/",
    "title": "Quoting IIHS on Waymo",
    "date": "2026-08-20",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/moloch-css-gen/",
    "title": "Moloch CSS Gen",
    "date": "2026-08-21",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/rapid-proto-good/",
    "title": "Rapid prototyping is cool",
    "date": "2026-08-21",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/beauty/",
    "title": "Beauty",
    "date": "2026-08-24",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/flock/",
    "title": "Who's Arguing for Flock?",
    "date": "2026-09-03",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/navier-stokes/",
    "title": "Navier-Stokes",
    "date": "2026-09-08",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/vrc-ai/",
    "title": "AI Usage in VRChat",
    "date": "2026-10-06",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": "wirenook-vrchat"
   },
   {
    "path": "/blog/october-2026-inflection/",
    "title": "Exploring the October 2026 Inflection",
    "date": "2026-10-31",
    "section": "",
-   "reflection": false
+   "reflection": false,
+   "theme": ""
   },
   {
    "path": "/blog/amoeba/",
    "title": "AmoebaRL",
    "date": "2026-11-10",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   },
   {
    "path": "/blog/kitchen-garden/",
    "title": "Kitchen Garden",
    "date": "2026-11-10",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   },
   {
    "path": "/blog/leitmotif/",
    "title": "Leitmotif",
    "date": "2026-11-10",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   },
   {
    "path": "/blog/sand-nomad/",
    "title": "Sand Nomad",
    "date": "2026-11-10",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   },
   {
    "path": "/blog/space-trucking/",
    "title": "Space Trucking",
    "date": "2026-11-10",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   },
   {
    "path": "/blog/small-hours/",
    "title": "Small Hours",
    "date": "2026-11-11",
    "section": "reflections",
-   "reflection": true
+   "reflection": true,
+   "theme": ""
   }
  ],
  "reviews": [

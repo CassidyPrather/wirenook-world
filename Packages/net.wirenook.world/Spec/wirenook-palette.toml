@@ -48,3 +48,10 @@ swatches = [
   ["glow-warm", "#ffd27a"], ["glow-cyan", "#73f4ff"], ["glow-magenta", "#ff00e6"], ["glow-white", "#ffffff"],
   ["glow-red", "#ff3b3b"], ["glow-green", "#4dff7a"], ["glow-orange", "#ff8a3d"], ["glow-lavender", "#b9a8ff"],
 ]
+
+# The fake-news theme's broadsheet (assets/themes/fake-news/01-tokens.css): newsprint, its
+# warm-black ink, and its one spot colour.
+[[row]]
+swatches = [
+  ["newsprint", "#f4efe3"], ["newsprint-shade", "#e6dcc7"], ["newsprint-ink", "#16120d"], ["newsprint-hot", "#8f1d12"],
+]

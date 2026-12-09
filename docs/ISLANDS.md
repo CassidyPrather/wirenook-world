@@ -1,0 +1,112 @@
+# wirenook.net as islands
+
+The world, rewritten in December 2026: every area is a page of wirenook.net, and
+every page an island floating in the site's sky. This file says where each
+page is and how you get there. `docs/layout/LAYOUT.md` describes the town that
+came before; its rules on words, flicker and seams still hold.
+
+Coordinates are world metres: the Index's centre is the origin, +x east, +z north.
+The generator code is in `Packages/net.wirenook.world/Editor/WorldBuild.*.cs`.
+
+## The map
+
+| Island | Site page | Where | How you get there | Code |
+| --- | --- | --- | --- | --- |
+| Index | `/` | origin, r 20 | where everyone arrives (south side, facing the pylon) | `WorldBuild.Site.cs` |
+| Blog | `/blog/` | north, (0, 2, 64), r 11 | bridge from the Index | `WorldBuild.Pages.cs` |
+| A post's island (48) | each post | in rings north of the blog, older further out and higher | its card in the blog's rack; the glowing pad takes you back | `WorldBuild.Pages.cs` |
+| Reviews | `/blog/reviews/` | a pier east from the blog, about 300 m | walk; a pad at the far end takes you back | `WorldBuild.Pages.cs` |
+| Theater | none yet (`/playlists/` is a draft) | south, (0, -1.5, -60), r 13 | bridge from the Index | `WorldBuild.Pages.cs` |
+| VRChat | `/vrchat/` | west, (-54, 0, 0), 40 x 16 | bridge from the Index | `WorldBuild.Site.cs` |
+| Avatars | `/avatars/` | west of VRChat, (-108, 1, 0), r 17 | bridge from VRChat | `WorldBuild.Avatars.cs` |
+| Tests | only in VRChat | east, (70, 0, -1.5), 72 x 48 | bridge from the Index | `WorldBuild.Site.cs` |
+| Range | only in VRChat | (60, 2, -76), 32 x 16 | the pad on the Tests island, under the tester icon | `WorldBuild.Range.cs` |
+| Grill | the grill floating on the home page | north-west, up, (-40, 6, 40), r 6.5 | stepping stones from the Index; one is only there while somebody sees it | `WorldBuild.Site.cs` |
+| Notice of seizure | `/adam-carpenter/` | far off and low, (-150, -24, -170) | a door behind the theater's screen; no way back but stepping off | `WorldBuild.Pages.cs` |
+
+A wall nobody can see runs round every island's edge, with gaps only where a bridge
+leaves. Anyone who falls anyway respawns at the Index (`RespawnHeightY` -40).
+
+## The sky
+
+- **Sky and night.** `Shaders/WirenookSky.shader`: the site's blue by day, the press
+  kit's night stage by night, a sea of cloud below the horizon. `DayNight` sets
+  `_UdonNight`, the sun and the ambient light for each visitor on their own. It
+  starts from their local clock (night from 19:00 to 07:00), and the switch by the
+  spawn turns it over. It also switches the day and night post-processing volumes
+  (PC only).
+- **The sky window.** The Index's middle is a window onto the sky below.
+  `WirenookSkyWindow.shader` marks the stencil, and `WirenookAbyss.shader` draws
+  clouds and stars only where the mark is.
+- **What drifts by.** `Drifter`: the dithered Stanford bunny and the site's dithered
+  pictures. Each crosses on the server's clock, so everyone sees the same thing at
+  the same time.
+- **Winter cabbages.** `WinterCabbage`: three Calabi–Yau manifolds, degrees 3 to 5,
+  folding as they drift, high and far out where nobody walking can reach.
+  - Stare at one for 2.5 s and it dithers away.
+  - Once it has been seen, it vanishes the moment it is not drawn.
+  - Within a few metres it hums a dial tone: a landline with power and no line.
+  - Touching one calls `touchedEvent` on `touched`, which is not wired to anything yet.
+
+- **The quantum bunny.** `Quantum`: a small dithered bunny that is only ever where
+  somebody last saw it. When nobody's eyes, camera or mirror has it in view, it moves
+  to one of six spots on other islands. Keeping it in one place takes a watcher.
+- **Wind.** `WorldArt.Wind` makes a 24-second loop of filtered noise in gusts, and
+  everyone hears it everywhere, quietly. The only other sounds are the fires and
+  the cabbages.
+
+## The Index
+
+The home page's things, life size: the pylon and spinning icosahedron, the logo
+card, the campfire, the sofas, the night switch, Pearsall's webring button (a
+portal to the Strange Pear world), and the Ozymandias poem that the home page's
+"Index" panel opens on, on a tablet at the north-west edge.
+
+## Themed islands
+
+A post that the site prints in a theme of its own gets that theme on its island too.
+`scripts/site-pages.py` copies each post's `theme` into `Spec/site.json`, along with
+the furniture of a broadsheet's front page (its `newsprint-head`).
+
+- **fake-news** (`/blog/moloch/`): a newsprint floor, the front page on a stand
+  (nameplate, motto, folio line, headline, deck, byline, as the post gives them), and
+  loose pages that blow across every couple of minutes. Everyone sees them at the same
+  time. The seizure notice behind the theater, `/adam-carpenter/`, is the same story.
+
+## Performance
+
+- **Culling.** `WorldBuild.Cull` gives each compact cluster on an island (16 m or
+  smaller: a pedestal, a stall, a sofa, a lane) an LOD group that stops drawing it
+  below 1.5% of the screen's height. That is about a metre at sixty metres. Things
+  that act on being seen, mirrors and the video player are left out. Past 600 m the
+  reference camera's far clip culls everything else.
+- **Light.** Light probes sit on a grid of about 10 m over each island, at foot and head
+  height, with finer grids in the light rooms. Light volumes are only in the volume
+  room and the darkroom. `scripts/world.sh bake` measures them; run it again
+  whenever an island moves.
+- **Post-processing** (PC only): a day and a night profile on layer 22, switched by
+  `DayNight`.
+
+## Couplings with the site
+
+Some pages are in one and missing from the other, on purpose:
+
+- Only in the world: the tests, the range, the grill's island, the winter cabbages.
+- Only on the site so far: `/guestbook/`, `/licenses/`, `/style/` (press kit),
+  `/attendee-guide/`, `/arms-derby/`, `/lazuli-aether/`, `/omninet-elegy/`,
+  `/apartment/`, `/webring-widget/`, `/cohost/`. Each could become an island, or
+  stay a page the world only hints at.
+- The seized page has no link back on the site, and no way back in the world.
+
+## Open questions for Cassidy
+
+- Text on the islands is the site's own titles and dates only. Any label beyond
+  that needs your words.
+- The theater has the player (USharpVideo, as in the apartment). It has no
+  playlists yet, because `data/playlists.toml` on the site has no ids
+  (see `docs/vrc-tv.md` there).
+- Pearsall's 88x31 button is fetched from GitHub when the world loads, so the world
+  does not carry a file we may not relicense. Whether VRChat's image loader
+  accepts `raw.githubusercontent.com` without "Allow Untrusted URLs" needs a test
+  in the client.
+- The yard (`WorldBuild.Yard.cs`) is no longer built. Keep it, move it, or delete it?

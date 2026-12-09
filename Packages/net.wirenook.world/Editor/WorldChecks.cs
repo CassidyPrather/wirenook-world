@@ -121,15 +121,14 @@ namespace Wirenook.World.Editor
         /// it said so: a thing that needs a label wants making again so that it does not. What is
         /// left: the rooms and the gallery that test how things are drawn, which are tests because
         /// of what their signs say; the tags on the lab's lamp board; a package's name on its
-        /// stall; an avatar's name on its plinth; and the world's name and the two addresses.
-        /// Nothing in the dungeon. Pictures are not words: the avatar hall's feature table and menu
-        /// boards and the bunny's plaque carry words in them, because they explain what nothing
-        /// else can; none hangs in the dungeon.
+        /// stall; an avatar's name on its plinth; and the listing's address. Pictures are not
+        /// words, but the same holds for them: one carries words only where it explains what
+        /// nothing else can.
         /// </summary>
         private static readonly string[] Worded =
         {
-            "World/Light Rooms/", "World/Gallery/", "World/Contact Lab/Board/Word ",
-            "World/Hub/Welcome/Title", "World/Hub/Welcome/Source", "World/Packages/Listing/Address",
+            "World/Tests/Rooms/Light Rooms/", "World/Tests/Rooms/Gallery/", "World/Tests/Rooms/Contact Lab/Board/Word ",
+            "World/VRChat/Street/Packages/Listing/Address", "World/Notice of Seizure/Notice/", "World/Index/Ozymandias/", "World/Posts/Broadsheet/Front Page/",
         };
 
         /// <summary>
@@ -161,7 +160,7 @@ namespace Wirenook.World.Editor
             return InScene<TextMesh>(scene)
                 .Select(words => PathOf(words.transform))
                 .Where(path => !Worded.Any(allowed => path.StartsWith(allowed, StringComparison.Ordinal)) &&
-                               !(path.StartsWith("World/Packages/Stall ", StringComparison.Ordinal) && path.EndsWith("/Sign/Name", StringComparison.Ordinal)) &&
+                               !(path.StartsWith("World/VRChat/Street/Packages/Stall ", StringComparison.Ordinal) && path.EndsWith("/Sign/Name", StringComparison.Ordinal)) &&
                                !(path.Contains("/Pedestal ") && path.EndsWith("/Sign/Label", StringComparison.Ordinal)))
                 .OrderBy(path => path, StringComparer.Ordinal)
                 .ToArray();

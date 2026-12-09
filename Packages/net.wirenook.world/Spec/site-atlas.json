@@ -1,0 +1,30 @@
+{
+  "reviews": {
+    "columns": 16,
+    "cellWidth": 256,
+    "cellHeight": 112,
+    "width": 4096,
+    "height": 2048,
+    "count": 278,
+    "years": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ]
+  },
+  "posts": {
+    "columns": 4,
+    "cellWidth": 512,
+    "cellHeight": 160,
+    "width": 2048,
+    "height": 2048,
+    "count": 48,
+    "years": []
+  }
+}

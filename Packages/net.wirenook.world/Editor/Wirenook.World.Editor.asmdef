@@ -19,7 +19,8 @@
         "Wirenook.SkillChecks.World.Editor",
         "Wirenook.ShapeCollector.World.Editor",
         "red.sim.LightVolumesUdon",
-        "red.sim.LightVolumesEditor"
+        "red.sim.LightVolumesEditor",
+        "Unity.Postprocessing.Runtime"
     ],
     "includePlatforms": [
         "Editor"

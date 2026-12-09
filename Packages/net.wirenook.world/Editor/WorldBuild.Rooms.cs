@@ -258,7 +258,7 @@ namespace Wirenook.World.Editor
 
             kit.Box(room, "Beam", "volume-chalk", new Vector3(0f, 2.05f, -0.4f), new Vector3(4.6f, 0.16f, 0.16f), default, false);
             kit.Tube(room, "Post", "volume-chalk", new Vector3(1.95f, 1.3f, 1f), new Vector3(0.16f, 2.6f, 0.16f));
-            GameObject sign = kit.Sign(room, "Note", new Vector3(-2.46f, 1.45f, 0.2f), new Vector2(2.3f, 1.1f), Facing(1f, 0f), "banana");
+            GameObject sign = kit.Sign(room, "Note", new Vector3(-2.45f, 1.45f, 0.2f), new Vector2(2.3f, 1.1f), Facing(1f, 0f), "banana");
             kit.Words(sign, "Title", "BEAM AND POST", new Vector3(0f, 0.36f, -0.03f), 0.2f, "ink");
             kit.Words(sign, "About", note, new Vector3(0f, 0.06f, -0.03f), 0.11f, "violet");
             kit.Words(sign, "Balls", "The two balls are Unity's Standard shader,\nwhich reads light probes wherever it is.", new Vector3(0f, -0.3f, -0.03f), 0.09f, "ink");

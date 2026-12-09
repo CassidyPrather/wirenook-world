@@ -6,11 +6,12 @@ source (CASS_WEBSITE, default ../../../cass-website from this repository,
 which is where it sits beside cass-avatar) and writes, for the generator:
 
   pages     the site's top-level pages: path, title, layout and theme
-  posts     the blog's posts that are not reviews: path, title, date, section
+  posts     the blog's posts that are not reviews: path, title, date, section, theme,
+            and for a post printed as a broadsheet, the furniture of its front page
   reviews   every review: path, title, date, site, verdict
 
-Only titles, dates and addresses are copied: the world shows names, and the
-words of a page stay on the page. The file is committed, so the world builds
+Only titles, dates and addresses are copied, and a broadsheet's nameplate and
+headline: the world shows names, and the words of a page stay on the page. The file is committed, so the world builds
 without the website beside it; run this again when the site gains a page.
 
     python scripts/site-pages.py
@@ -46,6 +47,15 @@ def nested(matter, block, name):
     if not match:
         return None
     return field(re.sub(r"^[ \t]+", "", match.group(1), flags=re.M), name)
+
+
+def newsprint(path):
+    """The newsprint-head shortcode's fields (paper, motto, headline, deck, ...), if the post has one."""
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r"\{\{<\s*newsprint-head(.*?)>\}\}", text, re.S)
+    if not match:
+        return None
+    return {key: value for key, value in re.findall(r'(\w+)="([^"]*)"', match.group(1))}
 
 
 def slug_of(path, matter):
@@ -137,7 +147,11 @@ def main():
                 "date": date,
                 "section": section,
                 "reflection": '"reflection"' in tags,
+                "theme": field(matter, "theme") or "",
             })
+            head = newsprint(path)
+            if head:
+                posts[-1]["newsprint"] = head
 
     copy_pictures(site)
     posts.sort(key=lambda p: (p["date"], p["path"]))

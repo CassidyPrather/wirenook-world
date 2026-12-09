@@ -33,13 +33,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _MoonSize: 0.19156052
+    - _MoonSize: 0.07853982
     - _SeaDepth: 180
     - _StarCells: 150
     - _StarShare: 0.12
     m_Colors:
     - _Drift: {r: 0.0011, g: 0.0004, b: 0, a: 0}
-    - _MoonDir: {r: 0, g: 0.46947157, b: 0.88294756, a: 0}
+    - _MoonDir: {r: -0.67637706, g: 0.46947157, b: 0.5675478, a: 0}
     - _MoonGlow: {r: 0.13039216, g: 0.0754902, b: 0.26078433, a: 0.35}
     - _Star: {r: 0.90588236, g: 0.9882353, b: 1, a: 1}
   m_BuildTextureStacks: []

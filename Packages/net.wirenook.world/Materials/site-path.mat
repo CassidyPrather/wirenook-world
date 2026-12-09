@@ -30,7 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Density: 1
-    - _Lift: -3
+    - _Lift: -5
     - _LiftSlope: -1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
