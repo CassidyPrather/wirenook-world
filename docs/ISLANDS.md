@@ -85,6 +85,9 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   room and the darkroom. Point light volumes at the campfire and the grill give their
   warm light to avatars whose shaders read light volumes. `scripts/world.sh bake` measures them; run it again
   whenever an island moves.
+- **Quest.** `WIRENOOK_TARGET=Android scripts/world.sh build` builds the bundle with
+  nobody signed in. The theater's screen has its own shader
+  (`WirenookVideoScreen.shader`), because USharpVideo's does not compile for GLES3.
 - **Post-processing** (PC only): a day and a night profile on layer 22, switched by
   `DayNight`.
 

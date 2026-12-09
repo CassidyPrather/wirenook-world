@@ -518,6 +518,11 @@ namespace Wirenook.World.Editor
             quad.localRotation = Quaternion.identity;
             quad.localScale = new Vector3(size.x, size.y, 1f);
             var shown = quad.GetComponent<MeshRenderer>();
+            // The world's own screen shader: USharpVideo's does not compile for Quest.
+            Material screen = kit.Shaded("video-screen", "Wirenook/World/Video Screen");
+            screen.SetFloat("_TargetAspectRatio", size.x / size.y);
+            EditorUtility.SetDirty(screen);
+            shown.sharedMaterial = screen;
             shown.shadowCastingMode = ShadowCastingMode.Off;
             shown.receiveShadows = false;
 
