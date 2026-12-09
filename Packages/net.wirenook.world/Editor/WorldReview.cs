@@ -68,6 +68,7 @@ namespace Wirenook.World.Editor
             Still(kit, review, "48 ozymandias", Edge(Vector3.zero, 13.5f, 335f) + Vector3.up * 1.7f, Edge(Vector3.zero, 17f, 335f) + Vector3.up * 1.5f, 65f);
             Still(kit, review, "49 quantum bunny", new Vector3(-4.5f, 1.3f, 3.5f), new Vector3(-7.5f, 0.3f, 6.5f), 55f);
             if (_broadsheetView != Vector3.zero) Still(kit, review, "50 broadsheet", _broadsheetView, _broadsheetLook, 70f);
+            if (_cohostView != Vector3.zero) Still(kit, review, "56 cohost post", _cohostView, _cohostLook, 70f);
             Still(kit, review, "51 signposts", new Vector3(-4f, 1.7f, 9f), Edge(Vector3.zero, IndexRadius - 2.4f, 9f) + Vector3.up * 1.5f, 65f);
             Still(kit, review, "52 utopiya", UtopiyaAt + new Vector3(1.5f, 1.7f, 4.5f), UtopiyaAt + new Vector3(0f, 3.2f, -5.4f), 60f);
             Still(kit, review, "54 utopiya bridge", VrchatAt + new Vector3(-8f, 5f, 2f), UtopiyaAt + new Vector3(0f, 0f, 4f), 60f);

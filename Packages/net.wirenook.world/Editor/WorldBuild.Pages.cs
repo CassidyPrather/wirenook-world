@@ -215,6 +215,8 @@ namespace Wirenook.World.Editor
 
             // The posts' islands: in rings round the hub's north side, older further out.
             var floors = new Shape();
+            // Posts from cohost, which the site prints in cohost's own colours: their floors apart.
+            var cohostFloors = new Shape();
             var trim = new Shape();
             var fences = new Shape();
             var postCards = new Cards();
@@ -234,6 +236,13 @@ namespace Wirenook.World.Editor
                 Vector3 centre = BlogAt + new Vector3(Mathf.Sin(a) * distance, rise, Mathf.Cos(a) * distance);
                 int index = order[k];
                 SiteEntry post = site.posts[index];
+                bool cohost = post.section == "cohost";
+                if (cohost && _cohostView == Vector3.zero)
+                {
+                    Quaternion seen = Quaternion.Euler(0f, Mathf.Atan2((BlogAt - centre).x, (BlogAt - centre).z) * Mathf.Rad2Deg, 0f);
+                    _cohostView = centre + seen * new Vector3(0.8f, 1.7f, 3.4f);
+                    _cohostLook = centre + seen * new Vector3(0f, 1f, -1.6f);
+                }
 
                 // Facing the hub: the card on the far side, the pad on the near.
                 Vector3 toHub = (BlogAt - centre);
@@ -246,7 +255,7 @@ namespace Wirenook.World.Editor
                 {
                     float p = i * Mathf.PI * 2f / segments, q = (i + 1) * Mathf.PI * 2f / segments;
                     Vector3 dp = new Vector3(Mathf.Sin(p), 0f, Mathf.Cos(p)), dq = new Vector3(Mathf.Sin(q), 0f, Mathf.Cos(q));
-                    floors.Face(new[] { centre, centre + dq * postRadius, centre + dp * postRadius }, centre + Vector3.down, "white");
+                    (cohost ? cohostFloors : floors).Face(new[] { centre, centre + dq * postRadius, centre + dp * postRadius }, centre + Vector3.down, "white");
                     Vector3 down = Vector3.down * 0.5f;
                     trim.Face(new[] { centre + dp * postRadius, centre + dq * postRadius, centre + dq * postRadius + down, centre + dp * postRadius + down }, centre + down * 0.5f, "blue");
                     trim.Face(new[] { centre + dp * postRadius + down, centre + dq * postRadius + down, centre + down }, centre, "sky");
@@ -264,8 +273,9 @@ namespace Wirenook.World.Editor
                 // The card on its lectern, at the far side, facing the hub.
                 Vector3 back = centre - turn * Vector3.forward * 1.6f;
                 trim.At(back, new Vector3(0f, facing, 0f));
-                trim.Box(new Vector3(0f, 0.55f, -0.1f), new Vector3(0.18f, 1.1f, 0.18f), "violet");
-                trim.Box(new Vector3(0f, 1.38f, -0.04f), new Vector3(2.5f, 0.86f, 0.06f), "violet");
+                string board = cohost ? "cohost-cherry" : "violet";
+                trim.Box(new Vector3(0f, 0.55f, -0.1f), new Vector3(0.18f, 1.1f, 0.18f), board);
+                trim.Box(new Vector3(0f, 1.38f, -0.04f), new Vector3(2.5f, 0.86f, 0.06f), board);
                 trim.Home();
                 // The card faces the hub (+Z here), just clear of its board.
                 postCards.Add(back + Vector3.up * 1.38f + turn * Vector3.forward * 0.004f, Quaternion.Euler(0f, facing + 180f, 0f), new Vector2(2.4f, 0.75f), Cell(atlas.posts, index));
@@ -297,6 +307,8 @@ namespace Wirenook.World.Editor
             }
             GameObject floorShown = kit.Drawn(islands, "Floors", floors.Save("post-floors"), kit.Mat("site-floor"), Vector3.zero);
             kit.Get<MeshCollider>(floorShown).sharedMesh = floorShown.GetComponent<MeshFilter>().sharedMesh;
+            GameObject cohostShown = kit.Drawn(islands, "Cohost Floors", cohostFloors.Save("post-floors-cohost"), kit.Mat(kit.Grain("cohost-white", WorldKit.LiftPaving)), Vector3.zero);
+            kit.Get<MeshCollider>(cohostShown).sharedMesh = cohostShown.GetComponent<MeshFilter>().sharedMesh;
             kit.Drawn(islands, "Trim", trim.Save("post-trim"), kit.PropMaterial(), Vector3.zero);
             GameObject cardsShown = kit.Drawn(islands, "Cards", postCards.Save("post-cards"), cardSkin, Vector3.zero);
             cardsShown.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
@@ -311,6 +323,9 @@ namespace Wirenook.World.Editor
         /// </summary>
         /// <summary>Where the review stands to see the broadsheet's island, and what it looks at; set as the blog is built.</summary>
         private static Vector3 _broadsheetView, _broadsheetLook;
+
+        /// <summary>The same, for the first of the posts from cohost.</summary>
+        private static Vector3 _cohostView, _cohostLook;
 
         private static void Broadsheet(WorldKit kit, GameObject islands, Vector3 centre, Quaternion turn, float facing, Newsprint head)
         {

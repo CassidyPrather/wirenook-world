@@ -73,6 +73,8 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   (nameplate, motto, folio line, headline, deck, byline, as the post gives them), and
   loose pages that blow across every couple of minutes. Everyone sees them at the same
   time. The seizure notice behind the theater, `/adam-carpenter/`, is the same story.
+- **cohost** (the 25 posts in `content/blog/cohost/`, which the site prints in
+  `assets/cohost.css`): cohost's warm off-white floor and a cherry lectern.
 - **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): an island
   of its own. The pages' black, with a grid underfoot that stays still, and on the wall
   behind the page a grid that drifts as the page's background does. The page is a black

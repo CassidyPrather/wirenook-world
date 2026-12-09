@@ -35,6 +35,8 @@ namespace Wirenook.World.Editor
             { "newsprint", "#f4efe3" }, { "newsprint-shade", "#e6dcc7" }, { "newsprint-ink", "#16120d" }, { "newsprint-hot", "#8f1d12" },
             // Утопия (/arms-derby/, /omninet-elegy/): COMP/CON's colours, as the pages copy them.
             { "utopiya", "#991e2a" }, { "utopiya-block", "#c8c8c8" }, { "utopiya-black", "#0b0b0c" }, { "utopiya-line", "#2c2c31" }, { "utopiya-ink", "#000000" },
+            // cohost (assets/cohost.css), for the posts the site prints in cohost's colours.
+            { "cohost-white", "#fff9f2" }, { "cohost-cherry", "#83254f" }, { "cohost-strawberry", "#e56b6f" }, { "cohost-mango", "#ffab5c" },
         };
 
         public static Color Colour(string name)
