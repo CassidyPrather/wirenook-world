@@ -4,9 +4,6 @@ namespace Wirenook.World.Editor
 {
     public static partial class WorldBuild
     {
-        /// <summary>The middle of the yard's floor. The yard is 19 m east to west and 20 m south to north.</summary>
-        private static readonly Vector3 YardAt = new Vector3(-26.5f, 0f, 30f);
-
         // What the yard is cut to fit: the pieces a game master's avatar sets down
         // (Packages/net.wirenook.meta-avatar/Editor/Crypt/CryptPieces.cs in cass-avatar, 27 November 2026).
         // The pendulum hangs from 3.2 m, its housing reaches 3.34 m, its blade 2.62 m down and
@@ -16,8 +13,8 @@ namespace Wirenook.World.Editor
         private const float BarricadeGap = 2.2f;
 
         /// <summary>
-        /// The game master's yard, west of the dungeon and north of the campfire: a place made to
-        /// set a game out in, for the tragedians whose bay in the avatar hall has a path to its west gate. Everything in it
+        /// The game master's yard: a place made to set a game out in, for the tragedians. Nothing leads
+        /// to it and nothing need: it is the first thing to go if the world gets too big. Everything in it
         /// is there for something those avatars put down, and everything has a collider, because
         /// they are put down by pointing at the world:
         ///
@@ -33,16 +30,14 @@ namespace Wirenook.World.Editor
         ///
         /// Positions below are metres from the middle of the floor, x east and z north.
         /// </summary>
-        private static void Yard(WorldKit kit, GameObject world)
+        private static void Yard(WorldKit kit, GameObject yard)
         {
-            GameObject yard = kit.Node(world, "Yard", YardAt);
-            kit.Box(yard, "Floor", "dungeon-floor", new Vector3(0f, 0.03f, 0f), new Vector3(19f, 0.06f, 20f));
+            kit.Stone("dungeon-floor", "bricks", 0.5f, "lilac-0", WorldKit.LiftPaving);
+            kit.Stone("board-wood", "grain", 2f, "wood");
+            kit.Stone("carpet", "carpet", 0.5f, null, WorldKit.LiftRaised);
+            Slab(kit, yard, "dungeon-floor", Floor(kit, "concrete"));
             kit.Stone("yard-dark", "bricks", 0.5f, "grey-mid");
             string block = kit.Grain("grey-mid"), pale = kit.Grain("lilac-0");
-
-            // The way in from the forecourt, past the mirror and the campfire, to the south-east corner.
-            kit.Box(world, "Yard Path South", "plaza", new Vector3(-15.9f, 0.02f, 12.2f), new Vector3(5.4f, 0.04f, 2f), default, false);
-            kit.Box(world, "Yard Path", "plaza", new Vector3(-17.6f, 0.02f, 16.2f), new Vector3(2f, 0.04f, 8f), default, false);
 
             // A low wall round it, with a way in at the south-east corner and another towards the campfire.
             YardWall(kit, yard, "Wall South West", -5.75f, -10f, 7.5f, 0.4f, 1.1f);
@@ -69,8 +64,8 @@ namespace Wirenook.World.Editor
             // Narrower than its posts, so that it goes into them and not flush along them.
             kit.Box(yard, "Gate Beam", "board-wood", new Vector3(lane, BeamUnder + 0.16f, gate), new Vector3(5.2f, 0.32f, 0.44f));
             // The walkway under it is the only way through: a block either side, low enough for the blade to pass over.
-            kit.Box(yard, "Gate Block West", block, new Vector3(5.3f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
-            kit.Box(yard, "Gate Block East", block, new Vector3(8.7f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
+            kit.Box(yard, "Gate Block West", block, new Vector3(5.27f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
+            kit.Box(yard, "Gate Block East", block, new Vector3(8.73f, 0.25f, gate), new Vector3(1.4f, 0.5f, 3.2f));
             kit.Box(yard, "Gate Mark", "carpet", new Vector3(lane, 0.065f, gate), new Vector3(0.5f, 0.012f, 0.5f), default, false);
             foreach (float x in new[] { 4.85f, 9.05f })
             {
@@ -98,7 +93,7 @@ namespace Wirenook.World.Editor
             kit.Stone("bay-floor", "bricks", 0.5f, "grey-mid", WorldKit.LiftLaid);
             kit.Box(bay, "Floor", "bay-floor", new Vector3(0f, 0.065f, -0.1f), new Vector3(5.1f, 0.012f, 5.4f), default, false);
             kit.Stone("bay-mark", "carpet", 0.5f, null, WorldKit.LiftLaid - 0.5f);
-            kit.Box(bay, "Mark", "bay-mark", new Vector3(0f, 0.075f, 0f), new Vector3(0.5f, 0.012f, 0.5f), default, false);
+            kit.Box(bay, "Mark", "bay-mark", new Vector3(0f, 0.09f, 0f), new Vector3(0.5f, 0.012f, 0.5f), default, false);
             GameObject shard = kit.Prop(bay, "Crystal West", "crystal-lavender", new Vector3(-2.1f, 0f, 2.1f), new Vector3(0f, 40f, 0f), 0.9f);
             kit.Halo(shard, "Glow", "glow-lavender", new Vector3(0f, 0.09f, 0f), 2.6f, new Vector3(90f, 0f, 0f), 0.6f);
             shard = kit.Prop(bay, "Crystal East", "crystal-magenta", new Vector3(2.1f, 0f, 2.2f), new Vector3(0f, 200f, 0f), 0.7f);

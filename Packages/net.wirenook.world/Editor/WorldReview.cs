@@ -13,88 +13,121 @@ namespace Wirenook.World.Editor
         /// <summary>
         /// Cameras for looking the world over without walking through it. They are switched off and
         /// tagged EditorOnly, so neither a build nor ClientSim keeps them; WorldReview.Render takes a
-        /// still from each.
+        /// still from each, drawing what a visitor standing there would be shown.
         /// </summary>
-        private static void Review(WorldKit kit, GameObject world)
+        private static void Review(WorldKit kit, GameObject world, Islands islands)
         {
             GameObject review = kit.Node(world, "Review");
             review.tag = "EditorOnly";
+            GameObject to = review;
+            void At(string name, string room, Vector3 from, Vector3 at, float fieldOfView = 70f)
+            {
+                Vector3 origin = Named(room).Node.transform.position;
+                Still(kit, to, name, origin + from, origin + at, fieldOfView);
+            }
 
-            // The rooms kept from the town stand where they stood round its plaza, which is now at
-            // the Tests island's origin (WorldBuild.Tests).
-            Vector3 t = TestsAt + new Vector3(2f, 0f, 1.5f);
+            At("01 arriving", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 3f, 0f));
+            At("02 index wide", "Index", new Vector3(15f, 7f, -15f), new Vector3(0f, 0f, 2f), 75f);
+            At("03 pylon", "Index", new Vector3(5f, 2f, -8f), new Vector3(0f, 3.5f, 0f), 75f);
+            At("04 sky window", "Index", new Vector3(2f, 1.7f, -6.5f), new Vector3(0f, -2f, -1f), 75f);
+            At("05 seats", "Index", new Vector3(-12f, 2.2f, -12f), new Vector3(0f, 0.5f, 6f), 75f);
+            At("06 camp", "Index", new Vector3(1f, 2.3f, 4f), new Vector3(6f, 0.5f, 10.4f));
+            At("07 logo", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 12f, 30f), 60f);
+            At("08 gates north", "Index", new Vector3(-3f, 1.7f, 9f), new Vector3(0f, 2.6f, 20f), 80f);
+            At("09 gate near", "Index", new Vector3(1.5f, 1.7f, 14f), new Vector3(0f, 2.6f, 20f));
+            At("10 gate shut", "Index", new Vector3(14f, 1.7f, 3f), new Vector3(20f, 2.2f, -8f));
+            At("11 clouds", "Index", new Vector3(0f, 1.7f, -17f), new Vector3(30f, 14f, -60f), 75f);
+            At("12 over the edge", "Index", new Vector3(0f, 1.7f, -18f), new Vector3(20f, -14f, -60f), 75f);
+            At("13 underneath", "Index", new Vector3(24f, -14f, -24f), new Vector3(0f, -8f, 0f));
+            At("14 webring", "Index", new Vector3(-7f, 1.8f, -7f), new Vector3(-11.9f, 1.8f, -11.9f));
+            At("15 ozymandias", "Index", Edge(Vector3.zero, 13.5f, 315f) + Vector3.up * 1.7f, Edge(Vector3.zero, 17f, 315f) + Vector3.up * 1.5f, 65f);
+            At("16 quantum bunny", "Index", new Vector3(-4.5f, 1.3f, 3.5f), new Vector3(-7.5f, 0.3f, 6.5f), 55f);
+            At("17 attendee guide", "Index", new Vector3(-1.6f, 1.65f, -15.2f), new Vector3(-3.4f, 1.4f, -12.2f), 60f);
+            At("18 floor", "Index", new Vector3(11f, 2.2f, 0f), new Vector3(6f, 0f, 3f), 75f);
+            At("20 night arriving", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 3f, 0f));
+            At("21 night wide", "Index", new Vector3(15f, 7f, -15f), new Vector3(0f, 0f, 2f), 75f);
+            At("22 night camp", "Index", new Vector3(1f, 2.3f, 4f), new Vector3(6f, 0.5f, 10.4f));
+            At("23 night clouds", "Index", new Vector3(0f, 1.7f, -17f), new Vector3(30f, 14f, -60f), 75f);
 
-            Still(kit, review, "01 overview", new Vector3(0f, 70f, -80f), new Vector3(0f, 0f, 8f), 60f);
-            Still(kit, review, "02 arriving", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 3f, 0f), 70f);
-            Still(kit, review, "03 pylon", new Vector3(5f, 2f, -8f), new Vector3(0f, 3.5f, 0f), 75f);
-            Still(kit, review, "04 sky window", new Vector3(2f, 1.7f, -6.5f), new Vector3(0f, -2f, -1f), 75f);
-            Still(kit, review, "05 seats", new Vector3(-12f, 2.2f, -12f), new Vector3(0f, 0.5f, 6f), 75f);
-            Still(kit, review, "06 camp", new Vector3(1f, 2.3f, 4f), new Vector3(6f, 0.5f, 10.4f), 70f);
-            Still(kit, review, "07 logo", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 12f, 30f), 60f);
-            Still(kit, review, "08 to vrchat", new Vector3(-17f, 1.7f, 0f), new Vector3(-40f, 1.5f, 0f), 75f);
-            Still(kit, review, "09 stalls", new Vector3(-36f, 1.9f, 0f), new Vector3(-60f, 1.6f, 0f), 75f);
-            Still(kit, review, "10 to tests", new Vector3(17f, 1.8f, 0f), new Vector3(50f, 1f, -5f), 75f);
-            Still(kit, review, "11 lab", t + new Vector3(10.2f, 2.4f, -0.4f), t + new Vector3(21f, 0.9f, 2.5f));
-            Still(kit, review, "12 light rooms", t + new Vector3(-11f, 2.2f, -9.5f), t + new Vector3(-18f, 1.8f, -14.5f));
-            Still(kit, review, "13 gallery", t + new Vector3(13.5f, 2f, -10.5f), t + new Vector3(17.5f, 1.2f, -17f));
-            Still(kit, review, "14 stones", new Vector3(-12f, 2.5f, 12f), GrillAt, 70f);
-            Still(kit, review, "15 grill", GrillAt + new Vector3(4f, 2f, -4f), GrillAt + new Vector3(0f, 0.8f, 0f), 70f);
-            Still(kit, review, "16 underneath", new Vector3(30f, -14f, -34f), new Vector3(0f, -8f, 0f), 70f);
-            Still(kit, review, "17 bunny drifting", new Vector3(-126f, 27f, 50f), new Vector3(-140f, 25f, 60f), 60f);
-            Still(kit, review, "18 cabbage", new Vector3(-80f, 40f, -62f), new Vector3(-90f, 38f, -70f), 60f);
-            Still(kit, review, "19 over the edge", new Vector3(0f, 1.7f, -17f), new Vector3(30f, -12f, -60f), 75f);
-            Still(kit, review, "20 night arriving", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 3f, 0f), 70f);
-            Still(kit, review, "21 night overview", new Vector3(0f, 70f, -80f), new Vector3(0f, 0f, 8f), 60f);
-            Still(kit, review, "22 night sky window", new Vector3(2f, 1.7f, -6.5f), new Vector3(0f, -2f, -1f), 75f);
-            Still(kit, review, "23 night camp", new Vector3(1f, 2.3f, 4f), new Vector3(6f, 0.5f, 10.4f), 70f);
-            Still(kit, review, "24 night cabbage", new Vector3(-80f, 40f, -62f), new Vector3(-90f, 38f, -70f), 60f);
-            Still(kit, review, "31 to the blog", new Vector3(0f, 1.8f, 16f), BlogAt + new Vector3(0f, 2f, 0f), 75f);
-            Still(kit, review, "32 blog rack", BlogAt + new Vector3(0f, 1.7f, -2f), BlogAt + new Vector3(0f, 1.4f, 7f), 75f);
-            Still(kit, review, "33 posts", BlogAt + new Vector3(-4f, 3f, -6f), BlogAt + new Vector3(-6f, 6f, 30f), 75f);
-            Still(kit, review, "34 a post", BlogAt + new Vector3(-17f, 6f, 10f), BlogAt + new Vector3(-22f, 4f, 14f), 70f);
-            Still(kit, review, "35 review hall", BlogAt + new Vector3(12f, 1.7f, 0f), BlogAt + new Vector3(30f, 1.6f, 0f), 75f);
-            Still(kit, review, "36 review cards", BlogAt + new Vector3(30f, 1.6f, -1f), BlogAt + new Vector3(31f, 1.45f, 3.3f), 70f);
-            Still(kit, review, "37 review gate", BlogAt + new Vector3(120f, 1.7f, 0f), BlogAt + new Vector3(160f, 3f, 0f), 75f);
-            Still(kit, review, "38 hall from above", BlogAt + new Vector3(40f, 50f, -60f), BlogAt + new Vector3(110f, 0f, 0f), 60f);
-            Still(kit, review, "39 theater", TheaterAt + new Vector3(0f, 2.5f, 9f), TheaterAt + new Vector3(0f, 2.5f, -8f), 75f);
-            Still(kit, review, "40 webring", new Vector3(-6f, 1.8f, -6f), new Vector3(-11.9f, 1.8f, -11.9f), 70f);
-            Still(kit, review, "41 avatars", AvatarsAt + new Vector3(15f, 2.2f, -3f), AvatarsAt + new Vector3(0f, 1.5f, 0f), 80f);
-            Still(kit, review, "42 avatars ring", AvatarsAt + new Vector3(-4f, 2f, 4f), AvatarsAt + new Vector3(4f, 1.2f, 14f), 80f);
-            Still(kit, review, "43 presence diagram", AvatarsAt + new Vector3(6.5f, 2.5f, 0f), AvatarsAt + new Vector3(0f, 2.5f, 0f), 70f);
-            Still(kit, review, "44 night avatars", AvatarsAt + new Vector3(15f, 2.2f, -3f), AvatarsAt + new Vector3(0f, 1.5f, 0f), 80f);
-            Still(kit, review, "45 range", RangeAt + new Vector3(0f, 2.4f, -7.5f), RangeAt + new Vector3(0f, 1.2f, 3f), 80f);
-            Still(kit, review, "46 range lane", RangeAt + new Vector3(-12f, 1.7f, -6.5f), RangeAt + new Vector3(-12.6f, 1.4f, -2f), 60f);
-            Still(kit, review, "47 seized", SeizedAt + new Vector3(0f, 1.7f, -5f), SeizedAt + new Vector3(0f, 2f, 4.5f), 70f);
-            Still(kit, review, "48 ozymandias", Edge(Vector3.zero, 13.5f, 335f) + Vector3.up * 1.7f, Edge(Vector3.zero, 17f, 335f) + Vector3.up * 1.5f, 65f);
-            Still(kit, review, "49 quantum bunny", new Vector3(-4.5f, 1.3f, 3.5f), new Vector3(-7.5f, 0.3f, 6.5f), 55f);
-            if (_broadsheetView != Vector3.zero) Still(kit, review, "50 broadsheet", _broadsheetView, _broadsheetLook, 70f);
-            if (_cohostView != Vector3.zero) Still(kit, review, "56 cohost post", _cohostView, _cohostLook, 70f);
-            Still(kit, review, "51 signposts", new Vector3(-4f, 1.7f, 9f), Edge(Vector3.zero, IndexRadius - 2.4f, 9f) + Vector3.up * 1.5f, 65f);
-            Still(kit, review, "52 utopiya", UtopiyaAt + new Vector3(1.5f, 1.7f, 4.5f), UtopiyaAt + new Vector3(0f, 3.2f, -5.4f), 60f);
-            Still(kit, review, "54 utopiya bridge", VrchatAt + new Vector3(-8f, 5f, 2f), UtopiyaAt + new Vector3(0f, 0f, 4f), 60f);
-            Still(kit, review, "53 omninet elegy", UtopiyaAt + new Vector3(8f, 3f, -26f), UtopiyaAt + new Vector3(0f, 5.4f, -6.8f), 50f);
-            Still(kit, review, "55 lazuli", VrchatAt + new Vector3(-6.4f, 1.6f, 7.7f), VrchatAt + new Vector3(-6f, 1.2f, 6.1f), 60f);
-            Still(kit, review, "57 attendee guide", new Vector3(-1.6f, 1.65f, -15.2f), new Vector3(-3.4f, 1.4f, -12.2f), 60f);
-            Still(kit, review, "58 licenses", VrchatAt + new Vector3(-12.4f, 1.6f, -2.2f), VrchatAt + new Vector3(-12f, 1.4f, -5.6f), 60f);
-            Still(kit, review, "59 night utopiya", UtopiyaAt + new Vector3(1.5f, 1.7f, 4.5f), UtopiyaAt + new Vector3(0f, 3.2f, -5.4f), 60f);
-            if (_cohostView != Vector3.zero) Still(kit, review, "60 night cohost post", _cohostView, _cohostLook, 70f);
-            Still(kit, review, "26 volume room", t + new Vector3(-30.75f, 1.6f, -15f), t + new Vector3(-30.75f, 1.3f, -19.3f), 70f);
-            Still(kit, review, "29 chrome", t + new Vector3(-30.3f, 1.35f, -17.0f), t + new Vector3(-31.55f, 1.2f, -18.2f), 50f);
-            Still(kit, review, "30 panes", t + new Vector3(12.8f, 1.5f, -14f), t + new Vector3(12.8f, 1.2f, -17f));
+            // A way, from the gate on: its bridge, the house at the end of it, the hall.
+            void Way(string name, string room, int side, int slot)
+            {
+                int gate = GateOf(room, side, slot);
+                Vector3 Tile(int n) => islands.TileAt(islands.OutX(gate, n), islands.OutZ(gate, n));
+                Quaternion turn = Quaternion.Euler(0f, side * 90f, 0f);
+                Vector3 up = Vector3.up * 1.65f;
+                Still(kit, review, name + " a bridge", Tile(1) + turn * new Vector3(-1f, 1.65f, -5.5f), Tile(2) + up, 75f);
+                Still(kit, review, name + " b vestibule", Tile(2) + turn * new Vector3(1.2f, 1.65f, -3f), Tile(2) + turn * new Vector3(-1.6f, 1.5f, 0f), 80f);
+                Still(kit, review, name + " c passage", Tile(2) + turn * new Vector3(-0.6f, 1.65f, 0f), Tile(2) + turn * new Vector3(3f, 1.5f, 0f), 80f);
+                Still(kit, review, name + " d way out", Tile(2) + turn * new Vector3(2.4f, 1.65f, 1.2f), Tile(2) + turn * new Vector3(0f, 1.5f, 4f), 80f);
+                if (islands.turns[(islands.began[gate] ? gate : islands.other[gate]) * Islands.Longest] == 0) return;
+                int out_ = islands.began[gate] ? islands.turns[gate * Islands.Longest] - 1 : side;
+                Still(kit, review, name + " e hall", Tile(3) + turn * new Vector3(0.8f, 1.65f, -3.2f), Tile(3) + turn * new Vector3(0f, 1.6f, 4f), 80f);
+                Still(kit, review, name + " f hall back", Tile(3) + Quaternion.Euler(0f, out_ * 90f, 0f) * new Vector3(0.8f, 1.65f, 3.2f), Tile(3) + turn * new Vector3(0f, 1.9f, 0f), 80f);
+            }
+            Way("30 to blog", "Index", N, 2);
+            Way("31 to tests", "Index", E, 2);
+            Way("32 to moloch", "Blog", N, 2);
+            Way("33 to vrchat", "Index", W, 2);
+            Way("34 to steam", "Blog", E, 3);
+            Still(kit, review, "39 backstage", new Vector3(90f, -60f, -170f), new Vector3(0f, -20f, 60f), 75f);
 
-            // Views for the flicker finder only (WorldFlicker), never taken as stills: from near,
-            // middling and far, where floors meet floors and signs stand on them.
-            GameObject flicker = kit.Node(world, "Flicker");
-            flicker.tag = "EditorOnly";
-            Still(kit, flicker, "f index 5m", new Vector3(-1.5f, 1.7f, -9f), new Vector3(0f, 0.3f, -3f));
-            Still(kit, flicker, "f index 15m", new Vector3(3f, 2.4f, -24f), new Vector3(0f, 0.3f, 2f));
-            Still(kit, flicker, "f index 40m", new Vector3(8f, 9f, -50f), new Vector3(0f, 0.3f, 2f));
-            Still(kit, flicker, "f bridge west", new Vector3(-19f, 1.7f, 2f), new Vector3(-30f, 0f, 0f));
-            Still(kit, flicker, "f street 15m", new Vector3(-36f, 2.5f, 0f), new Vector3(-60f, 1f, 0f));
-            Still(kit, flicker, "f lab floor", t + new Vector3(12f, 1.7f, 4f), t + new Vector3(20f, 0f, -3f));
-            Still(kit, flicker, "f lab 25m", t + new Vector3(-2f, 5f, -18f), t + new Vector3(19f, 0.5f, 0f));
-            Still(kit, flicker, "f grill", GrillAt + new Vector3(3f, 1.7f, -3f), GrillAt + new Vector3(0f, 0.6f, 0f), 70f);
-            Still(kit, flicker, "f sky", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 30f, 60f), 90f);
+            At("40 blog", "Blog", new Vector3(0f, 1.7f, -13f), new Vector3(0f, 1.6f, 6f), 80f);
+            At("41 blog case", "Blog", new Vector3(4f, 1.7f, 7f), new Vector3(8.4f, 1.8f, 12.4f), 75f);
+            At("42 blog wide", "Blog", new Vector3(-13f, 7f, -11f), new Vector3(2f, 0f, 3f), 80f);
+            At("43 board games", "Board Games", new Vector3(6f, 1.7f, -1.5f), new Vector3(-6f, 1.2f, 2f), 80f);
+            At("44 board games wide", "Board Games", new Vector3(15f, 6f, -10f), new Vector3(0f, 0f, 2f), 75f);
+            At("45 steam", "Steam", new Vector3(4f, 2f, 0f), new Vector3(-12f, 1.5f, 8f), 80f);
+            At("46 goodreads", "Goodreads", new Vector3(0f, 1.8f, -9.5f), new Vector3(0f, 1f, 4f), 80f);
+            At("47 vndb", "Vndb", new Vector3(2f, 1.7f, -2f), new Vector3(-2.6f, 1.2f, 2.6f));
+            At("48 moloch", "Moloch", new Vector3(-0.6f, 1.75f, -3.8f), new Vector3(0.6f, 1.1f, 2f), 75f);
+            At("49 moloch paper", "Moloch", new Vector3(0.4f, 1.75f, -0.55f), new Vector3(0.4f, 0.8f, 0.2f), 60f);
+            At("50 moloch country", "Moloch", new Vector3(-10f, 1.8f, -9f), new Vector3(2f, 2f, 2f), 80f);
+            At("51 moloch hills", "Moloch", new Vector3(3.9f, 1.75f, 3.9f), new Vector3(12f, 2.4f, 14f), 75f);
+            At("52 seized", "Notice of Seizure", new Vector3(1.5f, 1.7f, -9f), new Vector3(0f, 2.2f, 5f), 75f);
+            At("53 cohost", "Cohost", new Vector3(-4f, 1.8f, -9.5f), new Vector3(0f, 1.8f, 0f), 80f);
+            At("54 style", "Style", new Vector3(-8f, 3f, -8f), new Vector3(0f, 0.8f, 0f), 80f);
+            At("55 games", "Games", new Vector3(-7f, 2.4f, -9f), new Vector3(0f, 1.2f, 2f), 80f);
+            At("56 guestbook", "Guestbook", new Vector3(-8f, 2.4f, -6f), new Vector3(0f, 1f, 1f), 80f);
+            At("57 licenses", "Licenses", new Vector3(1f, 1.8f, -5f), new Vector3(0f, 1.7f, 6f), 80f);
+            At("58 theater", "Theater", new Vector3(0f, 2.5f, 9f), new Vector3(0f, 2.5f, -8f), 75f);
+            At("59 stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
+            At("60 apartment gate", "VRChat", new Vector3(-6f, 1.8f, 5f), new Vector3(-8f, 2.4f, 12f), 75f);
+            At("61 avatars", "Avatars", new Vector3(15f, 2.2f, -3f), new Vector3(0f, 1.5f, 0f), 80f);
+            At("62 avatars ring", "Avatars", new Vector3(-4f, 2f, 4f), new Vector3(4f, 1.2f, 14f), 80f);
+            At("63 range", "Range", new Vector3(0f, 2.4f, -7.5f), new Vector3(0f, 1.2f, 3f), 80f);
+            At("64 utopiya", "Utopiya", new Vector3(1.5f, 1.7f, 4.5f), new Vector3(0f, 3.2f, -5.4f), 65f);
+            At("65 lazuli", "Lazuli", new Vector3(-0.6f, 1.6f, -2.4f), new Vector3(0f, 1.2f, 0.6f));
+            At("66 yard", "Yard", new Vector3(8f, 4f, -9f), new Vector3(0f, 0.5f, 0f), 80f);
+            At("67 power", "Power", new Vector3(-8f, 3f, -6f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("68 water", "Water", new Vector3(-8f, 3f, -6f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("69 translation", "Translation", new Vector3(-8f, 3f, -6f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("70 coherence", "Coherence", new Vector3(-9f, 3f, -9f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("71 attention", "Attention", new Vector3(-9f, 3f, -9f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("72 night stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
+
+            // The light rooms and the lab stand where they stood round the town's plaza, which is
+            // now at this spot in the Tests (WorldBuild.Tests).
+            Vector3 t = new Vector3(2f, 0f, 1.5f);
+            At("80 lab", "Tests", t + new Vector3(10.2f, 2.4f, -0.4f), t + new Vector3(21f, 0.9f, 2.5f), 60f);
+            At("81 light rooms", "Tests", t + new Vector3(-11f, 2.2f, -9.5f), t + new Vector3(-18f, 1.8f, -14.5f), 60f);
+            At("82 gallery", "Tests", t + new Vector3(13.5f, 2f, -10.5f), t + new Vector3(17.5f, 1.2f, -17f), 60f);
+            At("83 volume room", "Tests", t + new Vector3(-30.75f, 1.6f, -15f), t + new Vector3(-30.75f, 1.3f, -19.3f));
+            At("84 chrome", "Tests", t + new Vector3(-30.3f, 1.35f, -17.0f), t + new Vector3(-31.55f, 1.2f, -18.2f), 50f);
+            At("85 panes", "Tests", t + new Vector3(12.8f, 1.5f, -14f), t + new Vector3(12.8f, 1.2f, -17f), 60f);
+
+            // Views for the flicker finder only (WorldFlicker), never taken as stills unless asked
+            // for: from near and middling, where floors meet floors and signs stand on them.
+            to = kit.Node(world, "Flicker");
+            to.tag = "EditorOnly";
+            At("f index 5m", "Index", new Vector3(-1.5f, 1.7f, -9f), new Vector3(0f, 0.3f, -3f), 60f);
+            At("f index 30m", "Index", new Vector3(3f, 2.4f, -18f), new Vector3(0f, 0.3f, 12f), 60f);
+            At("f blog", "Blog", new Vector3(0f, 1.7f, -12f), new Vector3(0f, 0.5f, 2f), 60f);
+            At("f street 15m", "VRChat", new Vector3(16f, 2.5f, 0f), new Vector3(-8f, 1f, 0f), 60f);
+            At("f lab floor", "Tests", t + new Vector3(12f, 1.7f, 4f), t + new Vector3(20f, 0f, -3f), 60f);
+            At("f lab 25m", "Tests", t + new Vector3(-2f, 5f, -18f), t + new Vector3(19f, 0.5f, 0f), 60f);
+            At("f moloch", "Moloch", new Vector3(-9f, 1.7f, -9f), new Vector3(0f, 0.6f, 0f), 60f);
+            At("f sky", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 30f, 60f), 90f);
         }
 
         private static void Still(WorldKit kit, GameObject review, string name, Vector3 from, Vector3 at, float fieldOfView = 60f)
@@ -105,7 +138,7 @@ namespace Wirenook.World.Editor
             camera.enabled = false;
             camera.fieldOfView = fieldOfView;
             camera.nearClipPlane = 0.05f;
-            camera.farClipPlane = 400f;
+            camera.farClipPlane = 1000f;
             camera.clearFlags = CameraClearFlags.Skybox;
             camera.allowHDR = false;
         }
@@ -152,10 +185,11 @@ namespace Wirenook.World.Editor
             // anything that is all reflection (the chrome balls) comes out black.
             ReflectionProbe.UpdateCachedState();
 
-            // Night stills ("night" in the name) are taken as a visitor who switched to night sees
-            // the world: the global the shaders read, the sun and the ambient light, as DayNight sets them.
-            DayNight dayNight = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<DayNight>(true)).FirstOrDefault();
-            Color ambient = RenderSettings.ambientLight;
+            // The rooms, ways, sky and light a visitor standing at each camera would have: the
+            // world's own code works that out here too. "night" in a name is after dark.
+            DayNight dayNight = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<DayNight>(true)).First();
+            Islands islands = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Islands>(true)).First();
+            islands.Apply();
 
             const int width = 1600, height = 900;
             var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
@@ -163,24 +197,9 @@ namespace Wirenook.World.Editor
             var written = new List<string>();
             foreach (Camera camera in cameras)
             {
-                bool night = camera.name.Contains("night") && dayNight != null;
-                Light sun = dayNight != null ? dayNight.sun : null;
-                Color sunColour = sun != null ? sun.color : Color.white;
-                float sunIntensity = sun != null ? sun.intensity : 1f;
-                Quaternion sunTurn = sun != null ? sun.transform.rotation : Quaternion.identity;
-                Shader.SetGlobalFloat("_UdonNight", night ? 1f : 0f);
-                if (night)
-                {
-                    RenderSettings.ambientLight = dayNight.nightAmbient;
-                    if (sun != null)
-                    {
-                        sun.color = dayNight.nightSun;
-                        sun.intensity = dayNight.nightSunIntensity;
-                        sun.transform.rotation = Quaternion.Euler(dayNight.nightSunAngles);
-                    }
-                    foreach (GameObject shown in dayNight.nightOnly) if (shown != null) shown.SetActive(true);
-                    foreach (GameObject shown in dayNight.dayOnly) if (shown != null) shown.SetActive(false);
-                }
+                islands.Look(camera.transform.position);
+                int sky = islands.here >= 0 ? islands.skyOf[islands.here] : 0;
+                dayNight.Pose(sky == 0 ? camera.name.Contains("night") ? 1 : 0 : sky + 1);
 
                 camera.targetTexture = target;
                 // Twice: the first render of a view is what makes Unity put its letters in the font's texture.
@@ -191,25 +210,13 @@ namespace Wirenook.World.Editor
                 picture.Apply();
                 RenderTexture.active = null;
                 camera.targetTexture = null;
-                if (night)
-                {
-                    RenderSettings.ambientLight = ambient;
-                    if (sun != null)
-                    {
-                        sun.color = sunColour;
-                        sun.intensity = sunIntensity;
-                        sun.transform.rotation = sunTurn;
-                    }
-                    foreach (GameObject shown in dayNight.nightOnly) if (shown != null) shown.SetActive(false);
-                    foreach (GameObject shown in dayNight.dayOnly) if (shown != null) shown.SetActive(true);
-                }
-                Shader.SetGlobalFloat("_UdonNight", 0f);
 
                 string path = Folder + "/" + camera.name.Replace(' ', '-') + ".png";
                 File.WriteAllBytes(path, picture.EncodeToPNG());
                 written.Add(path);
             }
 
+            dayNight.Pose(0);
             Object.DestroyImmediate(picture);
             target.Release();
             Object.DestroyImmediate(target);

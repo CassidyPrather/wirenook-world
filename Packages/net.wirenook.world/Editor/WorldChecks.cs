@@ -63,6 +63,8 @@ namespace Wirenook.World.Editor
             foreach ((string place, bool walked, string line) in Walks(scene))
                 Check(walked, "somebody arriving can walk to " + place + (walked ? "" : " (" + line + ")"));
 
+            // The walk above drew only what is on the map; the rooms off it are to be looked at too.
+            foreach (Renderer shown in InScene<Islands>(scene).Single().shown) shown.enabled = true;
             Check(UpdateLayers.AreLayersSetup(), "the VRChat layers are set up");
             Check(UpdateLayers.IsCollisionLayerMatrixSetup(), "the VRChat collision matrix is set up");
             Check(ClientSimProjectSettingsSetup.IsUsingCorrectAudioSettings(), "the audio spatializer is OculusSpatializer");
@@ -102,7 +104,7 @@ namespace Wirenook.World.Editor
             List<WorldSurfaces.Fight> fights = WorldSurfaces.Find(scene);
             Check(fights.Count == 0, "no two surfaces fight for the same depth (WorldSurfaces)" +
                                      (fights.Count == 0 ? "" : ": " + fights.Count + " pairs do\n    " +
-                                                              string.Join("\n    ", fights.Take(12).Select(WorldSurfaces.Describe))));
+                                                              string.Join("\n    ", Kinds(fights.Select(WorldSurfaces.Describe)).Take(80))));
 
             string[] worded = Words(scene);
             Check(worded.Length == 0, "nothing is labelled but what tests how things are drawn, the package names, the avatars' names and the two addresses" +
@@ -119,6 +121,13 @@ namespace Wirenook.World.Editor
             return $"validate: {passed.Count} checks passed on {WorldBuild.ScenePath}\n  " + string.Join("\n  ", passed);
         }
 
+        /// <summary>Lines that differ only in their numbers, once each, with how many there were.</summary>
+        private static IEnumerable<string> Kinds(IEnumerable<string> lines)
+        {
+            return lines.GroupBy(line => System.Text.RegularExpressions.Regex.Replace(line, "[0-9.-]+", "#").Replace("World/Pieces/", "World/Ways/").Replace("(Clone)", ""))
+                .Select(kind => (kind.Count() > 1 ? kind.Count() + " like " : "") + kind.First());
+        }
+
         /// <summary>
         /// Where words may stand. The world was labelled all over once, and whoever walked round
         /// it said so: a thing that needs a label wants making again so that it does not. What is
@@ -131,7 +140,7 @@ namespace Wirenook.World.Editor
         private static readonly string[] Worded =
         {
             "World/Tests/Rooms/Light Rooms/", "World/Tests/Rooms/Gallery/", "World/Tests/Rooms/Contact Lab/Board/Word ",
-            "World/VRChat/Street/Packages/Listing/Address", "World/Notice of Seizure/Notice/", "World/Index/Ozymandias/", "World/Index/Signposts/", "World/Index/Attendee Guide/", "World/Utopiya/", "World/VRChat/Lazuli/", "World/VRChat/Licenses/", "World/Posts/Broadsheet/Front Page/",
+            "World/VRChat/Street/Packages/Listing/Address", "World/Notice of Seizure/Notice/", "World/Index/Ozymandias/", "World/Index/Attendee Guide/", "World/Utopiya/", "World/Lazuli/Lectern/", "World/Licenses/", "World/Moloch/Breakfast/Front Page/",
         };
 
         /// <summary>
@@ -162,6 +171,8 @@ namespace Wirenook.World.Editor
         {
             return InScene<TextMesh>(scene)
                 .Select(words => PathOf(words.transform))
+                // A gate has the URL on it that it goes to, and behind, the URL it is at.
+                .Where(path => !(path.Contains("/Gate") && path.EndsWith("/Url Back", StringComparison.Ordinal)) && path != "World/VRChat/Apartment/Url Back")
                 .Where(path => !Worded.Any(allowed => path.StartsWith(allowed, StringComparison.Ordinal)) &&
                                !(path.StartsWith("World/VRChat/Street/Packages/Stall ", StringComparison.Ordinal) && path.EndsWith("/Sign/Name", StringComparison.Ordinal)) &&
                                !(path.Contains("/Pedestal ") && path.EndsWith("/Sign/Label", StringComparison.Ordinal)))
@@ -242,7 +253,12 @@ namespace Wirenook.World.Editor
         /// <summary>The walks <see cref="Reach"/> asks for, each with whether it was walked and a line saying how far.</summary>
         private static List<(string place, bool walked, string line)> Walks(Scene scene)
         {
-            var bounds = new Bounds(new Vector3(-10f, 5f, 5f), new Vector3(250f, 30f, 170f));
+            // Lay every way, as for a visitor who can see them all, and open every linked gate.
+            Islands islands = InScene<Islands>(scene).Single();
+            islands.Apply();
+            islands.Enter(Islands.Offstage);
+            Physics.SyncTransforms();
+            var bounds = new Bounds(new Vector3(0f, 5f, 0f), new Vector3(Islands.Span * Islands.Tile, 30f, Islands.Span * Islands.Tile));
             var sources = new List<UnityEngine.AI.NavMeshBuildSource>();
             UnityEngine.AI.NavMeshBuilder.CollectSources(bounds, ~0, UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders, 0,
                 new List<UnityEngine.AI.NavMeshBuildMarkup>(), sources);
@@ -260,17 +276,14 @@ namespace Wirenook.World.Editor
             try
             {
                 Vector3 spawn = InScene<VRCSceneDescriptor>(scene).First().spawns[0].position;
-                (string name, Vector3 at)[] places =
+                // Every room on the map, at a spot just inside each of its linked gates.
+                var places = new List<(string name, Vector3 at)>();
+                for (int g = 0; g < islands.other.Length; g++)
                 {
-                    ("the blog", WorldBuild.BlogAt + new Vector3(0f, 0f, -7f)),
-                    ("the theater", WorldBuild.TheaterAt + new Vector3(0f, 0f, 10f)),
-                    ("the VRChat island", WorldBuild.VrchatAt + new Vector3(15f, 0f, 0f)),
-                    ("Lazuli, behind the stalls", WorldBuild.VrchatAt + new Vector3(-6f, 0f, 7.2f)),
-                    ("the licenses board", WorldBuild.VrchatAt + new Vector3(-12f, 0f, -3.5f)),
-                    ("Утопия", WorldBuild.UtopiyaAt + new Vector3(0f, 0f, 4f)),
-                    ("the avatars", WorldBuild.AvatarsAt + new Vector3(12f, 0f, 0f)),
-                    ("the tests", WorldBuild.TestsAt + new Vector3(-30f, 0f, 1.5f)),
-                };
+                    if (islands.other[g] < 0) continue;
+                    Transform gate = islands.gates[g].transform;
+                    places.Add((gate.parent.parent.name + " " + gate.name, gate.TransformPoint(new Vector3(0f, 0f, -2.2f))));
+                }
                 bool spawnOn = UnityEngine.AI.NavMesh.SamplePosition(spawn, out UnityEngine.AI.NavMeshHit from, 1.5f, UnityEngine.AI.NavMesh.AllAreas);
                 var walks = new List<(string place, bool walked, string line)>();
                 foreach ((string name, Vector3 at) in places)

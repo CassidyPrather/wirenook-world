@@ -32,6 +32,7 @@ Material:
     - _Rate: 0.25
     - _Sway: 35
     - _Turn: 45
+    - _Where: 8
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Light: {r: 0.84313726, g: 0.9843137, b: 1, a: 1}

@@ -18,6 +18,8 @@ namespace Wirenook.World
         public Renderer shown;
         public Transform[] places;
         public float patience = 1.2f;
+        /// <summary>If set, it is only drawn for those in the same room: the rooms' walls of sky hide things without stopping them being drawn.</summary>
+        public Islands islands;
 
         [UdonSynced] private int _place;
         private int _placed = -1;
@@ -31,7 +33,16 @@ namespace Wirenook.World
 
         private void Update()
         {
-            bool drawn = shown != null && shown.isVisible && shown.gameObject.activeInHierarchy;
+            if (islands != null && shown != null)
+            {
+                int zone = islands.Zone(body.position);
+                shown.enabled = zone >= 0 && zone == islands.here;
+            }
+            // Its place may have been moved with its room.
+            if (_placed >= 0 && (body.position - places[_placed].position).sqrMagnitude > 0.0001f) _placed = -1;
+            if (_placed < 0) Place();
+
+            bool drawn = shown != null && shown.enabled && shown.isVisible && shown.gameObject.activeInHierarchy;
             float now = Time.time;
             if (drawn)
             {

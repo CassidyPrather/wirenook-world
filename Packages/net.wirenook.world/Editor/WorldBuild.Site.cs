@@ -10,388 +10,35 @@ namespace Wirenook.World.Editor
 {
     /// <summary>
     /// The world as wirenook.net: every area is a page of the site, and every page is an island
-    /// floating in the site's sky. The Index (the home page) is the biggest and the social one, in
-    /// the middle; the other pages float round it, joined by bridges. Under each island is the
-    /// site's grid cone, in wire; under the Index's middle is a window onto the sky below it.
+    /// floating in a sky. This part is the home page, the things that drift by, and the pages that
+    /// are only a room with something in it. The map of them all is in WorldBuild.Map.cs.
     ///
-    /// Coordinates are world metres: the Index's centre is the origin, +x east, +z north.
+    /// Coordinates are metres from the middle of the room: +x east, +z north.
     /// </summary>
     public static partial class WorldBuild
     {
-        // ---- the map ----
-
-        internal static readonly Vector3 IndexAt = Vector3.zero;
         internal const float IndexRadius = 20f;
         internal const float WindowRadius = 5f;
-
-        /// <summary>/vrchat/: the packages' stalls, west of the Index. Its street runs along z = 0.</summary>
-        internal static readonly Vector3 VrchatAt = new Vector3(-54f, 0f, 0f);
-        internal static readonly Vector2 VrchatSize = new Vector2(40f, 16f);
-
-        /// <summary>The graphics tests (only in VRChat): the contact lab, the light rooms, the render-queue gallery, east.</summary>
-        internal static readonly Vector3 TestsAt = new Vector3(70f, 0f, -1.5f);
-        internal static readonly Vector2 TestsSize = new Vector2(72f, 48f);
-
-        /// <summary>The grill, as on the home page: floating up and away to the north-west, reached by stepping stones.</summary>
-        internal static readonly Vector3 GrillAt = new Vector3(-40f, 6f, 40f);
-        internal const float GrillRadius = 6.5f;
-
-        /// <summary>The height an island's edge runs down to before its wire cone begins.</summary>
-        private const float IslandDepth = 0.9f;
-
-        /// <summary>The value the sky windows mark the stencil with (WirenookSkyWindow.shader).</summary>
-        private const int WindowStencil = 211;
-
-        // ---- sky and sun ----
-
-        /// <summary>
-        /// The sky (Shaders/WirenookSky.shader, by day and by night), the sun, and the behaviour that
-        /// turns day to night for each visitor on their own.
-        /// </summary>
-        private static DayNight SkyAndSun(WorldKit kit, GameObject world)
-        {
-            // Materials other parts of the world ask for by name.
-            kit.Stone("dungeon-wall", "bricks", 0.5f);
-            kit.Stone("plaza", "paving", 0.5f, null, WorldKit.LiftPaving);
-            kit.Stone("site-floor", "site-dots", 0.5f, "lilac-4", WorldKit.LiftPaving);
-            kit.Stone("site-edge", "site-stripes", 1f);
-            kit.Stone("site-path", "site-checker", 1f, null, WorldKit.LiftRaised);
-
-            Material sky = kit.Shaded("sky-dome", "Wirenook/World/Sky");
-            foreach (string name in sky.GetTexturePropertyNames())
-                if (name != "_MoonTex" && name != "_CloudNoise") sky.SetTexture(name, null);
-            sky.shaderKeywords = new string[0];
-            sky.SetTexture("_CloudNoise", WorldArt.Load("cloud-noise"));
-            sky.SetTexture("_MoonTex", WorldArt.Load("moon"));
-            sky.SetColor("_Star", WorldArt.Colour("panel-strong"));
-            sky.SetFloat("_StarCells", 150f);
-            sky.SetFloat("_StarShare", 0.12f);
-            // The moon in the north-west, 28 degrees up: clear of the logo, which hangs in the north.
-            sky.SetVector("_MoonDir", new Vector4(-Mathf.Sin(50f * Mathf.Deg2Rad) * Mathf.Cos(28f * Mathf.Deg2Rad), Mathf.Sin(28f * Mathf.Deg2Rad), Mathf.Cos(50f * Mathf.Deg2Rad) * Mathf.Cos(28f * Mathf.Deg2Rad), 0f));
-            sky.SetFloat("_MoonSize", 4.5f * Mathf.Deg2Rad);
-            sky.SetColor("_MoonGlow", WorldArt.Colour("indigo") * 0.35f);
-            sky.SetFloat("_SeaDepth", 180f);
-            EditorUtility.SetDirty(sky);
-            RenderSettings.skybox = sky;
-
-            GameObject sunNode = kit.Node(world, "Sun", new Vector3(0f, 30f, 0f), new Vector3(50f, 30f, 0f));
-            var sun = kit.Get<Light>(sunNode);
-            sun.type = LightType.Directional;
-            sun.color = new Color(1f, 0.97f, 0.92f);
-            sun.intensity = 1.1f;
-            sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.55f;
-            sun.lightmapBakeType = LightmapBakeType.Realtime;
-            RenderSettings.sun = sun;
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            Color dayAmbient = Color.Lerp(WorldArt.Colour("panel"), WorldArt.Colour("lavender"), 0.4f) * 0.75f;
-            RenderSettings.ambientLight = dayAmbient;
-            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-            RenderSettings.fog = false;
-
-            // Wind, high up, everywhere: from nowhere in particular, quiet enough to talk over.
-            kit.Ambience(world, "Wind", WorldArt.Wind(), Vector3.zero, 0.1f, 400f, 600f, false);
-
-            GameObject turning = kit.Node(world, "Day and Night");
-            var dayNight = kit.Udon<DayNight>(turning);
-            dayNight.sun = sun;
-            dayNight.daySun = sun.color;
-            dayNight.nightSun = WorldArt.Colour("lavender");
-            dayNight.daySunIntensity = 1.1f;
-            dayNight.nightSunIntensity = 0.35f;
-            dayNight.daySunAngles = new Vector3(50f, 30f, 0f);
-            // Its light comes from the moon, in the north-west.
-            dayNight.nightSunAngles = new Vector3(40f, 130f, 0f);
-            dayNight.dayAmbient = dayAmbient;
-            dayNight.nightAmbient = Color.Lerp(WorldArt.Colour("night-1"), WorldArt.Colour("indigo"), 0.35f) * 0.9f;
-            dayNight.turn = 1.6f;
-            dayNight.nightFrom = 19;
-            dayNight.nightUntil = 7;
-            dayNight.dayOnly = new GameObject[0];
-            dayNight.nightOnly = new GameObject[0];
-            kit.Done(dayNight);
-            return dayNight;
-        }
-
-        // ---- islands ----
-
-        /// <summary>
-        /// A round page: a floor of <paramref name="floor"/> (a Stone material, laid by where it is),
-        /// an edge in the site's stripes down to the island's depth with a white rim on top, the
-        /// site's grid cone under it in wire, and a fence nobody sees round it but where a bridge
-        /// leaves (<paramref name="openings"/>, bearings in degrees, 0 north and 90 east). With a
-        /// <paramref name="window"/> radius, the middle is a sky window instead of floor.
-        /// </summary>
-        private static GameObject Island(WorldKit kit, GameObject parent, string name, Vector3 centre, float radius, string floor,
-            float window = 0f, float[] openings = null)
-        {
-            GameObject island = kit.Node(parent, name, centre);
-            const int segments = 64;
-            var top = new Shape();
-            var edge = new Shape();
-            var rim = new Shape();
-            for (int i = 0; i < segments; i++)
-            {
-                float a = i * Mathf.PI * 2f / segments, b = (i + 1) * Mathf.PI * 2f / segments;
-                Vector3 da = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), db = new Vector3(Mathf.Sin(b), 0f, Mathf.Cos(b));
-                Vector3 below = Vector3.down * 10f;
-                if (window > 0f) top.Face(new[] { da * window, db * window, db * radius, da * radius }, below, "white");
-                else top.Face(new[] { Vector3.zero, db * radius, da * radius }, below, "white");
-                // The edge: down the outside, and the underside back in to the cone's foot.
-                Vector3 down = Vector3.down * IslandDepth;
-                edge.Face(new[] { da * radius, db * radius, db * radius + down, da * radius + down }, Vector3.down * 2f, "white");
-                edge.Face(window > 0f
-                    ? new[] { da * radius + down, db * radius + down, db * window + down, da * window + down }
-                    : new[] { da * radius + down, db * radius + down, down }, Vector3.zero, "white");
-                // The rim: a white band six centimetres high round the edge.
-                Vector3 up = Vector3.up * 0.06f;
-                float r0 = radius - 0.22f;
-                rim.Face(new[] { da * r0 + up, db * r0 + up, db * radius + up, da * radius + up }, Vector3.zero, "panel-strong", 0.35f);
-                rim.Face(new[] { da * radius, db * radius, db * radius + up, da * radius + up }, Vector3.zero, "panel-strong", 0.35f);
-                rim.Face(new[] { db * r0, da * r0, da * r0 + up, db * r0 + up }, (da + db) * radius, "panel-strong", 0.35f);
-            }
-
-            string key = Key(name);
-            GameObject floorShown = kit.Drawn(island, "Floor", top.Save("island-" + key + "-floor"), kit.Mat(floor), Vector3.zero);
-            floorShown.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
-            kit.Get<MeshCollider>(floorShown).sharedMesh = floorShown.GetComponent<MeshFilter>().sharedMesh;
-            kit.Drawn(island, "Edge", edge.Save("island-" + key + "-edge"), kit.Mat("site-edge"), Vector3.zero);
-            kit.Drawn(island, "Rim", rim.Save("island-" + key + "-rim"), kit.PropMaterial(), Vector3.zero);
-
-            Cone(kit, island, key, radius, segments: 12);
-            Fence(kit, island, radius, openings);
-            if (window > 0f) SkyWindow(kit, island, window);
-            return island;
-        }
-
-        /// <summary>A rectangular page, as <see cref="Island"/>; openings are points on its edge, local, where a bridge arrives.</summary>
-        private static GameObject Slab(WorldKit kit, GameObject parent, string name, Vector3 centre, Vector2 size, string floor, Vector3[] openings = null)
-        {
-            GameObject island = kit.Node(parent, name, centre);
-            float hx = size.x * 0.5f, hz = size.y * 0.5f;
-            Vector3 down = Vector3.down * IslandDepth;
-            var corners = new[] { new Vector3(-hx, 0f, -hz), new Vector3(-hx, 0f, hz), new Vector3(hx, 0f, hz), new Vector3(hx, 0f, -hz) };
-            var top = new Shape();
-            top.Face(corners, Vector3.down * 10f, "white");
-            var rim = new Shape();
-            Vector3 up = Vector3.up * 0.06f;
-            for (int i = 0; i < 4; i++)
-            {
-                Vector3 a = corners[i], b = corners[(i + 1) % 4];
-                Vector3 inward = -new Vector3(a.x + b.x, 0f, a.z + b.z).normalized * 0.22f;
-                rim.Face(new[] { a + up, b + up, b + up + inward, a + up + inward }, Vector3.zero, "panel-strong", 0.35f);
-                rim.Face(new[] { a, b, b + up, a + up }, Vector3.zero, "panel-strong", 0.35f);
-            }
-
-            string key = Key(name);
-            GameObject floorShown = kit.Drawn(island, "Floor", top.Save("island-" + key + "-floor"), kit.Mat(floor), Vector3.zero);
-            floorShown.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
-            kit.Get<MeshCollider>(floorShown).sharedMesh = floorShown.GetComponent<MeshFilter>().sharedMesh;
-            // The body is a box, solid: its top lies under the floor (which is lifted), and it is
-            // what stands under the feet of whatever stands on the floor, as the ground did.
-            kit.Box(island, "Body", "site-edge", down * 0.5f, new Vector3(size.x, IslandDepth, size.y), default, false);
-            kit.Drawn(island, "Rim", rim.Save("island-" + key + "-rim"), kit.PropMaterial(), Vector3.zero);
-
-            // The grid pyramid under it: its four edges, and lines across its faces.
-            var wire = new Shape();
-            float depth = Mathf.Min(size.x, size.y) * 0.75f;
-            Vector3 apex = down + Vector3.down * depth;
-            float width = 0.06f + Mathf.Min(size.x, size.y) * 0.003f;
-            for (int i = 0; i < 4; i++)
-            {
-                Vector3 a = corners[i] + down, b = corners[(i + 1) % 4] + down;
-                Strut(wire, a, apex, width, "glow-cyan");
-                for (int step = 1; step <= 3; step++)
-                {
-                    float t = step / 4f;
-                    Strut(wire, Vector3.Lerp(a, apex, t), Vector3.Lerp(b, apex, t), width * 0.8f, "glow-cyan");
-                }
-                for (int step = 1; step <= 3; step++)
-                {
-                    float t = step / 4f;
-                    Strut(wire, Vector3.Lerp(a, b, t), apex, width * 0.6f, "glow-lavender");
-                }
-            }
-            kit.Drawn(island, "Cone", wire.Save("island-" + key + "-cone"), kit.PropMaterial(), Vector3.zero);
-
-            // The fence: each side in pieces, left out where a bridge arrives.
-            GameObject fence = kit.Node(island, "Fence");
-            int piece = 0;
-            for (int i = 0; i < 4; i++)
-            {
-                Vector3 a = corners[i], b = corners[(i + 1) % 4];
-                float length = Vector3.Distance(a, b);
-                int count = Mathf.CeilToInt(length / 3f);
-                for (int k = 0; k < count; k++)
-                {
-                    Vector3 p = Vector3.Lerp(a, b, (k + 0.5f) / count);
-                    bool open = false;
-                    if (openings != null)
-                        foreach (Vector3 opening in openings)
-                            if (Vector3.Distance(new Vector3(opening.x, 0f, opening.z), p) < length / count * 0.5f + 1.4f) open = true;
-                    if (open) continue;
-                    GameObject post = kit.Node(fence, "Piece " + piece++, p + Vector3.up * 0.75f, new Vector3(0f, Mathf.Atan2(b.x - a.x, b.z - a.z) * Mathf.Rad2Deg, 0f));
-                    kit.Get<BoxCollider>(post).size = new Vector3(0.3f, 1.5f, length / count + 0.05f);
-                }
-            }
-            return island;
-        }
-
-        private static string Key(string name)
-        {
-            return name.ToLowerInvariant().Replace(' ', '-').Replace("/", "");
-        }
-
-        /// <summary>The site's grid cone, upside down under a round island, in wire that glows a little.</summary>
-        private static void Cone(WorldKit kit, GameObject island, string key, float radius, int segments)
-        {
-            var wire = new Shape();
-            Vector3 foot = Vector3.down * IslandDepth;
-            Vector3 apex = foot + Vector3.down * radius * 0.9f;
-            float width = 0.06f + radius * 0.004f;
-            for (int i = 0; i < segments; i++)
-            {
-                float a = i * Mathf.PI * 2f / segments, b = (i + 1) * Mathf.PI * 2f / segments;
-                Vector3 da = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * radius, db = new Vector3(Mathf.Sin(b), 0f, Mathf.Cos(b)) * radius;
-                Strut(wire, foot + da, apex, width, "glow-cyan");
-                for (int ring = 1; ring <= 3; ring++)
-                {
-                    float t = ring / 4f;
-                    Strut(wire, Vector3.Lerp(foot + da, apex, t), Vector3.Lerp(foot + db, apex, t), width * 0.8f, "glow-lavender");
-                }
-            }
-            kit.Drawn(island, "Cone", wire.Save("island-" + key + "-cone"), kit.PropMaterial(), Vector3.zero);
-        }
-
-        /// <summary>A square rod from one point to another, its faces coloured and glowing, for wire.</summary>
-        private static void Strut(Shape shape, Vector3 from, Vector3 to, float width, string colour, float glow = 1f)
-        {
-            Vector3 along = (to - from).normalized;
-            Vector3 side = Vector3.Cross(along, Mathf.Abs(along.y) > 0.9f ? Vector3.right : Vector3.up).normalized * width * 0.5f;
-            Vector3 other = Vector3.Cross(along, side).normalized * width * 0.5f;
-            Vector3 middle = (from + to) * 0.5f;
-            Vector3[] round = { side + other, side - other, -side - other, -side + other };
-            for (int i = 0; i < 4; i++)
-            {
-                Vector3 p = round[i], q = round[(i + 1) % 4];
-                shape.Face(new[] { from + p, from + q, to + q, to + p }, middle, colour, glow);
-            }
-        }
-
-        /// <summary>Invisible walls round a round island, but where a bridge leaves.</summary>
-        private static void Fence(WorldKit kit, GameObject island, float radius, float[] openings)
-        {
-            GameObject fence = kit.Node(island, "Fence");
-            int count = Mathf.CeilToInt(radius * Mathf.PI * 2f / 2.5f);
-            float gap = Mathf.Asin(Mathf.Clamp01(2.2f / radius)) * Mathf.Rad2Deg;
-            float piece = radius * Mathf.PI * 2f / count + 0.1f;
-            for (int i = 0; i < count; i++)
-            {
-                float bearing = (i + 0.5f) * 360f / count;
-                bool open = false;
-                if (openings != null)
-                    foreach (float opening in openings)
-                        if (Mathf.Abs(Mathf.DeltaAngle(bearing, opening)) < gap) open = true;
-                if (open) continue;
-                float a = bearing * Mathf.Deg2Rad;
-                GameObject post = kit.Node(fence, "Piece " + i, new Vector3(Mathf.Sin(a) * radius, 0.75f, Mathf.Cos(a) * radius), new Vector3(0f, bearing, 0f));
-                kit.Get<BoxCollider>(post).size = new Vector3(piece, 1.5f, 0.3f);
-            }
-        }
-
-        /// <summary>
-        /// A window in the floor onto the sky below (Shaders/WirenookSkyWindow.shader and
-        /// WirenookAbyss.shader): a disc to stand on that marks the stencil and draws a faint grid,
-        /// and a ball round it that draws the sky where the mark is.
-        /// </summary>
-        private static void SkyWindow(WorldKit kit, GameObject island, float radius)
-        {
-            Material mark = kit.Shaded("sky-window-mark", "Wirenook/World/SkyWindow");
-            mark.SetFloat("_Mark", 1f);
-            mark.SetFloat("_Ref", WindowStencil);
-            mark.renderQueue = (int)RenderQueue.Geometry + 10;
-            EditorUtility.SetDirty(mark);
-            Material grid = kit.Shaded("sky-window-grid", "Wirenook/World/SkyWindow");
-            grid.SetFloat("_Mark", 0f);
-            grid.SetFloat("_Ref", WindowStencil);
-            grid.SetColor("_Color", new Color(0.84f, 0.98f, 1f, 0.55f));
-            grid.SetFloat("_Cells", 1f);
-            grid.SetFloat("_Line", 0.025f);
-            grid.renderQueue = (int)RenderQueue.Geometry + 12;
-            EditorUtility.SetDirty(grid);
-            Material abyss = kit.Shaded("abyss", "Wirenook/World/Abyss");
-            abyss.SetFloat("_Ref", WindowStencil);
-            abyss.SetTexture("_CloudNoise", WorldArt.Load("cloud-noise"));
-            abyss.renderQueue = (int)RenderQueue.Geometry + 11;
-            EditorUtility.SetDirty(abyss);
-
-            var disc = new Shape();
-            const int segments = 64;
-            for (int i = 0; i < segments; i++)
-            {
-                float a = i * Mathf.PI * 2f / segments, b = (i + 1) * Mathf.PI * 2f / segments;
-                disc.Face(new[] { Vector3.zero, new Vector3(Mathf.Sin(b), 0f, Mathf.Cos(b)) * radius, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * radius },
-                    Vector3.down, "white");
-            }
-            GameObject window = kit.Drawn(island, "Sky Window", disc.Save("sky-window-" + Mathf.RoundToInt(radius * 10f)), mark, Vector3.zero);
-            window.GetComponent<MeshRenderer>().sharedMaterials = new[] { mark, grid };
-            kit.Get<MeshCollider>(window).sharedMesh = window.GetComponent<MeshFilter>().sharedMesh;
-
-            GameObject below = kit.Ball(island, "Sky Below", "abyss", Vector3.down * 1f, Vector3.one * (radius * 2f + 4f));
-            MeshRenderer shown = below.GetComponent<MeshRenderer>();
-            shown.sharedMaterial = abyss;
-            shown.shadowCastingMode = ShadowCastingMode.Off;
-            shown.receiveShadows = false;
-        }
-
-        // ---- bridges ----
-
-        /// <summary>A walkway from one point to another (on islands' edges), in the site's checker, with glowing rails and walls nobody sees.</summary>
-        private static GameObject Bridge(WorldKit kit, GameObject parent, string name, Vector3 from, Vector3 to, float width = 2.8f)
-        {
-            Vector3 along = to - from;
-            float length = along.magnitude;
-            float pitch = -Mathf.Asin(along.y / length) * Mathf.Rad2Deg;
-            float bearing = Mathf.Atan2(along.x, along.z) * Mathf.Rad2Deg;
-            GameObject bridge = kit.Node(parent, name, (from + to) * 0.5f, new Vector3(pitch, bearing, 0f));
-            // Run a little onto each island, a centimetre over its floor and lifted over it.
-            kit.Box(bridge, "Deck", "site-path", new Vector3(0f, -0.14f, 0f), new Vector3(width, 0.3f, length + 0.6f));
-            kit.Box(bridge, "Underside", "site-edge", new Vector3(0f, -0.5f, 0f), new Vector3(width * 0.7f, 0.4f, length), default, false);
-            foreach (int side in new[] { -1, 1 })
-            {
-                string which = side < 0 ? "West" : "East";
-                kit.Box(bridge, "Rail " + which, "glow-lavender", new Vector3(side * (width * 0.5f - 0.05f), 0.95f, 0f), new Vector3(0.07f, 0.07f, length), default, false);
-                int posts = Mathf.Max(2, Mathf.CeilToInt(length / 3f) + 1);
-                for (int i = 0; i < posts; i++)
-                {
-                    float z = -length * 0.5f + length * i / (posts - 1);
-                    kit.Box(bridge, "Post " + which + " " + i, "panel-strong", new Vector3(side * (width * 0.5f - 0.05f), 0.47f, z), new Vector3(0.12f, 0.94f, 0.12f), default, false);
-                }
-                GameObject wall = kit.Node(bridge, "Wall " + which, new Vector3(side * (width * 0.5f), 0.75f, 0f));
-                kit.Get<BoxCollider>(wall).size = new Vector3(0.2f, 1.5f, length);
-            }
-            return bridge;
-        }
-
-        /// <summary>The point on a round island's edge at that bearing (degrees from north).</summary>
-        internal static Vector3 Edge(Vector3 centre, float radius, float bearing)
-        {
-            float a = bearing * Mathf.Deg2Rad;
-            return centre + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * radius;
-        }
 
         // ---- the Index ----
 
         /// <summary>
         /// The home page: the biggest island, a place to meet. A window onto the sky in its middle
         /// with the home page's pylon standing over it (a wire pyramid and a turning icosahedron),
-        /// the logo hung in the sky to the north, seats, the campfire, the switch for night. Bridges
-        /// leave it for the other pages. Returns the spawn point.
+        /// the logo hung in the sky to the north, seats, the campfire, the switch for night, and more
+        /// gates than anywhere else.
         /// </summary>
-        private static GameObject Index(WorldKit kit, GameObject world, DayNight dayNight)
+        private static void Index(WorldKit kit, GameObject index)
         {
-            GameObject index = Island(kit, world, "Index", IndexAt, IndexRadius, "site-floor", WindowRadius, new[] { 0f, 90f, 180f, 270f, 315f });
+            string lilac = Floor(kit, "marble-lilac"), navy = Floor(kit, "marble-navy"), white = Floor(kit, "marble"), chips = Floor(kit, "terrazzo", "lilac-0");
+            Island(kit, index, new[]
+            {
+                new Band(5.5f, navy), new Band(6f, white), new Band(8.6f, navy, white, 16), new Band(8.9f, navy), new Band(13.2f, chips), new Band(13.5f, navy),
+                new Band(14.3f, lilac, navy, 48), new Band(14.6f, navy), new Band(18.4f, chips), new Band(18.7f, white), new Band(IndexRadius, navy),
+            }, WindowRadius);
             Webring(kit, index);
+            Camp(kit, index);
+            Tools(kit, index);
 
             // The pylon: a wire pyramid standing on the window, the icosahedron turning over it.
             var pyramid = new Shape();
@@ -421,18 +68,17 @@ namespace Wirenook.World.Editor
             Material logo = kit.Pane("site-logo", Color.white, "site/logo", (int)RenderQueue.Transparent, BlendMode.One, BlendMode.One, false, 0f, true);
             kit.Card(index, "Logo", logo, new Vector3(0f, 12f, 30f), new Vector2(14f, 14f));
 
-            Signposts(kit, index);
             AttendeeGuide(kit, index);
 
             // The home page's "Index" panel opens on a poem; here it is cut in a tablet at the
             // north-west edge, facing the middle.
-            Vector3 tabletAt = Edge(Vector3.zero, IndexRadius - 3f, 335f);
-            GameObject tablet = kit.Sign(index, "Ozymandias", tabletAt + Vector3.up * 1.55f, new Vector2(2.3f, 2.3f), new Vector3(-6f, 335f, 0f), "lilac-4");
+            Vector3 tabletAt = Edge(Vector3.zero, IndexRadius - 3f, 315f);
+            GameObject tablet = kit.Sign(index, "Ozymandias", tabletAt + Vector3.up * 1.55f, new Vector2(2.3f, 2.3f), new Vector3(-6f, 315f, 0f), "lilac-4");
             kit.Words(tablet, "Poem", Ozymandias, new Vector3(0f, 0.04f, -0.03f), 0.1f, "ink");
-            kit.Box(index, "Ozymandias Plinth", kit.Grain("lilac-3"), tabletAt + Vector3.up * 0.2f + Quaternion.Euler(0f, 335f, 0f) * Vector3.forward * 0.15f, new Vector3(2.6f, 0.4f, 0.7f), new Vector3(0f, 335f, 0f));
+            kit.Box(index, "Ozymandias Plinth", kit.Grain("lilac-3"), tabletAt + Vector3.up * 0.2f + Quaternion.Euler(0f, 315f, 0f) * Vector3.forward * 0.15f, new Vector3(2.6f, 0.4f, 0.7f), new Vector3(0f, 315f, 0f));
 
             // Arriving: on the south side, facing the pylon.
-            GameObject spawn = kit.Node(index, "Spawn", new Vector3(0f, 0.05f, -14f));
+            kit.Node(index, "Spawn", new Vector3(0f, 0.05f, -12f));
 
             // The switch for night, by the spawn: the moon by day, the sun by night.
             GameObject stand = kit.Node(index, "Night Switch", new Vector3(2.6f, 0f, -12.6f), new Vector3(0f, 200f, 0f));
@@ -444,7 +90,7 @@ namespace Wirenook.World.Editor
             press.radius = 0.35f;
             press.isTrigger = false;
             var flip = kit.Udon<NightSwitch>(stand);
-            flip.dayNight = dayNight;
+            flip.dayNight = _dayNight;
             flip.dayFace = moon;
             flip.nightFace = sun;
             sun.SetActive(false);
@@ -456,34 +102,10 @@ namespace Wirenook.World.Editor
                 float bearing = 60f + i * 48f, a = bearing * Mathf.Deg2Rad;
                 Sofa(kit, index, "Seat " + i, new Vector3(Mathf.Sin(a) * 10.5f, 0f, Mathf.Cos(a) * 10.5f), new Vector3(0f, bearing, 0f));
             }
-
-            return spawn;
         }
 
-        /// <summary>
-        /// Beside each bridge's mouth, a button like the home page's rail: indigo, a word, and the
-        /// rabbit sticker at one end, the ends taking turns as they do down the rail. The words
-        /// are the pages' own names, one each.
-        /// </summary>
-        private static void Signposts(WorldKit kit, GameObject index)
-        {
-            GameObject posts = kit.Node(index, "Signposts");
-            Material rabbit = kit.Picture("rabbit");
-            (string word, float bearing, float aside)[] ways =
-            {
-                ("Blog", 0f, 9f), ("Tests", 90f, 9f), ("Theater", 180f, 9f), ("VRChat", 270f, 9f), ("Grill", 315f, -9f),
-            };
-            for (int i = 0; i < ways.Length; i++)
-            {
-                Vector3 at = Edge(Vector3.zero, IndexRadius - 2.4f, ways[i].bearing + ways[i].aside);
-                GameObject post = kit.Node(posts, ways[i].word, at, Facing(-at.x, -at.z));
-                kit.Box(post, "Post", kit.Grain("ink"), new Vector3(0f, 0.7f, 0.125f), new Vector3(0.1f, 1.4f, 0.1f));
-                GameObject button = kit.Sign(post, "Button", new Vector3(0f, 1.62f, 0f), new Vector2(1.7f, 0.5f), default, "indigo");
-                kit.Words(button, "Word", ways[i].word, new Vector3(0.12f * (i % 2 == 0 ? 1f : -1f), 0f, -0.03f), 0.3f, "ice");
-                float end = i % 2 == 0 ? -0.86f : 0.86f;
-                kit.Card(button, "Rabbit", rabbit, new Vector3(end, 0.08f, -0.035f), new Vector2(0.62f, 0.62f));
-            }
-        }
+        /// <summary>The scene's day and night, for what switches it or has to know.</summary>
+        private static DayNight _dayNight;
 
         /// <summary>
         /// /attendee-guide/ beside where everyone arrives, opposite the night switch: a big event
@@ -567,9 +189,9 @@ namespace Wirenook.World.Editor
         /// its sky (dithered): the Stanford bunny, the home page's pictures (the grill, Poly Bunyn,
         /// the grid cone and square). Each crosses on a clock of its own, the same for everyone.
         /// </summary>
-        private static void Drifters(WorldKit kit, GameObject world)
+        private static void Drifters(WorldKit kit, GameObject things)
         {
-            GameObject sky = kit.Node(world, "Drifting");
+            GameObject sky = kit.Node(things, "Drifting");
             Material dither = kit.Shaded("dither", "Wirenook/World/Dither");
             dither.SetColor("_Shadow", WorldArt.Colour("indigo"));
             dither.SetColor("_Light", WorldArt.Colour("ice"));
@@ -578,13 +200,17 @@ namespace Wirenook.World.Editor
             dither.SetFloat("_Cull", (float)CullMode.Back);
             dither.renderQueue = (int)RenderQueue.AlphaTest;
             EditorUtility.SetDirty(dither);
+            // The same, for what is beyond the shell.
+            Material far = kit.Shaded("dither-sky", "Wirenook/World/Dither");
+            far.CopyPropertiesFromMaterial(dither);
+            InSky(far);
 
             // The bunny, the one in the round.
             GameObject bunny = kit.Node(sky, "Stanford Bunny");
             GameObject body = kit.Node(bunny, "Body", new Vector3(-140f, 24f, 60f), default, Vector3.one * 4f);
             kit.Get<MeshFilter>(body).sharedMesh = WorldProps.Get("stanford-bunny");
             MeshRenderer shown = kit.Get<MeshRenderer>(body);
-            shown.sharedMaterial = dither;
+            shown.sharedMaterial = far;
             shown.shadowCastingMode = ShadowCastingMode.Off;
             Drift(kit, bunny, body.transform, new Vector3(-140f, 24f, 60f), new Vector3(140f, 30f, -20f), 360f, 150f, 0f, new Vector3(0f, 9f, 0f));
 
@@ -600,6 +226,7 @@ namespace Wirenook.World.Editor
             {
                 GameObject holder = kit.Node(sky, "Picture " + i);
                 Material picture = kit.Pane("drift-" + i, Color.white, cards[i].picture, (int)RenderQueue.AlphaTest, BlendMode.One, BlendMode.Zero, true, 0.5f, true);
+                InSky(picture, 1);
                 GameObject card = kit.Card(holder, "Body", picture, cards[i].from, cards[i].size);
                 Drift(kit, holder, card.transform, cards[i].from, cards[i].to, cards[i].period, cards[i].crossing, cards[i].offset, new Vector3(0f, 4f, 0f));
             }
@@ -624,9 +251,9 @@ namespace Wirenook.World.Editor
         /// and high up, where nobody walking reaches, and must not be stared at (WinterCabbage).
         /// Each hums a dial tone that is heard only within a few metres of it.
         /// </summary>
-        private static void Cabbages(WorldKit kit, GameObject world)
+        private static void Cabbages(WorldKit kit, GameObject things)
         {
-            GameObject cabbages = kit.Node(world, "Winter Cabbages");
+            GameObject cabbages = kit.Node(things, "Winter Cabbages");
             AudioClip tone = WorldArt.DialTone();
             (int degree, Vector3 from, Vector3 to, float period, float crossing, float offset)[] paths =
             {
@@ -645,8 +272,7 @@ namespace Wirenook.World.Editor
                 skin.SetFloat("_Sway", 40f);
                 skin.SetFloat("_Rate", 0.2f + i * 0.05f);
                 skin.SetFloat("_Cull", (float)CullMode.Off);
-                skin.renderQueue = (int)RenderQueue.AlphaTest;
-                EditorUtility.SetDirty(skin);
+                InSky(skin, 2);
 
                 GameObject body = kit.Node(cabbages, "Cabbage " + paths[i].degree, paths[i].from, default, Vector3.one * 7f);
                 kit.Get<MeshFilter>(body).sharedMesh = WorldArt.Manifold(paths[i].degree, 9, 10);
@@ -688,136 +314,9 @@ namespace Wirenook.World.Editor
             }
         }
 
-        // ---- the grill, and the stones to it ----
-
-        /// <summary>
-        /// The grill floats up and away to the north-west, as it floats in the home page's sky.
-        /// Stepping stones climb to it from the Index; one of them is only there while it is seen
-        /// (Quantum), and without it the gap is too wide to jump. Look at it, and keep looking.
-        /// </summary>
-        private static void GrillIsland(WorldKit kit, GameObject world)
-        {
-            GameObject island = Island(kit, world, "Grill Island", GrillAt, GrillRadius, "site-floor", 0f, new[] { 135f });
-            Grill(kit, island);
-
-            GameObject stones = kit.Node(world, "Stepping Stones");
-            Vector3 from = Edge(IndexAt, IndexRadius, 315f) + new Vector3(-0.8f, 0f, 0.8f);
-            Vector3 to = Edge(GrillAt, GrillRadius, 135f) + new Vector3(0.9f, 0f, -0.9f);
-            const int count = 14;
-            const int missing = 7;
-            Vector3 across = Vector3.Cross(Vector3.up, (to - from).normalized);
-            Material stone = kit.PropMaterial();
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 at = Vector3.Lerp(from, to, (i + 0.5f) / count) + across * (Shape.Hash((uint)i, 501u) - 0.5f) * 0.6f;
-                if (i == missing)
-                {
-                    GameObject quantum = kit.Node(stones, "Quantum Stone");
-                    GameObject places = kit.Node(quantum, "Places");
-                    var spots = new List<Transform>
-                    {
-                        kit.Node(places, "In Line", at).transform,
-                        kit.Node(places, "Left", at + across * 4.5f + Vector3.up * 1.5f).transform,
-                        kit.Node(places, "Right", at - across * 5f - Vector3.up * 1f).transform,
-                        kit.Node(places, "Below", at + Vector3.down * 4f).transform,
-                    };
-                    GameObject body = kit.Node(quantum, "Stone", at);
-                    kit.Prop(body, "Shape", "rock-b", Vector3.down * 0.5f, default, new Vector3(1.1f, 0.6f, 1.1f));
-                    var stand = kit.Get<BoxCollider>(body);
-                    stand.center = new Vector3(0f, -0.15f, 0f);
-                    stand.size = new Vector3(1.4f, 0.3f, 1.4f);
-                    MeshRenderer looks = body.transform.Find("Shape").GetComponent<MeshRenderer>();
-                    looks.shadowCastingMode = ShadowCastingMode.Off;
-                    var q = kit.Udon<Quantum>(quantum);
-                    q.body = body.transform;
-                    q.shown = looks;
-                    q.places = spots.ToArray();
-                    q.patience = 1.2f;
-                    kit.Done(q);
-                    continue;
-                }
-                GameObject step = kit.Node(stones, "Stone " + i, at);
-                kit.Prop(step, "Shape", i % 2 == 0 ? "rock-a" : "rock-c", Vector3.down * 0.5f, new Vector3(0f, i * 47f, 0f), new Vector3(1.1f, 0.6f, 1.1f));
-                var box = kit.Get<BoxCollider>(step);
-                box.center = new Vector3(0f, -0.15f, 0f);
-                box.size = new Vector3(1.4f, 0.3f, 1.4f);
-            }
-        }
-
-        /// <summary>
-        /// A little dithered bunny that is only ever where somebody last saw it: unwatched (by
-        /// anyone's eyes, a camera or a mirror), it goes to another island. Keeping it in one place
-        /// takes a watcher, or a camera left looking at it.
-        /// </summary>
-        private static void QuantumBunny(WorldKit kit, GameObject world)
-        {
-            GameObject holder = kit.Node(world, "Quantum Bunny");
-            GameObject places = kit.Node(holder, "Places");
-            (string name, Vector3 at, float turn)[] spots =
-            {
-                ("Index", new Vector3(-7.5f, 0f, 6.5f), 140f),
-                ("Blog", BlogAt + new Vector3(5f, 0f, -5f), 200f),
-                ("Avatars", AvatarsAt + new Vector3(2.5f, 0f, -9f), 60f),
-                ("Theater", TheaterAt + new Vector3(7f, 0f, 3f), 300f),
-                ("Grill", GrillAt + new Vector3(-2.5f, 0f, 2.5f), 100f),
-                ("Range", RangeAt + new Vector3(14f, 0f, -6f), 0f),
-            };
-            var spotted = new Transform[spots.Length];
-            for (int i = 0; i < spots.Length; i++)
-                spotted[i] = kit.Node(places, spots[i].name, spots[i].at, new Vector3(0f, spots[i].turn, 0f)).transform;
-
-            GameObject body = kit.Node(holder, "Body", spots[0].at, new Vector3(0f, spots[0].turn, 0f));
-            GameObject figure = kit.Node(body, "Figure", Vector3.zero, default, Vector3.one * 0.25f);
-            kit.Get<MeshFilter>(figure).sharedMesh = WorldProps.Get("stanford-bunny");
-            MeshRenderer shown = kit.Get<MeshRenderer>(figure);
-            shown.sharedMaterial = kit.Shaded("dither", "Wirenook/World/Dither");
-            var quantum = kit.Udon<Quantum>(holder);
-            quantum.body = body.transform;
-            quantum.shown = shown;
-            quantum.places = spotted;
-            quantum.patience = 1.2f;
-            kit.Done(quantum);
-        }
-
         // ---- the other pages ----
 
-        /// <summary>/vrchat/: the street of the packages' stalls, west of the Index.</summary>
-        private static void Vrchat(WorldKit kit, GameObject world)
-        {
-            float east = VrchatAt.x + VrchatSize.x * 0.5f;
-            GameObject page = Slab(kit, world, "VRChat", VrchatAt, VrchatSize, "site-floor",
-                new[] { new Vector3(VrchatSize.x * 0.5f, 0f, 0f), new Vector3(-VrchatSize.x * 0.5f, 0f, 0f), new Vector3(UtopiyaAt.x - VrchatAt.x, 0f, -VrchatSize.y * 0.5f) });
-            // The street is laid from its east end 12 m west of where the stalls' node stands.
-            GameObject holder = kit.Node(page, "Street", new Vector3(VrchatSize.x * 0.5f - 0.5f + 12f, 0f, 0f));
-            Stalls(kit, holder);
-            Lazuli(kit, page);
-            Licenses(kit, page);
-            Bridge(kit, world, "Bridge VRChat", Edge(IndexAt, IndexRadius, 270f), new Vector3(east, 0f, 0f));
-        }
-
         private const string LicensesOpening = "It is my goal, in everything I make, to maximize the availability of source code.";
-
-        /// <summary>
-        /// /licenses/ at the VRChat island's west end, past the last stall: the page's title and
-        /// its first sentence, then whose work the world carries and under what terms, read from
-        /// CREDITS.md as it is built so the board says what the file says.
-        /// </summary>
-        private static void Licenses(WorldKit kit, GameObject page)
-        {
-            List<string> credits = Credits("CREDITS.md");
-            // The rest is the world's own, under the repository's licence (CREDITS.md's first line).
-            credits.Insert(0, "Source: " + ReadWorld().source + " (AGPL-3.0-or-later)");
-            GameObject stand = kit.Node(page, "Licenses", new Vector3(-12f, 0f, -5.6f), Facing(0f, 1f));
-            foreach (float side in new[] { -1.1f, 1.1f })
-                kit.Box(stand, "Leg " + (side < 0f ? "Left" : "Right"), kit.Grain("ink"), new Vector3(side, 0.35f, 0.1f), new Vector3(0.08f, 0.7f, 0.08f));
-            float height = 0.5f + credits.Count * 0.085f;
-            GameObject board = kit.Sign(stand, "Board", new Vector3(0f, 0.75f + height * 0.5f, 0f), new Vector2(2.5f, height), default, "ice");
-            float top = height * 0.5f;
-            kit.Words(board, "Title", "Licenses", new Vector3(0f, top - 0.1f, -0.03f), 0.1f, "ink");
-            kit.Words(board, "Opening", LicensesOpening, new Vector3(0f, top - 0.24f, -0.03f), 0.05f, "ink", default, TextAnchor.MiddleCenter, 70);
-            for (int i = 0; i < credits.Count; i++)
-                kit.Words(board, "Credit " + i, credits[i], new Vector3(-1.15f, top - 0.4f - i * 0.085f, -0.03f), 0.05f, "ink", default, TextAnchor.MiddleLeft);
-        }
 
         /// <summary>
         /// "Author: licence" for each line of CREDITS.md's table that is not Cassidy's own, each once,
@@ -861,13 +360,121 @@ namespace Wirenook.World.Editor
         };
 
         /// <summary>
-        /// /lazuli-aether/, which the site lists nowhere: behind the north row of stalls, where
-        /// only somebody wandering finds it. Its heading, its hello, and its button, which draws a
-        /// blood type with the page's own weights for whoever presses it.
+        /// A little dithered bunny that is only ever where somebody last saw it: unwatched (by
+        /// anyone's eyes, a camera or a mirror), it goes to another room. Keeping it in one place
+        /// takes a watcher, or a camera left looking at it.
+        /// </summary>
+        private static void QuantumBunny(WorldKit kit, GameObject world, Islands islands)
+        {
+            (string room, Vector3 at, float turn)[] spots =
+            {
+                ("Index", new Vector3(-7.5f, 0f, 6.5f), 140f), ("Blog", new Vector3(5f, 0f, -9f), 200f), ("Avatars", new Vector3(2.5f, 0f, -9f), 60f),
+                ("Theater", new Vector3(7f, 0f, 3f), 300f), ("Steam", new Vector3(-13.5f, 0f, -9.5f), 40f), ("Range", new Vector3(14f, 0f, -6f), 0f),
+                ("Licenses", new Vector3(-9.5f, 0f, 5f), 130f), ("Games", new Vector3(-7f, 0f, -7f), 45f), ("Cohost", new Vector3(7f, 0f, -7f), 315f),
+            };
+            GameObject holder = kit.Node(world, "Quantum Bunny");
+            var spotted = spots.Select(spot => kit.Node(Named(spot.room).Node, "Bunny Spot", spot.at, new Vector3(0f, spot.turn, 0f)).transform).ToArray();
+            GameObject body = kit.Node(holder, "Body", spotted[0].position, spotted[0].eulerAngles);
+            GameObject figure = kit.Node(body, "Figure", Vector3.zero, default, Vector3.one * 0.25f);
+            kit.Get<MeshFilter>(figure).sharedMesh = WorldProps.Get("stanford-bunny");
+            MeshRenderer shown = kit.Get<MeshRenderer>(figure);
+            shown.sharedMaterial = kit.Shaded("dither", "Wirenook/World/Dither");
+            var quantum = kit.Udon<Quantum>(holder);
+            quantum.body = body.transform;
+            quantum.shown = shown;
+            quantum.places = spotted;
+            quantum.patience = 1.2f;
+            quantum.islands = islands;
+            kit.Done(quantum);
+        }
+
+        // ---- the other pages ----
+
+        /// <summary>
+        /// /vrchat/: the street of the packages' stalls, east to west, with the avatars' hall in
+        /// plain sight at the end of it. On its north side is the gate to the apartment, which is
+        /// another world: that one is a portal.
+        /// </summary>
+        private static void Vrchat(WorldKit kit, GameObject page)
+        {
+            Slab(kit, page, Floor(kit, "marble-lilac"), Floor(kit, "marble-navy"));
+            // The street is laid from its east end 12 m west of where the stalls' node stands.
+            Stalls(kit, kit.Node(page, "Street", new Vector3(19.5f + 12f, 0f, 0f)));
+
+            GameObject apartment = kit.Node(page, "Apartment", new Vector3(-8f, 0f, 11.2f));
+            Arch(kit, apartment, StyleOf(Named(page.name)), "https://wirenook.net/apartment/", "https://wirenook.net/vrchat/");
+            // Behind the arch, the dark; in it, the portal.
+            kit.Box(apartment, "Dark", kit.Grain("night-0"), new Vector3(0f, 1.75f, 0.25f), new Vector3(3.4f, 3.5f, 0.1f));
+            var portal = kit.Get<VRCPortalMarker>(kit.Node(apartment, "Portal", new Vector3(0f, 0f, -1.4f), new Vector3(0f, 180f, 0f)));
+            portal.roomId = "wrld_6d4d49e1-07ca-4cd1-9f99-a53dc61ab384";
+        }
+
+        /// <summary>
+        /// The webring's corner of the Index: Pearsall's 88x31 button over a portal to the Strange
+        /// Pear. The picture is Pearsall's and not relicensed; the world carries it as wirenook.net does.
+        /// </summary>
+        private static void Webring(WorldKit kit, GameObject index)
+        {
+            GameObject ring = kit.Node(index, "Webring", Edge(Vector3.zero, IndexRadius - 3.2f, 225f), new Vector3(0f, 225f, 0f));
+            kit.Box(ring, "Post", kit.Grain("violet"), new Vector3(0f, 1.2f, 0.52f), new Vector3(0.14f, 2.4f, 0.14f));
+            kit.Box(ring, "Frame", kit.Grain("ink"), new Vector3(0f, 2.55f, 0.45f), new Vector3(1.86f, 0.7f, 0.1f));
+            WorldArt.Pixels("site/pearsall-88x31");
+            Material button = kit.Pane("webring-pearsall", Color.white, "site/pearsall-88x31", (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true, 0f, false, null, null, WorldKit.LiftPicture);
+            kit.Card(ring, "Pearsall", button, new Vector3(0f, 2.55f, 0.395f), new Vector2(1.76f, 0.62f));
+
+            GameObject door = kit.Node(ring, "Strange Pear", new Vector3(0f, 0f, -0.6f), new Vector3(0f, 180f, 0f));
+            kit.Get<VRCPortalMarker>(door).roomId = "wrld_4434d5df-75ca-4b41-a0ff-201836ef02e7";
+        }
+
+        /// <summary>
+        /// /licenses/: the page's title and its first sentence, then whose work everything here
+        /// carries and under what terms, a board each for the world (read from CREDITS.md as it is
+        /// built, so the board says what the file says), the packages and the avatars.
+        /// </summary>
+        private static void Licenses(WorldKit kit, GameObject page)
+        {
+            Slab(kit, page, Floor(kit, "checker"));
+            List<string> world = Credits("CREDITS.md");
+            // The rest is the world's own, under the repository's licence (CREDITS.md's first line).
+            world.Insert(0, "Source: " + ReadWorld().source + " (AGPL-3.0-or-later)");
+            CreditsBoard(kit, page, "World", new Vector3(0f, 0f, 6.6f), world, true);
+        }
+
+        /// <summary>A wall of credits, read from its -Z side: so many to a column, the columns side by side.</summary>
+        private static void CreditsBoard(WorldKit kit, GameObject page, string name, Vector3 at, List<string> credits, bool opening, Vector3 angles = default)
+        {
+            const int perColumn = 22;
+            const float line = 0.115f, columnWide = 3.6f;
+            int columns = Mathf.Max(1, Mathf.CeilToInt(credits.Count / (float)perColumn));
+            float width = columns * columnWide + 0.4f, height = 0.6f + Mathf.Min(credits.Count, perColumn) * line + (opening ? 0.3f : 0f);
+            GameObject stand = kit.Node(page, name, at, angles);
+            var batch = new Batch();
+            batch[kit.Surface("marble")].Box(new Vector3(0f, (height + 0.9f) * 0.5f, 0.28f), new Vector3(width + 0.7f, height + 0.9f, 0.4f), "white");
+            batch["prop"].Box(new Vector3(0f, height + 0.96f, 0.28f), new Vector3(width + 0.9f, 0.14f, 0.56f), "brass");
+            batch["prop"].Box(new Vector3(0f, 0.12f, 0.28f), new Vector3(width + 0.9f, 0.24f, 0.56f), "brass");
+            batch.Draw(kit, stand, "credits-" + Key(name), true);
+            Solid(kit, stand, "Wall", new Vector3(0f, (height + 0.9f) * 0.5f, 0.28f), new Vector3(width + 0.7f, height + 0.9f, 0.4f));
+            GameObject board = kit.Sign(stand, "Board", new Vector3(0f, 0.55f + height * 0.5f, 0f), new Vector2(width, height), default, "ice");
+            float top = height * 0.5f;
+            kit.Words(board, "Title", name == "World" ? "Licenses" : name, new Vector3(0f, top - 0.15f, -0.03f), 0.2f, "ink");
+            if (opening) kit.Words(board, "Opening", LicensesOpening, new Vector3(0f, top - 0.4f, -0.03f), 0.09f, "ink");
+            float first = top - (opening ? 0.68f : 0.42f);
+            for (int i = 0; i < credits.Count; i++)
+            {
+                GameObject words = kit.Words(board, "Credit " + i, credits[i], new Vector3(-width * 0.5f + 0.2f + i / perColumn * columnWide, first - i % perColumn * line, -0.03f), 0.075f, "ink", default, TextAnchor.MiddleLeft);
+                Fit(words.GetComponent<TextMesh>(), columnWide - 0.2f);
+            }
+        }
+
+        /// <summary>
+        /// /lazuli-aether/, which the site lists nowhere: a room nobody is told about, in a sky of
+        /// its own. Its heading, its hello, and its button, which draws a blood type with the
+        /// page's own weights for whoever presses it.
         /// </summary>
         private static void Lazuli(WorldKit kit, GameObject page)
         {
-            GameObject corner = kit.Node(page, "Lazuli", new Vector3(-6f, 0f, 6.1f), Facing(0f, 1f));
+            Slab(kit, page, Floor(kit, "onyx-teal"), Floor(kit, "marble-amber"));
+            GameObject corner = kit.Node(page, "Lectern", new Vector3(0f, 0f, 0.6f));
             kit.Box(corner, "Post", kit.Grain("ink"), new Vector3(0f, 0.5f, 0.1f), new Vector3(0.1f, 1f, 0.1f));
             GameObject sheet = kit.Sign(corner, "Sheet", new Vector3(0f, 1.3f, 0f), new Vector2(1.5f, 1.1f), new Vector3(20f, 0f, 0f), "ice");
             kit.Words(sheet, "Title", "Lazuli Calliope (Aether)", new Vector3(0f, 0.42f, -0.03f), 0.09f, "ink");
@@ -886,19 +493,15 @@ namespace Wirenook.World.Editor
             kit.Done(draw, "Blood type");
         }
 
-        /// <summary>The graphics tests, east: the contact lab, the light rooms and the render-queue gallery, as they were.</summary>
-        private static void Tests(WorldKit kit, GameObject world)
+        /// <summary>The graphics tests: the contact lab, the light rooms and the render-queue gallery, as they were.</summary>
+        private static void Tests(WorldKit kit, GameObject page)
         {
-            float west = TestsAt.x - TestsSize.x * 0.5f;
-            GameObject page = Slab(kit, world, "Tests", TestsAt, TestsSize, "site-floor",
-                new[] { new Vector3(-TestsSize.x * 0.5f, 0f, -TestsAt.z) });
+            Slab(kit, page, Floor(kit, "terrazzo-night"), Floor(kit, "tactile"));
             // The rooms were built round a plaza at their parent's origin; that origin is here.
             GameObject origin = kit.Node(page, "Rooms", new Vector3(2f, 0f, 1.5f));
             Lab(kit, origin);
             Rooms(kit, origin);
             Gallery(kit, origin);
-            Bridge(kit, world, "Bridge Tests", Edge(IndexAt, IndexRadius, 90f), new Vector3(west, 0f, 0f));
-            Range(kit, world, page);
         }
     }
 }

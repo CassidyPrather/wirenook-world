@@ -23,9 +23,16 @@ Shader "Wirenook/World/Dither"
         _Sway ("Manifold's turn: either way (degrees)", Float) = 35
         _Rate ("Manifold's turn: radians a second", Float) = 0.25
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
+        [Enum(UnityEngine.Rendering.CompareFunction)] _Where ("Where the stencil's 64 is (8: anywhere, 3: in the sky)", Float) = 8
     }
     SubShader
     {
+        Stencil
+        {
+            Ref 64
+            ReadMask 64
+            Comp [_Where]
+        }
         Tags { "RenderType" = "TransparentCutout" "Queue" = "AlphaTest" }
         Cull [_Cull]
 

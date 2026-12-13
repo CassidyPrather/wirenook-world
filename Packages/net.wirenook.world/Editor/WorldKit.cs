@@ -183,6 +183,12 @@ namespace Wirenook.World.Editor
             return check;
         }
 
+        /// <summary>Whether this run asked for that component's object, and for the component. What it did not goes in the <see cref="Sweep"/>.</summary>
+        public bool Keeps(Component component)
+        {
+            return _kept.TryGetValue(component.gameObject, out HashSet<Type> kept) && kept.Any(type => type.IsInstanceOfType(component));
+        }
+
         /// <summary>Removes what this run did not ask for. Returns how many objects went.</summary>
         public int Sweep()
         {
@@ -313,6 +319,51 @@ namespace Wirenook.World.Editor
             material.enableInstancing = true;
             EditorUtility.SetDirty(material);
             return material;
+        }
+
+        /// <summary>
+        /// A real material (scripts/import-surfaces.py) laid by where the surface is in the world, as
+        /// <see cref="Stone"/> is: so many of the picture per metre. Returns its name, to hand to
+        /// <see cref="Box"/> and the rest. <paramref name="sky"/> is how much of the sky it can see, to
+        /// reflect: all of it out of doors, a little of it in a hall; <paramref name="lamps"/> is the colour of the hall's lamps.
+        /// </summary>
+        public string Surface(string texture, string tint = null, float sky = 1f, float lift = 0f, string lamps = null, float bright = 0.8f)
+        {
+            string name = "surface-" + texture + (tint != null ? "-" + tint : "") + (sky < 1f ? "-in" : "") + (lamps != null ? "-" + lamps + (bright > 1f ? "-bright" : "") : "") + (lift < 0f ? "-over" + (int)-lift : "");
+            if (_materials.ContainsKey(name)) return name;
+            // Pictures per metre, gloss, metal, relief, and whether it can be shuffled about to hide
+            // that it repeats (a stone can; a pattern with lines in it cannot).
+            (float density, float gloss, float metal, float relief, bool loose) = texture switch
+            {
+                "terrazzo" => (0.5f, 1.1f, 0f, 1f, true),
+                "terrazzo-night" => (0.5f, 1.1f, 0f, 1f, true),
+                "checker" => (0.5f, 0.9f, 0f, 1f, false),
+                "mosaic" => (0.5f, 1.2f, 0f, 1.4f, false),
+                "tactile" => (1f, 0.8f, 0f, 1.2f, false),
+                "plate" => (1f, 1f, 0.85f, 1.3f, false),
+                "carpet" => (1f, 0.2f, 0f, 1f, true),
+                "parquet" => (0.5f, 0.9f, 0f, 1f, false),
+                "plaster" => (0.5f, 0.5f, 0f, 1f, true),
+                "concrete" => (0.25f, 0.5f, 0f, 1.2f, false),
+                "asphalt" => (0.5f, 0.5f, 0f, 1f, true),
+                _ => (0.25f, 1.15f, 0f, 1f, true), // the marbles and the onyx
+            };
+            Material material = Asset(name, Shader.Find("Wirenook/World/Surface"));
+            material.color = tint == null ? Color.white : WorldArt.Colour(tint);
+            material.mainTexture = WorldArt.Surface(texture, false);
+            material.SetTexture("_Map", WorldArt.Surface(texture, true));
+            material.SetTexture("_CloudNoise", WorldArt.Load("cloud-noise"));
+            material.SetFloat("_Density", density);
+            material.SetFloat("_Gloss", gloss);
+            material.SetFloat("_Metal", metal);
+            material.SetFloat("_Bump", relief);
+            material.SetFloat("_Loose", loose ? 1f : 0f);
+            material.SetFloat("_Sky", sky);
+            material.SetColor("_Lamp", lamps == null ? Color.clear : WorldArt.Colour(lamps) * bright);
+            SetLift(material, lift);
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return name;
         }
 
         /// <summary>
@@ -585,6 +636,32 @@ namespace Wirenook.World.Editor
             renderer.sharedMaterial = _text;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+            return words;
+        }
+
+        /// <summary>
+        /// One line of words that the world can change as it runs: a canvas, in a box of that size,
+        /// the letters as big as fit. Udon can set a UI Text's words and not a TextMesh's.
+        /// </summary>
+        public UnityEngine.UI.Text Label(GameObject parent, string name, string text, Vector3 position, Vector2 size, string colour = "ink", Vector3 angles = default)
+        {
+            const float unit = 0.005f; // metres to a canvas unit
+            GameObject label = Node(parent, name, position, angles, Vector3.one * unit);
+            var canvas = Get<Canvas>(label);
+            canvas.renderMode = RenderMode.WorldSpace;
+            var rect = (RectTransform)label.transform;
+            rect.sizeDelta = size / unit;
+            rect.localPosition = position;
+            var words = Get<UnityEngine.UI.Text>(label);
+            words.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            words.text = text;
+            words.color = WorldArt.Colour(colour);
+            words.alignment = TextAnchor.MiddleCenter;
+            words.resizeTextForBestFit = true;
+            words.resizeTextMinSize = 8;
+            words.resizeTextMaxSize = Mathf.RoundToInt(size.y / unit * 0.75f);
+            words.supportRichText = false;
+            words.raycastTarget = false;
             return words;
         }
 

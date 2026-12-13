@@ -69,9 +69,9 @@ namespace Wirenook.World.Editor
         /// `Hot`, so anything that reacts to those (an avatar's marshmallow, a torch that wants
         /// lighting) reacts to it.
         /// </summary>
-        private static void Camp(WorldKit kit, GameObject world)
+        private static void Camp(WorldKit kit, GameObject index)
         {
-            GameObject camp = kit.Node(world, "Camp", CampAt);
+            GameObject camp = kit.Node(index, "Camp", CampAt);
             // A hearth rug two centimetres high on the Index's floor.
             kit.Tube(camp, "Ground", kit.Grain("lilac-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(4.6f, 0.02f, 4.6f));
             kit.Prop(camp, "Fire", "campfire", Vector3.zero, default, 1.25f);

@@ -14,9 +14,6 @@ namespace Wirenook.World.Editor
     /// </summary>
     public static partial class WorldBuild
     {
-        internal static readonly Vector3 UtopiyaAt = new Vector3(-56f, 0f, -34f);
-        internal static readonly Vector2 UtopiyaSize = new Vector2(24f, 16f);
-
         private const string ArmsDerbyFrom = "From: volunteers@freeomninetdomains.un";
         private const string ArmsDerbyTo = "To: LL3PilotsPlatinumTierMailingList@realuseridforcheap.cc";
         private const string ArmsDerbyGreeting = "Greetings, ${CANDIDATE_NAME}!";
@@ -26,14 +23,10 @@ namespace Wirenook.World.Editor
             "While there, you'll see the sights of desert citadels, state-of-the-art metalworks, civilization, and even 100% REAL vegetation, and best of all, you'll be placed in a simulation chamber to test out a brand new line of top secret mech weapons before they hit the open market!";
         private const string ArmsDerbyClose = "${DISCLAIMER_LEGAL} ${SIGNATURE}";
 
-        private static void Utopiya(WorldKit kit, GameObject world)
+        private static void Utopiya(WorldKit kit, GameObject island)
         {
             kit.Stone("utopiya-floor", "utopiya-grid", 0.25f, null, WorldKit.LiftPaving);
-            GameObject island = Slab(kit, world, "Utopiya", UtopiyaAt, UtopiyaSize, "utopiya-floor",
-                new[] { new Vector3(0f, 0f, UtopiyaSize.y * 0.5f) });
-            Bridge(kit, world, "Bridge Utopiya",
-                new Vector3(UtopiyaAt.x, VrchatAt.y, VrchatAt.z - VrchatSize.y * 0.5f),
-                new Vector3(UtopiyaAt.x, UtopiyaAt.y, UtopiyaAt.z + UtopiyaSize.y * 0.5f));
+            Slab(kit, island, "utopiya-floor");
 
             // The wall at the south edge, and on its face the grid, drifting up and to the left as
             // the page's does (600 s for 3000 px there; a few centimetres a second here).

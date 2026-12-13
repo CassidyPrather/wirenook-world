@@ -78,8 +78,7 @@ namespace Wirenook.World.Editor
             if (manager == null) throw new InvalidOperationException("no light volume manager to give the fires' lights to");
             (string at, Vector3 offset, string colour, float intensity, float size)[] fires =
             {
-                ("Camp", new Vector3(0f, 0.45f, 0f), "glow-warm", 30f, 0.25f),
-                ("Grill Island/Grill", new Vector3(0f, 1f, 0f), "glow-orange", 12f, 0.2f),
+                ("Index/Camp", new Vector3(0f, 0.45f, 0f), "glow-warm", 30f, 0.25f),
             };
             MethodInfo sync = typeof(LightVolumeTools).Assembly.GetType("VRCLightVolumes.PointLightVolumeEditorUtility")
                 ?.GetMethod("Sync", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);

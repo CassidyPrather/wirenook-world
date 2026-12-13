@@ -16,9 +16,16 @@ Shader "Wirenook/World/Pane"
         _Scroll ("Texture scroll per second (xy)", Vector) = (0, 0, 0, 0)
         _LiftSlope ("Lift, by slope (0, or -1 when lifted)", Float) = 0
         _Lift ("Lift, in steps of the depth buffer (0: none; less lies over more)", Float) = 0
+        [Enum(UnityEngine.Rendering.CompareFunction)] _Where ("Where the stencil's 64 is (8: anywhere, 3: in the sky)", Float) = 8
     }
     SubShader
     {
+        Stencil
+        {
+            Ref 64
+            ReadMask 64
+            Comp [_Where]
+        }
         Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
         Pass
         {

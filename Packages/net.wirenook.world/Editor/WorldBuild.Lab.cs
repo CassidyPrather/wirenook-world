@@ -52,7 +52,7 @@ namespace Wirenook.World.Editor
 
             Emitters(kit, lab);
             Board(kit, lab);
-            Range(kit, lab);
+            LabRange(kit, lab);
             Kiosk(kit, lab);
             Course(kit, lab);
             LabBounds(kit, lab);
@@ -272,7 +272,7 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>The dummy and the targets: what a projectile, a mallet or a spike is tried on.</summary>
-        private static void Range(WorldKit kit, GameObject lab)
+        private static void LabRange(WorldKit kit, GameObject lab)
         {
             GameObject range = kit.Node(lab, "Range", new Vector3(4.2f, 0f, -5.8f), Facing(0f, 1f));
             GameObject dummy = kit.Node(range, "Dummy", new Vector3(-3.2f, 0f, 0f));

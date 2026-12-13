@@ -10,94 +10,9 @@ namespace Wirenook.World.Editor
 {
     public static partial class WorldBuild
     {
-        /// <summary>
-        /// Cassidy's grill, far out in the trees to the south-east: a clearing with a kettle grill, a
-        /// picnic table and a cool box, found by the thin column of smoke over the trees and the
-        /// stepping stones that run out to it from the gallery. It works: fire lights the coals, and
-        /// while they burn the patty cooks whether anyone is watching or not, raw, then done, then a
-        /// cinder. There is a window in which it is done. Nothing stops it at the end of the window.
-        /// </summary>
-        private static void Grill(WorldKit kit, GameObject world)
-        {
-            GameObject grill = kit.Node(world, "Grill", Vector3.zero, new Vector3(0f, 135f, 0f));
-            kit.Tube(grill, "Clearing", kit.Grain("night-3", WorldKit.LiftGrass), new Vector3(0f, 0.01f, 0f), new Vector3(6.5f, 0.02f, 6.5f));
-            kit.Prop(grill, "Kettle", "grill", Vector3.zero, default, 1f, true);
-            FloorShadow(kit, grill, "Shadow", new Vector3(0.07f, 0.023f, 0.07f), 0.5f);
-            GameObject coals = kit.Tube(grill, "Coals", "soot", new Vector3(0f, 0.84f, 0f), new Vector3(0.42f, 0.04f, 0.42f));
-
-            // The coals: lit by fire, put out by cold and water, and once lit they stay lit.
-            GameObject hearth = kit.Node(grill, "Hearth", new Vector3(0f, 0.86f, 0f));
-            var burning = Keyed(new CheckSpec { AdvanceRate = 0.5f, CancelRate = 0.5f, IdleRate = -0.2f, CompleteRate = 0f })
-                .Need(TagGroup.AnyOf(SkillTags.Fire, SkillTags.Hot));
-            burning.CancelTags = Tags(SkillTags.Cold, SkillTags.Freezer, SkillTags.Water, SkillTags.Wet);
-            SkillCheck lit = kit.Check(hearth, burning, 0.5f);
-            Glow(kit, hearth, lit, "soot", "glow-orange", coals);
-            Voice(kit, hearth, lit);
-            // While the coals burn there is a sizzle, and a glow on the grass.
-            GameObject cooking = kit.Node(grill, "Cooking");
-            kit.Ambience(cooking, "Sizzle", WorldArt.Recorded("sizzle", true), new Vector3(0f, 0.95f, 0f), 0.4f, 1f, 8f);
-            kit.Halo(cooking, "Glow", "glow-orange", new Vector3(0f, 0.04f, 0f), 3f, new Vector3(90f, 0f, 0f), 0.6f);
-            Shows(kit, hearth, lit, new[] { cooking }, null);
-
-            // The patty: nobody touches it. It cooks while the coals are lit, and that is all.
-            GameObject patty = kit.Node(grill, "Patty", new Vector3(0f, 0.9f, 0f));
-            var cookingSpec = Keyed(new CheckSpec { AdvanceRate = 1f / GrillRules.SecondsToCharcoal, Latch = true })
-                .Need(TagGroup.AnyOf("@lit"))
-                .Signal(SignalSpec.WhenComplete("@lit"));
-            SkillCheck cooked = kit.Check(patty, cookingSpec, 0.3f, lit);
-            GameObject raw = kit.Prop(patty, "Raw", "patty-raw", Vector3.zero);
-            GameObject done = kit.Prop(patty, "Done", "patty-cooked", Vector3.zero);
-            GameObject burnt = kit.Node(patty, "Burnt");
-            kit.Prop(burnt, "Cinder", "patty-burnt", Vector3.zero);
-            kit.Motes(burnt, "Smoke", "grey-mid", new Vector3(0f, 0.1f, 0f), true, new Vector3(8f, 0.1f, 0f), 2.5f, 0.5f, 0.25f, 16, 5f, 0.2f);
-
-            // No sign says how it is doing: the patty does, pink, then brown, then a cinder under smoke.
-            SkillToggle stages = Shows(kit, patty, cooked, null, null);
-            stages.rangeMin = GrillRules.DoneFrom;
-            stages.rangeMax = GrillRules.DoneUntil;
-            stages.belowRange = new[] { raw };
-            stages.insideRange = new[] { done };
-            stages.aboveRange = new[] { burnt };
-            foreach (GameObject later in new[] { done, burnt }) later.SetActive(false);
-            kit.Done(stages);
-
-            // The thermometer on the lid, and the bell that serves whatever is on the grill.
-            GameObject dial = kit.Node(grill, "Thermometer", new Vector3(0f, 1.12f, 0.62f), new Vector3(-10f, 0f, 0f));
-            kit.Tube(dial, "Face", "paper", Vector3.zero, new Vector3(0.12f, 0.01f, 0.12f), new Vector3(90f, 0f, 0f));
-            GameObject needle = kit.Node(dial, "Needle", new Vector3(0f, 0f, -0.012f));
-            kit.Box(needle, "Hand", "glow-red", new Vector3(0f, 0.04f, 0f), new Vector3(0.012f, 0.08f, 0.008f), default, false);
-            var turn = kit.Udon<SkillMotion>(dial);
-            turn.check = cooked;
-            turn.target = needle.transform;
-            turn.move = turn.size = false;
-            turn.turn = true;
-            turn.fromAngles = new Vector3(0f, 0f, 120f);
-            turn.toAngles = new Vector3(0f, 0f, -120f);
-            turn.speed = 0f;
-            kit.Done(turn);
-
-            GameObject bell = kit.Tube(grill, "Bell", "brass", new Vector3(0.5f, 0.78f, 0f), new Vector3(0.09f, 0.08f, 0.09f), default, true);
-            var serve = kit.Udon<SkillButton>(bell);
-            serve.checks = new[] { cooked };
-            serve.completes = false;
-            kit.Done(serve, "Serve it (new patty)");
-
-            // Somewhere to eat it, something to keep the drinks in, and a hook for a spatula.
-            kit.Prop(grill, "Picnic Table", "picnic-table", new Vector3(-2.6f, 0.02f, 0.4f), new Vector3(0f, 90f, 0f), 1f, true);
-            kit.Prop(grill, "Cooler", "cooler", new Vector3(1.6f, 0.02f, -1.2f), new Vector3(0f, 30f, 0f), 1f, true);
-            GameObject hook = kit.Node(grill, "Spatula Hook", new Vector3(-0.45f, 0f, 0.35f));
-            kit.Box(hook, "Pole", kit.Grain("grey-dark"), new Vector3(0f, 0.7f, 0f), new Vector3(0.04f, 1.4f, 0.04f));
-            kit.Box(hook, "Hook", kit.Grain("brass"), new Vector3(0.06f, 1.32f, 0f), new Vector3(0.12f, 0.03f, 0.03f));
-
-            // The fire, heard a few steps off, and its smoke.
-            kit.Ambience(grill, "Fire", WorldArt.Recorded("torch-b", true), new Vector3(0f, 0.9f, 0f), 0.35f, 1f, 8f);
-            kit.Motes(grill, "Smoke Column", "grey-light", new Vector3(0f, 1.2f, 0f), true, new Vector3(5f, 0.2f, 0f), 6f, 2f, 1.1f, 20, 3.4f, 0.3f);
-            LanternPost(kit, grill, "Lantern", new Vector3(3.2f, 0f, 2.4f));
-        }
-
         // ---- rooms for looking at light ----
 
-        private static GameObject Room(WorldKit kit, GameObject parent, string name, float x, string wall, string floor, string title)
+        private static GameObject LightRoom(WorldKit kit, GameObject parent, string name, float x, string wall, string floor, string title)
         {
             GameObject room = kit.Node(parent, name, new Vector3(x, 0f, 0f));
             kit.Box(room, "Floor", floor, new Vector3(0f, 0.03f, 0f), new Vector3(5f, 0.06f, 5f), default, false);
@@ -173,18 +88,18 @@ namespace Wirenook.World.Editor
 
             // 0. The volume room: the studio over again, with its baked light also kept in a light volume.
             //    Whatever reads light volumes (many avatar shaders do) is lit here part by part.
-            GameObject volumed = Room(kit, rooms, "Volume Room", -13.75f, "paper", "lilac-4", "VOLUME ROOM");
+            GameObject volumed = LightRoom(kit, rooms, "Volume Room", -13.75f, "paper", "lilac-4", "VOLUME ROOM");
             StudioSet(kit, volumed, "They read the room's light volume:\neach part takes the light where it is.");
             kit.Tube(volumed, "Carry Stand", "ink", new Vector3(-1.7f, 0.43f, 1.95f), new Vector3(0.06f, 0.84f, 0.06f));
             GameObject carry = kit.Ball(volumed, "Carry Ball", "volume-chalk", new Vector3(-1.7f, 1.02f, 1.95f), Vector3.one * 0.32f, true);
             kit.Pickup(carry, "Carry it: lit by the volume in here, by light probes outside");
 
             // 1. The studio: nothing but baked light. What an avatar shows here comes from light probes alone.
-            GameObject studio = Room(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO");
+            GameObject studio = LightRoom(kit, rooms, "Studio", -8.25f, "paper", "lilac-4", "PHOTO STUDIO");
             StudioSet(kit, studio, "No light volume here. Light probes give\neach of them one light for the whole of it.");
 
             // 2. The darkroom: black walls and one red lamp, and a light volume.
-            GameObject dark = Room(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM");
+            GameObject dark = LightRoom(kit, rooms, "Darkroom", -2.75f, "soot", "soot", "DARKROOM");
             Lamp(kit, dark, "Safelight", new Vector3(0f, 2.7f, -1.5f), "glow-red", 0.5f, 4f, LightmapBakeType.Baked);
             kit.Box(dark, "Bench", "grey-dark", new Vector3(0f, 0.45f, -2f), new Vector3(3f, 0.9f, 0.7f));
             kit.Box(dark, "Tray A", "silver", new Vector3(-0.8f, 0.93f, -2f), new Vector3(0.5f, 0.05f, 0.4f), default, false);
@@ -193,7 +108,7 @@ namespace Wirenook.World.Editor
             Probe(kit, dark, "Reflection", new Vector3(0f, 1.6f, 0f), new Vector3(5f, 3.2f, 5f));
 
             // 3. The colour room: three strong realtime lights, so a shader's answer to each can be told apart.
-            GameObject colour = Room(kit, rooms, "Colour Room", 2.75f, "grey-dark", "grey-dark", "COLOUR ROOM");
+            GameObject colour = LightRoom(kit, rooms, "Colour Room", 2.75f, "grey-dark", "grey-dark", "COLOUR ROOM");
             Lamp(kit, colour, "Magenta", new Vector3(-1.8f, 2.2f, -1.6f), "glow-magenta", 3.2f, 5f, LightmapBakeType.Realtime);
             Lamp(kit, colour, "Cyan", new Vector3(1.8f, 2.2f, -1.6f), "glow-cyan", 3.2f, 5f, LightmapBakeType.Realtime);
             Lamp(kit, colour, "Orange", new Vector3(0f, 0.5f, 1.2f), "glow-orange", 3.2f, 5f, LightmapBakeType.Realtime);
@@ -201,7 +116,7 @@ namespace Wirenook.World.Editor
             kit.Words(colour, "Mark Words", "stand here", new Vector3(0f, 0.1f, -0.6f), 0.1f, "ink", new Vector3(90f, 180f, 0f));
 
             // 4. The hall of mirrors: one mirror, off until whoever wants it switches it on for themselves.
-            GameObject hall = Room(kit, rooms, "Mirror Hall", 8.25f, "ice", "lilac-4", "HALL OF MIRRORS");
+            GameObject hall = LightRoom(kit, rooms, "Mirror Hall", 8.25f, "ice", "lilac-4", "HALL OF MIRRORS");
             // On the south wall, looking north into the room: a quad is seen from its -Z side, so it is turned round.
             GameObject mirror = Mirror(kit, hall, "Mirror", new Vector3(0f, 1.6f, -2.4f), new Vector3(0f, 180f, 0f), new Vector2(4f, 2.6f));
             kit.Box(hall, "Mirror Frame", "violet", new Vector3(0f, 1.6f, -2.46f), new Vector3(4.2f, 2.8f, 0.04f), default, false);

@@ -35,8 +35,14 @@ namespace Wirenook.World.Editor
             { "newsprint", "#f4efe3" }, { "newsprint-shade", "#e6dcc7" }, { "newsprint-ink", "#16120d" }, { "newsprint-hot", "#8f1d12" },
             // Утопия (/arms-derby/, /omninet-elegy/): COMP/CON's colours, as the pages copy them.
             { "utopiya", "#991e2a" }, { "utopiya-block", "#c8c8c8" }, { "utopiya-black", "#0b0b0c" }, { "utopiya-line", "#2c2c31" }, { "utopiya-ink", "#000000" },
+            // The hill country west of Austin, for Moloch's morning room.
+            { "wood-light", "#c79a6b" }, { "tin", "#b9c4cf" }, { "porch-ceiling", "#a9dfe2" }, { "toast", "#c98f4e" }, { "butter", "#ffe08a" },
+            { "peach", "#ffa875" }, { "scrub", "#a8a56b" }, { "scrub-dark", "#7c8a4c" }, { "straw", "#d8c07a" }, { "limestone", "#e6dcc3" },
+            { "cedar", "#44603f" }, { "oak", "#4f6b3a" }, { "oak-light", "#6b8547" }, { "bark", "#6a5a4c" }, { "hill-near", "#75895f" },
+            { "hill-mid", "#8fa39a" }, { "hill-far", "#b3c2d1" },
             // cohost (assets/cohost.css), for the posts the site prints in cohost's colours.
             { "cohost-white", "#fff9f2" }, { "cohost-cherry", "#83254f" }, { "cohost-strawberry", "#e56b6f" }, { "cohost-mango", "#ffab5c" },
+            { "cohost-plum", "#3b0f2b" },
         };
 
         public static Color Colour(string name)
@@ -495,6 +501,45 @@ namespace Wirenook.World.Editor
                 importer.SaveAndReimport();
             }
             return Load(name);
+        }
+
+        /// <summary>A small picture whose pixels are meant to be seen: every one of them kept, with hard edges.</summary>
+        public static Texture2D Pixels(string name)
+        {
+            string path = $"{Root}/Textures/{name}.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new ArgumentException("no picture at " + path);
+            if (importer.filterMode != FilterMode.Point || importer.npotScale != TextureImporterNPOTScale.None || importer.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                importer.filterMode = FilterMode.Point;
+                importer.mipmapEnabled = true;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+            return Load(name);
+        }
+
+        /// <summary>A surface's picture, or its map (scripts/import-surfaces.py), imported to tile over a floor seen from any angle.</summary>
+        public static Texture2D Surface(string name, bool map)
+        {
+            string path = $"{Root}/Textures/surface/{name}{(map ? "-map" : "")}.jpg";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new ArgumentException("no surface at " + path + "; run scripts/import-surfaces.py");
+            if (importer.filterMode != FilterMode.Trilinear || importer.wrapMode != TextureWrapMode.Repeat || importer.anisoLevel != 8 ||
+                importer.sRGBTexture == map || !importer.streamingMipmaps || importer.textureCompression != TextureImporterCompression.CompressedHQ)
+            {
+                importer.filterMode = FilterMode.Trilinear;
+                importer.wrapMode = TextureWrapMode.Repeat;
+                importer.anisoLevel = 8;
+                importer.sRGBTexture = !map;
+                importer.mipmapEnabled = true;
+                importer.streamingMipmaps = true;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         public static Texture2D Load(string name)

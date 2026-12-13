@@ -9,6 +9,7 @@ namespace Wirenook.World
     /// from <see cref="from"/> to <see cref="to"/> in <see cref="crossing"/> seconds, bobbing and
     /// turning, and is not there the rest of the time. The time comes from the server's clock, so
     /// everyone in the instance sees the same thing in the same place without anything being sent.
+    /// The places are its parent's: the sky's own things are round whoever is looking.
     /// </summary>
     [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
     public class Drifter : UdonSharpBehaviour
@@ -40,8 +41,8 @@ namespace Wirenook.World
             }
             if (!out_) return;
             float t = into / crossing;
-            body.position = Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(into * 0.7f) * bob;
-            body.rotation = Quaternion.Euler(spin * into);
+            body.localPosition = Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(into * 0.7f) * bob;
+            body.localRotation = Quaternion.Euler(spin * into);
         }
     }
 }

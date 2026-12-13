@@ -10,31 +10,9 @@ namespace Wirenook.World.Editor
     /// </summary>
     public static partial class WorldBuild
     {
-        internal static readonly Vector3 RangeAt = new Vector3(60f, 2f, -76f);
-        internal static readonly Vector2 RangeSize = new Vector2(32f, 16f);
-
-        private static void Range(WorldKit kit, GameObject world, GameObject tests)
+        private static void Range(WorldKit kit, GameObject range)
         {
-            GameObject range = Slab(kit, world, "Range", RangeAt, RangeSize, "site-floor");
-
-            // The way there and back.
-            var padShape = new Shape();
-            padShape.Prism(16, Vector3.zero, 0.7f, 0.7f, 0.04f, "glow-cyan", 1f);
-            Mesh pad = padShape.Save("range-pad");
-            Transform arriveRange = Arrival(kit, range, "Arrive", new Vector3(0f, 0.05f, -5.6f), 0f).transform;
-            Transform arriveTests = Arrival(kit, tests, "Arrive From Range", new Vector3(-31f, 0.05f, -7.5f), 90f).transform;
-            GameObject there = kit.Drawn(tests, "Range Pad", pad, kit.PropMaterial(), new Vector3(-31f, 0f, -10f));
-            GameObject back = kit.Drawn(range, "Pad", pad, kit.PropMaterial(), new Vector3(0f, 0f, -7.2f));
-            foreach (GameObject each in new[] { there, back })
-            {
-                var trigger = kit.Get<BoxCollider>(each);
-                trigger.isTrigger = true;
-                trigger.center = new Vector3(0f, 0.5f, 0f);
-                trigger.size = new Vector3(1.2f, 1f, 1.2f);
-            }
-            PortalTo(kit, there, arriveRange, true);
-            PortalTo(kit, back, arriveTests, true);
-            Picture(kit, tests, "Range Sign", "range/tester", new Vector3(-31f, 1.6f, -11.2f), 0.7f, new Vector3(0f, 0f, 0f));
+            Slab(kit, range, Floor(kit, "concrete"), Floor(kit, "tactile"));
 
             string[][] icons =
             {

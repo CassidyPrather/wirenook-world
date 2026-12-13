@@ -41,7 +41,7 @@ namespace Wirenook.World.Editor
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
         private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse),
             typeof(DayNight), typeof(NightSwitch), typeof(Drifter), typeof(WinterCabbage), typeof(Quantum), typeof(Spin),
-            typeof(Portal), typeof(RemoteImage), typeof(RangeLesson), typeof(BloodType) };
+            typeof(RangeLesson), typeof(BloodType), typeof(Islands), typeof(Gate) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -202,28 +202,20 @@ namespace Wirenook.World.Editor
             GameObject world = kit.Node(null, "World");
 
             DayNight dayNight = SkyAndSun(kit, world);
-            GameObject spawn = Index(kit, world, dayNight);
-            Camp(kit, world);
-            Blog(kit, world);
-            Reviews(kit, world);
-            Theater(kit, world);
-            Tools(kit, world);
-            Vrchat(kit, world);
-            Utopiya(kit, world);
-            Avatars(kit, world);
-            Tests(kit, world);
-            GrillIsland(kit, world);
-            Drifters(kit, world);
-            Cabbages(kit, world);
-            QuantumBunny(kit, world);
+            _dayNight = dayNight;
+            Islands islands = Chart(kit, world, dayNight);
+            foreach (Room room in _rooms) room.Build(kit, room.Node);
+            QuantumBunny(kit, world, islands);
             FireLights(kit, world);
-            Review(kit, world);
+            Connect(kit, world, islands, dayNight);
+            Review(kit, world, islands);
+            GameObject spawn = Named("Index").Node.transform.Find("Spawn").gameObject;
 
             var descriptor = kit.Get<VRCSceneDescriptor>(world);
             descriptor.spawns = new[] { spawn.transform };
             descriptor.spawnOrder = VRC_SceneDescriptor.SpawnOrder.Random;
             descriptor.spawnRadius = 1.5f;
-            descriptor.RespawnHeightY = -40f;
+            descriptor.RespawnHeightY = -60f;
             // The camera VRChat takes its near and far planes from. Five centimetres near (the most
             // VRChat allows) gives the depth buffer five times the precision a centimetre does, at
             // every distance; 600 m far takes in everything that drifts by.
@@ -236,7 +228,6 @@ namespace Wirenook.World.Editor
             lens.allowHDR = false;
             descriptor.ReferenceCamera = reference;
             PostProcessing(kit, world, reference, dayNight);
-            Cull(kit, world);
             // The descriptor brings a Pipeline Manager with it, and the world's id lives there. It
             // comes from Spec/world.json, so a scene made afresh is still the same world on VRChat.
             var pipeline = kit.Get<VRC.Core.PipelineManager>(world);

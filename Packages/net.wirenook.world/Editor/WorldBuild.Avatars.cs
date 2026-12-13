@@ -15,9 +15,6 @@ namespace Wirenook.World.Editor
     /// </summary>
     public static partial class WorldBuild
     {
-        internal static readonly Vector3 AvatarsAt = new Vector3(-108f, 1f, 0f);
-        internal const float AvatarsRadius = 17f;
-
         private const int BoardColumns = 5, BoardRows = 4;
 
         [Serializable]
@@ -32,11 +29,13 @@ namespace Wirenook.World.Editor
             public TutorialBoard[] boards;
         }
 
-        private static void Avatars(WorldKit kit, GameObject world)
+        private static void Avatars(WorldKit kit, GameObject island)
         {
-            GameObject island = Island(kit, world, "Avatars", AvatarsAt, AvatarsRadius, "site-floor", 0f, new[] { 90f });
-            Vector3 west = VrchatAt + new Vector3(-VrchatSize.x * 0.5f, 0f, 0f);
-            Bridge(kit, world, "Bridge Avatars", west, Edge(AvatarsAt, AvatarsRadius, 90f));
+            string chips = Floor(kit, "terrazzo", "lilac-0"), navy = Floor(kit, "marble-navy"), rose = Floor(kit, "marble-rose");
+            Island(kit, island, new[]
+            {
+                new Band(4.6f, rose), new Band(5f, navy), new Band(10.5f, chips), new Band(10.8f, navy), new Band(14.6f, rose, chips, 30), new Band(14.9f, navy), new Band(18.6f, chips), new Band(20f, navy),
+            });
 
             // The families, in the file's order, round the ring: clockwise from south of the way
             // in to south of the mirror, then from north of the mirror to north of the way in.

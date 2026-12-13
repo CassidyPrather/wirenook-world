@@ -15,10 +15,10 @@ namespace Wirenook.World.Editor
         /// <summary>Every trait the world's own checks hear from the world's tools alone.</summary>
         private static readonly string[] WorldTraits = Traits.Concat(new[] { SkillTags.Technician }).ToArray();
 
-        private static void Tools(WorldKit kit, GameObject world)
+        private static void Tools(WorldKit kit, GameObject index)
         {
             // ---- the camp: a stand by the fire, the torch in it, unlit ----
-            GameObject camp = world.transform.Find("Camp").gameObject;
+            GameObject camp = index.transform.Find("Camp").gameObject;
             kit.Prop(camp, "Torch Stand", "torch-stand", new Vector3(0f, 0f, 4.3f), default, 1f, true);
             Torch(kit, camp, "Torch", new Vector3(0f, 1.32f, 4.3f));
         }

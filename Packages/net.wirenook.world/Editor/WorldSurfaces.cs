@@ -63,6 +63,9 @@ namespace Wirenook.World.Editor
             public float Shared;
             public float Apart;
 
+            /// <summary>Which way the first pair of their faces looks, and how far along that way it lies.</summary>
+            public string Where;
+
             /// <summary>The part of what they share that is flush, and the part that is only near, with the least distance of that part.</summary>
             public float SharedFlush, SharedNear, NearApart = float.MaxValue;
         }
@@ -72,6 +75,7 @@ namespace Wirenook.World.Editor
             public int Owner;
             public Vector3 Normal;
             public float Distance;
+            public Vector3 Middle;
             public Vector2 A, B, C;
             public Vector2 Min, Max;
         }
@@ -187,7 +191,7 @@ namespace Wirenook.World.Editor
 
         public static string Describe(Fight fight)
         {
-            return $"{fight.Shared:0.000} m2, {fight.Apart * 1000f:0.0} mm apart: {fight.First} | {fight.Second} ({fight.Materials})";
+            return $"{fight.Shared:0.000} m2, {fight.Apart * 1000f:0.0} mm apart: {fight.First} | {fight.Second} ({fight.Materials}), {fight.Where}";
         }
 
         /// <summary>How far towards the eye a material's shader pulls it. The text shader always does.</summary>
@@ -230,6 +234,17 @@ namespace Wirenook.World.Editor
                         foreach (GameObject shown in parts[part] ?? new GameObject[0])
                             if (shown != null) sides[shown.transform] = (switches * 2 + (part < 2 ? 0 : 1), part);
                     }
+                }
+            }
+
+            // Of the things a piece of hall might have, it has one (Islands.Dress).
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Transform group in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (!group.name.StartsWith("Pick", StringComparison.Ordinal)) continue;
+                    switches++;
+                    for (int choice = 0; choice < group.childCount; choice++) sides[group.GetChild(choice)] = (switches * 2, choice);
                 }
             }
 
@@ -330,7 +345,9 @@ namespace Wirenook.World.Editor
                     {
                         Face other = faces[list[j]];
                         if (one.Owner == other.Owner) continue;
-                        float apart = Mathf.Abs(one.Distance - other.Distance);
+                        // Measured at the other face and not from the origin, a hundred metres from which
+                        // two faces a hair out of parallel seem nowhere near where they are.
+                        float beyond = Vector3.Dot(one.Normal, other.Middle) - one.Distance, apart = Mathf.Abs(beyond);
                         // A hair under the gap: a floor at four centimetres and one at six are two apart, give or take a float.
                         if (apart >= Gap - 0.0002f) continue;
                         if (one.Max.x <= other.Min.x || other.Max.x <= one.Min.x || one.Max.y <= other.Min.y || other.Max.y <= one.Min.y) continue;
@@ -339,7 +356,7 @@ namespace Wirenook.World.Editor
 
                         Owner first = owners[one.Owner], second = owners[other.Owner];
                         // The one further along the way both face is the nearer to whoever looks at them.
-                        bool firstNearer = one.Distance >= other.Distance;
+                        bool firstNearer = beyond <= 0f;
                         if (Settled(firstNearer ? first : second, firstNearer ? second : first, apart)) continue;
 
                         Probe = Telling != null && (first.Path + " | " + second.Path + " | " + first.Path).Contains(Telling) ? Told : null;
@@ -357,6 +374,7 @@ namespace Wirenook.World.Editor
                                 Materials = low.Material.name + (low.Lift != 0f ? " lift " + low.Lift : "") + ", " +
                                             high.Material.name + (high.Lift != 0f ? " lift " + high.Lift : ""),
                                 Apart = apart,
+                                Where = $"facing {one.Normal:0.00}, {one.Distance:0.00} along it",
                             };
                         }
 
@@ -403,7 +421,7 @@ namespace Wirenook.World.Editor
             // coordinates of the mesh it is on.
             string shader = nearer.Material.shader.name;
             if (shader == "Wirenook/World/Stone") return true;
-            return shader != "Wirenook/World/Prop" && nearer.Material.mainTexture == null;
+            return shader != "Wirenook/World/Prop" && (!nearer.Material.HasProperty("_MainTex") || nearer.Material.mainTexture == null);
         }
 
         private static void Add(List<Face> faces, int owner, Vector3 a, Vector3 b, Vector3 c, bool bothSides)
@@ -432,6 +450,7 @@ namespace Wirenook.World.Editor
                 Owner = owner,
                 Normal = normal,
                 Distance = Vector3.Dot(normal, a),
+                Middle = (a + b + c) / 3f,
                 A = new Vector2(Vector3.Dot(a, across), Vector3.Dot(a, along)),
                 B = new Vector2(Vector3.Dot(b, across), Vector3.Dot(b, along)),
                 C = new Vector2(Vector3.Dot(c, across), Vector3.Dot(c, along)),

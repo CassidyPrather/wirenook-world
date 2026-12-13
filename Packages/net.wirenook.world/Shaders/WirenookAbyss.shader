@@ -8,7 +8,7 @@ Shader "Wirenook/World/Abyss"
     {
         [IntRange] _Ref ("Stencil value", Range(1, 255)) = 211
         _CloudNoise ("Cloud noise (tiles)", 2D) = "gray" {}
-        _SeaDepth ("Cloud tops below (m)", Float) = 140
+        _CloudPanorama ("Clouds all round (WorldClouds)", 2D) = "black" {}
         _VeilDepth ("Veil below (m)", Float) = 35
         _Drift ("Drift (per second)", Vector) = (0.0011, 0.0004, 0.006, 0.002)
     }
@@ -29,7 +29,7 @@ Shader "Wirenook/World/Abyss"
             #include "WirenookSky.cginc"
 
             float4 _Drift;
-            float _SeaDepth, _VeilDepth;
+            float _VeilDepth;
 
             struct appdata { float4 vertex : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct v2f { float4 pos : SV_POSITION; float3 world : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
@@ -46,22 +46,20 @@ Shader "Wirenook/World/Abyss"
 
             fixed4 frag(v2f i) : SV_Target
             {
-                float3 d = normalize(i.world - _WorldSpaceCameraPos);
-                float night = saturate(_UdonNight);
                 // Looking down through a floor is looking down; a window seen edge-on is still sky.
+                float3 d = normalize(i.world - _WorldSpaceCameraPos);
                 d.y = min(d.y, -0.02);
                 d = normalize(d);
-                float3 under = WirenookGradient(-0.6, night);
-                float3 colour = WirenookCloudSea(d, _SeaDepth, _Drift.xy * _Time.y, night, under);
+                float3 colour = WirenookWholeSky(d);
 
                 // The veil: thin cloud much nearer, moving faster, for depth.
                 float along = _VeilDepth / max(-d.y, 0.05);
                 float2 p = d.xz * along / 160.0 + _Drift.zw * _Time.y;
-                float veil = smoothstep(0.55, 0.8, WirenookClouds(p, 0));
-                float3 tint = lerp(float3(1, 1, 1), float3(0.25, 0.22, 0.55), night);
-                colour = lerp(colour, tint, veil * 0.55);
+                float veil = smoothstep(0.55, 0.8, tex2Dlod(_CloudNoise, float4(p, 0, 0)).r * 0.68 + tex2Dlod(_CloudNoise, float4(p * 2.7 + 0.31, 0, 1)).r * 0.32);
+                colour = lerp(colour, _UdonCloudTop.rgb, veil * 0.4);
 
                 // By night, stars beneath too: the world hangs in the middle of them.
+                float night = saturate(_UdonNight);
                 if (night > 0.001)
                 {
                     float3 q = -d * 150.0;

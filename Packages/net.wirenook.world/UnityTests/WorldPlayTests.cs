@@ -109,7 +109,7 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonLightVolumeCount"), "the volume room's and the darkroom's");
             Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonLightVolumeEnabled"), "shaders are told light volumes are on");
             Assert.IsNotNull(Shader.GetGlobalTexture("_UdonLightVolume"), "the baked atlas is handed to shaders");
-            Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the campfire's and the grill's lights");
+            Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the campfire's light");
         }
 
         // ---- a check, and what is sent about it ----
@@ -146,18 +146,18 @@ namespace Wirenook.World.UnityTests
 
         private static IEnumerator ALogByTheFireIsASeatPlayed()
         {
-            GameObject seat = GameObject.Find("World/Camp/Log 0/Seat 0");
+            GameObject seat = GameObject.Find("World/Index/Camp/Log 0/Seat 0");
             Assert.IsNotNull(seat, "no seat on the first log");
             var station = seat.GetComponent<VRC.SDK3.Components.VRCStation>();
             Assert.IsNotNull(station, "a seat is a station");
             Vector3 before = Networking.LocalPlayer.GetPosition();
             Assert.Greater(Vector3.Distance(before, seat.transform.position), 5f, "the player starts by the switch for night, not by the fire");
 
-            Press("World/Camp/Log 0/Seat 0");
+            Press("World/Index/Camp/Log 0/Seat 0");
             yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), seat.transform.position) < 1f, 3f);
             Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), seat.transform.position), 1f, "using it puts the player on the log");
 
-            var heat = GameObject.Find("World/Camp/Heat").GetComponent<VRCContactSender>();
+            var heat = GameObject.Find("World/Index/Camp/Heat").GetComponent<VRCContactSender>();
             CollectionAssert.Contains(heat.collisionTags, SkillTags.Fire, "and the fire is fire to anything that asks");
 
             // Stand up before play mode ends: ClientSim throws if it has to clear a station that is in use.
@@ -204,8 +204,8 @@ namespace Wirenook.World.UnityTests
             yield return Until(() => Shown("World/Post Processing"), 1f);
             Assert.IsTrue(Shown("World/Post Processing"), "and on again");
 
-            // Behind the stalls, Lazuli's button: one blood type shown, whichever is drawn.
-            const string sheet = "World/VRChat/Lazuli/Sheet/";
+            // In Lazuli's own place, the button: one blood type shown, whichever is drawn.
+            const string sheet = "World/Lazuli/Lectern/Sheet/";
             string[] types = { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
             Assert.AreEqual(0, types.Count(type => Shown(sheet + "Result " + type)), "no blood type is shown before the button is pressed");
             for (int press = 0; press < 3; press++)
@@ -213,65 +213,6 @@ namespace Wirenook.World.UnityTests
                 Press(sheet + "Button");
                 yield return Until(() => types.Count(type => Shown(sheet + "Result " + type)) == 1, 1f);
                 Assert.AreEqual(1, types.Count(type => Shown(sheet + "Result " + type)), "each press shows exactly one blood type");
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator ACardTakesYouToItsPostAndThePadBringsYouBack()
-        {
-            OpenWorld();
-            yield return new EnterPlayMode();
-            yield return WaitForClientSim();
-            yield return ACardTakesYouToItsPostAndThePadBringsYouBackPlayed();
-        }
-
-        private static IEnumerator ACardTakesYouToItsPostAndThePadBringsYouBackPlayed()
-        {
-            // The newest post's card in the blog's rack: pressed, it takes you to its island.
-            Vector3 arrive = GameObject.Find("World/Posts/Post 0/Arrive").transform.position;
-            Press("World/Blog/Rack/Card 0");
-            yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), arrive) < 1f, 2f);
-            Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), arrive), 1f, "the card takes you to its post's island");
-
-            // Stepping onto the island's glowing pad takes you back to the blog, facing the rack.
-            Vector3 home = GameObject.Find("World/Blog/Arrive").transform.position;
-            Transform pad = GameObject.Find("World/Posts/Post 0/Pad").transform;
-            Networking.LocalPlayer.TeleportTo(pad.position + Vector3.down * 0.4f, Quaternion.identity);
-            yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), home) < 1f, 3f);
-            Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), home), 1f, "the pad takes you back to the blog");
-        }
-
-        [UnityTest]
-        public IEnumerator EachWayInTakesYouWhereItSays()
-        {
-            OpenWorld();
-            yield return new EnterPlayMode();
-            yield return WaitForClientSim();
-            yield return EachWayInTakesYouWhereItSaysPlayed();
-        }
-
-        private static IEnumerator EachWayInTakesYouWhereItSaysPlayed()
-        {
-            // Each pad or doorway that is walked into, and where it should leave you.
-            (string way, string arrive)[] ways =
-            {
-                ("World/Reviews/Pad", "World/Reviews/Arrive Back"),
-                ("World/Theater/Back Door", "World/Notice of Seizure/Arrive"),
-                ("World/Tests/Range Pad", "World/Range/Arrive"),
-                ("World/Range/Pad", "World/Tests/Arrive From Range"),
-                ("World/Posts/Post 47/Pad", "World/Blog/Arrive"),
-            };
-            foreach ((string way, string arrive) in ways)
-            {
-                GameObject found = GameObject.Find(way);
-                Assert.IsNotNull(found, "no way in at " + way);
-                GameObject there = GameObject.Find(arrive);
-                Assert.IsNotNull(there, "no arrival at " + arrive);
-                Bounds trigger = found.GetComponent<BoxCollider>().bounds;
-                Networking.LocalPlayer.TeleportTo(new Vector3(trigger.center.x, found.transform.position.y - 0.4f, trigger.center.z), Quaternion.identity);
-                Vector3 to = there.transform.position;
-                yield return Until(() => Vector3.Distance(Networking.LocalPlayer.GetPosition(), to) < 1f, 3f);
-                Assert.Less(Vector3.Distance(Networking.LocalPlayer.GetPosition(), to), 1f, "walking into " + way + " leaves you at " + arrive);
             }
         }
 
@@ -287,9 +228,9 @@ namespace Wirenook.World.UnityTests
         private static IEnumerator TheWorldIsNotSilentPlayed()
         {
             yield return Seconds(0.5f);
-            // The wind, the campfire and the grill's fire: each a loop that is playing, with
+            // The wind and the campfire: each a loop that is playing, with
             // VRChat's own settings beside it and no gain added.
-            string[] fires = { "World/Wind", "World/Camp/Crackle", "World/Grill Island/Grill/Fire" };
+            string[] fires = { "World/Wind", "World/Index/Camp/Crackle" };
             foreach (string path in fires)
             {
                 GameObject found = GameObject.Find(path);
@@ -308,39 +249,6 @@ namespace Wirenook.World.UnityTests
         }
 
         // ---- the rest of the world ----
-
-        [UnityTest]
-        public IEnumerator ThePattyCooksOnlyOverLitCoals()
-        {
-            OpenWorld();
-            yield return new EnterPlayMode();
-            yield return WaitForClientSim();
-            yield return ThePattyCooksOnlyOverLitCoalsPlayed();
-        }
-
-        private static IEnumerator ThePattyCooksOnlyOverLitCoalsPlayed()
-        {
-            yield return LightTorch(Torch);
-            UdonBehaviour coals = Check("World/Grill Island/Grill/Hearth");
-            UdonBehaviour patty = Check("World/Grill Island/Grill/Patty");
-            yield return Seconds(0.5f);
-            Assert.AreEqual(0f, Progress(patty), 0.0001f, "on cold coals nothing cooks");
-            Assert.IsTrue(Shown("World/Grill Island/Grill/Patty/Raw"));
-
-            Touch(Torch, coals, Flame);
-            yield return Until(() => State(coals) == SkillClock.Complete, 4f);
-            Rest(Torch);
-            yield return Until(() => State(patty) == SkillClock.Advancing, 2f);
-            Assert.AreEqual(SkillClock.Complete, State(coals), "once lit the coals stay lit by themselves");
-            Assert.AreEqual(1f / GrillRules.SecondsToCharcoal, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty cooks, touched by nobody");
-
-            GameObject water = Loose(Centre(coals), SkillTags.Water, SkillTags.Wet);
-            yield return Until(() => State(patty) != SkillClock.Advancing, 4f);
-            UnityEngine.Object.Destroy(water);
-            Assert.AreNotEqual(SkillClock.Complete, State(coals), "water puts the coals out");
-            Assert.AreEqual(0f, (float)patty.GetProgramVariable("_rate"), 0.0001f, "and the patty stops where it was");
-            Assert.Greater(Progress(patty), 0f);
-        }
 
         [UnityTest]
         public IEnumerator WhatIsHitFallsOverAndGetsUp()
@@ -513,13 +421,13 @@ namespace Wirenook.World.UnityTests
 
         // ---- the tools and where they live ----
 
-        private const string Torch = "World/Camp/Torch", Flame = "Flame/Heat";
+        private const string Torch = "World/Index/Camp/Torch", Flame = "Flame/Heat";
 
         /// <summary>Holds a torch's wick in the campfire until it burns: the torches start unlit.</summary>
         private static IEnumerator LightTorch(string torch)
         {
             UdonBehaviour wick = Check(torch + "/Wick");
-            Touch(torch, GameObject.Find("World/Camp/Heat").transform.position, "Wick");
+            Touch(torch, GameObject.Find("World/Index/Camp/Heat").transform.position, "Wick");
             yield return Until(() => State(wick) == SkillClock.Complete, 4f);
             Assert.AreEqual(SkillClock.Complete, State(wick), "the campfire lights " + torch);
             yield return Until(() => Shown(torch + "/" + Flame), 1f);

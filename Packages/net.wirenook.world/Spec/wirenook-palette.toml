@@ -63,9 +63,31 @@ swatches = [
   ["utopiya", "#991e2a"], ["utopiya-block", "#c8c8c8"], ["utopiya-black", "#0b0b0c"], ["utopiya-line", "#2c2c31"], ["utopiya-ink", "#000000"],
 ]
 
+# The hill country west of Austin, for Moloch's morning room.
+[[row]]
+swatches = [
+  ["wood-light", "#c79a6b"], ["tin", "#b9c4cf"], ["porch-ceiling", "#a9dfe2"], ["toast", "#c98f4e"], ["butter", "#ffe08a"],
+]
+
+[[row]]
+swatches = [
+  ["peach", "#ffa875"], ["scrub", "#a8a56b"], ["scrub-dark", "#7c8a4c"], ["straw", "#d8c07a"], ["limestone", "#e6dcc3"],
+]
+
+[[row]]
+swatches = [
+  ["cedar", "#44603f"], ["oak", "#4f6b3a"], ["oak-light", "#6b8547"], ["bark", "#6a5a4c"], ["hill-near", "#75895f"],
+]
+
+[[row]]
+swatches = [
+  ["hill-mid", "#8fa39a"], ["hill-far", "#b3c2d1"],
+]
+
 # cohost (assets/cohost.css: --not-white, --cherry, --strawberry, --mango), for the posts the
 # site prints in cohost's colours.
 [[row]]
 swatches = [
   ["cohost-white", "#fff9f2"], ["cohost-cherry", "#83254f"], ["cohost-strawberry", "#e56b6f"], ["cohost-mango", "#ffab5c"],
+  ["cohost-plum", "#3b0f2b"],
 ]

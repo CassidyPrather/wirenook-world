@@ -27,9 +27,13 @@ Material:
         m_Texture: {fileID: 2800000, guid: 92ab82422417ffb4098f4daf8f9a27be, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _CloudPanorama:
+        m_Texture: {fileID: 2800000, guid: c568664dbf8d2034787f91cf5195d592, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Ref: 211
+    - _Ref: 147
     - _SeaDepth: 140
     - _VeilDepth: 35
     m_Colors:

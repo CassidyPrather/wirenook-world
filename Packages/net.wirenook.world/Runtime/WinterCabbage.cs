@@ -75,8 +75,8 @@ namespace Wirenook.World
             if (!out_) return;
 
             float t = into / crossing;
-            body.position = Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(into * 0.4f) * 1.5f;
-            body.rotation = Quaternion.Euler(spin * into);
+            body.localPosition = Vector3.Lerp(from, to, t) + Vector3.up * Mathf.Sin(into * 0.4f) * 1.5f;
+            body.localRotation = Quaternion.Euler(spin * into);
 
             bool drawn = shown.enabled && shown.isVisible;
             if (drawn) _seen = true;

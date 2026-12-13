@@ -1,13 +1,11 @@
-// The world's sky, by day and by night (WirenookSky.cginc): no picture wrapped round the world, so
-// no seam and no pinch overhead. The world floats in it: under the horizon is a sea of cloud far
-// below, drifting, and the deep blue under that.
+// The site's sky as a skybox. Rooms are seen inside a shell that draws the same sky
+// (WirenookShell.shader); this one is for out of bounds, and for what reflects the skybox.
 Shader "Wirenook/World/Sky"
 {
     Properties
     {
         _CloudNoise ("Cloud noise (tiles)", 2D) = "gray" {}
-        _SeaDepth ("Cloud tops below the world (m)", Float) = 180
-        _Drift ("Cloud drift (per second)", Vector) = (0.0011, 0.0004, 0, 0)
+        _CloudPanorama ("Clouds all round (WorldClouds)", 2D) = "black" {}
         _Star ("Stars", Color) = (1, 1, 1, 1)
         _StarCells ("Star cells across the sky's radius", Float) = 150
         _StarShare ("Share of cells with a star", Range(0, 1)) = 0.12
@@ -27,25 +25,12 @@ Shader "Wirenook/World/Sky"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnityCG.cginc"
             #include "WirenookSky.cginc"
 
-            float4 _Star, _MoonGlow, _MoonDir, _Drift;
-            float _StarCells, _StarShare, _MoonSize, _SeaDepth;
-            sampler2D _MoonTex;
-
-            struct appdata
-            {
-                float4 vertex : POSITION;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
-
-            struct v2f
-            {
-                float4 pos : SV_POSITION;
-                float3 dir : TEXCOORD0;
-                UNITY_VERTEX_OUTPUT_STEREO
-            };
+            struct appdata { float4 vertex : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct v2f { float4 pos : SV_POSITION; float3 dir : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
 
             v2f vert(appdata v)
             {
@@ -59,24 +44,7 @@ Shader "Wirenook/World/Sky"
 
             fixed4 frag(v2f i) : SV_Target
             {
-                float3 d = normalize(i.dir);
-                float night = saturate(_UdonNight);
-                float3 colour = WirenookGradient(d.y, night);
-                float2 drift = _Drift.xy * _Time.y;
-                if (d.y < 0)
-                {
-                    float3 under = WirenookGradient(-0.6, night);
-                    float3 sea = WirenookCloudSea(d, _SeaDepth, drift, night, under);
-                    // The horizon itself is soft: the sea fades into the haze over a degree or two.
-                    colour = lerp(colour, sea, saturate(-d.y * 30.0));
-                }
-                else
-                {
-                    colour = WirenookCloudsAbove(d, colour, night, drift * 0.6);
-                    colour = WirenookNightThings(d, colour, night, _Star.rgb, _StarCells, _StarShare,
-                        _MoonTex, _MoonDir.xyz, _MoonSize, _MoonGlow.rgb);
-                }
-                return fixed4(colour, 1);
+                return fixed4(WirenookWholeSky(normalize(i.dir)), 1);
             }
             ENDCG
         }

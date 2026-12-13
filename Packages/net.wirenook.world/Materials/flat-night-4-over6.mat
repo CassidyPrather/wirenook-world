@@ -35,6 +35,7 @@ Material:
     - _Lift: -6
     - _LiftSlope: -1
     - _SrcBlend: 1
+    - _Where: 8
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 0.14117648, g: 0.16078432, b: 0.28627452, a: 1}

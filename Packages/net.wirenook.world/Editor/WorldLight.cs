@@ -16,27 +16,16 @@ namespace Wirenook.World.Editor
     {
         /// <summary>
         /// Where light is measured for things that move (avatars above all): a coarse grid over
-        /// each island people walk on, at foot and head height, and a finer one inside each light
+        /// each room that never moves, at foot and head height, and a finer one inside each light
         /// room, where it changes within a step. Between islands there is only sky, which the
         /// ambient light already is. Nothing is measured until WorldLight.Bake has run.
         /// </summary>
         private static void Probes(WorldKit kit, GameObject world, Vector3[] rooms)
         {
             var positions = new List<Vector3>();
-            // Each island's floor centre and the half sizes of the square it fits in.
-            (Vector3 at, float halfX, float halfZ)[] islands =
-            {
-                (IndexAt, IndexRadius - 1f, IndexRadius - 1f),
-                (BlogAt, BlogRadius - 1f, BlogRadius - 1f),
-                (TheaterAt, TheaterRadius - 1f, TheaterRadius - 1f),
-                (VrchatAt, 19f, 7f),
-                (AvatarsAt, AvatarsRadius - 1f, AvatarsRadius - 1f),
-                (TestsAt, 35f, 23f),
-                (RangeAt, 15f, 7f),
-                (GrillAt, GrillRadius - 1f, GrillRadius - 1f),
-                (SeizedAt, 8f, 8f),
-                (UtopiyaAt, 11f, 7f),
-            };
+            // Only the rooms that never move can be measured: a probe stays where it was baked.
+            (Vector3 at, float halfX, float halfZ)[] islands = _rooms.Where(room => room.Anchor.HasValue)
+                .Select(room => (room.Node.transform.position, room.Size.x * 0.5f - 1f, room.Size.y * 0.5f - 1f)).ToArray();
             foreach ((Vector3 at, float halfX, float halfZ) in islands)
             {
                 int nx = Mathf.Max(1, Mathf.CeilToInt(halfX * 2f / 10f)), nz = Mathf.Max(1, Mathf.CeilToInt(halfZ * 2f / 10f));
