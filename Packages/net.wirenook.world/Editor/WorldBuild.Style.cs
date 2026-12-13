@@ -294,7 +294,7 @@ namespace Wirenook.World.Editor
         private static Mesh Solid20()
         {
             var made = new Shape();
-            made.Blob(Vector3.zero, Vector3.one * 2f, "white", 1u, 0f);
+            made.Blob(Vector3.zero, Vector3.one * 2f, "white", 1u, 0.0001f);
             return Untinted("bench-icosahedron", made);
         }
 

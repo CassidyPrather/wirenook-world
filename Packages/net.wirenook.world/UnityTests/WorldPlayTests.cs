@@ -564,13 +564,13 @@ namespace Wirenook.World.UnityTests
             Type(panel, "https://wirenook.net/adam-carpenter/");
             yield return Until(() => BeyondOf(islands, gate) == "/adam-carpenter/", 10f);
             Assert.AreEqual("/adam-carpenter/", BeyondOf(islands, gate));
-            Assert.AreEqual("https://wirenook.net/adam-carpenter/", GameObject.Find(gatePath + "/Url").GetComponent<UnityEngine.UI.Text>().text);
+            Assert.AreEqual("wirenook.net/adam-carpenter/", GameObject.Find(gatePath + "/Url").GetComponent<UnityEngine.UI.Text>().text);
             Assert.Less(GameObject.Find("World/Notice of Seizure").transform.position.y, 100f, "the room has come down onto the map");
             yield return Until(() => !GameObject.Find(gatePath + "/Blocker").GetComponent<BoxCollider>().enabled, 2f);
             Assert.IsFalse(GameObject.Find(gatePath + "/Blocker").GetComponent<BoxCollider>().enabled, "and the way is open");
 
             // A page there is not.
-            Type(panel, "https://wirenook.net/nowhere/");
+            Type(panel, "wirenook.net/nowhere/");
             yield return Until(() => Shown(gatePath + "/Feeler"), 2f);
             Assert.IsTrue(Shown(gatePath + "/Feeler"), "it feels about for it");
             yield return Until(() => !Shown(gatePath + "/Feeler"), 8f);
@@ -687,7 +687,7 @@ namespace Wirenook.World.UnityTests
             const string url = "World/Index/Gates/Gate N2/Url";
             yield return Seconds(1f);
             Assert.AreEqual(Vector4.zero, Shader.GetGlobalVector("_UdonFaults"), "everything runs to begin with");
-            Assert.AreEqual("https://wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
+            Assert.AreEqual("wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
 
             GameObject water = Loose(Centre(Check("World/Power/Weakness")), SkillTags.Water);
             GameObject paint = Loose(Centre(Check("World/Translation/Weakness")), SkillTags.Dye);
@@ -697,7 +697,7 @@ namespace Wirenook.World.UnityTests
             yield return Until(() => Shader.GetGlobalVector("_UdonFaults") == Vector4.one && Shader.GetGlobalFloat("_UdonIncoherence") >= 1f, 12f);
             Assert.AreEqual(Vector4.one, Shader.GetGlobalVector("_UdonFaults"), "power, water, translation and attention are all cut off");
             Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonIncoherence"), "and nothing agrees with itself");
-            Assert.AreEqual("https://wirenook.net/karni/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text, "untranslated");
+            Assert.AreEqual("wirenook.net/karni/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text, "untranslated");
             Assert.IsTrue(Shown("World/Power/Sparks"));
             foreach (GameObject each in new[] { water, paint, ice, hand, lunch }) UnityEngine.Object.Destroy(each);
 
@@ -706,7 +706,7 @@ namespace Wirenook.World.UnityTests
             yield return Until(() => Shader.GetGlobalVector("_UdonFaults").z <= 0f, 10f);
             UnityEngine.Object.Destroy(master);
             Assert.AreEqual(0f, Shader.GetGlobalVector("_UdonFaults").z, "mended");
-            Assert.AreEqual("https://wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
+            Assert.AreEqual("wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
         }
 
         // ---- helpers ----

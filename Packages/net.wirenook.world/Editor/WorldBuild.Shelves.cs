@@ -15,6 +15,27 @@ namespace Wirenook.World.Editor
     {
         private static readonly string[] Covers = { "violet", "blue", "cohost-cherry", "teal", "brass", "ink", "lilac-2", "leaf", "orange", "wood-dark", "signal-blue", "magenta" };
 
+        /// <summary>A book standing up, its rounded spine towards -Z; what a shelf hides of it (foot and back) is not there.</summary>
+        private static void Book(Shape shape, Vector3 foot, float wide, float tall, string cover, float kind)
+        {
+            float half = wide * 0.5f;
+            Vector3 heart = foot + new Vector3(0f, tall * 0.5f, 0.05f);
+            var plan = new[] { new Vector3(-half, 0f, 0.1f), new Vector3(-half, 0f, -0.082f), new Vector3(-half * 0.5f, 0f, -0.097f), new Vector3(half * 0.5f, 0f, -0.097f), new Vector3(half, 0f, -0.082f), new Vector3(half, 0f, 0.1f) };
+            Vector3 up = Vector3.up * tall;
+            shape.Smooth(() =>
+            {
+                for (int i = 0; i + 1 < plan.Length; i++) shape.Face(new[] { foot + plan[i], foot + plan[i + 1], foot + plan[i + 1] + up, foot + plan[i] + up }, heart, cover);
+            });
+            // The boards stand a little over the pages.
+            shape.Face(plan.Select(p => foot + p + up).ToArray(), heart, kind > 0.5f ? cover : "paper");
+            if (kind < 0.55f) return;
+            foreach (float at in new[] { 0.16f, 0.8f })
+            {
+                var low = foot + new Vector3(0f, tall * at, -0.0015f);
+                shape.Face(new[] { low + plan[2], low + plan[3], low + plan[3] + Vector3.up * 0.012f, low + plan[2] + Vector3.up * 0.012f }, heart, kind > 0.8f ? "brass" : "cream");
+            }
+        }
+
         /// <summary>A row of books standing on a shelf, spines towards -Z, between two x's, a few of them missing.</summary>
         private static void Books(Shape shape, float from, float to, float y, float z, uint seed)
         {
@@ -24,7 +45,7 @@ namespace Wirenook.World.Editor
                 float wide = 0.035f + 0.055f * Shape.Hash(book, seed), tall = 0.22f + 0.13f * Shape.Hash(book, seed + 90u);
                 if (x + wide > to) break;
                 if (Shape.Hash(book, seed + 40u) > 0.1f)
-                    shape.Box(new Vector3(x + wide * 0.5f, y + tall * 0.5f, z), new Vector3(wide * 0.94f, tall, 0.2f), Covers[(int)(Shape.Hash(book, seed + 70u) * Covers.Length) % Covers.Length]);
+                    Book(shape, new Vector3(x + wide * 0.5f, y, z), wide * 0.94f, tall, Covers[(int)(Shape.Hash(book, seed + 70u) * Covers.Length) % Covers.Length], Shape.Hash(book, seed + 110u));
                 x += wide;
             }
         }
@@ -123,12 +144,17 @@ namespace Wirenook.World.Editor
             {
                 shape.Box(new Vector3(0f, 0.36f, z), new Vector3(0.7f, 0.7f, 0.1f), "wood");
                 shape.Box(new Vector3(0f, 0.05f, z), new Vector3(0.9f, 0.1f, 0.18f), "wood-dark");
-                shape.Prism(8, new Vector3(0f, 0.795f, z * 0.8f), 0.1f, 0.08f, 0.03f, "brass");
-                shape.Prism(6, new Vector3(0f, 0.82f, z * 0.8f), 0.015f, 0.015f, 0.34f, "brass");
-                shape.At(new Vector3(0f, 1.15f, z * 0.8f));
-                shape.Prism(10, Vector3.zero, 0.2f, 0.1f, 0.12f, "leaf", 0.35f);
-                shape.Prism(10, new Vector3(0f, -0.02f, 0f), 0.15f, 0.15f, 0.02f, "glow-warm", 1f);
+                // A banker's lamp: a weighted foot, a stem, and a long green glass shade with a chain.
+                var lamp = new Vector3(0f, 0.795f, z * 0.8f);
+                shape.Lathe(lamp, Profile((0.1f, 0f), (0.1f, 0.012f), Cyma(V(0.1f, 0.012f), V(0.022f, 0.05f), true, 4), Torus(V(0.02f, 0.05f), V(0.02f, 0.075f), 1f, 4), (0.011f, 0.085f), (0.011f, 0.36f), (0f, 0.36f)), "brass", 0f, 20);
+                Vector2[] glass = Enumerable.Range(0, 11).Select(k => Mathf.PI * k / 10f).Select(s => V(Mathf.Cos(s) * 0.11f, Mathf.Sin(s) * 0.095f)).ToArray();
+                shape.At(lamp + Vector3.up * 0.31f);
+                shape.Loaf(glass, V(0f, 0.035f), -0.17f, 0.17f, 0.04f, 0f, "leaf", 4, 1, 50f);
+                shape.Box(new Vector3(0f, -0.003f, 0f), new Vector3(0.17f, 0.012f, 0.27f), "glow-warm", 1f, 1f, 0f);
                 shape.Home();
+                shape.Ball(lamp + new Vector3(0f, 0.415f, 0f), Vector3.one * 0.026f, "brass", 0f, 10);
+                shape.Tube(new[] { lamp + new Vector3(0.05f, 0.3f, 0.06f), lamp + new Vector3(0.05f, 0.2f, 0.06f) }, 0.0025f, "brass", 0f, false, 5);
+                shape.Ball(lamp + new Vector3(0.05f, 0.195f, 0.06f), Vector3.one * 0.014f, "brass", 0f, 8);
             }
             foreach (float x in new[] { -0.85f, 0.85f })
             {
@@ -142,10 +168,19 @@ namespace Wirenook.World.Editor
                 if (Shape.Hash(i, seed + 8u) > 0.45f)
                 {
                     // Open, its leaves standing a little.
+                    Vector2[] leaf = Enumerable.Range(0, 9).Select(k => k / 8f).Select(s => V(0.004f + s * 0.196f, 0.014f + 0.034f * Mathf.Sin(Mathf.PI * Mathf.Pow(s, 0.6f)) + 0.008f * (1f - s))).ToArray();
                     foreach (int side in new[] { -1, 1 })
-                        shape.Face(new[] { new Vector3(0f, 0.015f, -0.13f), new Vector3(side * 0.1f, 0.045f, -0.13f), new Vector3(side * 0.1f, 0.045f, 0.13f), new Vector3(0f, 0.015f, 0.13f) }, Vector3.down, "paper");
-                    foreach (int side in new[] { -1, 1 })
-                        shape.Face(new[] { new Vector3(side * 0.1f, 0.045f, -0.13f), new Vector3(side * 0.2f, 0.02f, -0.13f), new Vector3(side * 0.2f, 0.02f, 0.13f), new Vector3(side * 0.1f, 0.045f, 0.13f) }, Vector3.down, "paper");
+                    {
+                        Vector2[] block = leaf.Select(p => V(p.x * side, p.y)).Concat(new[] { V(0.2f * side, 0.01f), V(0.004f * side, 0.01f) }).ToArray();
+                        shape.Loaf(side > 0 ? block.Reverse().ToArray() : block, V(0.07f * side, 0.018f), -0.13f, 0.13f, 0.001f, 0f, "paper", 1, 1, 30f);
+                        // Lines of print.
+                        for (int line = 0; line < 9; line++)
+                        {
+                            float down = 0.1f - line * 0.024f, to = line == 8 ? 0.6f : 0.9f;
+                            for (int k = 1; k < (int)(to * 8f); k++)
+                                shape.Face(new[] { new Vector3(leaf[k].x * side, leaf[k].y + 0.0012f, down - 0.003f), new Vector3(leaf[k + 1].x * side, leaf[k + 1].y + 0.0012f, down - 0.003f), new Vector3(leaf[k + 1].x * side, leaf[k + 1].y + 0.0012f, down + 0.003f), new Vector3(leaf[k].x * side, leaf[k].y + 0.0012f, down + 0.003f) }, new Vector3(0.1f * side, -1f, down), "grey-mid");
+                        }
+                    }
                     shape.Box(new Vector3(0f, 0.006f, 0f), new Vector3(0.42f, 0.012f, 0.28f), Covers[(int)(Shape.Hash(i, seed + 1u) * Covers.Length) % Covers.Length]);
                 }
                 else

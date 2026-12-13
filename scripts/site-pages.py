@@ -18,17 +18,17 @@ Only titles, dates and addresses are copied, and a broadsheet's nameplate and
 headline: the world shows names, and the words of a page stay on the page. The file is committed, so the world builds
 without the website beside it; run this again when the site gains a page.
 
-    python scripts/site-pages.py [--mode wet|mild|dry]
+    python scripts/site-pages.py [--mode mild|wet|dry]
 
 The mode is what the world has on its shelves, after the site's own switch:
 
-  wet   everything (the default, as on the site)
-  mild  everything but the posts whose front matter has a `mood:`. No post has one yet; which
-        do, and what it says, is for whoever writes them to decide
+  mild  everything but the posts labelled `angst` in their front matter (the default: a place
+        people drop in on is not the place for those)
+  wet   everything, as on the site
   dry   only the posts that say `dry: true`
 
 What is left out is left out here, so it is nowhere in the world at all, and the shelves close
-up round it. A post's `author:` and `mood:` are carried along for the world to use.
+up round it. A post's `author:` and `labels:` are carried along for the world to use.
 Run scripts/site-atlas.py after it, and rebuild.
 """
 import json
@@ -41,6 +41,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "Packages/net.wirenook.world/Spec/site.json"
 LOJBAN = ROOT / "Packages/net.wirenook.world/Spec/jbo.json"
+
+# The labels that keep a post out of the world in mild mode.
+KEPT_OUT = {"angst"}
 
 
 def front_matter(path):
@@ -161,13 +164,13 @@ def copy_pictures(site):
 
 def shown(entry, mode):
     """Whether a post is one for that mode."""
-    return mode == "wet" or (entry["dry"] if mode == "dry" else not entry["mood"])
+    return mode == "wet" or (entry["dry"] if mode == "dry" else not KEPT_OUT.intersection(entry["labels"]))
 
 
 def main():
-    mode = sys.argv[sys.argv.index("--mode") + 1] if "--mode" in sys.argv else "wet"
+    mode = sys.argv[sys.argv.index("--mode") + 1] if "--mode" in sys.argv else "mild"
     if mode not in ("wet", "mild", "dry"):
-        print(f"site-pages: no mode {mode}; it is wet, mild or dry", file=sys.stderr)
+        print(f"site-pages: no mode {mode}; it is mild, wet or dry", file=sys.stderr)
         return 2
     site = Path(os.environ.get("CASS_WEBSITE", ROOT.parent.parent.parent / "cass-website")).resolve()
     content = site / "content"
@@ -202,7 +205,7 @@ def main():
         tags = field(matter, "tags") or ""
         about = {
             "dry": (field(matter, "dry") or "").lower() == "true",
-            "mood": field(matter, "mood") or "",
+            "labels": re.findall(r"[\w-]+", field(matter, "labels") or ""),
             "author": field(matter, "author") or "",
         }
         if section == "reviews" or '"review"' in tags or "'review'" in tags:

@@ -27,30 +27,86 @@ namespace Wirenook.World.Editor
             shape.Home();
         }
 
-        /// <summary>A seat for two, facing -Z.</summary>
+        /// <summary>
+        /// A seat for two, facing -Z: turned feet, a sprung rail, rolled arms and back, and loose
+        /// cushions with piping along their seams. The cloth is a real one (teddy), shaded where it is tucked in.
+        /// </summary>
+        private static void Upholstery(WorldKit kit, Batch batch, bool fine)
+        {
+            Shape body = batch[kit.Surface("teddy", "blue")], soft = batch[kit.Surface("teddy", "panel-strong")], made = batch["prop"];
+            int cloth = fine ? 9 : 4;
+            made.Finish(Shape.Painted);
+
+            // The arm's outline: a straight side that rolls over outwards at the top.
+            var roll = new List<Vector2> { new Vector2(0.05f, 0.13f), new Vector2(0.2f, 0.13f), new Vector2(0.208f, 0.28f), new Vector2(0.206f, 0.42f) };
+            int turn = fine ? 13 : 6;
+            for (int i = 0; i <= turn; i++)
+            {
+                float a = Mathf.Lerp(-28f, 208f, i / (float)turn) * Mathf.Deg2Rad;
+                roll.Add(new Vector2(0.13f + 0.122f * Mathf.Cos(a), 0.552f + 0.122f * Mathf.Sin(a)));
+            }
+            roll.Add(new Vector2(0.044f, 0.42f));
+            roll.Add(new Vector2(0.045f, 0.28f));
+            foreach (int side in new[] { -1, 1 })
+            {
+                foreach (int z in new[] { -1, 1 })
+                    made.Lathe(new Vector3(side * 0.99f, 0f, z * 0.31f), Profile((0.018f, 0f), (0.024f, 0.012f), Cyma(V(0.024f, 0.012f), V(0.036f, 0.075f), false, 3), Torus(V(0.036f, 0.078f), V(0.034f, 0.1f), 1f, 3), (0.044f, 0.105f), (0.046f, 0.15f)), "brass", 0f, fine ? 12 : 6);
+                foreach (Shape shape in new[] { body, made }) shape.At(new Vector3(side * 0.89f, 0f, 0f), default, new Vector3(side, 1f, 1f));
+                body.Loaf(roll.ToArray(), new Vector2(0.126f, 0.46f), -0.425f, 0.405f, 0.028f, 0.014f, "white", fine ? 4 : 2, fine ? 5 : 2);
+                if (fine)
+                {
+                    // Piping round the arm's face, and a button in the middle of the roll.
+                    made.Tube(roll.Select(p => new Vector3(p.x, p.y, -0.418f)).ToArray(), 0.0075f, "ice", 0f, true, 6);
+                    made.At(new Vector3(side * 0.89f, 0f, 0f) + new Vector3(side * 0.13f, 0.552f, -0.43f), new Vector3(-90f, 0f, 0f));
+                    made.Lathe(Vector3.zero, Profile((0.022f, 0f), Torus(V(0.022f, 0f), V(0f, 0.01f), 0.4f, 4)), "ice", 0f, 12);
+                }
+                foreach (Shape shape in new[] { body, made }) shape.Home();
+            }
+
+            // The back, leaning, with a roll along its top: the same kind of outline lying the other way.
+            var back = new List<Vector2> { new Vector2(-0.415f, 0.13f), new Vector2(-0.2f, 0.13f), new Vector2(-0.225f, 0.45f), new Vector2(-0.262f, 0.72f) };
+            for (int i = 0; i <= turn; i++)
+            {
+                float a = Mathf.Lerp(-20f, 205f, i / (float)turn) * Mathf.Deg2Rad;
+                back.Add(new Vector2(-0.35f + 0.098f * Mathf.Cos(a), 0.83f + 0.098f * Mathf.Sin(a)));
+            }
+            back.Add(new Vector2(-0.43f, 0.72f));
+            back.Add(new Vector2(-0.42f, 0.45f));
+            body.At(Vector3.zero, new Vector3(0f, 90f, 0f));
+            body.Loaf(back.ToArray(), new Vector2(-0.32f, 0.55f), -1.03f, 1.03f, 0.03f, 0.014f, "white", fine ? 4 : 2, fine ? 9 : 2);
+            body.Home();
+            body.Cushion(new Vector3(0f, 0.215f, -0.02f), new Vector3(1.88f, 0.17f, 0.79f), 0.03f, new Vector3(0f, 0f, 0.012f), "white", cloth);
+
+            foreach (int x in new[] { -1, 1 })
+            {
+                Vector3 seat = new Vector3(x * 0.4665f, 0.385f, -0.095f), seatSize = new Vector3(0.925f, 0.17f, 0.68f), seatSwell = new Vector3(0.002f, 0.032f, 0.02f);
+                soft.Cushion(seat, seatSize, 0.045f, seatSwell, "white", cloth);
+                Vector3 rest = new Vector3(0f, 0f, 0f), restSize = new Vector3(0.9f, 0.42f, 0.15f), restSwell = new Vector3(0.014f, 0.022f, 0.055f);
+                foreach (Shape shape in new[] { soft, made }) shape.At(new Vector3(x * 0.4665f, 0.695f, 0.115f), new Vector3(11f, x * 1.5f, x * -1.2f));
+                soft.Cushion(rest, restSize, 0.07f, restSwell, "white", cloth);
+                if (fine) made.Tube(Shape.Seam(rest, restSize, 0.07f, restSwell, 2, 0f), 0.0125f, "blue", 0f, true, 6);
+                foreach (Shape shape in new[] { soft, made }) shape.Home();
+                if (!fine) continue;
+                foreach (float level in new[] { -0.82f, 0.82f }) made.Tube(Shape.Seam(seat, seatSize, 0.045f, seatSwell, 1, level), 0.0125f, "blue", 0f, true, 6);
+            }
+            made.Finish();
+            body.Shade(0.3f, 0.8f, true, soft);
+            soft.Shade(0.3f, 0.7f, true, body);
+        }
+
+        /// <summary>The two sofas every other is: close to, and from across a room. Built on first asking in a run.</summary>
+        private static Batch[] _sofas = new Batch[2];
+
         private static void Sofa(WorldKit kit, GameObject parent, string name, Vector3 at, Vector3 angles)
         {
             GameObject sofa = kit.Node(parent, name, at, angles);
-            var made = new Shape();
-            foreach (int x in new[] { -1, 1 })
+            kit.Levels(sofa, 0.16f, level =>
             {
-                foreach (int z in new[] { -1, 1 }) made.Prism(8, new Vector3(x * 0.98f, 0f, z * 0.3f), 0.025f, 0.045f, 0.14f, "brass");
-                made.Box(new Vector3(x * 1.02f, 0.34f, 0f), new Vector3(0.2f, 0.4f, 0.78f), "blue");
-                Roll(made, new Vector3(x * 1.03f, 0.58f, -0.01f), 0.84f, 0.125f, "blue", true);
-                // Each cushion domes a little, and the back ones lean.
-                made.Box(new Vector3(x * 0.455f, 0.39f, -0.06f), new Vector3(0.9f, 0.14f, 0.7f), "panel");
-                made.Box(new Vector3(x * 0.455f, 0.475f, -0.06f), new Vector3(0.9f, 0.03f, 0.7f), "panel", 0f, 0.9f);
-                made.At(new Vector3(x * 0.455f, 0.7f, 0.2f), new Vector3(-80f, 0f, 0f));
-                made.Box(Vector3.zero, new Vector3(0.88f, 0.1f, 0.44f), "panel");
-                made.Box(new Vector3(0f, 0.065f, 0f), new Vector3(0.88f, 0.03f, 0.44f), "panel", 0f, 0.88f);
-                made.Home();
-            }
-            made.Box(new Vector3(0f, 0.22f, 0f), new Vector3(1.84f, 0.2f, 0.76f), "blue");
-            made.Box(new Vector3(0f, 0.56f, 0.36f), new Vector3(1.9f, 0.48f, 0.14f), "blue");
-            Roll(made, new Vector3(0f, 0.84f, 0.35f), 2f, 0.1f, "blue", false);
-            Stands(kit, sofa, "Drawn", made, "sofa");
-            Solid(kit, sofa, "Seat", new Vector3(0f, 0.245f, -0.03f), new Vector3(2.2f, 0.49f, 0.78f));
-            Solid(kit, sofa, "Back", new Vector3(0f, 0.6f, 0.36f), new Vector3(2.2f, 0.7f, 0.16f));
+                if (_sofas[level] == null) Upholstery(kit, _sofas[level] = new Batch(), level == 0);
+                return _sofas[level].Draw(kit, kit.Node(sofa, level == 0 ? "Drawn" : "Far"), level == 0 ? "sofa" : "sofa-far", true);
+            });
+            Solid(kit, sofa, "Seat", new Vector3(0f, 0.245f, -0.02f), new Vector3(2.26f, 0.49f, 0.8f));
+            Solid(kit, sofa, "Back", new Vector3(0f, 0.65f, 0.34f), new Vector3(2.06f, 0.55f, 0.18f));
             for (int side = 0; side < 2; side++)
                 Sit(kit, sofa, "Place " + side, new Vector3(side == 0 ? -0.5f : 0.5f, 0.5f, -0.05f), new Vector3(0f, 180f, 0f));
         }

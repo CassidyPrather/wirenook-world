@@ -25,6 +25,9 @@ namespace Wirenook.World.Editor
             public (string picture, string tint) Floor, Border, Wall, Vault;
             /// <summary>Palette colours: mouldings and rails, door leaves, lamps.</summary>
             public string Trim, Leaf, Glow;
+            /// <summary>What its gates carry against the sky, and their columns: none, fluted, banded, or turned from the trim's own wood.</summary>
+            public Crown Crown;
+            public int Columns = 1;
             /// <summary>What stands in the niches of its halls.</summary>
             public string[] Things;
             /// <summary>Which mains run along its halls (Mains.cs): not every way carries everything.</summary>
@@ -33,21 +36,21 @@ namespace Wirenook.World.Editor
 
         internal static readonly Style[] Styles =
         {
-            new Style { Name = "marble", Floor = ("terrazzo", "lilac-4"), Border = ("marble-navy", null), Wall = ("marble", null), Vault = ("plaster", "lilac-4"),
+            new Style { Name = "marble", Crown = Crown.Segment, Columns = 1, Floor = ("terrazzo", "lilac-4"), Border = ("marble-navy", null), Wall = ("marble", null), Vault = ("plaster", "lilac-4"),
                 Trim = "brass", Leaf = "indigo", Glow = "glow-lavender", Things = new[] { "bunny", "cone", "icosahedron", "urn" }, Mains = new[] { 0, 1, 3 } },
-            new Style { Name = "library", Floor = ("parquet", null), Border = ("marble-green", null), Wall = ("plaster", "cream"), Vault = ("plaster", "paper"),
+            new Style { Name = "library", Crown = Crown.Swan, Columns = 3, Floor = ("parquet", null), Border = ("marble-green", null), Wall = ("plaster", "cream"), Vault = ("plaster", "paper"),
                 Trim = "wood-dark", Leaf = "wood", Glow = "glow-warm", Things = new[] { "books", "books", "bunny", "urn" }, Mains = new[] { 2, 0 } },
-            new Style { Name = "porch", Floor = ("parquet", "wood"), Border = ("parquet", "wood-dark"), Wall = ("plaster", "paper"), Vault = ("plaster", "ice"),
+            new Style { Name = "porch", Crown = Crown.Eyebrow, Columns = 3, Floor = ("parquet", "wood"), Border = ("parquet", "wood-dark"), Wall = ("plaster", "paper"), Vault = ("plaster", "ice"),
                 Trim = "paper", Leaf = "teal", Glow = "glow-warm", Things = new[] { "urn", "books", "barrel", "urn" }, Mains = new[] { 1, 0 } },
-            new Style { Name = "seized", Floor = ("carpet", "night-3"), Border = ("marble-green", null), Wall = ("marble", "lilac-3"), Vault = ("plaster", "night-3"),
+            new Style { Name = "seized", Crown = Crown.Gable, Columns = 1, Floor = ("carpet", "night-3"), Border = ("marble-green", null), Wall = ("marble", "lilac-3"), Vault = ("plaster", "night-3"),
                 Trim = "brass", Leaf = "soot", Glow = "glow-red", Things = new[] { "cone", "crate", "crate", "cone" }, Mains = new[] { 3 } },
-            new Style { Name = "cohost", Floor = ("checker", "cohost-white"), Border = ("plaster", "cohost-cherry"), Wall = ("plaster", "cohost-white"), Vault = ("plaster", "cohost-mango"),
+            new Style { Name = "cohost", Crown = Crown.Lunette, Columns = 2, Floor = ("checker", "cohost-white"), Border = ("plaster", "cohost-cherry"), Wall = ("plaster", "cohost-white"), Vault = ("plaster", "cohost-mango"),
                 Trim = "cohost-cherry", Leaf = "cohost-strawberry", Glow = "glow-orange", Things = new[] { "bunny", "urn", "bunny", "books" }, Mains = new[] { 4, 0 } },
-            new Style { Name = "works", Floor = ("plate", null), Border = ("tactile", null), Wall = ("concrete", null), Vault = ("concrete", null),
+            new Style { Name = "works", Crown = Crown.Slab, Columns = 2, Floor = ("plate", null), Border = ("tactile", null), Wall = ("concrete", null), Vault = ("concrete", null),
                 Trim = "orange", Leaf = "grey-dark", Glow = "glow-cyan", Things = new[] { "crate", "barrel", "valve", "valve" }, Mains = new[] { 0, 1, 2, 3, 4 } },
-            new Style { Name = "velvet", Floor = ("carpet", "lilac-2"), Border = ("marble-amber", null), Wall = ("plaster", "violet"), Vault = ("plaster", "night-4"),
+            new Style { Name = "velvet", Crown = Crown.Ogee, Columns = 1, Floor = ("carpet", "lilac-2"), Border = ("marble-amber", null), Wall = ("plaster", "violet"), Vault = ("plaster", "night-4"),
                 Trim = "brass", Leaf = "cohost-cherry", Glow = "glow-warm", Things = new[] { "urn", "bunny", "icosahedron", "urn" }, Mains = new[] { 0, 4 } },
-            new Style { Name = "utopiya", Floor = ("asphalt", "utopiya-line"), Border = ("concrete", "utopiya"), Wall = ("concrete", "grey-mid"), Vault = ("concrete", "utopiya-line"),
+            new Style { Name = "utopiya", Crown = Crown.Slab, Columns = 0, Floor = ("asphalt", "utopiya-line"), Border = ("concrete", "utopiya"), Wall = ("concrete", "grey-mid"), Vault = ("concrete", "utopiya-line"),
                 Trim = "utopiya", Leaf = "utopiya-black", Glow = "glow-red", Things = new[] { "crate", "icosahedron", "crate", "barrel" }, Mains = new[] { 4, 0 } },
         };
 
@@ -74,6 +77,7 @@ namespace Wirenook.World.Editor
         private sealed class Batch
         {
             private readonly Dictionary<string, Shape> _shapes = new Dictionary<string, Shape>();
+            private readonly Dictionary<string, Mesh> _saved = new Dictionary<string, Mesh>();
 
             /// <summary>The shape drawn in that material; "prop" is the props' (colours and glow from the mesh).</summary>
             public Shape this[string material]
@@ -85,15 +89,21 @@ namespace Wirenook.World.Editor
                 }
             }
 
-            /// <summary>One object for each material, under <paramref name="parent"/>.</summary>
-            public void Draw(WorldKit kit, GameObject parent, string key, bool shadows = false)
+            /// <summary>One object for each material, under <paramref name="parent"/>. A batch drawn again under the same key is the same meshes.</summary>
+            public Renderer[] Draw(WorldKit kit, GameObject parent, string key, bool shadows = false)
             {
+                var all = new List<Renderer>();
                 foreach (KeyValuePair<string, Shape> each in _shapes.OrderBy(pair => pair.Key, StringComparer.Ordinal))
                 {
-                    GameObject drawn = kit.Drawn(parent, "Drawn " + each.Key, each.Value.Save("batch-" + key + "-" + each.Key),
+                    string name = "batch-" + key + "-" + each.Key;
+                    if (!_saved.TryGetValue(name, out Mesh mesh)) _saved[name] = mesh = each.Value.Save(name);
+                    GameObject drawn = kit.Drawn(parent, "Drawn " + each.Key, mesh,
                         each.Key == "prop" ? kit.PropMaterial() : kit.Mat(each.Key), Vector3.zero);
-                    if (shadows) drawn.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
+                    MeshRenderer shown = drawn.GetComponent<MeshRenderer>();
+                    if (shadows) shown.shadowCastingMode = ShadowCastingMode.On;
+                    all.Add(shown);
                 }
+                return all.ToArray();
             }
         }
 
@@ -103,9 +113,14 @@ namespace Wirenook.World.Editor
         /// <paramref name="half"/> either side of <paramref name="centre"/>, from the sill up to the spring and
         /// then round over. With no back the wall is seen from the front only.
         /// </summary>
-        private static void ArchedWall(Shape shape, float width, float height, float centre, float half, float sill, float spring, float rise, float thick, bool back)
+        private static void ArchedWall(Shape shape, float width, float height, float centre, float half, float sill, float spring, float rise, float thick, bool back, int steps = 18)
         {
-            const int steps = 10;
+            if (!shape.Smoothing)
+            {
+                // One surface: flat where it is flat, and the light running on round the arch.
+                shape.Smooth(() => ArchedWall(shape, width, height, centre, half, sill, spring, rise, thick, back, steps));
+                return;
+            }
             var arch = new Vector3[steps + 1];
             for (int i = 0; i <= steps; i++)
             {
@@ -136,43 +151,65 @@ namespace Wirenook.World.Editor
             for (int i = 0; i < steps; i++) Reveal(arch[i], arch[i + 1], (arch[i] + arch[i + 1]) * 0.5f - new Vector3(centre, spring));
         }
 
-        /// <summary>A moulding round an arch: a band on the wall's face, from the foot of one side over to the foot of the other.</summary>
+        /// <summary>
+        /// A moulding that runs level along a wall, in the wall's own frame (-Z is the room): the
+        /// profile is (up the wall, out from it), from <paramref name="y"/>.
+        /// </summary>
+        private static void Level(Shape shape, float from, float to, float y, float z, Vector2[] profile, string colour)
+        {
+            shape.Finish(colour == "brass" ? Shape.Metal : Shape.Painted);
+            shape.Sweep(new[] { new Vector3(from, y, z), new Vector3(to, y, z) }, new[] { Vector3.up, Vector3.up }, Vector3.back, profile, colour);
+            shape.Finish();
+        }
+
+        private static Vector2[] SkirtLine => Profile((0f, 0f), (0f, 0.05f), (0.15f, 0.05f), (0.155f, 0.04f), Cyma(V(0.165f, 0.04f), V(0.22f, 0.012f), true, 4), (0.22f, 0f));
+
+        private static Vector2[] RailLine => Profile((0f, 0f), (0f, 0.012f), Cyma(V(0.01f, 0.012f), V(0.075f, 0.06f), true, 4), (0.08f, 0.075f), (0.105f, 0.075f), (0.11f, 0.05f), (0.11f, 0f));
+
+        /// <summary>A window's sill, in the wall's own frame: a nosed board and the moulding under it.</summary>
+        private static void Sill(Shape shape, float centre, float half, float y, string colour)
+        {
+            shape.Finish(colour == "brass" ? Shape.Metal : Shape.Painted);
+            shape.Box(new Vector3(centre, y - 0.025f, -0.04f), new Vector3(half * 2f, 0.05f, 0.2f), colour, 0f, 1f, 0.018f);
+            shape.Finish();
+            Level(shape, centre - half + 0.06f, centre + half - 0.06f, y - 0.12f, 0f, Profile((0f, 0f), (0f, 0.015f), Cyma(V(0f, 0.015f), V(0.08f, 0.08f), true, 4), (0.08f, 0f)), colour);
+        }
+
+        /// <summary>A panel on a wall, in its own frame: a mitred frame of moulding with the wall left plain inside it.</summary>
+        private static void Panel(Shape shape, float x0, float x1, float y0, float y1, float z, string colour)
+        {
+            var line = new[] { new Vector3(x0, y0, z), new Vector3(x0, y1, z), new Vector3(x1, y1, z), new Vector3(x1, y0, z) };
+            shape.Finish(colour == "brass" ? Shape.Metal : Shape.Painted);
+            shape.Sweep(line, Shape.Across(line, Vector3.back, true), Vector3.back, Profile((0f, 0f), (0f, 0.012f), Torus(V(0.008f, 0.012f), V(0.035f, 0.012f), 1f, 4), (0.045f, 0.01f), (0.055f, 0f)), colour, 0f, true);
+            shape.Finish();
+        }
+
+        /// <summary>A moulding round an arch, on the wall's face, from the foot of one side over to the foot of the other.</summary>
         private static void Moulding(Shape shape, float centre, float half, float foot, float spring, float rise, float wide, float proud, string colour, float glow = 0f)
         {
-            const int steps = 14;
-            var inner = new List<Vector3> { new Vector3(centre - half, foot) };
-            var outer = new List<Vector3> { new Vector3(centre - half - wide, foot) };
-            for (int i = 0; i <= steps; i++)
-            {
-                float a = Mathf.PI * i / steps;
-                var around = new Vector3(-Mathf.Cos(a), Mathf.Sin(a));
-                inner.Add(new Vector3(centre + half * around.x, spring + rise * around.y));
-                outer.Add(new Vector3(centre + (half + wide) * around.x, spring + (rise + wide) * around.y));
-            }
-            inner.Add(new Vector3(centre + half, foot));
-            outer.Add(new Vector3(centre + half + wide, foot));
-            Vector3 front = Vector3.back * proud;
-            for (int i = 0; i + 1 < inner.Count; i++)
-            {
-                Vector3 middle = (inner[i] + outer[i + 1]) * 0.5f;
-                shape.Face(new[] { inner[i] + front, inner[i + 1] + front, outer[i + 1] + front, outer[i] + front }, middle + Vector3.forward, colour, glow);
-                shape.Face(new[] { outer[i], outer[i + 1], outer[i + 1] + front, outer[i] + front }, middle, colour, glow);
-                shape.Face(new[] { inner[i], inner[i + 1], inner[i + 1] + front, inner[i] + front }, middle, colour, glow);
-            }
+            Vector3[] line = ArchLine(centre, half, foot, spring, rise, 18);
+            shape.Finish(colour == "brass" ? Shape.Metal : Shape.Painted);
+            shape.Sweep(line, Shape.Across(line, Vector3.back), Vector3.back,
+                Profile((0f, 0f), (0f, proud * 0.75f), (wide * 0.32f, proud * 0.75f), (wide * 0.32f, proud), Cyma(V(wide * 0.32f, proud), V(wide * 0.86f, proud * 1.5f), true, 3), (wide, proud * 1.5f), (wide, 0f)), colour, glow);
+            shape.Finish();
         }
 
         /// <summary>A pipe along a line, round enough, capped by whatever it runs into.</summary>
         private static void Pipe(Shape shape, Vector3 from, Vector3 to, float radius, string colour, float glow = 0f, int sides = 8)
         {
-            Vector3 along = (to - from).normalized;
-            Vector3 side = Vector3.Cross(along, Mathf.Abs(along.y) > 0.9f ? Vector3.right : Vector3.up).normalized;
-            Vector3 up = Vector3.Cross(along, side);
-            for (int i = 0; i < sides; i++)
+            shape.Smooth(() =>
             {
-                float a = i * Mathf.PI * 2f / sides, b = (i + 1) * Mathf.PI * 2f / sides;
-                Vector3 p = (side * Mathf.Cos(a) + up * Mathf.Sin(a)) * radius, q = (side * Mathf.Cos(b) + up * Mathf.Sin(b)) * radius;
-                shape.Face(new[] { from + p, from + q, to + q, to + p }, (from + to) * 0.5f, colour, glow);
-            }
+                Vector3 along = (to - from).normalized;
+                Vector3 side = Vector3.Cross(along, Mathf.Abs(along.y) > 0.9f ? Vector3.right : Vector3.up).normalized;
+                Vector3 up = Vector3.Cross(along, side);
+                int round = Mathf.Max(sides, 14);
+                for (int i = 0; i < round; i++)
+                {
+                    float a = i * Mathf.PI * 2f / round, b = (i + 1) * Mathf.PI * 2f / round;
+                    Vector3 p = (side * Mathf.Cos(a) + up * Mathf.Sin(a)) * radius, q = (side * Mathf.Cos(b) + up * Mathf.Sin(b)) * radius;
+                    shape.Face(new[] { from + p, from + q, to + q, to + p }, (from + to) * 0.5f, colour, glow);
+                }
+            });
         }
 
         // ---- the gates ----
@@ -189,16 +226,7 @@ namespace Wirenook.World.Editor
             Text label = Arch(kit, node, style, "https://wirenook.net/_", "https://wirenook.net" + room.Path);
 
             const float deep = 0.9f, leaf = DoorHalf + 0.02f, leafHigh = DoorSpring + DoorRise + 0.05f;
-            var leafShape = new Shape();
-            leafShape.Box(new Vector3(0f, leafHigh * 0.5f, 0f), new Vector3(leaf, leafHigh, 0.08f), style.Leaf);
-            foreach (float z in new[] { -0.05f, 0.05f })
-            {
-                leafShape.Box(new Vector3(0f, 0.75f, z), new Vector3(leaf - 0.36f, 0.9f, 0.04f), style.Trim);
-                leafShape.Box(new Vector3(0f, 2.1f, z), new Vector3(leaf - 0.36f, 1.2f, 0.04f), style.Trim);
-                leafShape.Box(new Vector3(0f, 0.75f, z * 1.5f), new Vector3(leaf - 0.5f, 0.76f, 0.04f), style.Leaf);
-                leafShape.Box(new Vector3(0f, 2.1f, z * 1.5f), new Vector3(leaf - 0.5f, 1.06f, 0.04f), style.Leaf);
-            }
-            Mesh leafMesh = leafShape.Save("gate-leaf-" + style.Name);
+            Mesh leafMesh = LeafOf(style, leaf, leafHigh);
             var gate = kit.Udon<Gate>(node);
             gate.leftShut = new Vector3(-leaf * 0.5f, 0f, -deep * 0.5f);
             gate.leftOpen = new Vector3(-leaf * 1.5f, 0f, -deep * 0.5f);
@@ -234,73 +262,6 @@ namespace Wirenook.World.Editor
             gate.refusing = WorldArt.Clip("undone");
             kit.Done(gate);
             return gate;
-        }
-
-        /// <summary>
-        /// The arch of a gate, without its leaves: two piers, the arch, the board over it on each side
-        /// with a URL, a pediment, and the piers' colliders. Returns the words on the room's side.
-        /// </summary>
-        private static Text Arch(WorldKit kit, GameObject node, Style style, string url, string back)
-        {
-            const float deep = 0.9f, outer = 3f, high = 4.5f;
-            var batch = new Batch();
-            Shape stone = batch[kit.Surface(style.Wall.picture, style.Wall.tint)];
-            stone.At(new Vector3(0f, 0f, -deep));
-            ArchedWall(stone, outer * 2f, high, 0f, DoorHalf, 0f, DoorSpring, DoorRise, deep, true);
-            stone.Home();
-            foreach (float x in new[] { -outer, outer })
-                stone.Face(new[] { new Vector3(x, 0f, -deep), new Vector3(x, high, -deep), new Vector3(x, high, 0f), new Vector3(x, 0f, 0f) }, new Vector3(0f, 1f, -0.4f), "white");
-            // The pediment.
-            Vector3 p0 = new Vector3(-outer, high + 0.2f, -deep), p1 = new Vector3(outer, high + 0.2f, -deep), p2 = new Vector3(0f, high + 1.25f, -deep), through = Vector3.forward * deep;
-            stone.Face(new[] { p0, p2, p1 }, p0 + through, "white");
-            stone.Face(new[] { p0 + through, p2 + through, p1 + through }, p0, "white");
-
-            Shape trim = batch["prop"];
-            trim.Box(new Vector3(0f, high + 0.1f, -deep * 0.5f), new Vector3(outer * 2f + 0.35f, 0.2f, deep + 0.35f), style.Trim);
-            foreach (int side in new[] { -1, 1 })
-            {
-                // The pediment's slopes, the feet and the caps of the piers, a lamp on each.
-                Vector3 low = new Vector3(side * (outer + 0.2f), high + 0.2f, -deep * 0.5f), top = new Vector3(0f, high + 1.35f, -deep * 0.5f);
-                trim.At((low + top) * 0.5f, new Vector3(0f, 0f, Mathf.Atan2(top.y - low.y, top.x - low.x) * Mathf.Rad2Deg));
-                trim.Box(Vector3.zero, new Vector3((top - low).magnitude, 0.14f, deep + 0.3f), style.Trim);
-                trim.Home();
-                float x = side * (DoorHalf + outer) * 0.5f;
-                trim.Box(new Vector3(x, 0.14f, -deep * 0.5f), new Vector3(outer - DoorHalf + 0.12f, 0.36f, deep + 0.16f), style.Trim);
-                trim.Box(new Vector3(x, DoorSpring, -deep * 0.5f), new Vector3(outer - DoorHalf + 0.1f, 0.12f, deep + 0.1f), style.Trim);
-                foreach (float z in new[] { -deep - 0.14f, 0.14f })
-                {
-                    trim.Box(new Vector3(x, 1.72f, z), new Vector3(0.1f, 0.5f, 0.1f), style.Trim);
-                    trim.Prism(6, new Vector3(x, 1.95f, z), 0.1f, 0.15f, 0.22f, style.Glow, 1f);
-                }
-            }
-            trim.At(new Vector3(0f, 0f, -deep));
-            Moulding(trim, 0f, DoorHalf, 0.32f, DoorSpring, DoorRise, 0.16f, 0.05f, style.Trim);
-            trim.At(Vector3.zero, new Vector3(0f, 180f, 0f));
-            Moulding(trim, 0f, DoorHalf, 0.32f, DoorSpring, DoorRise, 0.16f, 0.05f, style.Trim);
-            trim.Home();
-            // The boards the URLs are on.
-            trim.Box(new Vector3(0f, 4f, -deep - 0.04f), new Vector3(5.5f, 0.56f, 0.08f), "night-1");
-            trim.Box(new Vector3(0f, 4f, 0.04f), new Vector3(5.5f, 0.56f, 0.08f), "night-1");
-            batch.Draw(kit, node, "gate-" + style.Name, true);
-
-            foreach (int side in new[] { -1, 1 })
-                Solid(kit, node, side < 0 ? "Pier Left" : "Pier Right", new Vector3(side * (DoorHalf + outer) * 0.5f, high * 0.5f, -deep * 0.5f), new Vector3(outer - DoorHalf, high, deep));
-
-            Text label = kit.Label(node, "Url", url, new Vector3(0f, 4f, -deep - 0.1f), new Vector2(5.2f, 0.42f), "ice");
-            GameObject Behind(string name, string text)
-            {
-                GameObject words = kit.Words(node, name, text, new Vector3(0f, 4f, 0.1f), 0.32f, "ice", new Vector3(0f, 180f, 0f));
-                Fit(words.GetComponent<TextMesh>(), 5.1f);
-                return words;
-            }
-            GameObject behind = Behind("Url Back", back);
-            string path = back.Substring("https://wirenook.net".Length), other = LojbanPath(path);
-            if (other != path)
-            {
-                WhenWhole(Wirenook.World.Mains.Translation, behind);
-                WhenCut(Wirenook.World.Mains.Translation, Behind("Url Back Jbo", "https://wirenook.net" + other));
-            }
-            return label;
         }
 
         /// <summary>Makes one line of words no wider than that.</summary>

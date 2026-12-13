@@ -158,7 +158,10 @@ namespace Wirenook.World.Editor
             }
         }
 
-        /// <summary>A length of rail from one spot to another: posts, two bars, a cap; and a wall nobody sees, higher.</summary>
+        /// <summary>
+        /// A length of rail from one spot to another: stone posts with a ball on each, a rounded
+        /// handrail, and between the posts two bars with a ring held in them; and a wall nobody sees, higher.
+        /// </summary>
         private static void RailPiece(WorldKit kit, Batch batch, GameObject fence, string name, Style style, Vector3 a, Vector3 b)
         {
             Vector3 along = b - a;
@@ -166,22 +169,29 @@ namespace Wirenook.World.Editor
             if (length < 0.05f) return;
             Shape stone = batch[kit.Surface(style.Wall.picture, style.Wall.tint)], trim = batch["prop"];
             var turn = new Vector3(0f, bearing, 0f);
-            foreach (Shape shape in new[] { stone, trim }) shape.At((a + b) * 0.5f, turn);
-            stone.Box(new Vector3(0f, 0.12f, 0f), new Vector3(0.24f, 0.24f, length), "white");
-            trim.Box(new Vector3(0f, 1.02f, 0f), new Vector3(0.14f, 0.07f, length), style.Trim);
-            trim.Box(new Vector3(0f, 0.62f, 0f), new Vector3(0.04f, 0.04f, length), style.Trim);
-            foreach (Shape shape in new[] { stone, trim }) shape.Home();
+            trim.Finish(style.Trim == "brass" ? Shape.Metal : Shape.Painted);
+            foreach (Shape shape in new[] { stone, trim }) shape.At(a, turn);
+            float middle = length * 0.5f;
+            stone.Box(new Vector3(0f, 0.11f, middle), new Vector3(0.26f, 0.22f, length), "white", 0f, 0.9f, 0.02f);
+            trim.Box(new Vector3(0f, 1.0f, middle), new Vector3(0.12f, 0.07f, length), style.Trim, 0f, 1f, 0.026f);
+            const float low = 0.4f, high = 0.84f, round = (high - low) * 0.5f;
+            foreach (float y in new[] { low, high }) trim.Box(new Vector3(0f, y, middle), new Vector3(0.026f, 0.026f, length), style.Trim, 0f, 1f, 0.007f);
             int posts = Mathf.Max(1, Mathf.RoundToInt(length / 1.6f));
+            float bay = length / posts;
             for (int i = 0; i < posts; i++)
             {
-                Vector3 at = Vector3.Lerp(a, b, i / (float)posts);
-                stone.At(at, turn);
-                stone.Box(new Vector3(0f, 0.56f, 0f), new Vector3(0.2f, 1.12f, 0.2f), "white");
-                stone.Home();
-                trim.At(at, turn);
-                trim.Box(new Vector3(0f, 1.14f, 0f), new Vector3(0.26f, 0.06f, 0.26f), style.Trim);
-                trim.Home();
+                float z = i * bay;
+                stone.Box(new Vector3(0f, 0.55f, z), new Vector3(0.19f, 1.1f, 0.19f), "white", 0f, 1f, 0.018f);
+                trim.Course(new Vector3(0f, 1.08f, z), 0.095f, 0.095f, 0.018f, new[] { V(0f, 0f), V(0.012f, 0f), V(0.03f, 0.03f), V(0.03f, 0.055f), V(0f, 0.07f) }, style.Trim, true, false, 0f, 1);
+                trim.Ball(new Vector3(0f, 1.205f, z), new Vector3(0.14f, 0.13f, 0.14f), style.Trim, 0f, 8);
+                if (bay < 0.9f) continue;
+                float at = z + bay * 0.5f;
+                trim.Tube(Enumerable.Range(0, 14).Select(k => k * Mathf.PI / 7f).Select(k => new Vector3(0f, (low + high) * 0.5f + Mathf.Cos(k) * round, at + Mathf.Sin(k) * round)).ToArray(), 0.012f, style.Trim, 0f, true, 4);
+                foreach (float off in new[] { -0.4f, -0.31f, 0.31f, 0.4f })
+                    trim.Box(new Vector3(0f, (low + high) * 0.5f, at + off * bay * 0.95f), new Vector3(0.018f, high - low, 0.018f), style.Trim, 0f, 1f, 0f);
             }
+            foreach (Shape shape in new[] { stone, trim }) shape.Home();
+            trim.Finish();
             GameObject wall = kit.Node(fence, name, (a + b) * 0.5f + Vector3.up * 1.1f, turn);
             kit.Get<BoxCollider>(wall).size = new Vector3(0.3f, 2.2f, length + 0.1f);
         }

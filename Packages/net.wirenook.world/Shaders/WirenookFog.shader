@@ -1,7 +1,7 @@
 // Fog that lies on a room's floor, rolls, and spills over the edge.
 //
 // On a computer it is marched: from where the line of sight goes into a box over the floor to where
-// it comes out, or meets something (the camera's depth picture says where), a dozen looks at how
+// it comes out, or meets something (the camera's depth picture says where), sixteen looks at how
 // thick it is there. On a phone or a standalone headset it is a few flat sheets, one over another,
 // each showing the thickness at its own height. One mesh has both, and each platform throws away the
 // part it has no use for. How thick it is at a place is the same arithmetic for both.
@@ -122,14 +122,24 @@ Shader "Wirenook/World/Fog"
                 float3 a = (low - from) * inverse, b = (high - from) * inverse;
                 float3 near = min(a, b), far = max(a, b);
                 float start = max(max(near.x, max(near.y, near.z)), 0), end = min(min(far.x, min(far.y, far.z)), met);
+                // The floor stops it. The windows in the floors are not in the depth picture, and a march
+                // that went on through one spent its looks on what is below, and showed the gaps between them.
+                float floorAt = -from.y * inverse.y;
+                float2 there = abs((from + ray * floorAt).xz);
+                if (floorAt > 0 && there.x < _Size.x && there.y < _Size.y)
+                {
+                    if (from.y > 0) end = min(end, floorAt);
+                    else start = max(start, floorAt);
+                }
                 clip(end - start);
                 // A long look along the floor is spent on the near part of it.
                 end = min(end, start + 22);
 
-                const int Looks = 12;
+                const int Looks = 16;
                 float pace = (end - start) / Looks;
                 float2 pixel = i.pos.xy;
-                float jitter = frac(52.9829189 * frac(dot(pixel, float2(0.06711056, 0.00583715))));
+                // Enough to hide the steps and not so much that the dither shows.
+                float jitter = 0.2 + 0.6 * frac(52.9829189 * frac(dot(pixel, float2(0.06711056, 0.00583715))));
                 float3 colour = 0;
                 float clear = 1;
                 for (int k = 0; k < Looks; k++)

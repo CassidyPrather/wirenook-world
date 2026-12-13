@@ -23,6 +23,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _CloudNoise:
+        m_Texture: {fileID: 2800000, guid: 92ab82422417ffb4098f4daf8f9a27be, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 555a8f0e8ac09924e84ee68d22618547, type: 3}
         m_Scale: {x: 1, y: 1}

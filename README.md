@@ -30,8 +30,8 @@ post-processing to night for whoever presses it.
 get there and which file builds it. It also covers the themed islands, the
 couplings with the site, and the open questions. The pages' titles, dates
 and words come from `Spec/site.json`, which `scripts/site-pages.py` reads
-out of the site's repository (`--mode mild` or `--mode dry` for fewer of
-them), and the packages' and avatars' credits from `Spec/credits.json`,
+out of the site's repository (all but those labelled `angst`; `--mode wet`
+for those too, `--mode dry` for far fewer), and the packages' and avatars' credits from `Spec/credits.json`,
 which `scripts/site-credits.py` gathers.
 
 The world was rewritten as islands on 8 and 9 December 2026. Some of what
@@ -382,7 +382,9 @@ lantern posts, the campfire and the benches), `.Tools.cs` (the dungeon's
 tools and their homes: the garden, the ice cart, the workshop), `.Hall.cs`
 (the avatar hall, the long walk, the stage path), `.Yard.cs`, `.Sky.cs`, and
 `WorldReview.cs` (the cameras the stills are taken from).
-`WorldProps.cs` holds the props.
+`WorldProps.cs` holds the props. `WorldShape.cs` and `WorldShape.Forms.cs` are
+what everything modelled here is made with; "How things are modelled" in
+`docs/ISLANDS.md` says how.
 
 A puzzle is a description handed to the kit:
 

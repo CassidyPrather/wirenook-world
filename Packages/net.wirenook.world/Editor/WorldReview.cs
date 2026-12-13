@@ -31,10 +31,13 @@ namespace Wirenook.World.Editor
             At("03 pylon", "Index", new Vector3(5f, 2f, -8f), new Vector3(0f, 3.5f, 0f), 75f);
             At("04 sky window", "Index", new Vector3(2f, 1.7f, -6.5f), new Vector3(0f, -2f, -1f), 75f);
             At("05 seats", "Index", new Vector3(-12f, 2.2f, -12f), new Vector3(0f, 0.5f, 6f), 75f);
+            At("05b sofa", "Index", Edge(Vector3.zero, 7.6f, 66f) + Vector3.up * 1.5f, Edge(Vector3.zero, 10.5f, 60f) + Vector3.up * 0.45f, 55f);
+            At("05c sofa behind", "Index", Edge(Vector3.zero, 13f, 70f) + Vector3.up * 1.6f, Edge(Vector3.zero, 10.5f, 60f) + Vector3.up * 0.45f, 55f);
             At("06 camp", "Index", new Vector3(1f, 2.3f, 4f), new Vector3(6f, 0.5f, 10.4f));
             At("07 logo", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 12f, 30f), 60f);
             At("08 gates north", "Index", new Vector3(-3f, 1.7f, 9f), new Vector3(0f, 2.6f, 20f), 80f);
             At("09 gate near", "Index", new Vector3(1.5f, 1.7f, 14f), new Vector3(0f, 2.6f, 20f));
+            At("09b gate detail", "Index", new Vector3(0.4f, 1.6f, 17f), new Vector3(2.6f, 3.4f, 19.6f), 80f);
             At("10 gate shut", "Index", new Vector3(14f, 1.7f, 3f), new Vector3(20f, 2.2f, -8f));
             At("11 clouds", "Index", new Vector3(0f, 1.7f, -17f), new Vector3(30f, 14f, -60f), 75f);
             At("12 over the edge", "Index", new Vector3(0f, 1.7f, -18f), new Vector3(20f, -14f, -60f), 75f);

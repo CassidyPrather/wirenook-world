@@ -201,6 +201,8 @@ namespace Wirenook.World.Editor
             var kit = new WorldKit(scene);
             GameObject world = kit.Node(null, "World");
             StartMains(kit);
+            _sofas = new Batch[2];
+            _stonework.Clear();
 
             DayNight dayNight = SkyAndSun(kit, world);
             _dayNight = dayNight;

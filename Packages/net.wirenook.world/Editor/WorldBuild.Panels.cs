@@ -33,7 +33,7 @@ namespace Wirenook.World.Editor
 
         private static void Panel(WorldKit kit, Islands islands, int gate, Style style)
         {
-            GameObject panel = kit.Node(islands.gates[gate].gameObject, "Panel", new Vector3(2.2f, 1.05f, -0.9f));
+            GameObject panel = kit.Node(islands.gates[gate].gameObject, "Panel", new Vector3(2.055f, 1.05f, -0.9f));
             var frame = new Shape();
             const float w = PanelWide * 0.5f, h = PanelHigh * 0.5f, bar = 0.07f, proud = 0.15f;
             foreach (int side in new[] { -1, 1 })
@@ -238,7 +238,7 @@ namespace Wirenook.World.Editor
 
             var entry = kit.Get<InputField>(line);
             entry.targetGraphic = back;
-            entry.placeholder = Line("Placeholder", "https://wirenook.net/", "lilac-3");
+            entry.placeholder = Line("Placeholder", "wirenook.net/", "lilac-3");
             entry.textComponent = Line("Typed", "", "glow-cyan");
             entry.lineType = InputField.LineType.SingleLine;
             entry.characterLimit = 120;

@@ -86,37 +86,54 @@ namespace Wirenook.World.Editor
         {
             GameObject table = kit.Node(page, "Breakfast", at);
             var shape = new Shape();
-            shape.Prism(24, new Vector3(0f, 0.72f, 0f), 1.3f, 1.3f, 0.05f, "paper", 0f, 0f);
-            shape.Prism(10, Vector3.zero, 0.5f, 0.12f, 0.16f, "wood-dark");
-            shape.Prism(10, Vector3.up * 0.16f, 0.1f, 0.1f, 0.56f, "wood-dark");
+            shape.Lathe(Vector3.zero, Profile((1.25f, 0.715f), (1.29f, 0.72f), Torus(V(1.295f, 0.725f), V(1.295f, 0.765f), 0.8f, 4), (1.285f, 0.77f), (0f, 0.77f)), "paper", 0f, 44);
+            shape.Lathe(Vector3.zero, Profile((0.5f, 0f), (0.5f, 0.04f), Cyma(V(0.5f, 0.04f), V(0.14f, 0.17f), true, 5), Torus(V(0.12f, 0.18f), V(0.12f, 0.25f), 1f, 4), (0.08f, 0.28f), (0.14f, 0.42f), (0.12f, 0.5f), (0.075f, 0.62f), Cyma(V(0.08f, 0.63f), V(0.4f, 0.715f), false, 4), (0f, 0.715f)), "wood-dark", 0f, 24);
             foreach ((Vector3 place, float turn) in new[] { (new Vector3(-1.55f, 0f, 0.5f), 105f), (new Vector3(1.75f, 0f, 0.9f), 230f) })
             {
+                // A ladder-back chair: turned posts raked a little, bowed slats, a cushion tied on.
                 shape.At(place, new Vector3(0f, turn, 0f));
-                shape.Box(new Vector3(0f, 0.45f, 0f), new Vector3(0.46f, 0.05f, 0.46f), "teal");
+                shape.Box(new Vector3(0f, 0.43f, 0f), new Vector3(0.47f, 0.035f, 0.46f), "wood", 0f, 1f, 0.012f);
+                shape.Cushion(new Vector3(0f, 0.475f, 0.015f), new Vector3(0.43f, 0.06f, 0.41f), 0.028f, new Vector3(0f, 0.018f, 0f), "teal", 5);
                 foreach (int x in new[] { -1, 1 })
                 {
-                    shape.Box(new Vector3(x * 0.2f, 0.22f, 0.2f), new Vector3(0.05f, 0.45f, 0.05f), "wood");
-                    shape.Box(new Vector3(x * 0.2f, 0.5f, -0.2f), new Vector3(0.05f, 1f, 0.05f), "wood");
+                    shape.Lathe(new Vector3(x * 0.2f, 0f, 0.19f), new[] { V(0.016f, 0f), V(0.024f, 0.06f), V(0.018f, 0.1f), V(0.028f, 0.25f), V(0.024f, 0.42f) }, "wood", 0f, 10);
+                    shape.Tube(new[] { new Vector3(x * 0.2f, 0f, -0.2f), new Vector3(x * 0.2f, 0.43f, -0.2f), new Vector3(x * 0.205f, 0.72f, -0.215f), new Vector3(x * 0.21f, 1.0f, -0.25f) }, 0.024f, "wood", 0f, false, 10, 0.8f);
+                    shape.Ball(new Vector3(x * 0.21f, 1.02f, -0.253f), new Vector3(0.05f, 0.055f, 0.05f), "wood", 0f, 10);
+                    shape.Tube(new[] { new Vector3(x * 0.2f, 0.17f, -0.19f), new Vector3(x * 0.2f, 0.17f, 0.18f) }, 0.011f, "wood", 0f, false, 7);
                 }
-                for (int i = 0; i < 3; i++) shape.Box(new Vector3(0f, 0.62f + i * 0.15f, -0.2f), new Vector3(0.36f, 0.07f, 0.03f), "wood");
+                foreach (float z in new[] { -0.2f, 0.19f }) shape.Tube(new[] { new Vector3(-0.19f, 0.23f, z), new Vector3(0.19f, 0.23f, z) }, 0.011f, "wood", 0f, false, 7);
+                for (int i = 0; i < 3; i++)
+                {
+                    float y = 0.62f + i * 0.145f, back = -0.208f - 0.016f * i;
+                    Vector3[] line = Enumerable.Range(0, 9).Select(k => k / 4f - 1f).Select(s => new Vector3(s * 0.2f, y + 0.012f * (1f - s * s), back - 0.035f * (1f - s * s))).ToArray();
+                    foreach (float up in new[] { -0.026f, -0.009f, 0.009f, 0.026f }) shape.Tube(line.Select(p => p + Vector3.up * up).ToArray(), 0.0125f, "wood", 0f, false, 6);
+                }
                 shape.Home();
             }
             const float top = 0.77f;
             foreach ((float x, float z) in new[] { (-0.85f, 0.35f), (0.85f, 0.55f) })
             {
-                shape.Prism(16, new Vector3(x, top, z), 0.1f, 0.15f, 0.02f, "ice");
+                shape.Lathe(new Vector3(x, top, z), new[] { V(0.08f, 0f), V(0.1f, 0.006f), V(0.15f, 0.02f), V(0.152f, 0.024f), V(0.1f, 0.013f), V(0f, 0.012f) }, "ice", 0f, 28);
                 shape.Box(new Vector3(x - 0.02f, top + 0.04f, z), new Vector3(0.12f, 0.025f, 0.12f), "toast");
                 shape.Box(new Vector3(x - 0.02f, top + 0.058f, z + 0.01f), new Vector3(0.05f, 0.016f, 0.05f), "butter");
-                shape.Prism(12, new Vector3(x + 0.18f, top, z + 0.14f), 0.04f, 0.045f, 0.1f, "orange");
-                shape.Prism(12, new Vector3(x + 0.18f, top + 0.085f, z + 0.14f), 0.036f, 0.036f, 0.006f, "wood-dark");
-                shape.Box(new Vector3(x + 0.235f, top + 0.05f, z + 0.14f), new Vector3(0.03f, 0.05f, 0.012f), "orange");
+                var mug = new Vector3(x + 0.18f, top, z + 0.14f);
+                shape.Lathe(mug, new[] { V(0.034f, 0f), V(0.041f, 0.008f), V(0.044f, 0.095f), V(0.0425f, 0.1f), V(0.039f, 0.097f), V(0.038f, 0.08f) }, "orange", 0f, 20);
+                shape.Lathe(mug + Vector3.up * 0.084f, new[] { V(0.0385f, 0f), V(0f, 0.0005f) }, "wood-dark", 0f, 16);
+                shape.Tube(Enumerable.Range(0, 9).Select(k => Mathf.PI * k / 8f).Select(s => mug + new Vector3(0.04f + Mathf.Sin(s) * 0.03f, 0.052f + Mathf.Cos(s) * 0.028f, 0f)).ToArray(), 0.006f, "orange", 0f, false, 7);
             }
             // A pitcher of something orange, a bowl of peaches: the Hill Country's are good.
-            shape.Prism(14, new Vector3(0.25f, top, 0.75f), 0.08f, 0.1f, 0.22f, "ice");
-            shape.Prism(14, new Vector3(0.25f, top + 0.2f, 0.75f), 0.085f, 0.085f, 0.025f, "orange");
-            shape.Prism(14, new Vector3(-0.2f, top, 0.8f), 0.09f, 0.2f, 0.09f, "teal");
-            for (uint i = 0; i < 5; i++) shape.Blob(new Vector3(-0.2f, top + 0.1f, 0.8f) + Round(i / 5f) * 0.09f, Vector3.one * 0.12f, "peach", i, 0.04f);
-            shape.Blob(new Vector3(-0.2f, top + 0.18f, 0.8f), Vector3.one * 0.12f, "peach", 9u, 0.04f);
+            var pitcher = new Vector3(0.25f, top, 0.75f);
+            shape.Lathe(pitcher, new[] { V(0.06f, 0f), V(0.066f, 0.008f), V(0.09f, 0.06f), V(0.092f, 0.1f), V(0.068f, 0.18f), V(0.066f, 0.2f), V(0.08f, 0.24f), V(0.076f, 0.242f), V(0.062f, 0.2f) }, "ice", 0f, 24);
+            shape.Lathe(pitcher + Vector3.up * 0.205f, new[] { V(0.0645f, 0f), V(0f, 0.0005f) }, "orange", 0f, 20);
+            shape.Tube(new[] { new Vector3(0.07f, 0.21f, 0f), new Vector3(0.12f, 0.215f, 0f), new Vector3(0.145f, 0.17f, 0f), new Vector3(0.13f, 0.11f, 0f), new Vector3(0.088f, 0.075f, 0f) }.Select(p => p + pitcher).ToArray(), 0.009f, "ice", 0f, false, 8);
+            var bowl = new Vector3(-0.2f, top, 0.8f);
+            shape.Lathe(bowl, new[] { V(0.07f, 0f), V(0.07f, 0.012f), V(0.13f, 0.03f), V(0.18f, 0.065f), V(0.2f, 0.1f), V(0.195f, 0.101f), V(0.17f, 0.068f), V(0.12f, 0.038f), V(0f, 0.03f) }, "teal", 0f, 28);
+            for (uint i = 0; i < 6; i++)
+            {
+                Vector3 peach = bowl + (i == 5 ? Vector3.up * 0.165f : Round(i / 5f) * 0.095f + Vector3.up * 0.095f);
+                shape.Ball(peach, new Vector3(0.118f, 0.11f, 0.118f), "peach", 0f, 14);
+                shape.Tube(new[] { peach + Vector3.up * 0.048f, peach + new Vector3(0.004f, 0.068f, 0.004f) }, 0.003f, "bark", 0f, false, 5);
+            }
             kit.Drawn(table, "Table", shape.Save("moloch-breakfast"), kit.PropMaterial(), Vector3.zero).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
             Solid(kit, table, "Solid", Vector3.up * 0.38f, new Vector3(1.9f, 0.77f, 1.9f));
 
@@ -196,8 +213,7 @@ namespace Wirenook.World.Editor
             Oak(near, new Vector3(-8.4f, 0f, 8.2f), 0.95f, 9u);
             Oak(near, new Vector3(8.8f, 0f, -8f), 0.85f, 15u);
             foreach ((float x, float z, float s) in new[] { (-9.8f, -7f, 1f), (-7.8f, -9.8f, 0.8f), (3.4f, 10.2f, 0.9f), (10.3f, 1f, 1.1f), (-10.4f, 4f, 0.85f) })
-                for (int tier = 0; tier < 5; tier++)
-                    near.Prism(9, new Vector3(x, (0.15f + tier * 0.42f) * s, z), (0.85f - tier * 0.15f) * s, (0.4f - tier * 0.08f) * s, 0.62f * s, tier % 2 == 0 ? "cedar" : "scrub-dark", 0f, tier * 23f, 0.14f, (uint)(x * 10f + 200f) + (uint)tier);
+                near.Conifer(new Vector3(x, -0.35f * s, z), 0.8f * s, (uint)(x * 10f + 200f), "cedar", "scrub-dark", "cedar");
             kit.Drawn(page, "Country", near.Save("moloch-country"), kit.PropMaterial(), Vector3.zero).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
             foreach (Vector3 trunk in new[] { new Vector3(8.2f, 1f, 7.6f), new Vector3(-8.4f, 1f, 8.2f), new Vector3(8.8f, 1f, -8f) })
                 Solid(kit, page, "Trunk " + trunk.x + " " + trunk.z, trunk, new Vector3(0.7f, 2f, 0.7f));
@@ -263,22 +279,24 @@ namespace Wirenook.World.Editor
         private static void Oak(Shape shape, Vector3 at, float size, uint seed)
         {
             Vector3 fork = at + Vector3.up * 1.5f * size;
-            shape.Prism(8, at, 0.34f * size, 0.24f * size, 1.5f * size, "bark", 0f, 0f, 0.08f, seed);
+            shape.Lathe(at + Vector3.down * 0.1f, new[] { V(0.62f, 0f), V(0.46f, 0.12f), V(0.36f, 0.35f), V(0.3f, 0.8f), V(0.27f, 1.3f), V(0.3f, 1.62f), V(0.16f, 1.78f), V(0f, 1.82f) }.Select(p => p * size).ToArray(), "bark", 0f, 0, 7, 0.16f, 60f);
+            string[] greens = { "oak", "oak-light", "oak" };
             for (uint i = 0; i < 7; i++)
             {
                 float a = i * 0.898f + seed, reach = (1.4f + 0.8f * Shape.Hash(i, seed)) * size;
                 Vector3 end = fork + new Vector3(Mathf.Sin(a) * reach, (0.5f + 0.5f * Shape.Hash(i, seed + 4u)) * size, Mathf.Cos(a) * reach);
-                Vector3 bend = Vector3.Lerp(fork, end, 0.5f) + Vector3.down * 0.12f * size;
-                Strut(shape, fork + Vector3.down * 0.1f, bend, 0.2f * size, "bark", 0f);
-                Strut(shape, bend, end, 0.13f * size, "bark", 0f);
-                for (uint c = 0; c < 5; c++)
+                // A limb goes out low, sags, and turns up at its end.
+                Vector3 sag = Vector3.Lerp(fork, end, 0.55f) + Vector3.down * 0.3f * size;
+                Vector3[] limb = Enumerable.Range(0, 7).Select(k => k / 6f).Select(s => Vector3.Lerp(Vector3.Lerp(fork + Vector3.down * 0.15f * size, sag, s), Vector3.Lerp(sag, end, s), s)).ToArray();
+                shape.Tube(limb, 0.15f * size, "bark", 0f, false, 9, 0.35f);
+                for (uint c = 0; c < 2; c++)
                 {
-                    var off = new Vector3(Shape.Hash(c, seed + i) - 0.5f, (Shape.Hash(c, seed + i + 30u) - 0.3f) * 0.6f, Shape.Hash(c, seed + i + 60u) - 0.5f) * 1.5f * size;
-                    shape.Blob(end + off + Vector3.up * 0.3f * size, new Vector3(1.15f, 0.8f, 1.1f) * size * (0.7f + 0.5f * Shape.Hash(c, i)), (c + i) % 2 == 0 ? "oak" : "oak-light", seed + i * 7u + c, 0.12f);
+                    var off = new Vector3(Shape.Hash(c, seed + i) - 0.5f, (Shape.Hash(c, seed + i + 30u) - 0.3f) * 0.5f, Shape.Hash(c, seed + i + 60u) - 0.5f) * 1.2f * size;
+                    shape.Foliage(end + off + Vector3.up * 0.25f * size, new Vector3(1.75f, 1.0f, 1.7f) * size * (0.8f + 0.35f * Shape.Hash(c, i)), "cedar", greens, 46, 0.42f * size, seed + i * 7u + c);
                 }
             }
-            for (uint c = 0; c < 9; c++)
-                shape.Blob(fork + (Vector3.up * (1f + 0.4f * Shape.Hash(c, seed)) + Round(c / 9f) * (0.9f * Shape.Hash(c, seed + 2u))) * size, new Vector3(1.3f, 0.9f, 1.3f) * size, c % 3 == 0 ? "oak" : "oak-light", seed + 90u + c, 0.12f);
+            for (uint c = 0; c < 5; c++)
+                shape.Foliage(fork + (Vector3.up * (1.1f + 0.35f * Shape.Hash(c, seed)) + Round(c / 5f) * (0.5f + 0.5f * Shape.Hash(c, seed + 2u))) * size, new Vector3(1.9f, 1.15f, 1.9f) * size, "cedar", greens, 56, 0.44f * size, seed + 90u + c);
         }
 
         // ---- the notice of seizure ----

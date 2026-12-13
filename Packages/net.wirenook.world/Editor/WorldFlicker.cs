@@ -314,6 +314,7 @@ namespace Wirenook.World.Editor
             {
                 foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(false))
                 {
+                    if (WorldKit.IsFar(renderer)) continue;
                     if (!renderer.enabled || renderer is ParticleSystemRenderer || EditorOnly(renderer.transform)) continue;
                     if (renderer.GetComponent<VRC.SDK3.Components.VRCMirrorReflection>() != null) continue;
                     renderers.Add(renderer);

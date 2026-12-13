@@ -28,7 +28,7 @@ namespace Wirenook.World
 
         public void Set(bool open, string url)
         {
-            if (label != null) label.text = open ? url : "https://wirenook.net/_";
+            if (label != null) label.text = open ? Shown(url) : "wirenook.net/_";
             if (blocker != null) blocker.enabled = !open;
             bool changed = _set && _open != open;
             _open = open;
@@ -42,6 +42,13 @@ namespace Wirenook.World
             }
             Say(open ? opening : shutting);
             Run();
+        }
+
+        /// <summary>A URL as it is written over a gate: without the scheme.</summary>
+        public static string Shown(string url)
+        {
+            int at = url.IndexOf("://");
+            return at < 0 ? url : url.Substring(at + 3);
         }
 
         public void Refuse()

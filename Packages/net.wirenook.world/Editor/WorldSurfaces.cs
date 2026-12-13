@@ -78,6 +78,9 @@ namespace Wirenook.World.Editor
             public Vector3 Middle;
             public Vector2 A, B, C;
             public Vector2 Min, Max;
+
+            /// <summary>For a prop in metal or paint, which have no grain, the colour it is all over; otherwise nothing.</summary>
+            public Color32? Plain;
         }
 
         private sealed class Owner
@@ -114,12 +117,14 @@ namespace Wirenook.World.Editor
         public static string Explain(string part)
         {
             Scene scene = EditorSceneManager.OpenScene(WorldBuild.ScenePath, OpenSceneMode.Single);
+            // Walking the world lays its ways out, as the check itself does.
+            foreach (var _ in WorldChecks.Walks(scene)) { }
             Told = new List<string>();
             Telling = part;
             try
             {
                 List<Fight> fights = Find(scene);
-                return string.Join("\n", fights.Where(fight => (fight.First + " | " + fight.Second).Contains(part)).Select(Describe).Concat(Told.Take(60)));
+                return string.Join("\n", fights.Where(fight => (fight.First + " | " + fight.Second).Contains(part)).Select(Describe).Concat(Told.Take(200)));
             }
             finally
             {
@@ -252,6 +257,7 @@ namespace Wirenook.World.Editor
             {
                 foreach (MeshRenderer renderer in root.GetComponentsInChildren<MeshRenderer>(true))
                 {
+                    if (WorldKit.IsFar(renderer)) continue;
                     if (!renderer.enabled || renderer.CompareTag("EditorOnly")) continue;
                     Material material = renderer.sharedMaterial;
                     if (material == null) continue;
@@ -311,10 +317,15 @@ namespace Wirenook.World.Editor
                     var placed = new Vector3[vertices.Length];
                     for (int i = 0; i < vertices.Length; i++) placed[i] = place.MultiplyPoint3x4(vertices[i]);
                     bool mirrored = place.determinant < 0f;
+                    Color32[] colours = material.shader.name == "Wirenook/World/Prop" ? shape.colors32 : new Color32[0];
+                    Vector2[] finishes = colours.Length > 0 ? shape.uv : new Vector2[0];
                     for (int i = 0; i + 2 < triangles.Length; i += 3)
                     {
+                        Color32? plain = null;
+                        if (finishes.Length == vertices.Length && Enumerable.Range(i, 3).All(k => finishes[triangles[k]].y > 0.5f && Alike(colours[triangles[k]], colours[triangles[i]])))
+                            plain = colours[triangles[i]];
                         Vector3 a = placed[triangles[i]], b = placed[triangles[mirrored ? i + 2 : i + 1]], c = placed[triangles[mirrored ? i + 1 : i + 2]];
-                        Add(faces, index, a, b, c, bothSides);
+                        Add(faces, index, a, b, c, bothSides, plain);
                     }
                 }
             }
@@ -340,12 +351,15 @@ namespace Wirenook.World.Editor
             var seen = new HashSet<(int, int)>();
             foreach (List<int> list in slabs.Values)
             {
+                // In order along the plane, so that a face is only held against those it reaches.
+                list.Sort((a, b) => faces[a].Min.x != faces[b].Min.x ? faces[a].Min.x.CompareTo(faces[b].Min.x) : a.CompareTo(b));
                 for (int i = 0; i < list.Count; i++)
                 {
                     Face one = faces[list[i]];
                     for (int j = i + 1; j < list.Count; j++)
                     {
                         Face other = faces[list[j]];
+                        if (other.Min.x >= one.Max.x) break;
                         if (one.Owner == other.Owner) continue;
                         // Measured at the other face and not from the origin, a hundred metres from which
                         // two faces a hair out of parallel seem nowhere near where they are.
@@ -360,6 +374,8 @@ namespace Wirenook.World.Editor
                         // The one further along the way both face is the nearer to whoever looks at them.
                         bool firstNearer = beyond <= 0f;
                         if (Settled(firstNearer ? first : second, firstNearer ? second : first, apart)) continue;
+                        // One colour on both, in one material: whichever wins, it is the same.
+                        if (first.Material == second.Material && one.Plain.HasValue && other.Plain.HasValue && Alike(one.Plain.Value, other.Plain.Value)) continue;
 
                         Probe = Telling != null && (first.Path + " | " + second.Path + " | " + first.Path).Contains(Telling) ? Told : null;
                         float shared = Shared(one, other, firstNearer ? one : other, solids);
@@ -381,7 +397,7 @@ namespace Wirenook.World.Editor
                         }
 
                         if (Telling != null && (fight.First + " | " + fight.Second).Contains(Telling))
-                            Told.Add($"  {shared:0.0000} m2, {apart * 1000f:0.0} mm, facing {one.Normal:0.00}, {one.Distance:0.000} along it; within {one.Min:0.00}..{one.Max:0.00}");
+                            Told.Add($"  {shared:0.0000} m2, {apart * 1000f:0.0} mm, facing {one.Normal:0.00}, {one.Distance:0.000} along it; within {one.Min:0.00}..{one.Max:0.00}{(one.Plain.HasValue ? ", all " + one.Plain.Value : "")}{(other.Plain.HasValue ? " on " + other.Plain.Value : "")}");
 
                         fight.Shared += shared;
                         fight.Apart = Mathf.Min(fight.Apart, apart);
@@ -405,6 +421,12 @@ namespace Wirenook.World.Editor
                 .ToList();
         }
 
+        /// <summary>The same colour but for the shade a corner has by which way it looks (Shape's tint).</summary>
+        private static bool Alike(Color32 a, Color32 b)
+        {
+            return Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b) < 24;
+        }
+
         /// <summary>Whether two things can lie in one plane, the first of them the nearer, without anybody seeing a fight.</summary>
         private static bool Settled(Owner nearer, Owner farther, float apart)
         {
@@ -422,18 +444,23 @@ namespace Wirenook.World.Editor
             // the same everywhere. A prop has its colours in its mesh, and a picture goes by the
             // coordinates of the mesh it is on.
             string shader = nearer.Material.shader.name;
-            if (shader == "Wirenook/World/Stone") return true;
+            if (shader == "Wirenook/World/Stone" || (shader == "Wirenook/World/Surface" && nearer.Material.GetFloat("_Regards") < 0.5f)) return true;
             return shader != "Wirenook/World/Prop" && (!nearer.Material.HasProperty("_MainTex") || nearer.Material.mainTexture == null);
         }
 
-        private static void Add(List<Face> faces, int owner, Vector3 a, Vector3 b, Vector3 c, bool bothSides)
+        private static void Add(List<Face> faces, int owner, Vector3 a, Vector3 b, Vector3 c, bool bothSides, Color32? plain = null)
         {
             Vector3 normal = Vector3.Cross(b - a, c - a);
             float size = normal.magnitude;
             if (size < 1e-8f) return;
             normal /= size;
-            faces.Add(Flat(owner, normal, a, b, c));
-            if (bothSides) faces.Add(Flat(owner, -normal, a, c, b));
+            Face face = Flat(owner, normal, a, b, c);
+            face.Plain = plain;
+            faces.Add(face);
+            if (!bothSides) return;
+            face = Flat(owner, -normal, a, c, b);
+            face.Plain = plain;
+            faces.Add(face);
         }
 
         /// <summary>Two axes across a plane, chosen from its normal to a degree or so, so that every face of a plane is laid out on the same pair.</summary>

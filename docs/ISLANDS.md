@@ -39,6 +39,34 @@ A wall nobody can see runs round every room's edge, with gaps only at its gates.
 `validate` walks the links everybody arrives to (`WorldChecks.Walks`), and fails if one
 cannot be walked.
 
+## How things are modelled
+
+Everything that is not imported is built from a few forms in
+`Editor/WorldShape.Forms.cs`:
+
+| form | for |
+| --- | --- |
+| `Box` | a block; its edges are bevelled unless told otherwise |
+| `Lathe` | anything turned: columns, balusters, lamps, table legs |
+| `Sweep`, `Course` | a moulding along a line, or round a rectangle |
+| `Tube` | anything bent: handles, piping, branches |
+| `Cushion`, `Loaf` | anything stuffed |
+| `Flame`, `Foliage`, `Trunk`, `Conifer` | what they say |
+
+Rules that came out of looking at it:
+
+- Every form is closed. A solid with a side missing shows its inside as soon
+  as somebody lies it down or puts their head in it.
+- Round things are shaded round (`Smooth`). Stone, ore and far hills keep their faces.
+- Trim is `Painted` or `Metal` (`Finish`); only wood and cloth have the pixel grain.
+- No two faces closer than 2 cm in one plane unless one is lifted.
+  `world.sh validate` finds them, and this says which faces they are:
+  `scripts/unity-batch.sh Wirenook.World.Editor.WorldSurfaces.Explain "<part of a path>"`
+- What there is a lot of has two levels of detail (`WorldKit.Levels`): the gates and the sofas.
+
+The gates are in `WorldBuild.Arch.cs`. A `Style` names its crown (`Crown`) and its columns;
+the rest of the stonework is shared.
+
 ## The bench of tools
 
 Panels and plants open to contact tags, which an avatar may or may not send. So that
@@ -117,15 +145,15 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
 
 ## Which posts
 
-The site can be read dry. `scripts/site-pages.py --mode` takes the same choice here:
+The site can be read dry. `scripts/site-pages.py --mode` takes the same choice here, and one between:
 
 | Mode | What is carried |
 | --- | --- |
-| `wet` (as it is now) | everything |
-| `mild` | everything without a `mood` in its front matter |
+| `mild` (as it is now) | everything without `angst` among the `labels` in its front matter |
+| `wet` | everything |
 | `dry` | only what the site marks `dry` |
 
-A post's `mood` and `author` are copied into `Spec/site.json` where it has them. None does yet.
+A post's `labels` and `author` are copied into `Spec/site.json`; nothing in the world shows the author yet.
 Run `site-atlas.py` and a rebuild afterwards; the racks lay themselves out for however many
 there are.
 
@@ -167,18 +195,13 @@ Some pages are in one and missing from the other, on purpose:
   line added there appears there. The packages' and the avatars' come from `Spec/credits.json`,
   which `scripts/site-credits.py` writes from their repositories.
 - `/style/`: the brief and the palettes are the page's own (`data/press_kit.toml`).
-- The lojban is the site's (`data/translations/jbo.toml`).
+- The lojban is the site's (`data/translations/jbo.toml`). It only has to look like a language
+  nobody in the room reads, so nobody who speaks it has been asked.
 
 ## Open questions for Cassidy
 
 - Text in the rooms is the site's own titles and dates only. Any label beyond
   that needs your words.
-- Which posts get a `mood`, and which an `author`.
-- The lojban is a draft that nobody who speaks it has read.
 - The theater has the player (USharpVideo, as in the apartment). It has no
   playlists yet, because `data/playlists.toml` on the site has no ids
   (see `docs/vrc-tv.md` there).
-- Pearsall's 88x31 button is fetched from GitHub when the world loads, so the world
-  does not carry a file we may not relicense. Whether VRChat's image loader
-  accepts `raw.githubusercontent.com` without "Allow Untrusted URLs" needs a test
-  in the client.

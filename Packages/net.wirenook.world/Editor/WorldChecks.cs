@@ -251,7 +251,7 @@ namespace Wirenook.World.Editor
         }
 
         /// <summary>The walks <see cref="Reach"/> asks for, each with whether it was walked and a line saying how far.</summary>
-        private static List<(string place, bool walked, string line)> Walks(Scene scene)
+        internal static List<(string place, bool walked, string line)> Walks(Scene scene)
         {
             // Lay every way, as for a visitor who can see them all, and open every linked gate.
             Islands islands = InScene<Islands>(scene).Single();

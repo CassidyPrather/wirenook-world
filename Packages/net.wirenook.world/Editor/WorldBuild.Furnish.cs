@@ -67,15 +67,16 @@ namespace Wirenook.World.Editor
             GameObject plant = kit.Node(parent, name, at, new Vector3(0f, turn, 0f));
             var batch = new Batch();
             Shape stone = batch[kit.Surface(pot)], leaves = batch["prop"];
-            stone.Prism(12, Vector3.up * 0.05f, 0.24f, 0.36f, 0.42f, "white");
-            leaves.Prism(12, Vector3.zero, 0.28f, 0.28f, 0.05f, trim);
-            leaves.Prism(12, Vector3.up * 0.47f, 0.4f, 0.39f, 0.06f, trim);
-            leaves.Prism(12, Vector3.up * 0.5f, 0.34f, 0.34f, 0.04f, "bark");
+            stone.Lathe(Vector3.zero, Profile((0.2f, 0.06f), Cyma(V(0.2f, 0.06f), V(0.3f, 0.2f), false, 4), (0.33f, 0.34f), (0.345f, 0.42f)), "white", 0f, 28);
+            leaves.Lathe(Vector3.zero, Profile((0.27f, 0f), Torus(V(0.27f, 0f), V(0.27f, 0.045f), 1f, 4), (0.21f, 0.07f)), trim, 0f, 28);
+            leaves.Lathe(Vector3.zero, Profile((0.345f, 0.42f), Torus(V(0.37f, 0.42f), V(0.37f, 0.49f), 1f, 6), (0.32f, 0.49f), (0.31f, 0.46f)), trim, 0f, 28);
+            leaves.Lathe(Vector3.zero, Profile((0.315f, 0.465f), (0.15f, 0.5f), (0f, 0.51f)), "bark", 0f, 20);
             if (kind == 2)
             {
-                leaves.Prism(7, Vector3.up * 0.52f, 0.045f, 0.035f, 0.75f, "bark", 0f, 0f, 0.2f, 5u);
-                leaves.Blob(Vector3.up * 1.5f, new Vector3(0.95f, 0.85f, 0.95f), "oak", 11u, 0.12f, 0f, "oak-light");
-                leaves.Blob(new Vector3(0.1f, 1.8f, 0.05f), new Vector3(0.6f, 0.5f, 0.6f), "oak-light", 12u, 0.14f, 0f, "leaf");
+                leaves.Tube(new[] { new Vector3(0f, 0.5f, 0f), new Vector3(0.02f, 0.75f, 0.012f), new Vector3(-0.015f, 1f, 0f), new Vector3(0f, 1.3f, 0f) }, 0.042f, "bark", 0f, false, 10, 0.75f);
+                string[] greens = { "oak", "oak-light", "leaf" };
+                leaves.Foliage(Vector3.up * 1.48f, new Vector3(0.86f, 0.8f, 0.86f), "oak", greens, 190, 0.15f, 11u);
+                leaves.Foliage(Vector3.up * 2.0f, new Vector3(0.48f, 0.44f, 0.48f), "oak", greens, 80, 0.12f, 12u);
             }
             else
             {

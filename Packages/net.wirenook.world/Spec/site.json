@@ -1,5 +1,5 @@
 {
- "mode": "wet",
+ "mode": "mild",
  "pages": [
   {
    "path": "/adam-carpenter/",
@@ -101,8 +101,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/a-people-oriented-bulletin-board/",
@@ -112,8 +112,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/saying-ignorance/",
@@ -123,8 +123,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tarot/",
@@ -134,8 +134,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/those-close/",
@@ -145,8 +145,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/new-outfit/",
@@ -156,8 +156,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/i-started-using-spotify/",
@@ -167,8 +167,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/knife-goat/",
@@ -178,8 +178,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/having-a-weird-brass-craving/",
@@ -189,8 +189,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/highly-illegal-vket-tour/",
@@ -200,8 +200,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/reading-poetry/",
@@ -211,8 +211,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/autonomy-is-trash/",
@@ -222,8 +222,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/growing-old/",
@@ -233,8 +233,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/youtube-content-churn/",
@@ -244,8 +244,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/surrounded-by-beauty/",
@@ -255,8 +255,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/you-cant-make-this-up/",
@@ -266,8 +266,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/vrchat-a-case-study-in-accessibility/",
@@ -277,8 +277,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cohost-fiscals/",
@@ -288,8 +288,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sportsmanship/",
@@ -299,8 +299,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/again/",
@@ -310,8 +310,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mythology-aesthetics/",
@@ -321,8 +321,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/how-i-like-to-buy-commissions/",
@@ -332,19 +332,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
-  },
-  {
-   "path": "/blog/rudolphing/",
-   "title": "Rudolphing",
-   "date": "2024-08-07",
-   "section": "cohost",
-   "reflection": false,
-   "theme": "",
-   "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/whelp-cohost-shutting-down/",
@@ -354,8 +343,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/bye-everyone-and-thank-you/",
@@ -365,8 +354,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/welcome-to-my-blog/",
@@ -376,8 +365,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/prove-it/",
@@ -387,8 +376,8 @@
    "reflection": false,
    "theme": "",
    "dry": true,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ai-learning/",
@@ -398,8 +387,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cli-legibility/",
@@ -409,8 +398,8 @@
    "reflection": false,
    "theme": "",
    "dry": true,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/social-agents/",
@@ -420,8 +409,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/agency-vs-replayability/",
@@ -431,8 +420,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/agreeable-policies/",
@@ -442,8 +431,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/vrc-dev-stack/",
@@ -453,8 +442,8 @@
    "reflection": false,
    "theme": "wirenook-vrchat",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/moloch/",
@@ -464,8 +453,8 @@
    "reflection": false,
    "theme": "fake-news",
    "dry": true,
-   "mood": "",
-   "author": "",
+   "labels": [],
+   "author": "cassidy",
    "newsprint": {
     "paper": "The Independent Tribunal",
     "motto": "LET THERE BE LIGHT",
@@ -486,8 +475,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/moloch-css-gen/",
@@ -497,8 +486,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/rapid-proto-good/",
@@ -508,8 +497,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/beauty/",
@@ -519,8 +508,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/flock/",
@@ -530,8 +519,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/navier-stokes/",
@@ -541,19 +530,8 @@
    "reflection": false,
    "theme": "",
    "dry": true,
-   "mood": "",
-   "author": ""
-  },
-  {
-   "path": "/blog/vrc-ai/",
-   "title": "AI Usage in VRChat",
-   "date": "2026-10-06",
-   "section": "",
-   "reflection": false,
-   "theme": "wirenook-vrchat",
-   "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/october-2026-inflection/",
@@ -563,8 +541,8 @@
    "reflection": false,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/amoeba/",
@@ -574,8 +552,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/kitchen-garden/",
@@ -585,8 +563,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/leitmotif/",
@@ -596,8 +574,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sand-nomad/",
@@ -607,8 +585,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/space-trucking/",
@@ -618,8 +596,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/small-hours/",
@@ -629,8 +607,8 @@
    "reflection": true,
    "theme": "",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   }
  ],
  "reviews": [
@@ -642,8 +620,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/frozen-synapse-2/",
@@ -653,8 +631,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/7-wonders/",
@@ -664,8 +642,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/agricola/",
@@ -675,8 +653,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/apples-to-apples/",
@@ -686,8 +664,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ascension-deckbuilding-game/",
@@ -697,8 +675,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ascension-realms-unraveled/",
@@ -708,8 +686,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/bang-the-dice-game/",
@@ -719,8 +697,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/blood-rage/",
@@ -730,8 +708,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/captain-sonar/",
@@ -741,8 +719,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/carcassonne/",
@@ -752,8 +730,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cards-against-humanity/",
@@ -763,8 +741,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/castles-of-mad-king-ludwig/",
@@ -774,8 +752,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/catacombs/",
@@ -785,8 +763,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/checkers/",
@@ -796,8 +774,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/chess/",
@@ -807,8 +785,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/citadel-of-blood/",
@@ -818,8 +796,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/citadels-the-dark-city/",
@@ -829,8 +807,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/citadels/",
@@ -840,8 +818,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/clank-a-deck-building-adventure/",
@@ -851,8 +829,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/clank-in-space-a-deck-building-adventure/",
@@ -862,8 +840,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/codenames/",
@@ -873,8 +851,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/coup-rebellion-g54/",
@@ -884,8 +862,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/deception-murder-in-hong-kong/",
@@ -895,8 +873,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/descent-journeys-in-the-dark-second-edition/",
@@ -906,8 +884,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dinosaur-island/",
@@ -917,8 +895,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dominant-species/",
@@ -928,8 +906,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dominion-dark-ages/",
@@ -939,8 +917,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dominion-seaside/",
@@ -950,8 +928,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dominion-second-edition/",
@@ -961,8 +939,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dominion/",
@@ -972,8 +950,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dungeon-lords/",
@@ -983,8 +961,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/farkle/",
@@ -994,8 +972,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/gaia-project/",
@@ -1005,8 +983,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/gkr-heavy-hitters/",
@@ -1016,8 +994,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/gloomhaven/",
@@ -1027,8 +1005,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/kemet/",
@@ -1038,8 +1016,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/king-of-tokyo/",
@@ -1049,8 +1027,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/lords-of-waterdeep/",
@@ -1060,8 +1038,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/machi-koro/",
@@ -1071,8 +1049,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mage-knight-board-game-the-lost-legion-expansion/",
@@ -1082,8 +1060,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mage-knight-board-game/",
@@ -1093,8 +1071,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mansions-of-madness-second-edition/",
@@ -1104,8 +1082,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mascarade/",
@@ -1115,8 +1093,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/modern-art/",
@@ -1126,8 +1104,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/monopoly/",
@@ -1137,8 +1115,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/munchkin/",
@@ -1148,8 +1126,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/my-little-scythe/",
@@ -1159,8 +1137,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mysterium/",
@@ -1170,8 +1148,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mythology-the-game/",
@@ -1181,8 +1159,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/one-deck-dungeon-forest-of-shadows/",
@@ -1192,8 +1170,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/one-deck-dungeon/",
@@ -1203,8 +1181,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/order-of-the-stick-adventure-game-the-dungeon-of-dorukan/",
@@ -1214,8 +1192,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/pandemic-legacy-season-1/",
@@ -1225,8 +1203,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/pandemic/",
@@ -1236,8 +1214,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/rattlebones/",
@@ -1247,8 +1225,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/root/",
@@ -1258,8 +1236,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/scythe/",
@@ -1269,8 +1247,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/secret-hitler/",
@@ -1280,8 +1258,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/spirit-island-branch-claw/",
@@ -1291,8 +1269,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/spirit-island/",
@@ -1302,8 +1280,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/star-realms-crisis-bases-battleships/",
@@ -1313,8 +1291,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/star-realms-crisis-fleets-fortresses/",
@@ -1324,8 +1302,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/star-realms-scenarios/",
@@ -1335,8 +1313,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/star-realms/",
@@ -1346,8 +1324,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/terraforming-mars/",
@@ -1357,8 +1335,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-castles-of-burgundy/",
@@ -1368,8 +1346,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-manhattan-project-chain-reaction/",
@@ -1379,8 +1357,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-palace-of-mad-king-ludwig/",
@@ -1390,8 +1368,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-resistance-avalon/",
@@ -1401,8 +1379,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tic-tac-toe/",
@@ -1412,8 +1390,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tragedy-looper/",
@@ -1423,8 +1401,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/valeria-card-kingdoms/",
@@ -1434,8 +1412,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/vast-the-crystal-caverns/",
@@ -1445,8 +1423,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/yahtzee/",
@@ -1456,8 +1434,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/zombies/",
@@ -1467,8 +1445,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/a-connecticut-yankee-in-king-arthurs-court/",
@@ -1478,8 +1456,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/steins-gate/",
@@ -1489,8 +1467,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cenotaph-road-cenotaph-road-1/",
@@ -1500,8 +1478,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/crime-and-punishment/",
@@ -1511,8 +1489,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/eragon-the-inheritance-cycle-1/",
@@ -1522,8 +1500,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/flatland-a-romance-of-many-dimensions/",
@@ -1533,8 +1511,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/forging-the-darksword-the-darksword-trilogy-1/",
@@ -1544,8 +1522,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/master-of-the-five-magics-magic-by-the-numbers-1/",
@@ -1555,8 +1533,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/niebla/",
@@ -1566,8 +1544,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/roadmarks/",
@@ -1577,8 +1555,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/secret-of-the-sixth-magic-magic-by-the-numbers-2/",
@@ -1588,8 +1566,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-alchemyst-the-secrets-of-the-immortal-nicholas-flamel-1/",
@@ -1599,8 +1577,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-bean-trees-greer-family-1/",
@@ -1610,8 +1588,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-catcher-in-the-rye/",
@@ -1621,8 +1599,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-complete-sherlock-holmes/",
@@ -1632,8 +1610,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-crucible/",
@@ -1643,8 +1621,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-hitchhikers-guide-to-the-galaxy-the-hitchhikers-guide-to/",
@@ -1654,8 +1632,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-scarlet-letter/",
@@ -1665,8 +1643,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-sorcerers-skull-cenotaph-road-2/",
@@ -1676,8 +1654,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/walden-or-life-in-the-woods/",
@@ -1687,8 +1665,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/wizards-first-rule-sword-of-truth-1/",
@@ -1698,8 +1676,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/freedom-planet/",
@@ -1709,8 +1687,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ftl-faster-than-light/",
@@ -1720,8 +1698,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/heat-signature/",
@@ -1731,8 +1709,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/20xx/",
@@ -1742,8 +1720,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/age-of-mythology-ex-tale-of-the-dragon/",
@@ -1753,8 +1731,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/age-of-mythology-extended-edition/",
@@ -1764,8 +1742,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dark-soulstm-prepare-to-die-edition/",
@@ -1775,8 +1753,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/fault-milestone-one/",
@@ -1786,8 +1764,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/magicite/",
@@ -1797,8 +1775,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/momodora-reverie-under-the-moonlight/",
@@ -1808,8 +1786,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/risk-of-rain-2013/",
@@ -1819,8 +1797,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/speedrunners/",
@@ -1830,8 +1808,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tales-of-majeyal/",
@@ -1841,8 +1819,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/total-war-rome-ii-emperor-edition/",
@@ -1852,8 +1830,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/warframe/",
@@ -1863,8 +1841,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/we-know-the-devil/",
@@ -1874,8 +1852,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/an-illustrated-book-of-bad-arguments/",
@@ -1885,8 +1863,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dandelion-wine/",
@@ -1896,8 +1874,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/darkhouse-experiment-in-terror-1/",
@@ -1907,8 +1885,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dragonlance-chronicles-dragonlance-1-3/",
@@ -1918,8 +1896,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/nine-algorithms-that-changed-the-future-the-ingenious-ideas/",
@@ -1929,8 +1907,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/of-mice-and-men/",
@@ -1940,8 +1918,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-great-gatsby/",
@@ -1951,8 +1929,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-pigman-the-pigman-1/",
@@ -1962,8 +1940,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-stranger/",
@@ -1973,8 +1951,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-turn-of-the-screw/",
@@ -1984,8 +1962,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/thinking-in-numbers-on-life-love-meaning-and-math/",
@@ -1995,8 +1973,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/a-christmas-carol/",
@@ -2006,8 +1984,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/a-spell-for-chameleon-xanth-1/",
@@ -2017,8 +1995,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/artemis-fowl-artemis-fowl-1/",
@@ -2028,8 +2006,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/conan-conan-1-ace-edition/",
@@ -2039,8 +2017,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/firedrake-dragonrealm-1/",
@@ -2050,8 +2028,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ice-dragon-dragonrealm-2/",
@@ -2061,8 +2039,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-arctic-incident-artemis-fowl-2/",
@@ -2072,8 +2050,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-giver-giver-1/",
@@ -2083,8 +2061,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-hunger-games-the-hunger-games-1/",
@@ -2094,8 +2072,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-lightning-thief-percy-jackson-and-the-olympians-1/",
@@ -2105,8 +2083,8 @@
    "recommended": null,
    "rating": "5",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-shadow-of-sorcery/",
@@ -2116,8 +2094,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dead-cells/",
@@ -2127,8 +2105,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sonic-mania/",
@@ -2138,8 +2116,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/transistor/",
@@ -2149,8 +2127,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/undertale/",
@@ -2160,8 +2138,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-cay-the-cay-1/",
@@ -2171,8 +2149,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mistborn-the-final-empire-mistborn-1/",
@@ -2182,8 +2160,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-god-delusion-a-study-of-religious-belief-and-skepticism/",
@@ -2193,8 +2171,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/turtles-all-the-way-down/",
@@ -2204,8 +2182,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/infinifactory/",
@@ -2215,8 +2193,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/lord-of-the-flies/",
@@ -2226,8 +2204,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/puyo-puyotmtetris/",
@@ -2237,8 +2215,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/animal-farm/",
@@ -2248,8 +2226,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/opus-magnum/",
@@ -2259,8 +2237,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/nier-automatatm/",
@@ -2270,8 +2248,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/objects-in-space/",
@@ -2281,8 +2259,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/freckle-juice/",
@@ -2292,8 +2270,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/how-to-eat-fried-worms/",
@@ -2303,8 +2281,8 @@
    "recommended": null,
    "rating": "3",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-city-of-ember-book-of-ember-1/",
@@ -2314,8 +2292,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/where-the-red-fern-grows/",
@@ -2325,8 +2303,8 @@
    "recommended": null,
    "rating": "1",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/a-war-of-whispers/",
@@ -2336,8 +2314,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/azul/",
@@ -2347,8 +2325,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/betrayal-at-house-on-the-hill/",
@@ -2358,8 +2336,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cat-lady/",
@@ -2369,8 +2347,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/catan/",
@@ -2380,8 +2358,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/coal-baron/",
@@ -2391,8 +2369,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/cockroach-poker/",
@@ -2402,8 +2380,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/concordia/",
@@ -2413,8 +2391,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dungeon-derby/",
@@ -2424,8 +2402,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dungeon-petz/",
@@ -2435,8 +2413,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dwar7s-fall-empires-expansion/",
@@ -2446,8 +2424,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dwar7s-fall/",
@@ -2457,8 +2435,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/evolution/",
@@ -2468,8 +2446,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/flick-em-up/",
@@ -2479,8 +2457,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/grifters/",
@@ -2490,8 +2468,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/hive-pocket/",
@@ -2501,8 +2479,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/innovation/",
@@ -2512,8 +2490,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mystic-vale/",
@@ -2523,8 +2501,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/one-night-ultimate-werewolf/",
@@ -2534,8 +2512,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/pandemic-contagion/",
@@ -2545,8 +2523,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/pandemic-rising-tide/",
@@ -2556,8 +2534,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/parks/",
@@ -2567,8 +2545,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/potion-explosion/",
@@ -2578,8 +2556,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/shadows-over-camelot/",
@@ -2589,8 +2567,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sheriff-of-nottingham/",
@@ -2600,8 +2578,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sorcerer/",
@@ -2611,8 +2589,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/splendor/",
@@ -2622,8 +2600,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/summoner-wars/",
@@ -2633,8 +2611,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-thing-infection-at-outpost-31/",
@@ -2644,8 +2622,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/vindication/",
@@ -2655,8 +2633,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/wingspan/",
@@ -2666,8 +2644,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/six-of-crows-six-of-crows-1/",
@@ -2677,8 +2655,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/symphony-of-shifting-tides/",
@@ -2688,8 +2666,8 @@
    "recommended": null,
    "rating": "5",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tilt-brush/",
@@ -2699,8 +2677,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/analogue-a-hate-story/",
@@ -2710,8 +2688,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/xcom-2/",
@@ -2721,8 +2699,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/age-of-empires-ii-2013/",
@@ -2732,8 +2710,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/factorio/",
@@ -2743,8 +2721,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/stardew-valley/",
@@ -2754,8 +2732,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/into-the-breach/",
@@ -2765,8 +2743,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/noita/",
@@ -2776,8 +2754,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/quantum-league-open-beta/",
@@ -2787,8 +2765,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/deep-rock-galactic/",
@@ -2798,8 +2776,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/islanders/",
@@ -2809,8 +2787,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/risk-of-rain-2/",
@@ -2820,8 +2798,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/xcom-chimera-squad/",
@@ -2831,8 +2809,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ai-the-somnium-files/",
@@ -2842,8 +2820,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/airships-conquer-the-skies/",
@@ -2853,8 +2831,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/bad-north-jotunn-edition/",
@@ -2864,8 +2842,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/crying-suns/",
@@ -2875,8 +2853,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/hades/",
@@ -2886,8 +2864,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/rise-of-nations-extended-edition/",
@@ -2897,8 +2875,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/tabletop-simulator/",
@@ -2908,8 +2886,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/hardspace-shipbreaker/",
@@ -2919,8 +2897,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/outer-wilds/",
@@ -2930,8 +2908,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/teardown/",
@@ -2941,8 +2919,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/darkfever-fever-1/",
@@ -2952,8 +2930,8 @@
    "recommended": null,
    "rating": "5",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/age-of-empires-ii-definitive-edition/",
@@ -2963,8 +2941,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/apex-legends/",
@@ -2974,8 +2952,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/endless-spacetm-2/",
@@ -2985,8 +2963,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/everhood/",
@@ -2996,8 +2974,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/overland/",
@@ -3007,8 +2985,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/return-of-the-obra-dinn/",
@@ -3018,8 +2996,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/rift-wizard/",
@@ -3029,8 +3007,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/spiritfarer-farewell-edition/",
@@ -3040,8 +3018,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/titanfall-2/",
@@ -3051,8 +3029,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/twilight-town-a-cyberpunk-day-in-life/",
@@ -3062,8 +3040,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/umineko-when-they-cry-answer-arcs/",
@@ -3073,8 +3051,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/umineko-when-they-cry-question-arcs/",
@@ -3084,8 +3062,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/5d-chess-with-multiverse-time-travel/",
@@ -3095,8 +3073,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/hyperrogue/",
@@ -3106,8 +3084,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mindustry/",
@@ -3117,8 +3095,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/omori/",
@@ -3128,8 +3106,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sid-meiers-civilization-v/",
@@ -3139,8 +3117,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/simmiland/",
@@ -3150,8 +3128,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/total-war-warhammer-ii/",
@@ -3161,8 +3139,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/valheim/",
@@ -3172,8 +3150,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/timelie/",
@@ -3183,8 +3161,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dyson-sphere-program/",
@@ -3194,8 +3172,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/house-of-suns/",
@@ -3205,8 +3183,8 @@
    "recommended": null,
    "rating": "5",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/revelation-space-the-inhibitor-sequence-1/",
@@ -3216,8 +3194,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/starbound/",
@@ -3227,8 +3205,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/lemnis-gate/",
@@ -3238,8 +3216,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/outer-wilds-echoes-of-the-eye/",
@@ -3249,8 +3227,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/quantum-league/",
@@ -3260,8 +3238,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/slipways/",
@@ -3271,8 +3249,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/snkrx/",
@@ -3282,8 +3260,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-house-in-fata-morgana/",
@@ -3293,8 +3271,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/subnautica-below-zero/",
@@ -3304,8 +3282,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/getting-over-it-with-bennett-foddy/",
@@ -3315,8 +3293,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/mobius-front-83/",
@@ -3326,8 +3304,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/consider-phlebas-culture-1/",
@@ -3337,8 +3315,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-hydrogen-sonata-culture-10/",
@@ -3348,8 +3326,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/praey-for-the-gods/",
@@ -3359,8 +3337,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/terraria/",
@@ -3370,8 +3348,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/seabed/",
@@ -3381,8 +3359,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/seabed/",
@@ -3392,8 +3370,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/webbed/",
@@ -3403,8 +3381,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/use-of-weapons-culture-3/",
@@ -3414,8 +3392,8 @@
    "recommended": null,
    "rating": "2",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/elden-ring/",
@@ -3425,8 +3403,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/sekirotm-shadows-die-twice/",
@@ -3436,8 +3414,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/no-mans-sky/",
@@ -3447,8 +3425,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ovr-advanced-settings/",
@@ -3458,8 +3436,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/kimi-to-kanojo-to-kanojo-no-koi/",
@@ -3469,8 +3447,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/ovr-toolkit/",
@@ -3480,8 +3458,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/xsoverlay/",
@@ -3491,8 +3469,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/flowers-for-algernon/",
@@ -3502,8 +3480,8 @@
    "recommended": null,
    "rating": "4",
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/into-the-radius-vr/",
@@ -3513,8 +3491,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/unferat/",
@@ -3524,8 +3502,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/pathologic-is-the-best-video-game-ever/",
@@ -3535,8 +3513,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/bad-end-theater/",
@@ -3546,8 +3524,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/deadeye-deepfake-simulacrum/",
@@ -3557,8 +3535,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/core-keeper/",
@@ -3568,8 +3546,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/7-days-to-end-with-you/",
@@ -3579,8 +3557,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/dredge/",
@@ -3590,8 +3568,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/arco/",
@@ -3601,8 +3579,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/eliza/",
@@ -3612,8 +3590,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/eliza/",
@@ -3623,8 +3601,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/working-effectively-with-legacy-code/",
@@ -3634,8 +3612,8 @@
    "recommended": null,
    "rating": "2",
    "dry": true,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/metal-garden/",
@@ -3645,8 +3623,8 @@
    "recommended": null,
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/big-walk/",
@@ -3656,8 +3634,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/enter-the-chronosphere/",
@@ -3667,8 +3645,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/the-excavation-of-hobs-barrow/",
@@ -3678,8 +3656,8 @@
    "recommended": "false",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   },
   {
    "path": "/blog/passenger-x-princess-no-hope-must-die/",
@@ -3689,8 +3667,8 @@
    "recommended": "true",
    "rating": null,
    "dry": false,
-   "mood": "",
-   "author": ""
+   "labels": [],
+   "author": "cassidy"
   }
  ],
  "games": [

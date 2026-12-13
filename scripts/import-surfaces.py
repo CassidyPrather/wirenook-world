@@ -42,6 +42,7 @@ SURFACES = {
     "tactile": ("Tactile Paving 002", "ambientcg-materials", 512),
     "plate": ("Diamond Plate 008 A", "ambientcg-materials", 512),
     "carpet": ("Carpet 012", "ambientcg-materials", 512),
+    "teddy": ("Curly Teddy Natural", "polyhaven-textures", 1024),
     "parquet": ("Herringbone Parquet", "polyhaven-textures", 1024),
     "plaster": ("Beige Wall 001", "polyhaven-textures", 512),
     "concrete": ("Concrete Slab Wall", "polyhaven-textures", 1024),
@@ -92,11 +93,12 @@ def main() -> None:
             shade = picture(occlusion, size, "RGB").split()[0]
             colour = ImageChops.multiply(colour, Image.merge("RGB", [shade] * 3))
         red, green, _ = normal.split()
-        if name == "carpet":
+        if name in ("carpet", "teddy"):
             # Its pile and nothing of its colour, light enough to be tinted any way.
             grey = colour.convert("L")
             mean = max(1, grey.resize((1, 1), Image.BOX).getpixel((0, 0)))
-            grey = grey.point(lambda v: min(255, round(190 + (v - mean) * 120 / mean)))
+            base, depth = (190, 120) if name == "carpet" else (214, 70)
+            grey = grey.point(lambda v: max(0, min(255, round(base + (v - mean) * depth / mean))))
             colour = Image.merge("RGB", [grey] * 3)
         colour.save(OUT / f"{name}.jpg", quality=90, subsampling=0)
         Image.merge("RGB", [red, green, roughness]).save(OUT / f"{name}-map.jpg", quality=92, subsampling=0)

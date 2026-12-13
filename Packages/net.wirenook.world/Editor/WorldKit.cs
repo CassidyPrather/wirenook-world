@@ -342,6 +342,7 @@ namespace Wirenook.World.Editor
                 "tactile" => (1f, 0.8f, 0f, 1.2f, false),
                 "plate" => (1f, 1f, 0.85f, 1.3f, false),
                 "carpet" => (1f, 0.2f, 0f, 1f, true),
+                "teddy" => (1.6f, 0.12f, 0f, 1.3f, false),
                 "parquet" => (0.5f, 0.9f, 0f, 1f, false),
                 "plaster" => (0.5f, 0.5f, 0f, 1f, true),
                 "concrete" => (0.25f, 0.5f, 0f, 1.2f, false),
@@ -464,6 +465,7 @@ namespace Wirenook.World.Editor
             material.mainTexture = WorldArt.Load("grain");
             material.SetFloat("_Density", 2f);
             material.SetFloat("_Glow", 1.4f);
+            material.SetTexture("_CloudNoise", WorldArt.Load("cloud-noise"));
             material.enableInstancing = true;
             EditorUtility.SetDirty(material);
             return material;
@@ -779,6 +781,27 @@ namespace Wirenook.World.Editor
             renderer.lightProbeUsage = LightProbeUsage.Off;
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             return drawn;
+        }
+
+        /// <summary>
+        /// The same thing at two levels of detail: level 0 close to, level 1 once it is less than
+        /// <paramref name="share"/> of the view's height. <paramref name="draw"/> builds each and returns what draws it.
+        /// </summary>
+        public void Levels(GameObject target, float share, Func<int, Renderer[]> draw)
+        {
+            Renderer[] near = draw(0), far = draw(1);
+            var group = Get<LODGroup>(target);
+            group.fadeMode = LODFadeMode.None;
+            group.SetLODs(new[] { new LOD(share, near), new LOD(0f, far) });
+            group.RecalculateBounds();
+            EditorUtility.SetDirty(group);
+        }
+
+        /// <summary>Whether this is a thing's far self, which is never drawn while the near one is.</summary>
+        public static bool IsFar(Renderer renderer)
+        {
+            LODGroup group = renderer.GetComponentInParent<LODGroup>(true);
+            return group != null && group.GetLODs().Skip(1).Any(level => level.renderers.Contains(renderer));
         }
 
         // ---- sound that is simply there ----
