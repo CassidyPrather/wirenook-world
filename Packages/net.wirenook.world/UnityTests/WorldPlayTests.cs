@@ -540,17 +540,19 @@ namespace Wirenook.World.UnityTests
             Assert.AreNotEqual(SkillClock.Complete, State(check), "marble does not break for being hit");
             UnityEngine.Object.Destroy(blow);
 
-            GameObject ice = Loose(Centre(chill), SkillTags.Cold, SkillTags.Freezer);
+            // With what is on the bench beyond the fire.
+            const string bench = "World/Index/Tool Bench/";
+            Touch(bench + "Creamsicle", chill);
             yield return Until(() => State(chill) == SkillClock.Complete, 6f);
             Assert.AreEqual(SkillClock.Complete, State(chill), "it freezes");
-            UnityEngine.Object.Destroy(ice);
-            blow = Loose(Centre(check), SkillTags.Damage, SkillTags.DamageBlunt);
+            Rest(bench + "Creamsicle");
+            Touch(bench + "Mallet", check);
             yield return Until(() => State(check) == SkillClock.Complete, 3f);
             Assert.AreEqual(SkillClock.Complete, State(check), "frozen, it breaks");
             yield return Until(() => Shown(panel + "/Screen"), 2f);
             Assert.IsTrue(Shown(panel + "/Screen"));
             Assert.IsFalse(Shown(panel + "/Cover"));
-            UnityEngine.Object.Destroy(blow);
+            Rest(bench + "Mallet");
 
             // The secret room, which nothing in the world leads to.
             Type(panel, "https://wirenook.net/adam-carpenter/");
@@ -571,6 +573,41 @@ namespace Wirenook.World.UnityTests
         }
 
         [UnityTest]
+        public IEnumerator TheStyleBenchMakesWhatItIsTold()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheStyleBenchMakesWhatItIsToldPlayed();
+        }
+
+        private static IEnumerator TheStyleBenchMakesWhatItIsToldPlayed()
+        {
+            const string bench = "World/Style/Bench";
+            UdonBehaviour udon = Udon(bench, "set");
+            var thing = GameObject.Find(bench + "/Shown/Thing").GetComponent<MeshFilter>();
+            var skin = thing.GetComponent<MeshRenderer>();
+            yield return null;
+            Mesh knot = thing.sharedMesh;
+            Assert.Greater(knot.vertexCount, 1000, "a knot, worked out");
+
+            Bounds before = knot.bounds;
+            Press(bench + "/Desk/Lobes More");
+            yield return null;
+            Assert.AreEqual(5, Value<int[]>(udon, "set")[3]);
+            Assert.AreNotEqual(before, thing.sharedMesh.bounds, "with one more lobe it is another knot");
+
+            Press(bench + "/Shape 2");
+            Press(bench + "/Desk/Surface mosaic");
+            Press(bench + "/Desk/Tint 4");
+            for (int i = 0; i < 12; i++) Press(bench + "/Desk/Metal More");
+            yield return null;
+            Assert.AreNotEqual(knot, thing.sharedMesh, "and the rabbit is not a knot");
+            Assert.AreEqual("mosaic", skin.material.GetTexture("_MainTex").name);
+            Assert.AreEqual(1f, skin.material.GetFloat("_Metal"), 0.001f, "a number stops at its end");
+        }
+
+        [UnityTest]
         public IEnumerator OnlyWhatCanBeSeenIsDrawn()
         {
             OpenWorld();
@@ -581,7 +618,8 @@ namespace Wirenook.World.UnityTests
 
         private static bool Drawn(string path)
         {
-            return GameObject.Find(path).GetComponentsInChildren<Renderer>().Any(renderer => renderer.enabled);
+            return GameObject.Find(path).GetComponentsInChildren<Renderer>()
+                .Any(renderer => renderer.enabled && renderer.GetComponentInParent<VRC.SDK3.Components.VRCPickup>() == null);
         }
 
         private static IEnumerator OnlyWhatCanBeSeenIsDrawnPlayed()

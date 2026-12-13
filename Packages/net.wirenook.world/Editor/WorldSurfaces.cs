@@ -255,6 +255,8 @@ namespace Wirenook.World.Editor
                     if (!renderer.enabled || renderer.CompareTag("EditorOnly")) continue;
                     Material material = renderer.sharedMaterial;
                     if (material == null) continue;
+                    // Fog has no surface: on a computer its mesh is only where to look, and a sheet of it says itself that it lies over.
+                    if (material.shader.name == "Wirenook/World/Fog") continue;
 
                     var held = new HashSet<(int, int)>();
                     for (Transform at = renderer.transform; at != null; at = at.parent)

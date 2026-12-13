@@ -94,9 +94,16 @@ namespace Wirenook.World.Editor
             At("51 moloch hills", "Moloch", new Vector3(3.9f, 1.75f, 3.9f), new Vector3(12f, 2.4f, 14f), 75f);
             At("52 seized", "Notice of Seizure", new Vector3(1.5f, 1.7f, -9f), new Vector3(0f, 2.2f, 5f), 75f);
             At("53 cohost", "Cohost", new Vector3(-4f, 1.8f, -9.5f), new Vector3(0f, 1.8f, 0f), 80f);
-            At("54 style", "Style", new Vector3(-8f, 3f, -8f), new Vector3(0f, 0.8f, 0f), 80f);
-            At("55 games", "Games", new Vector3(-7f, 2.4f, -9f), new Vector3(0f, 1.2f, 2f), 80f);
+            At("54 style", "Style", new Vector3(-9f, 2.6f, 4.4f), new Vector3(0f, 1.2f, 0f), 80f);
+            At("55 games", "Games", new Vector3(-6f, 1.9f, -7f), new Vector3(0.5f, 1.4f, 2f), 80f);
+            At("55b cabinet", "Games", new Vector3(0.7f, 1.6f, 3.4f), new Vector3(1.2f, 1.3f, 6f), 70f);
+            At("55c claw", "Games", new Vector3(-7f, 1.7f, 2.6f), new Vector3(-9.8f, 1.3f, 3.4f), 60f);
+            At("54b style bench", "Style", new Vector3(0f, 1.75f, -2.9f), new Vector3(0f, 1.1f, 0.5f), 75f);
+            At("54c style brief", "Style", new Vector3(3.6f, 1.7f, 2.6f), new Vector3(7.4f, 1.8f, 7.4f), 75f);
+            At("54d style palettes", "Style", new Vector3(3.6f, 1.7f, -2.6f), new Vector3(7.4f, 1.8f, -7.4f), 75f);
             At("56 guestbook", "Guestbook", new Vector3(-8f, 2.4f, -6f), new Vector3(0f, 1f, 1f), 80f);
+            At("56b guestbook behind", "Guestbook", new Vector3(0f, 1.9f, 0.4f), new Vector3(6f, 1f, 4f), 80f);
+            At("56c guestbook paver", "Guestbook", new Vector3(-1.5f, 1.9f, 0.4f), new Vector3(-6f, 0.8f, 4f), 80f);
             At("57 licenses", "Licenses", new Vector3(1f, 1.8f, -5f), new Vector3(0f, 1.7f, 6f), 80f);
             At("58 theater", "Theater", new Vector3(0f, 2.5f, 9f), new Vector3(0f, 2.5f, -8f), 75f);
             At("59 stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
@@ -121,6 +128,10 @@ namespace Wirenook.World.Editor
             At("77 blog without translation", "Blog", new Vector3(4f, 1.7f, 7f), new Vector3(8.4f, 1.8f, 12.4f), 75f);
             At("77 coherence without coherence", "Coherence", new Vector3(3.6f, 1.7f, -5.5f), new Vector3(-0.5f, 1.8f, 0f), 80f);
             At("77 attention without attention", "Attention", new Vector3(2.5f, 2.2f, -4f), new Vector3(0f, 0.9f, 0f), 70f);
+            At("76 index without attention", "Index", new Vector3(0f, 1.7f, 6f), new Vector3(-14f, 6f, 24f), 85f);
+            At("79 cabbages without coherence", "Index", new Vector3(0f, 1.7f, 0f), new Vector3(4f, 7f, 9f), 80f);
+            At("79 large", "Index", new Vector3(8f, 1.7f, 8f), new Vector3(8f + 6.2f, 3.4f, 8f + 7.9f), 50f);
+            At("04 tool bench", "Index", new Vector3(9.9f, 1.75f, 11.5f), new Vector3(11.4f, 0.95f, 13.2f), 65f);
             At("72 night stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
 
             // The light rooms and the lab stand where they stood round the town's plaza, which is

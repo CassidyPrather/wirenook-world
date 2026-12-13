@@ -21,6 +21,100 @@ namespace Wirenook.World.Editor
             GameObject camp = index.transform.Find("Camp").gameObject;
             kit.Prop(camp, "Torch Stand", "torch-stand", new Vector3(0f, 0f, 4.3f), default, 1f, true);
             Torch(kit, camp, "Torch", new Vector3(0f, 1.32f, 4.3f));
+            ToolBench(kit, index);
+        }
+
+        /// <summary>
+        /// A bench beyond the fire, with something on it for every panel and every plant, for anybody whose avatar
+        /// carries nothing: between them, the torch and a head, they open all there are
+        /// (docs/GATES.md). Nothing says so.
+        /// </summary>
+        private static void ToolBench(WorldKit kit, GameObject index)
+        {
+            GameObject bench = kit.Node(index, "Tool Bench", new Vector3(11.4f, 0f, 13.2f), new Vector3(0f, 41f, 0f));
+            var made = new Shape();
+            made.Box(new Vector3(0f, 0.82f, 0f), new Vector3(2.6f, 0.07f, 0.62f), "wood");
+            made.Box(new Vector3(0f, 0.3f, 0.02f), new Vector3(2.3f, 0.04f, 0.46f), "wood-dark");
+            foreach (int x in new[] { -1, 1 })
+                foreach (int z in new[] { -1, 1 }) made.Box(new Vector3(x * 1.18f, 0.395f, z * 0.22f), new Vector3(0.08f, 0.79f, 0.08f), "wood-dark");
+            // What each stands in: a block with a slot, a jar, a glass.
+            float[] spots = { -1.05f, -0.62f, -0.2f, 0.2f, 0.6f, 1.02f };
+            made.Box(new Vector3(spots[0], 0.885f, 0f), new Vector3(0.24f, 0.06f, 0.24f), "wood-dark");
+            made.Prism(10, new Vector3(spots[1], 0.856f, 0f), 0.05f, 0.06f, 0.13f, "ice");
+            made.Prism(10, new Vector3(spots[2], 0.856f, 0f), 0.06f, 0.06f, 0.12f, "teal");
+            made.Prism(10, new Vector3(spots[3], 0.856f, 0f), 0.07f, 0.06f, 0.14f, "lilac-2");
+            made.Box(new Vector3(spots[4], 0.875f, 0f), new Vector3(0.2f, 0.04f, 0.12f), "brass");
+            Stands(kit, bench, "Drawn", made, "tool-bench");
+            Solid(kit, bench, "Top", new Vector3(0f, 0.43f, 0f), new Vector3(2.6f, 0.85f, 0.62f));
+
+            GameObject Made(string name, float x, float y, string text, Shape shape, Vector3 tip, Vector3 grip, params string[] tags)
+            {
+                GameObject tool = Tool(kit, bench, name, new Vector3(x, y, 0f), text, tip, grip, tags);
+                Stands(kit, tool, "Drawn", shape, "tool-" + Key(name));
+                return tool;
+            }
+
+            // A croquet mallet, head up.
+            var mallet = new Shape();
+            mallet.Prism(8, new Vector3(0f, -0.4f, 0f), 0.016f, 0.014f, 0.74f, "wood-light");
+            mallet.Prism(8, new Vector3(0f, -0.4f, 0f), 0.021f, 0.021f, 0.24f, "grey-dark");
+            Roll(mallet, new Vector3(0f, 0.37f, 0f), 0.27f, 0.055f, "wood", false);
+            foreach (int x in new[] { -1, 1 })
+            {
+                mallet.At(new Vector3(x * 0.09f, 0.37f, 0f), new Vector3(0f, 0f, 90f));
+                mallet.Prism(12, Vector3.down * 0.014f, 0.057f, 0.057f, 0.028f, "violet");
+                mallet.Home();
+            }
+            Made("Mallet", spots[0], 1.32f, "Mallet", mallet, new Vector3(0f, 0.37f, 0f), new Vector3(0.28f, 0.85f, 0.12f), SkillTags.Damage, SkillTags.DamageBlunt);
+
+            // A creamsicle, or whatever this orange is called.
+            var ice = new Shape();
+            ice.Box(new Vector3(0f, -0.06f, 0f), new Vector3(0.018f, 0.14f, 0.006f), "wood-light");
+            ice.Box(new Vector3(0f, 0.07f, 0f), new Vector3(0.062f, 0.15f, 0.03f), "orange", 0.1f);
+            ice.Box(new Vector3(0f, 0.153f, 0f), new Vector3(0.062f, 0.018f, 0.03f), "orange", 0.1f, 0.6f);
+            foreach (int x in new[] { -1, 1 }) ice.Box(new Vector3(x * 0.014f, 0.075f, 0f), new Vector3(0.007f, 0.11f, 0.036f), "peach");
+            ice.Box(new Vector3(0.022f, 0.156f, 0f), new Vector3(0.026f, 0.03f, 0.034f), "cream");
+            Made("Creamsicle", spots[1], 0.98f, "Creamsicle", ice, new Vector3(0f, 0.1f, 0f), new Vector3(0.1f, 0.3f, 0.08f), SkillTags.Cold, SkillTags.Freezer, SkillTags.Consumable, SkillTags.ConsumableFood);
+
+            // Scissors, points up: safer than the other way, in a jar.
+            var scissors = new Shape();
+            foreach (int x in new[] { -1, 1 })
+            {
+                scissors.At(Vector3.zero, new Vector3(0f, 0f, x * 5f));
+                scissors.Box(new Vector3(x * 0.004f, 0.075f, x * 0.003f), new Vector3(0.018f, 0.15f, 0.004f), "silver", 0f, 0.25f);
+                scissors.Box(new Vector3(-x * 0.008f, -0.02f, x * 0.003f), new Vector3(0.016f, 0.05f, 0.008f), "indigo");
+                scissors.Home();
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = i * Mathf.PI / 4f, b = a + Mathf.PI / 4f;
+                    var ring = new Vector3(-x * 0.028f, -0.075f, 0f);
+                    Pipe(scissors, ring + new Vector3(Mathf.Cos(a) * 0.022f, Mathf.Sin(a) * 0.03f, 0f), ring + new Vector3(Mathf.Cos(b) * 0.022f, Mathf.Sin(b) * 0.03f, 0f), 0.0065f, "indigo", 0f, 5);
+                }
+            }
+            scissors.Prism(6, new Vector3(0f, -0.004f, 0f), 0.006f, 0.006f, 0.008f, "brass");
+            Made("Scissors", spots[2], 1.04f, "Scissors", scissors, new Vector3(0f, 0.13f, 0f), new Vector3(0.12f, 0.28f, 0.08f), SkillTags.DamageSharp);
+
+            // A brush, loaded.
+            var brush = new Shape();
+            brush.Prism(8, new Vector3(0f, -0.16f, 0f), 0.006f, 0.013f, 0.22f, "wood");
+            brush.Prism(8, new Vector3(0f, 0.06f, 0f), 0.015f, 0.018f, 0.04f, "silver");
+            brush.Prism(8, new Vector3(0f, 0.1f, 0f), 0.018f, 0.022f, 0.035f, "cream");
+            brush.Prism(8, new Vector3(0f, 0.135f, 0f), 0.022f, 0.004f, 0.05f, "magenta", 0.2f);
+            Made("Paintbrush", spots[3], 1.06f, "Paintbrush", brush, new Vector3(0f, 0.16f, 0f), new Vector3(0.1f, 0.36f, 0.1f), SkillTags.Brush, SkillTags.Dye);
+
+            // A paper fan, open.
+            var fan = new Shape();
+            for (int i = 0; i < 12; i++)
+            {
+                Vector3 Rib(int k, float r) => new Vector3(Mathf.Sin((k - 6f) * 12f * Mathf.Deg2Rad) * r, Mathf.Cos((k - 6f) * 12f * Mathf.Deg2Rad) * r - 0.08f, k % 2 == 0 ? -0.006f : 0.006f);
+                fan.Face(new[] { Rib(i, 0.09f), Rib(i, 0.25f), Rib(i + 1, 0.25f), Rib(i + 1, 0.09f) }, new Vector3(0f, 0f, 1f), i % 4 < 2 ? "lavender" : "panel", 0f, true);
+                if (i % 2 == 0) Pipe(fan, new Vector3(0f, -0.1f, 0f), Rib(i, 0.25f), 0.003f, "wood-dark", 0f, 4);
+            }
+            fan.Prism(8, new Vector3(0f, -0.13f, 0f), 0.013f, 0.011f, 0.06f, "wood-dark");
+            Made("Fan", spots[4], 1.02f, "Fan", fan, new Vector3(0f, 0.1f, 0f), new Vector3(0.44f, 0.34f, 0.08f), SkillTags.Wind);
+
+            GameObject can = Tool(kit, bench, "Watering Can", new Vector3(spots[5], 1.06f, 0f), "Watering can", new Vector3(0f, 0.08f, -0.42f), new Vector3(0.28f, 0.28f, 0.6f), SkillTags.Water, SkillTags.Wet);
+            kit.Prop(can, "Can", "watering-can", Vector3.zero);
         }
 
         /// <summary>

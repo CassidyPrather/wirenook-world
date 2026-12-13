@@ -18,7 +18,18 @@ Only titles, dates and addresses are copied, and a broadsheet's nameplate and
 headline: the world shows names, and the words of a page stay on the page. The file is committed, so the world builds
 without the website beside it; run this again when the site gains a page.
 
-    python scripts/site-pages.py
+    python scripts/site-pages.py [--mode wet|mild|dry]
+
+The mode is what the world has on its shelves, after the site's own switch:
+
+  wet   everything (the default, as on the site)
+  mild  everything but the posts whose front matter has a `mood:`. No post has one yet; which
+        do, and what it says, is for whoever writes them to decide
+  dry   only the posts that say `dry: true`
+
+What is left out is left out here, so it is nowhere in the world at all, and the shelves close
+up round it. A post's `author:` and `mood:` are carried along for the world to use.
+Run scripts/site-atlas.py after it, and rebuild.
 """
 import json
 import os
@@ -78,6 +89,7 @@ PICTURES = {
     "grill-dithered": ("wirenook-grill.png", 1209, True),
     "grid-cone": ("grid-cone.png", 1024, False),
     "grid-square": ("grid-square.png", 900, False),
+    # The games' screenshots are added to these from the site's list of games.
     "volumetric-clouds": ("volumetric-clouds.png", 1024, False),
 }
 
@@ -94,11 +106,36 @@ def lojban(site, posts, reviews):
     titles = known.get("posts", {})
     out = {
         "paths": [{"en": en, "jbo": jbo} for en, jbo in known.get("paths", {}).items()],
-        "words": [{"en": en, "jbo": jbo} for en, jbo in known.get("words", {}).items()],
+        "words": [{"en": en, "jbo": jbo} for en, jbo in {
+            **{game["title"]: titles.get(game["path"]) or quoted(game["title"]) for game in games(site)},
+            **known.get("words", {}),
+        }.items()],
         "posts": [titles.get(post["path"].strip("/").split("/")[-1]) or quoted(post["title"]) for post in posts],
         "reviews": [quoted(review["title"]) for review in reviews],
     }
     LOJBAN.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def games(site):
+    """The games the site lists, in its order. What is inside an HTML comment there is delisted, and stays so here."""
+    text = (site / "content/games.md").read_text(encoding="utf-8")
+    text = text.split("\n---", 1)[1]  # past the front matter, which explains itself with examples
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    found = re.findall(r'\{\{<\s*game\s+"([^"]+)"\s+"([^"]+)"\s*>\}\}(.*?)\{\{<\s*/game', text, re.S)
+    return [{"path": slug, "title": title, "caption": re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", caption).strip()} for slug, title, caption in found]
+
+
+def brief(site):
+    """The designer's brief at the top of the press kit, quoted there verbatim: its points, and whose it is."""
+    matter = front_matter(site / "content/style.md")
+    points = re.search(r"^brief: \|\s*\n((?:[ \t]+.*\n?)*)", matter, re.M).group(1)
+    return {"points": [line.strip()[2:] for line in points.splitlines() if line.strip()], "by": field(matter, "brief_by")}
+
+
+def palettes(site):
+    """The colours the press kit samples from the art, a row for each thing they are from."""
+    kit = tomllib.loads((site / "data/press_kit.toml").read_text(encoding="utf-8"))
+    return [{"title": row["alt"], "colors": row["colors"]} for row in kit["palette"]]
 
 
 def copy_pictures(site):
@@ -106,7 +143,8 @@ def copy_pictures(site):
 
     folder = ROOT / "Packages/net.wirenook.world/Textures/site"
     folder.mkdir(parents=True, exist_ok=True)
-    for name, (source, limit, pixels) in PICTURES.items():
+    screens = {"game-" + game["path"]: (f"blog/reflections/{game['path']}.png", 512, False) for game in games(site)}
+    for name, (source, limit, pixels) in {**PICTURES, **screens}.items():
         image = Image.open(site / "static/images/wirenook" / source).convert("RGBA")
         if max(image.size) > limit:
             scale = limit / max(image.size)
@@ -121,7 +159,16 @@ def copy_pictures(site):
                 target.write_bytes(before)
 
 
+def shown(entry, mode):
+    """Whether a post is one for that mode."""
+    return mode == "wet" or (entry["dry"] if mode == "dry" else not entry["mood"])
+
+
 def main():
+    mode = sys.argv[sys.argv.index("--mode") + 1] if "--mode" in sys.argv else "wet"
+    if mode not in ("wet", "mild", "dry"):
+        print(f"site-pages: no mode {mode}; it is wet, mild or dry", file=sys.stderr)
+        return 2
     site = Path(os.environ.get("CASS_WEBSITE", ROOT.parent.parent.parent / "cass-website")).resolve()
     content = site / "content"
     if not content.is_dir():
@@ -153,6 +200,11 @@ def main():
         date = (field(matter, "date") or "")[:10]
         title = field(matter, "title") or path.stem
         tags = field(matter, "tags") or ""
+        about = {
+            "dry": (field(matter, "dry") or "").lower() == "true",
+            "mood": field(matter, "mood") or "",
+            "author": field(matter, "author") or "",
+        }
         if section == "reviews" or '"review"' in tags or "'review'" in tags:
             site_name = nested(matter, "review", "site") or (relative.parts[1] if section == "reviews" else "blog")
             verdict = nested(matter, "review", "recommended")
@@ -164,6 +216,7 @@ def main():
                 "site": site_name,
                 "recommended": verdict,
                 "rating": rating,
+                **about,
             })
         else:
             posts.append({
@@ -173,15 +226,17 @@ def main():
                 "section": section,
                 "reflection": '"reflection"' in tags,
                 "theme": field(matter, "theme") or "",
+                **about,
             })
             head = newsprint(path)
             if head:
                 posts[-1]["newsprint"] = head
 
+    posts, reviews = [p for p in posts if shown(p, mode)], [r for r in reviews if shown(r, mode)]
     copy_pictures(site)
     posts.sort(key=lambda p: (p["date"], p["path"]))
     reviews.sort(key=lambda r: (r["date"], r["path"]))
-    out = {"pages": pages, "posts": posts, "reviews": reviews}
+    out = {"mode": mode, "pages": pages, "posts": posts, "reviews": reviews, "games": games(site), "brief": brief(site), "palettes": palettes(site)}
     text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
     SPEC.write_text(text, encoding="utf-8", newline="\n")
     lojban(site, posts, reviews)

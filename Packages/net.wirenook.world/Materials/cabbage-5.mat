@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: cabbage-5
-  m_Shader: {fileID: 4800000, guid: 79e94f153faf34e4595855425f51ad6e, type: 3}
+  m_Shader: {fileID: 4800000, guid: bd1f03019ea440549a50117fae8ab1ea, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -23,22 +23,34 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _CloudNoise:
+        m_Texture: {fileID: 2800000, guid: 92ab82422417ffb4098f4daf8f9a27be, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CloudPanorama:
+        m_Texture: {fileID: 2800000, guid: c568664dbf8d2034787f91cf5195d592, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 0
+    - _Degree: 5
     - _Fade: 0
     - _Manifold: 1
     - _Pixel: 2
-    - _Rate: 0.3
+    - _Rate: 17
+    - _Second: 6
     - _Sway: 40
     - _Turn: 45
     - _Where: 3
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Cool: {r: 0.4509804, g: 0.95686275, b: 1, a: 1}
     - _Light: {r: 0.84313726, g: 0.9843137, b: 1, a: 1}
     - _LightDir: {r: 0.4, g: 0.8, b: -0.3, a: 0}
     - _NightLight: {r: 0.45, g: 0.39999998, b: 0.95, a: 1}
     - _NightShadow: {r: 0.02, g: 0.02, b: 0.079999976, a: 1}
     - _Shadow: {r: 0.42745098, g: 0.17254902, b: 0.58431375, a: 1}
+    - _Warm: {r: 1, g: 0.8392157, b: 0.9607843, a: 1}
   m_BuildTextureStacks: []

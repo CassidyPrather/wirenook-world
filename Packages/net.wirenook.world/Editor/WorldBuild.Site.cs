@@ -150,17 +150,6 @@ namespace Wirenook.World.Editor
             "\n" +
             "\u2014 Percy Shelley, \"Ozymandias\", 1819 edition";
 
-        /// <summary>A bench in the site's colours: a seat for two facing its -Z side (towards the middle, turned so).</summary>
-        private static void Sofa(WorldKit kit, GameObject parent, string name, Vector3 at, Vector3 angles)
-        {
-            GameObject sofa = kit.Node(parent, name, at, angles);
-            kit.Box(sofa, "Base", kit.Grain("blue"), new Vector3(0f, 0.2f, 0f), new Vector3(2.2f, 0.4f, 0.8f));
-            kit.Box(sofa, "Cushion", kit.Grain("panel"), new Vector3(0f, 0.45f, -0.04f), new Vector3(2.1f, 0.1f, 0.7f), default, false);
-            kit.Box(sofa, "Back", kit.Grain("blue"), new Vector3(0f, 0.65f, 0.34f), new Vector3(2.2f, 0.5f, 0.12f));
-            for (int side = 0; side < 2; side++)
-                Sit(kit, sofa, "Place " + side, new Vector3(side == 0 ? -0.5f : 0.5f, 0.5f, -0.05f), new Vector3(0f, 180f, 0f));
-        }
-
         /// <summary>An icosahedron in pink wire, two metres across, as on the home page's pylon.</summary>
         private static Mesh Icosahedron()
         {
@@ -196,7 +185,6 @@ namespace Wirenook.World.Editor
             dither.SetColor("_Shadow", WorldArt.Colour("indigo"));
             dither.SetColor("_Light", WorldArt.Colour("ice"));
             dither.SetFloat("_Pixel", 2f);
-            dither.SetFloat("_Manifold", 0f);
             dither.SetFloat("_Cull", (float)CullMode.Back);
             dither.renderQueue = (int)RenderQueue.AlphaTest;
             EditorUtility.SetDirty(dither);
@@ -263,19 +251,9 @@ namespace Wirenook.World.Editor
             };
             for (int i = 0; i < paths.Length; i++)
             {
-                Material skin = kit.Shaded("cabbage-" + paths[i].degree, "Wirenook/World/Dither");
-                skin.SetColor("_Shadow", WorldArt.Colour("violet"));
-                skin.SetColor("_Light", WorldArt.Colour("ice"));
-                skin.SetFloat("_Pixel", 2f);
-                skin.SetFloat("_Manifold", 1f);
-                skin.SetFloat("_Turn", 45f);
-                skin.SetFloat("_Sway", 40f);
-                skin.SetFloat("_Rate", 0.2f + i * 0.05f);
-                skin.SetFloat("_Cull", (float)CullMode.Off);
-                InSky(skin, 2);
-
+                Material skin = CabbageSkin(kit, "cabbage-" + paths[i].degree, paths[i].degree, 11f + i * 3f, 4f + i);
                 GameObject body = kit.Node(cabbages, "Cabbage " + paths[i].degree, paths[i].from, default, Vector3.one * 7f);
-                kit.Get<MeshFilter>(body).sharedMesh = WorldArt.Manifold(paths[i].degree, 9, 10);
+                kit.Get<MeshFilter>(body).sharedMesh = Wirenook.Coherence.Editor.CoherenceKit.Mesh("manifold-" + paths[i].degree);
                 MeshRenderer shown = kit.Get<MeshRenderer>(body);
                 shown.sharedMaterial = skin;
                 shown.shadowCastingMode = ShadowCastingMode.Off;
@@ -424,20 +402,6 @@ namespace Wirenook.World.Editor
 
             GameObject door = kit.Node(ring, "Strange Pear", new Vector3(0f, 0f, -0.6f), new Vector3(0f, 180f, 0f));
             kit.Get<VRCPortalMarker>(door).roomId = "wrld_4434d5df-75ca-4b41-a0ff-201836ef02e7";
-        }
-
-        /// <summary>
-        /// /licenses/: the page's title and its first sentence, then whose work everything here
-        /// carries and under what terms, a board each for the world (read from CREDITS.md as it is
-        /// built, so the board says what the file says), the packages and the avatars.
-        /// </summary>
-        private static void Licenses(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page, Floor(kit, "checker"));
-            List<string> world = Credits("CREDITS.md");
-            // The rest is the world's own, under the repository's licence (CREDITS.md's first line).
-            world.Insert(0, "Source: " + ReadWorld().source + " (AGPL-3.0-or-later)");
-            CreditsBoard(kit, page, "World", new Vector3(0f, 0f, 6.6f), world, true);
         }
 
         /// <summary>A wall of credits, read from its -Z side: so many to a column, the columns side by side.</summary>

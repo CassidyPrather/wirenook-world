@@ -84,8 +84,8 @@ namespace Wirenook.World.Editor
                     Gates = new[] { (E, 1), (S, 1), (N, 1), (W, 1) }, Build = Cohost },
                 new Room { Name = "Style", Path = "/style/", Wide = 3, Deep = 3,
                     Gates = new[] { (W, 1), (N, 1), (S, 1), (E, 1) }, Build = StyleKit },
-                new Room { Name = "Games", Path = "/games/", Wide = 3, Deep = 3,
-                    Gates = new[] { (S, 1), (W, 1), (E, 1) }, Build = Games },
+                new Room { Name = "Games", Path = "/games/", Wide = 3, Deep = 2,
+                    Gates = new[] { (S, 1), (W, 0), (E, 0) }, Build = Games },
                 new Room { Name = "Guestbook", Path = "/guestbook/", Wide = 3, Deep = 2, Secret = true, Style = "works",
                     Gates = new[] { (S, 1), (N, 1), (E, 0), (W, 0) }, Build = Guestbook },
                 new Room { Name = "Licenses", Path = "/licenses/", Wide = 3, Deep = 2,
@@ -283,6 +283,7 @@ namespace Wirenook.World.Editor
 
             islands.skyThings = SkyThings(kit, world, out GameObject[] skyThingsOf).transform;
             islands.skyThingsOf = skyThingsOf;
+            Fog(kit);
             islands.backstage = Backstage(kit, world, islands);
 
             // What is drawn for each room: everything in it that the build left switched on.
@@ -292,7 +293,9 @@ namespace Wirenook.World.Editor
             var lampsFrom = new List<int> { 0 };
             foreach (Room room in _rooms)
             {
-                shown.AddRange(room.Node.GetComponentsInChildren<Renderer>(true).Where(renderer => renderer.enabled && kit.Keeps(renderer)));
+                // What can be carried goes where it is carried to, so it is left on; away from here the shell hides it.
+                shown.AddRange(room.Node.GetComponentsInChildren<Renderer>(true).Where(renderer => renderer.enabled && kit.Keeps(renderer) &&
+                    renderer.GetComponentInParent<VRC.SDK3.Components.VRCPickup>(true) == null));
                 lamps.AddRange(room.Node.GetComponentsInChildren<Light>(true).Where(light => light.enabled && kit.Keeps(light) && light.lightmapBakeType != LightmapBakeType.Baked));
                 shownFrom.Add(shown.Count);
                 lampsFrom.Add(lamps.Count);

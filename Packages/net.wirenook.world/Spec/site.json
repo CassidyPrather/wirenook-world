@@ -1,4 +1,5 @@
 {
+ "mode": "wet",
  "pages": [
   {
    "path": "/adam-carpenter/",
@@ -98,7 +99,10 @@
    "date": "2022-12-18",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/a-people-oriented-bulletin-board/",
@@ -106,7 +110,10 @@
    "date": "2023-07-07",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/saying-ignorance/",
@@ -114,7 +121,10 @@
    "date": "2023-07-07",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tarot/",
@@ -122,7 +132,10 @@
    "date": "2023-07-08",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/those-close/",
@@ -130,7 +143,10 @@
    "date": "2023-07-08",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/new-outfit/",
@@ -138,7 +154,10 @@
    "date": "2023-07-09",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/i-started-using-spotify/",
@@ -146,7 +165,10 @@
    "date": "2023-07-10",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/knife-goat/",
@@ -154,7 +176,10 @@
    "date": "2023-07-16",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/having-a-weird-brass-craving/",
@@ -162,7 +187,10 @@
    "date": "2023-07-21",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/highly-illegal-vket-tour/",
@@ -170,7 +198,10 @@
    "date": "2023-07-31",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/reading-poetry/",
@@ -178,7 +209,10 @@
    "date": "2023-08-04",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/autonomy-is-trash/",
@@ -186,7 +220,10 @@
    "date": "2023-09-08",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/growing-old/",
@@ -194,7 +231,10 @@
    "date": "2023-11-03",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/youtube-content-churn/",
@@ -202,7 +242,10 @@
    "date": "2024-01-07",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/surrounded-by-beauty/",
@@ -210,7 +253,10 @@
    "date": "2024-02-26",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/you-cant-make-this-up/",
@@ -218,7 +264,10 @@
    "date": "2024-02-26",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/vrchat-a-case-study-in-accessibility/",
@@ -226,7 +275,10 @@
    "date": "2024-03-29",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cohost-fiscals/",
@@ -234,7 +286,10 @@
    "date": "2024-04-08",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sportsmanship/",
@@ -242,7 +297,10 @@
    "date": "2024-05-19",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/again/",
@@ -250,7 +308,10 @@
    "date": "2024-06-24",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mythology-aesthetics/",
@@ -258,7 +319,10 @@
    "date": "2024-07-18",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/how-i-like-to-buy-commissions/",
@@ -266,7 +330,10 @@
    "date": "2024-08-07",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/rudolphing/",
@@ -274,7 +341,10 @@
    "date": "2024-08-07",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/whelp-cohost-shutting-down/",
@@ -282,7 +352,10 @@
    "date": "2024-09-13",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/bye-everyone-and-thank-you/",
@@ -290,7 +363,10 @@
    "date": "2024-10-01",
    "section": "cohost",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/welcome-to-my-blog/",
@@ -298,7 +374,10 @@
    "date": "2026-07-21",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/prove-it/",
@@ -306,7 +385,10 @@
    "date": "2026-07-28",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": true,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ai-learning/",
@@ -314,7 +396,10 @@
    "date": "2026-08-09",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cli-legibility/",
@@ -322,7 +407,10 @@
    "date": "2026-08-09",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": true,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/social-agents/",
@@ -330,7 +418,10 @@
    "date": "2026-08-15",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/agency-vs-replayability/",
@@ -338,7 +429,10 @@
    "date": "2026-08-16",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/agreeable-policies/",
@@ -346,7 +440,10 @@
    "date": "2026-08-16",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/vrc-dev-stack/",
@@ -354,7 +451,10 @@
    "date": "2026-08-18",
    "section": "",
    "reflection": false,
-   "theme": "wirenook-vrchat"
+   "theme": "wirenook-vrchat",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/moloch/",
@@ -363,6 +463,9 @@
    "section": "",
    "reflection": false,
    "theme": "fake-news",
+   "dry": true,
+   "mood": "",
+   "author": "",
    "newsprint": {
     "paper": "The Independent Tribunal",
     "motto": "LET THERE BE LIGHT",
@@ -381,7 +484,10 @@
    "date": "2026-08-20",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/moloch-css-gen/",
@@ -389,7 +495,10 @@
    "date": "2026-08-21",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/rapid-proto-good/",
@@ -397,7 +506,10 @@
    "date": "2026-08-21",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/beauty/",
@@ -405,7 +517,10 @@
    "date": "2026-08-24",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/flock/",
@@ -413,7 +528,10 @@
    "date": "2026-09-03",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/navier-stokes/",
@@ -421,7 +539,10 @@
    "date": "2026-09-08",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": true,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/vrc-ai/",
@@ -429,7 +550,10 @@
    "date": "2026-10-06",
    "section": "",
    "reflection": false,
-   "theme": "wirenook-vrchat"
+   "theme": "wirenook-vrchat",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/october-2026-inflection/",
@@ -437,7 +561,10 @@
    "date": "2026-10-31",
    "section": "",
    "reflection": false,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/amoeba/",
@@ -445,7 +572,10 @@
    "date": "2026-11-10",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/kitchen-garden/",
@@ -453,7 +583,10 @@
    "date": "2026-11-10",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/leitmotif/",
@@ -461,7 +594,10 @@
    "date": "2026-11-10",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sand-nomad/",
@@ -469,7 +605,10 @@
    "date": "2026-11-10",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/space-trucking/",
@@ -477,7 +616,10 @@
    "date": "2026-11-10",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/small-hours/",
@@ -485,7 +627,10 @@
    "date": "2026-11-11",
    "section": "reflections",
    "reflection": true,
-   "theme": ""
+   "theme": "",
+   "dry": false,
+   "mood": "",
+   "author": ""
   }
  ],
  "reviews": [
@@ -495,7 +640,10 @@
    "date": "2018-05-25",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/frozen-synapse-2/",
@@ -503,7 +651,10 @@
    "date": "2018-09-13",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/7-wonders/",
@@ -511,7 +662,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/agricola/",
@@ -519,7 +673,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/apples-to-apples/",
@@ -527,7 +684,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ascension-deckbuilding-game/",
@@ -535,7 +695,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ascension-realms-unraveled/",
@@ -543,7 +706,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/bang-the-dice-game/",
@@ -551,7 +717,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/blood-rage/",
@@ -559,7 +728,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/captain-sonar/",
@@ -567,7 +739,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/carcassonne/",
@@ -575,7 +750,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cards-against-humanity/",
@@ -583,7 +761,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/castles-of-mad-king-ludwig/",
@@ -591,7 +772,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/catacombs/",
@@ -599,7 +783,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/checkers/",
@@ -607,7 +794,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/chess/",
@@ -615,7 +805,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/citadel-of-blood/",
@@ -623,7 +816,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/citadels-the-dark-city/",
@@ -631,7 +827,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/citadels/",
@@ -639,7 +838,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/clank-a-deck-building-adventure/",
@@ -647,7 +849,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/clank-in-space-a-deck-building-adventure/",
@@ -655,7 +860,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/codenames/",
@@ -663,7 +871,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/coup-rebellion-g54/",
@@ -671,7 +882,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/deception-murder-in-hong-kong/",
@@ -679,7 +893,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/descent-journeys-in-the-dark-second-edition/",
@@ -687,7 +904,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dinosaur-island/",
@@ -695,7 +915,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dominant-species/",
@@ -703,7 +926,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dominion-dark-ages/",
@@ -711,7 +937,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dominion-seaside/",
@@ -719,7 +948,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dominion-second-edition/",
@@ -727,7 +959,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dominion/",
@@ -735,7 +970,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dungeon-lords/",
@@ -743,7 +981,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/farkle/",
@@ -751,7 +992,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/gaia-project/",
@@ -759,7 +1003,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/gkr-heavy-hitters/",
@@ -767,7 +1014,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/gloomhaven/",
@@ -775,7 +1025,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/kemet/",
@@ -783,7 +1036,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/king-of-tokyo/",
@@ -791,7 +1047,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/lords-of-waterdeep/",
@@ -799,7 +1058,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/machi-koro/",
@@ -807,7 +1069,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mage-knight-board-game-the-lost-legion-expansion/",
@@ -815,7 +1080,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mage-knight-board-game/",
@@ -823,7 +1091,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mansions-of-madness-second-edition/",
@@ -831,7 +1102,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mascarade/",
@@ -839,7 +1113,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/modern-art/",
@@ -847,7 +1124,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/monopoly/",
@@ -855,7 +1135,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/munchkin/",
@@ -863,7 +1146,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/my-little-scythe/",
@@ -871,7 +1157,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mysterium/",
@@ -879,7 +1168,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mythology-the-game/",
@@ -887,7 +1179,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/one-deck-dungeon-forest-of-shadows/",
@@ -895,7 +1190,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/one-deck-dungeon/",
@@ -903,7 +1201,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/order-of-the-stick-adventure-game-the-dungeon-of-dorukan/",
@@ -911,7 +1212,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/pandemic-legacy-season-1/",
@@ -919,7 +1223,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/pandemic/",
@@ -927,7 +1234,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/rattlebones/",
@@ -935,7 +1245,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/root/",
@@ -943,7 +1256,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/scythe/",
@@ -951,7 +1267,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/secret-hitler/",
@@ -959,7 +1278,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/spirit-island-branch-claw/",
@@ -967,7 +1289,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/spirit-island/",
@@ -975,7 +1300,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/star-realms-crisis-bases-battleships/",
@@ -983,7 +1311,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/star-realms-crisis-fleets-fortresses/",
@@ -991,7 +1322,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/star-realms-scenarios/",
@@ -999,7 +1333,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/star-realms/",
@@ -1007,7 +1344,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/terraforming-mars/",
@@ -1015,7 +1355,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-castles-of-burgundy/",
@@ -1023,7 +1366,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-manhattan-project-chain-reaction/",
@@ -1031,7 +1377,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-palace-of-mad-king-ludwig/",
@@ -1039,7 +1388,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-resistance-avalon/",
@@ -1047,7 +1399,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tic-tac-toe/",
@@ -1055,7 +1410,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tragedy-looper/",
@@ -1063,7 +1421,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/valeria-card-kingdoms/",
@@ -1071,7 +1432,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/vast-the-crystal-caverns/",
@@ -1079,7 +1443,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/yahtzee/",
@@ -1087,7 +1454,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/zombies/",
@@ -1095,7 +1465,10 @@
    "date": "2018-10-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/a-connecticut-yankee-in-king-arthurs-court/",
@@ -1103,7 +1476,10 @@
    "date": "2018-10-15",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/steins-gate/",
@@ -1111,7 +1487,10 @@
    "date": "2018-10-15",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cenotaph-road-cenotaph-road-1/",
@@ -1119,7 +1498,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/crime-and-punishment/",
@@ -1127,7 +1509,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/eragon-the-inheritance-cycle-1/",
@@ -1135,7 +1520,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/flatland-a-romance-of-many-dimensions/",
@@ -1143,7 +1531,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/forging-the-darksword-the-darksword-trilogy-1/",
@@ -1151,7 +1542,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/master-of-the-five-magics-magic-by-the-numbers-1/",
@@ -1159,7 +1553,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/niebla/",
@@ -1167,7 +1564,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/roadmarks/",
@@ -1175,7 +1575,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/secret-of-the-sixth-magic-magic-by-the-numbers-2/",
@@ -1183,7 +1586,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-alchemyst-the-secrets-of-the-immortal-nicholas-flamel-1/",
@@ -1191,7 +1597,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-bean-trees-greer-family-1/",
@@ -1199,7 +1608,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-catcher-in-the-rye/",
@@ -1207,7 +1619,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-complete-sherlock-holmes/",
@@ -1215,7 +1630,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-crucible/",
@@ -1223,7 +1641,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-hitchhikers-guide-to-the-galaxy-the-hitchhikers-guide-to/",
@@ -1231,7 +1652,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-scarlet-letter/",
@@ -1239,7 +1663,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-sorcerers-skull-cenotaph-road-2/",
@@ -1247,7 +1674,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/walden-or-life-in-the-woods/",
@@ -1255,7 +1685,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/wizards-first-rule-sword-of-truth-1/",
@@ -1263,7 +1696,10 @@
    "date": "2018-10-17",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/freedom-planet/",
@@ -1271,7 +1707,10 @@
    "date": "2018-10-18",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ftl-faster-than-light/",
@@ -1279,7 +1718,10 @@
    "date": "2018-10-18",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/heat-signature/",
@@ -1287,7 +1729,10 @@
    "date": "2018-10-18",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/20xx/",
@@ -1295,7 +1740,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/age-of-mythology-ex-tale-of-the-dragon/",
@@ -1303,7 +1751,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/age-of-mythology-extended-edition/",
@@ -1311,7 +1762,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dark-soulstm-prepare-to-die-edition/",
@@ -1319,7 +1773,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/fault-milestone-one/",
@@ -1327,7 +1784,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/magicite/",
@@ -1335,7 +1795,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/momodora-reverie-under-the-moonlight/",
@@ -1343,7 +1806,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/risk-of-rain-2013/",
@@ -1351,7 +1817,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/speedrunners/",
@@ -1359,7 +1828,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tales-of-majeyal/",
@@ -1367,7 +1839,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/total-war-rome-ii-emperor-edition/",
@@ -1375,7 +1850,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/warframe/",
@@ -1383,7 +1861,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/we-know-the-devil/",
@@ -1391,7 +1872,10 @@
    "date": "2018-10-24",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/an-illustrated-book-of-bad-arguments/",
@@ -1399,7 +1883,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dandelion-wine/",
@@ -1407,7 +1894,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/darkhouse-experiment-in-terror-1/",
@@ -1415,7 +1905,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dragonlance-chronicles-dragonlance-1-3/",
@@ -1423,7 +1916,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/nine-algorithms-that-changed-the-future-the-ingenious-ideas/",
@@ -1431,7 +1927,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/of-mice-and-men/",
@@ -1439,7 +1938,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-great-gatsby/",
@@ -1447,7 +1949,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-pigman-the-pigman-1/",
@@ -1455,7 +1960,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-stranger/",
@@ -1463,7 +1971,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-turn-of-the-screw/",
@@ -1471,7 +1982,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/thinking-in-numbers-on-life-love-meaning-and-math/",
@@ -1479,7 +1993,10 @@
    "date": "2018-10-28",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/a-christmas-carol/",
@@ -1487,7 +2004,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/a-spell-for-chameleon-xanth-1/",
@@ -1495,7 +2015,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/artemis-fowl-artemis-fowl-1/",
@@ -1503,7 +2026,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/conan-conan-1-ace-edition/",
@@ -1511,7 +2037,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/firedrake-dragonrealm-1/",
@@ -1519,7 +2048,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ice-dragon-dragonrealm-2/",
@@ -1527,7 +2059,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-arctic-incident-artemis-fowl-2/",
@@ -1535,7 +2070,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-giver-giver-1/",
@@ -1543,7 +2081,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-hunger-games-the-hunger-games-1/",
@@ -1551,7 +2092,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-lightning-thief-percy-jackson-and-the-olympians-1/",
@@ -1559,7 +2103,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "5"
+   "rating": "5",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-shadow-of-sorcery/",
@@ -1567,7 +2114,10 @@
    "date": "2018-10-30",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dead-cells/",
@@ -1575,7 +2125,10 @@
    "date": "2018-11-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sonic-mania/",
@@ -1583,7 +2136,10 @@
    "date": "2018-11-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/transistor/",
@@ -1591,7 +2147,10 @@
    "date": "2018-11-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/undertale/",
@@ -1599,7 +2158,10 @@
    "date": "2018-11-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-cay-the-cay-1/",
@@ -1607,7 +2169,10 @@
    "date": "2018-12-05",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mistborn-the-final-empire-mistborn-1/",
@@ -1615,7 +2180,10 @@
    "date": "2018-12-29",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-god-delusion-a-study-of-religious-belief-and-skepticism/",
@@ -1623,7 +2191,10 @@
    "date": "2019-02-04",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/turtles-all-the-way-down/",
@@ -1631,7 +2202,10 @@
    "date": "2019-02-10",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/infinifactory/",
@@ -1639,7 +2213,10 @@
    "date": "2019-02-13",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/lord-of-the-flies/",
@@ -1647,7 +2224,10 @@
    "date": "2019-02-13",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/puyo-puyotmtetris/",
@@ -1655,7 +2235,10 @@
    "date": "2019-02-13",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/animal-farm/",
@@ -1663,7 +2246,10 @@
    "date": "2019-02-14",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/opus-magnum/",
@@ -1671,7 +2257,10 @@
    "date": "2019-03-05",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/nier-automatatm/",
@@ -1679,7 +2268,10 @@
    "date": "2019-03-12",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/objects-in-space/",
@@ -1687,7 +2279,10 @@
    "date": "2019-03-12",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/freckle-juice/",
@@ -1695,7 +2290,10 @@
    "date": "2019-03-16",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/how-to-eat-fried-worms/",
@@ -1703,7 +2301,10 @@
    "date": "2019-03-16",
    "site": "goodreads",
    "recommended": null,
-   "rating": "3"
+   "rating": "3",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-city-of-ember-book-of-ember-1/",
@@ -1711,7 +2312,10 @@
    "date": "2019-03-16",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/where-the-red-fern-grows/",
@@ -1719,7 +2323,10 @@
    "date": "2019-03-16",
    "site": "goodreads",
    "recommended": null,
-   "rating": "1"
+   "rating": "1",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/a-war-of-whispers/",
@@ -1727,7 +2334,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/azul/",
@@ -1735,7 +2345,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/betrayal-at-house-on-the-hill/",
@@ -1743,7 +2356,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cat-lady/",
@@ -1751,7 +2367,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/catan/",
@@ -1759,7 +2378,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/coal-baron/",
@@ -1767,7 +2389,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/cockroach-poker/",
@@ -1775,7 +2400,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/concordia/",
@@ -1783,7 +2411,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dungeon-derby/",
@@ -1791,7 +2422,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dungeon-petz/",
@@ -1799,7 +2433,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dwar7s-fall-empires-expansion/",
@@ -1807,7 +2444,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dwar7s-fall/",
@@ -1815,7 +2455,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/evolution/",
@@ -1823,7 +2466,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/flick-em-up/",
@@ -1831,7 +2477,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/grifters/",
@@ -1839,7 +2488,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/hive-pocket/",
@@ -1847,7 +2499,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/innovation/",
@@ -1855,7 +2510,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mystic-vale/",
@@ -1863,7 +2521,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/one-night-ultimate-werewolf/",
@@ -1871,7 +2532,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/pandemic-contagion/",
@@ -1879,7 +2543,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/pandemic-rising-tide/",
@@ -1887,7 +2554,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/parks/",
@@ -1895,7 +2565,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/potion-explosion/",
@@ -1903,7 +2576,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/shadows-over-camelot/",
@@ -1911,7 +2587,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sheriff-of-nottingham/",
@@ -1919,7 +2598,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sorcerer/",
@@ -1927,7 +2609,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/splendor/",
@@ -1935,7 +2620,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/summoner-wars/",
@@ -1943,7 +2631,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-thing-infection-at-outpost-31/",
@@ -1951,7 +2642,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/vindication/",
@@ -1959,7 +2653,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/wingspan/",
@@ -1967,7 +2664,10 @@
    "date": "2019-04-01",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/six-of-crows-six-of-crows-1/",
@@ -1975,7 +2675,10 @@
    "date": "2019-05-02",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/symphony-of-shifting-tides/",
@@ -1983,7 +2686,10 @@
    "date": "2019-05-06",
    "site": "goodreads",
    "recommended": null,
-   "rating": "5"
+   "rating": "5",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tilt-brush/",
@@ -1991,7 +2697,10 @@
    "date": "2019-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/analogue-a-hate-story/",
@@ -1999,7 +2708,10 @@
    "date": "2019-05-09",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/xcom-2/",
@@ -2007,7 +2719,10 @@
    "date": "2019-05-31",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/age-of-empires-ii-2013/",
@@ -2015,7 +2730,10 @@
    "date": "2019-09-05",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/factorio/",
@@ -2023,7 +2741,10 @@
    "date": "2019-09-05",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/stardew-valley/",
@@ -2031,7 +2752,10 @@
    "date": "2019-09-05",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/into-the-breach/",
@@ -2039,7 +2763,10 @@
    "date": "2019-11-17",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/noita/",
@@ -2047,7 +2774,10 @@
    "date": "2019-12-25",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/quantum-league-open-beta/",
@@ -2055,7 +2785,10 @@
    "date": "2020-02-23",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/deep-rock-galactic/",
@@ -2063,7 +2796,10 @@
    "date": "2020-04-27",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/islanders/",
@@ -2071,7 +2807,10 @@
    "date": "2020-04-27",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/risk-of-rain-2/",
@@ -2079,7 +2818,10 @@
    "date": "2020-04-27",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/xcom-chimera-squad/",
@@ -2087,7 +2829,10 @@
    "date": "2020-04-27",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ai-the-somnium-files/",
@@ -2095,7 +2840,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/airships-conquer-the-skies/",
@@ -2103,7 +2851,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/bad-north-jotunn-edition/",
@@ -2111,7 +2862,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/crying-suns/",
@@ -2119,7 +2873,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/hades/",
@@ -2127,7 +2884,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/rise-of-nations-extended-edition/",
@@ -2135,7 +2895,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/tabletop-simulator/",
@@ -2143,7 +2906,10 @@
    "date": "2020-05-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/hardspace-shipbreaker/",
@@ -2151,7 +2917,10 @@
    "date": "2020-06-17",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/outer-wilds/",
@@ -2159,7 +2928,10 @@
    "date": "2020-08-16",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/teardown/",
@@ -2167,7 +2939,10 @@
    "date": "2020-11-02",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/darkfever-fever-1/",
@@ -2175,7 +2950,10 @@
    "date": "2020-12-14",
    "site": "goodreads",
    "recommended": null,
-   "rating": "5"
+   "rating": "5",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/age-of-empires-ii-definitive-edition/",
@@ -2183,7 +2961,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/apex-legends/",
@@ -2191,7 +2972,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/endless-spacetm-2/",
@@ -2199,7 +2983,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/everhood/",
@@ -2207,7 +2994,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/overland/",
@@ -2215,7 +3005,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/return-of-the-obra-dinn/",
@@ -2223,7 +3016,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/rift-wizard/",
@@ -2231,7 +3027,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/spiritfarer-farewell-edition/",
@@ -2239,7 +3038,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/titanfall-2/",
@@ -2247,7 +3049,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/twilight-town-a-cyberpunk-day-in-life/",
@@ -2255,7 +3060,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/umineko-when-they-cry-answer-arcs/",
@@ -2263,7 +3071,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/umineko-when-they-cry-question-arcs/",
@@ -2271,7 +3082,10 @@
    "date": "2021-06-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/5d-chess-with-multiverse-time-travel/",
@@ -2279,7 +3093,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/hyperrogue/",
@@ -2287,7 +3104,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mindustry/",
@@ -2295,7 +3115,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/omori/",
@@ -2303,7 +3126,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sid-meiers-civilization-v/",
@@ -2311,7 +3137,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/simmiland/",
@@ -2319,7 +3148,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/total-war-warhammer-ii/",
@@ -2327,7 +3159,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/valheim/",
@@ -2335,7 +3170,10 @@
    "date": "2021-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/timelie/",
@@ -2343,7 +3181,10 @@
    "date": "2021-07-01",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dyson-sphere-program/",
@@ -2351,7 +3192,10 @@
    "date": "2021-07-11",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/house-of-suns/",
@@ -2359,7 +3203,10 @@
    "date": "2021-09-09",
    "site": "goodreads",
    "recommended": null,
-   "rating": "5"
+   "rating": "5",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/revelation-space-the-inhibitor-sequence-1/",
@@ -2367,7 +3214,10 @@
    "date": "2021-09-24",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/starbound/",
@@ -2375,7 +3225,10 @@
    "date": "2021-09-26",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/lemnis-gate/",
@@ -2383,7 +3236,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/outer-wilds-echoes-of-the-eye/",
@@ -2391,7 +3247,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/quantum-league/",
@@ -2399,7 +3258,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/slipways/",
@@ -2407,7 +3269,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/snkrx/",
@@ -2415,7 +3280,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-house-in-fata-morgana/",
@@ -2423,7 +3291,10 @@
    "date": "2021-10-03",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/subnautica-below-zero/",
@@ -2431,7 +3302,10 @@
    "date": "2021-10-10",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/getting-over-it-with-bennett-foddy/",
@@ -2439,7 +3313,10 @@
    "date": "2021-10-18",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/mobius-front-83/",
@@ -2447,7 +3324,10 @@
    "date": "2021-11-26",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/consider-phlebas-culture-1/",
@@ -2455,7 +3335,10 @@
    "date": "2021-12-08",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-hydrogen-sonata-culture-10/",
@@ -2463,7 +3346,10 @@
    "date": "2021-12-08",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/praey-for-the-gods/",
@@ -2471,7 +3357,10 @@
    "date": "2021-12-27",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/terraria/",
@@ -2479,7 +3368,10 @@
    "date": "2022-01-08",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/seabed/",
@@ -2487,7 +3379,10 @@
    "date": "2022-02-08",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/seabed/",
@@ -2495,7 +3390,10 @@
    "date": "2022-02-09",
    "site": "vndb",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/webbed/",
@@ -2503,7 +3401,10 @@
    "date": "2022-02-18",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/use-of-weapons-culture-3/",
@@ -2511,7 +3412,10 @@
    "date": "2022-03-06",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/elden-ring/",
@@ -2519,7 +3423,10 @@
    "date": "2022-03-11",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/sekirotm-shadows-die-twice/",
@@ -2527,7 +3434,10 @@
    "date": "2022-03-11",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/no-mans-sky/",
@@ -2535,7 +3445,10 @@
    "date": "2022-06-20",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ovr-advanced-settings/",
@@ -2543,7 +3456,10 @@
    "date": "2023-06-11",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/kimi-to-kanojo-to-kanojo-no-koi/",
@@ -2551,7 +3467,10 @@
    "date": "2023-06-24",
    "site": "vndb",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/ovr-toolkit/",
@@ -2559,7 +3478,10 @@
    "date": "2023-07-06",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/xsoverlay/",
@@ -2567,7 +3489,10 @@
    "date": "2023-07-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/flowers-for-algernon/",
@@ -2575,7 +3500,10 @@
    "date": "2023-09-16",
    "site": "goodreads",
    "recommended": null,
-   "rating": "4"
+   "rating": "4",
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/into-the-radius-vr/",
@@ -2583,7 +3511,10 @@
    "date": "2023-10-14",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/unferat/",
@@ -2591,7 +3522,10 @@
    "date": "2024-04-07",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/pathologic-is-the-best-video-game-ever/",
@@ -2599,7 +3533,10 @@
    "date": "2024-04-08",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/bad-end-theater/",
@@ -2607,7 +3544,10 @@
    "date": "2024-06-26",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/deadeye-deepfake-simulacrum/",
@@ -2615,7 +3555,10 @@
    "date": "2024-06-30",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/core-keeper/",
@@ -2623,7 +3566,10 @@
    "date": "2025-02-22",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/7-days-to-end-with-you/",
@@ -2631,7 +3577,10 @@
    "date": "2025-03-29",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/dredge/",
@@ -2639,7 +3588,10 @@
    "date": "2025-03-29",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/arco/",
@@ -2647,7 +3599,10 @@
    "date": "2025-04-06",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/eliza/",
@@ -2655,7 +3610,10 @@
    "date": "2026-03-04",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/eliza/",
@@ -2663,7 +3621,10 @@
    "date": "2026-03-04",
    "site": "vndb",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/working-effectively-with-legacy-code/",
@@ -2671,7 +3632,10 @@
    "date": "2026-08-06",
    "site": "goodreads",
    "recommended": null,
-   "rating": "2"
+   "rating": "2",
+   "dry": true,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/metal-garden/",
@@ -2679,7 +3643,10 @@
    "date": "2026-08-16",
    "site": "blog",
    "recommended": null,
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/big-walk/",
@@ -2687,7 +3654,10 @@
    "date": "2026-08-26",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/enter-the-chronosphere/",
@@ -2695,7 +3665,10 @@
    "date": "2026-10-05",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/the-excavation-of-hobs-barrow/",
@@ -2703,7 +3676,10 @@
    "date": "2026-10-07",
    "site": "steam",
    "recommended": "false",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
   },
   {
    "path": "/blog/passenger-x-princess-no-hope-must-die/",
@@ -2711,7 +3687,93 @@
    "date": "2026-10-28",
    "site": "steam",
    "recommended": "true",
-   "rating": null
+   "rating": null,
+   "dry": false,
+   "mood": "",
+   "author": ""
+  }
+ ],
+ "games": [
+  {
+   "path": "sand-nomad",
+   "title": "Sand Nomad",
+   "caption": "Why do bartering mechanics suck?"
+  },
+  {
+   "path": "space-trucking",
+   "title": "Space Trucking",
+   "caption": "Classic POC for Cor's dream game"
+  },
+  {
+   "path": "amoeba",
+   "title": "AmoebaRL",
+   "caption": "Remastered 2021 game-jam entry"
+  },
+  {
+   "path": "small-hours",
+   "title": "Small Hours",
+   "caption": "What kind of puzzle do you think I like? (not this...)"
+  },
+  {
+   "path": "windfall",
+   "title": "Windfall",
+   "caption": "I guess we're doing Zachtronics now"
+  },
+  {
+   "path": "lantern-line",
+   "title": "Lantern Line",
+   "caption": "Tactics framework POC"
+  }
+ ],
+ "brief": {
+  "points": [
+   "Add orange. Orange is now officially a part of it. Specifically creamsicle orange, I'm calling it creamsi- wait it's not creamsicle. What do you call this orange?",
+   "Never put flowers / floral stuff into it, only leaves are allowed",
+   "No goth, you can't put gothic on it. No goths allowed. You can put gothic fonts, that's the only exception."
+  ],
+  "by": "https://pixel20012.github.io/"
+ },
+ "palettes": [
+  {
+   "title": "Lightmode wallpapers",
+   "colors": [
+    "#b0aed5",
+    "#898db8",
+    "#a88bbc",
+    "#7179a5",
+    "#d7dae6"
+   ]
+  },
+  {
+   "title": "Nightmode and dark wallpapers",
+   "colors": [
+    "#0b0c25",
+    "#13153f",
+    "#15086a",
+    "#645e77",
+    "#242949"
+   ]
+  },
+  {
+   "title": "Business wallpaper and d20 socket",
+   "colors": [
+    "#f3ecd5",
+    "#3288be",
+    "#50afc8",
+    "#5f37be",
+    "#95fae6",
+    "#6a3996"
+   ]
+  },
+  {
+   "title": "WNN wallpapers",
+   "colors": [
+    "#ff6600",
+    "#0693fa",
+    "#1a1a1a",
+    "#f7f7f7",
+    "#c0c0c0"
+   ]
   }
  ]
 }

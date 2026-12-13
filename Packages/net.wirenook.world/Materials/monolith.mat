@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: monolith
+  m_Shader: {fileID: 4800000, guid: 1431b95b16339404da998036ab4472f7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2470
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CloudNoise:
+        m_Texture: {fileID: 2800000, guid: 92ab82422417ffb4098f4daf8f9a27be, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CloudPanorama:
+        m_Texture: {fileID: 2800000, guid: c568664dbf8d2034787f91cf5195d592, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MoonTex:
+        m_Texture: {fileID: 2800000, guid: 3c02609d6a8fead4d8c9959e10d32308, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Column: 0.5
+    - _Dark: 0.62
+    - _Frames: 8
+    - _MoonSize: 0.07853982
+    - _Speed: 25
+    - _StarCells: 150
+    - _StarShare: 0.12
+    - _Where: 3
+    m_Colors:
+    - _MoonDir: {r: -0.67637706, g: 0.46947157, b: 0.5675478, a: 0}
+    - _MoonGlow: {r: 0.13039216, g: 0.0754902, b: 0.26078433, a: 0.35}
+    - _Star: {r: 0.90588236, g: 0.9882353, b: 1, a: 1}
+  m_BuildTextureStacks: []

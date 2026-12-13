@@ -45,6 +45,30 @@ namespace Wirenook.World.Editor
         {
             public SiteEntry[] posts;
             public SiteEntry[] reviews;
+            public SiteGame[] games;
+            public SiteBrief brief;
+            public SitePalette[] palettes;
+        }
+
+        [Serializable]
+        private class SitePalette
+        {
+            public string title;
+            public string[] colors;
+        }
+
+        [Serializable]
+        private class SiteGame
+        {
+            public string path, title, caption;
+        }
+
+        /// <summary>The designer's brief, as the press kit quotes it.</summary>
+        [Serializable]
+        private class SiteBrief
+        {
+            public string[] points;
+            public string by;
         }
 
         [Serializable]

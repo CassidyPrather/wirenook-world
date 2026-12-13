@@ -140,7 +140,7 @@ namespace Wirenook.World.Editor
         private static readonly string[] Worded =
         {
             "World/Tests/Rooms/Light Rooms/", "World/Tests/Rooms/Gallery/", "World/Tests/Rooms/Contact Lab/Board/Word ",
-            "World/VRChat/Street/Packages/Listing/Address", "World/Notice of Seizure/Notice/", "World/Index/Ozymandias/", "World/Index/Attendee Guide/", "World/Utopiya/", "World/Lazuli/Lectern/", "World/Licenses/", "World/Moloch/Breakfast/Front Page/",
+            "World/VRChat/Street/Packages/Listing/Address", "World/Notice of Seizure/Notice/", "World/Index/Ozymandias/", "World/Index/Attendee Guide/", "World/Utopiya/", "World/Lazuli/Lectern/", "World/Licenses/", "World/Games/", "World/Style/Brief/", "World/Style/Palettes/", "World/Guestbook/Sign/", "World/Moloch/Breakfast/Front Page/",
         };
 
         /// <summary>

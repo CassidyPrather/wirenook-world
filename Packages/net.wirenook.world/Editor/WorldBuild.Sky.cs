@@ -170,6 +170,8 @@ namespace Wirenook.World.Editor
             ofSky = Skies.Where(look => look.name != "night").Select(look => kit.Node(things, look.name)).ToArray();
             Drifters(kit, ofSky[0]);
             Cabbages(kit, ofSky[0]);
+            LooseCabbages(kit, things);
+            Monoliths(kit, things);
             return things;
         }
     }

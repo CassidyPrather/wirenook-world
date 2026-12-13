@@ -420,34 +420,5 @@ namespace Wirenook.World.Editor
                 }
             }
         }
-
-        // ---- the press kit, the games ----
-
-        /// <summary>/style/: the site's materials, as slabs to walk round and look along.</summary>
-        private static void StyleKit(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-            string[] samples = { "marble", "marble-lilac", "marble-rose", "marble-navy", "marble-amber", "marble-green", "onyx-teal", "terrazzo", "terrazzo-night", "checker", "mosaic", "plate" };
-            for (int i = 0; i < samples.Length; i++)
-            {
-                float bearing = 15f + i * 30f;
-                Vector3 at = Round(bearing / 360f) * 8.4f;
-                if (AtGate(Named(page.name), at * 1.4f, 0.3f)) continue;
-                GameObject stand = kit.Node(page, "Sample " + samples[i], at, new Vector3(0f, bearing, 0f));
-                kit.Box(stand, "Foot", kit.Grain("night-1"), new Vector3(0f, 0.15f, 0f), new Vector3(1.2f, 0.3f, 1.2f));
-                kit.Box(stand, "Slab", kit.Surface(samples[i]), new Vector3(0f, 1.15f, 0f), new Vector3(1f, 1.7f, 0.16f));
-            }
-        }
-
-        /// <summary>/games/: an arcade of them.</summary>
-        private static void Games(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page, Floor(kit, "carpet", "violet"), Floor(kit, "terrazzo-night"));
-        }
-
-        private static void Guestbook(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page, Floor(kit, "asphalt"), Floor(kit, "concrete"));
-        }
     }
 }
