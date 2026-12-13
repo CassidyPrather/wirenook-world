@@ -44,6 +44,7 @@ Material:
     - _LiftSlope: 0
     - _Loose: 0
     - _Metal: 0
+    - _Regards: 0
     - _Sky: 0.35
     m_Colors:
     - _Color: {r: 0.49019608, g: 0.47058824, b: 0.57254905, a: 1}

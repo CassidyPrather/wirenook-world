@@ -137,7 +137,12 @@ namespace Wirenook.World.Editor
         private static Material AtlasMaterial(WorldKit kit, string name, string picture, int largest)
         {
             WorldArt.Composed(picture, largest);
-            return kit.Pane(name, Color.white, picture, (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true, 0f, false, null, null, WorldKit.LiftPicture);
+            Material cards = kit.Pane(name, Color.white, picture, (int)RenderQueue.Geometry, BlendMode.One, BlendMode.Zero, true, 0f, false, null, null, WorldKit.LiftPicture);
+            // The same cards in lojban, for while nothing is translated.
+            AtlasGrid grid = name == "posts" ? ReadAtlas().posts : ReadAtlas().reviews;
+            cards.SetTexture("_Other", WorldArt.Composed(picture + "-jbo", largest));
+            cards.SetVector("_Cells", new Vector4(grid.columns, (float)grid.height / grid.cellHeight, 0f, 0f));
+            return cards;
         }
 
         private static GameObject Arrival(WorldKit kit, GameObject parent, string name, Vector3 at, float bearing)

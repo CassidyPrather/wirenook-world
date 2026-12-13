@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using Wirenook.Coherence.Editor;
 
 namespace Wirenook.World.Editor
 {
@@ -96,7 +97,9 @@ namespace Wirenook.World.Editor
                 trim.Prism(8, new Vector3(x, 2.28f, 0f), 0.2f, 0f, 0.16f, style.Trim);
                 Solid(kit, piece, side < 0 ? "Wall West" : "Wall East", new Vector3(side * half, 1.2f, 0f), new Vector3(0.2f, 2.4f, 8f));
             }
-            RunMains(trim, new Vector3(-half - 0.16f, -0.62f, -Half), new Vector3(-half - 0.16f, -0.62f, Half), Vector3.up);
+            var mains = new KitShape();
+            RunMains(mains, style, new[] { new Vector3(-half - 0.16f, -0.62f, -Half), new Vector3(-half - 0.16f, -0.62f, Half) }, Vector3.up, 0.2f, 0);
+            DrawKit(kit, piece, "Mains", mains, "bridge-" + style.Name);
             batch.Draw(kit, piece, "bridge-" + style.Name, true);
             Solid(kit, piece, "Ground", new Vector3(0f, -0.25f, 0f), new Vector3(half * 2f, 0.5f, 8f));
         }
@@ -262,13 +265,12 @@ namespace Wirenook.World.Editor
             }
 
             // The mains: along the west wall, and over the arch behind its moulding.
-            const float pipes = 2.3f, over = 3.05f;
-            float near = -HallWide + 0.2f;
-            RunMains(trim, new Vector3(near, pipes, -Half), new Vector3(near, pipes, -2.3f), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(near, pipes, 2.3f), new Vector3(near, pipes, Half), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(near, pipes, -2.3f), new Vector3(near, over, -1.75f), Vector3.up, 0.13f, false);
-            RunMains(trim, new Vector3(near, over, -1.75f), new Vector3(near, over, 1.75f), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(near, over, 1.75f), new Vector3(near, pipes, 2.3f), Vector3.up, 0.13f, false);
+            const float pipes = 2.3f, over = 3.08f;
+            float near = -HallWide + 0.23f;
+            var mains = new KitShape();
+            RunMains(mains, style, new[] { new Vector3(near, pipes, -Half), new Vector3(near, pipes, -2.3f), new Vector3(near, over, -1.75f), new Vector3(near, over, 1.75f), new Vector3(near, pipes, 2.3f), new Vector3(near, pipes, Half) },
+                Vector3.up, 0.13f, 0, 2, 4);
+            DrawKit(kit, piece, "Mains", mains, "hall-" + style.Name);
 
             Vault(batch[Indoors(kit, style, style.Vault, 2.2f)], trim, HallWide, -Half, Half, style.Trim);
             // A lamp on a chain.
@@ -441,12 +443,10 @@ namespace Wirenook.World.Editor
 
             // The mains turn the corner along the outside walls, over the windows.
             const float pipes = 2.3f, over = 4f, near = w - 0.14f;
-            RunMains(trim, new Vector3(-near, pipes, -Half), new Vector3(-near, pipes, -2.3f), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(-near, pipes, -2.3f), new Vector3(-near, over, -1.7f), Vector3.up, 0.13f, false);
-            RunMains(trim, new Vector3(-near, over, -1.7f), new Vector3(-near, over, near), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(-near, over, near), new Vector3(1.7f, over, near), Vector3.up, 0.13f);
-            RunMains(trim, new Vector3(1.7f, over, near), new Vector3(2.3f, pipes, near), Vector3.up, 0.13f, false);
-            RunMains(trim, new Vector3(2.3f, pipes, near), new Vector3(Half, pipes, near), Vector3.up, 0.13f);
+            var mains = new KitShape();
+            RunMains(mains, style, new[] { new Vector3(-near, pipes, -Half), new Vector3(-near, pipes, -2.3f), new Vector3(-near, over, -1.7f), new Vector3(-near, over, near), new Vector3(1.7f, over, near),
+                new Vector3(2.3f, pipes, near), new Vector3(Half, pipes, near) }, Vector3.up, 0.13f, 0, 2, 3, 5);
+            DrawKit(kit, piece, "Mains", mains, "corner-" + style.Name);
             batch.Draw(kit, piece, "corner-" + style.Name);
             Solid(kit, piece, "Ground", new Vector3(0f, -0.25f, 0f), new Vector3(8f, 0.5f, 8f));
         }

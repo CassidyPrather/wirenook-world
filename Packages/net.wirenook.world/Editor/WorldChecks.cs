@@ -172,7 +172,7 @@ namespace Wirenook.World.Editor
             return InScene<TextMesh>(scene)
                 .Select(words => PathOf(words.transform))
                 // A gate has the URL on it that it goes to, and behind, the URL it is at.
-                .Where(path => !(path.Contains("/Gate") && path.EndsWith("/Url Back", StringComparison.Ordinal)) && path != "World/VRChat/Apartment/Url Back")
+                .Where(path => !(path.Contains("/Gate") && (path.EndsWith("/Url Back", StringComparison.Ordinal) || path.EndsWith("/Url Back Jbo", StringComparison.Ordinal))) && !path.StartsWith("World/VRChat/Apartment/Url Back", StringComparison.Ordinal))
                 .Where(path => !Worded.Any(allowed => path.StartsWith(allowed, StringComparison.Ordinal)) &&
                                !(path.StartsWith("World/VRChat/Street/Packages/Stall ", StringComparison.Ordinal) && path.EndsWith("/Sign/Name", StringComparison.Ordinal)) &&
                                !(path.Contains("/Pedestal ") && path.EndsWith("/Sign/Label", StringComparison.Ordinal)))

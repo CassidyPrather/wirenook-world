@@ -41,7 +41,7 @@ namespace Wirenook.World.Editor
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
         private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse),
             typeof(DayNight), typeof(NightSwitch), typeof(Drifter), typeof(WinterCabbage), typeof(Quantum), typeof(Spin),
-            typeof(RangeLesson), typeof(BloodType), typeof(Islands), typeof(Gate) };
+            typeof(RangeLesson), typeof(BloodType), typeof(Islands), typeof(Gate), typeof(Mains), typeof(Console), typeof(MapModel) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()
@@ -200,6 +200,7 @@ namespace Wirenook.World.Editor
 
             var kit = new WorldKit(scene);
             GameObject world = kit.Node(null, "World");
+            StartMains(kit);
 
             DayNight dayNight = SkyAndSun(kit, world);
             _dayNight = dayNight;
@@ -228,6 +229,7 @@ namespace Wirenook.World.Editor
             lens.allowHDR = false;
             descriptor.ReferenceCamera = reference;
             PostProcessing(kit, world, reference, dayNight);
+            FinishMains(kit, world, islands);
             // The descriptor brings a Pipeline Manager with it, and the world's id lives there. It
             // comes from Spec/world.json, so a scene made afresh is still the same world on VRChat.
             var pipeline = kit.Get<VRC.Core.PipelineManager>(world);

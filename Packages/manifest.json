@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "net.wirenook.contacts": "file:../../contacts/Packages/net.wirenook.contacts",
+    "net.wirenook.coherence": "file:../../wirenook-assets/Packages/net.wirenook.coherence",
     "com.unity.ai.navigation": "1.1.5",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.ide.visualstudio": "2.0.29",

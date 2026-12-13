@@ -27,6 +27,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 468ed34f7775eb84db6c5e9717a13481, type: 3}
         m_Scale: {x: 6, y: 6}
         m_Offset: {x: 0, y: 0}
+    - _Other:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 0
@@ -38,6 +42,7 @@ Material:
     - _Where: 8
     - _ZWrite: 0
     m_Colors:
+    - _Cells: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 0.45, g: 0.96, b: 1, a: 0.5}
     - _Scroll: {r: 0.03, g: 0.02, b: 0, a: 0}
   m_BuildTextureStacks: []

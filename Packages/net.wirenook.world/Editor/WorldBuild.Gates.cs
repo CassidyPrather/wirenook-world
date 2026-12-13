@@ -27,26 +27,28 @@ namespace Wirenook.World.Editor
             public string Trim, Leaf, Glow;
             /// <summary>What stands in the niches of its halls.</summary>
             public string[] Things;
+            /// <summary>Which mains run along its halls (Mains.cs): not every way carries everything.</summary>
+            public int[] Mains;
         }
 
         internal static readonly Style[] Styles =
         {
             new Style { Name = "marble", Floor = ("terrazzo", "lilac-4"), Border = ("marble-navy", null), Wall = ("marble", null), Vault = ("plaster", "lilac-4"),
-                Trim = "brass", Leaf = "indigo", Glow = "glow-lavender", Things = new[] { "bunny", "cone", "icosahedron", "urn" } },
+                Trim = "brass", Leaf = "indigo", Glow = "glow-lavender", Things = new[] { "bunny", "cone", "icosahedron", "urn" }, Mains = new[] { 0, 1, 3 } },
             new Style { Name = "library", Floor = ("parquet", null), Border = ("marble-green", null), Wall = ("plaster", "cream"), Vault = ("plaster", "paper"),
-                Trim = "wood-dark", Leaf = "wood", Glow = "glow-warm", Things = new[] { "books", "books", "bunny", "urn" } },
+                Trim = "wood-dark", Leaf = "wood", Glow = "glow-warm", Things = new[] { "books", "books", "bunny", "urn" }, Mains = new[] { 2, 0 } },
             new Style { Name = "porch", Floor = ("parquet", "wood"), Border = ("parquet", "wood-dark"), Wall = ("plaster", "paper"), Vault = ("plaster", "ice"),
-                Trim = "paper", Leaf = "teal", Glow = "glow-warm", Things = new[] { "urn", "books", "barrel", "urn" } },
+                Trim = "paper", Leaf = "teal", Glow = "glow-warm", Things = new[] { "urn", "books", "barrel", "urn" }, Mains = new[] { 1, 0 } },
             new Style { Name = "seized", Floor = ("carpet", "night-3"), Border = ("marble-green", null), Wall = ("marble", "lilac-3"), Vault = ("plaster", "night-3"),
-                Trim = "brass", Leaf = "soot", Glow = "glow-red", Things = new[] { "cone", "crate", "crate", "cone" } },
+                Trim = "brass", Leaf = "soot", Glow = "glow-red", Things = new[] { "cone", "crate", "crate", "cone" }, Mains = new[] { 3 } },
             new Style { Name = "cohost", Floor = ("checker", "cohost-white"), Border = ("plaster", "cohost-cherry"), Wall = ("plaster", "cohost-white"), Vault = ("plaster", "cohost-mango"),
-                Trim = "cohost-cherry", Leaf = "cohost-strawberry", Glow = "glow-orange", Things = new[] { "bunny", "urn", "bunny", "books" } },
+                Trim = "cohost-cherry", Leaf = "cohost-strawberry", Glow = "glow-orange", Things = new[] { "bunny", "urn", "bunny", "books" }, Mains = new[] { 4, 0 } },
             new Style { Name = "works", Floor = ("plate", null), Border = ("tactile", null), Wall = ("concrete", null), Vault = ("concrete", null),
-                Trim = "orange", Leaf = "grey-dark", Glow = "glow-cyan", Things = new[] { "crate", "barrel", "valve", "valve" } },
+                Trim = "orange", Leaf = "grey-dark", Glow = "glow-cyan", Things = new[] { "crate", "barrel", "valve", "valve" }, Mains = new[] { 0, 1, 2, 3, 4 } },
             new Style { Name = "velvet", Floor = ("carpet", "lilac-2"), Border = ("marble-amber", null), Wall = ("plaster", "violet"), Vault = ("plaster", "night-4"),
-                Trim = "brass", Leaf = "cohost-cherry", Glow = "glow-warm", Things = new[] { "urn", "bunny", "icosahedron", "urn" } },
+                Trim = "brass", Leaf = "cohost-cherry", Glow = "glow-warm", Things = new[] { "urn", "bunny", "icosahedron", "urn" }, Mains = new[] { 0, 4 } },
             new Style { Name = "utopiya", Floor = ("asphalt", "utopiya-line"), Border = ("concrete", "utopiya"), Wall = ("concrete", "grey-mid"), Vault = ("concrete", "utopiya-line"),
-                Trim = "utopiya", Leaf = "utopiya-black", Glow = "glow-red", Things = new[] { "crate", "icosahedron", "crate", "barrel" } },
+                Trim = "utopiya", Leaf = "utopiya-black", Glow = "glow-red", Things = new[] { "crate", "icosahedron", "crate", "barrel" }, Mains = new[] { 4, 0 } },
         };
 
         /// <summary>A floor out of doors, lifted over the body it lies on.</summary>
@@ -173,33 +175,6 @@ namespace Wirenook.World.Editor
             }
         }
 
-        /// <summary>The mains, in the order they run side by side: power, water, translation, coherence, attention. See docs/GATES.md.</summary>
-        internal static readonly (string name, string colour, float radius, float glow)[] Mains =
-        {
-            ("Power", "orange", 0.05f, 0f), ("Water", "signal-blue", 0.09f, 0f), ("Translation", "mint", 0.045f, 0.25f),
-            ("Coherence", "glow-cyan", 0.06f, 1f), ("Attention", "magenta", 0.04f, 0.2f),
-        };
-
-        /// <summary>The mains along a line, side by side across <paramref name="across"/>, with a bracket every so often.</summary>
-        private static void RunMains(Shape shape, Vector3 from, Vector3 to, Vector3 across, float apart = 0.2f, bool brackets = true)
-        {
-            for (int i = 0; i < Mains.Length; i++)
-            {
-                Vector3 aside = across * ((i - (Mains.Length - 1) * 0.5f) * apart);
-                Pipe(shape, from + aside, to + aside, Mains[i].radius, Mains[i].colour, Mains[i].glow);
-            }
-            if (!brackets) return;
-            int count = Mathf.Max(1, Mathf.RoundToInt(Vector3.Distance(from, to) / 2f));
-            Vector3 along = (to - from).normalized;
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 at = Vector3.Lerp(from, to, (i + 0.5f) / count);
-                Vector3 size = new Vector3(0.22f, 0.22f, 0.22f) + new Vector3(Mathf.Abs(across.x), Mathf.Abs(across.y), Mathf.Abs(across.z)) * ((Mains.Length - 1) * apart);
-                size -= new Vector3(Mathf.Abs(along.x), Mathf.Abs(along.y), Mathf.Abs(along.z)) * 0.16f;
-                shape.Box(at, size, "grey-dark");
-            }
-        }
-
         // ---- the gates ----
 
         /// <summary>
@@ -312,8 +287,19 @@ namespace Wirenook.World.Editor
                 Solid(kit, node, side < 0 ? "Pier Left" : "Pier Right", new Vector3(side * (DoorHalf + outer) * 0.5f, high * 0.5f, -deep * 0.5f), new Vector3(outer - DoorHalf, high, deep));
 
             Text label = kit.Label(node, "Url", url, new Vector3(0f, 4f, -deep - 0.1f), new Vector2(5.2f, 0.42f), "ice");
-            GameObject behind = kit.Words(node, "Url Back", back, new Vector3(0f, 4f, 0.1f), 0.32f, "ice", new Vector3(0f, 180f, 0f));
-            Fit(behind.GetComponent<TextMesh>(), 5.1f);
+            GameObject Behind(string name, string text)
+            {
+                GameObject words = kit.Words(node, name, text, new Vector3(0f, 4f, 0.1f), 0.32f, "ice", new Vector3(0f, 180f, 0f));
+                Fit(words.GetComponent<TextMesh>(), 5.1f);
+                return words;
+            }
+            GameObject behind = Behind("Url Back", back);
+            string path = back.Substring("https://wirenook.net".Length), other = LojbanPath(path);
+            if (other != path)
+            {
+                WhenWhole(Wirenook.World.Mains.Translation, behind);
+                WhenCut(Wirenook.World.Mains.Translation, Behind("Url Back Jbo", "https://wirenook.net" + other));
+            }
             return label;
         }
 

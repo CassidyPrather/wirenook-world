@@ -70,6 +70,14 @@ namespace Wirenook.World.Editor
             Way("32 to moloch", "Blog", N, 2);
             Way("33 to vrchat", "Index", W, 2);
             Way("34 to steam", "Blog", E, 3);
+            // A panel of each style, shut.
+            foreach (Style style in Styles)
+            {
+                Room room = _rooms.First(each => each.Style == style.Name);
+                Transform panel = room.Node.GetComponentsInChildren<Transform>(true).First(each => each.name == "Panel");
+                Vector3 front = panel.TransformPoint(new Vector3(-0.35f, 0.35f, -1.2f));
+                Still(kit, review, "78 panel " + style.Name, front, panel.position, 55f);
+            }
             Still(kit, review, "39 backstage", new Vector3(90f, -60f, -170f), new Vector3(0f, -20f, 60f), 75f);
 
             At("40 blog", "Blog", new Vector3(0f, 1.7f, -13f), new Vector3(0f, 1.6f, 6f), 80f);
@@ -104,6 +112,15 @@ namespace Wirenook.World.Editor
             At("69 translation", "Translation", new Vector3(-8f, 3f, -6f), new Vector3(0f, 1.5f, 1f), 80f);
             At("70 coherence", "Coherence", new Vector3(-9f, 3f, -9f), new Vector3(0f, 1.5f, 1f), 80f);
             At("71 attention", "Attention", new Vector3(-9f, 3f, -9f), new Vector3(0f, 1.5f, 1f), 80f);
+            At("73 power board", "Power", new Vector3(-4.6f, 1.7f, -1.6f), new Vector3(-6.4f, 1.1f, -4.4f), 70f);
+            At("74 attention table", "Attention", new Vector3(2.5f, 2.2f, -4f), new Vector3(0f, 0.9f, 0f), 70f);
+            At("75 coherence near", "Coherence", new Vector3(3.6f, 1.7f, -5.5f), new Vector3(-0.5f, 1.8f, 0f), 80f);
+            At("76 index without power", "Index", new Vector3(0f, 1.7f, -14f), new Vector3(0f, 3f, 0f));
+            At("76 index without water", "Index", new Vector3(5f, 2f, -8f), new Vector3(0f, 0.5f, 2f), 75f);
+            At("76 index without coherence", "Index", new Vector3(5f, 2f, -13f), new Vector3(0f, 1.5f, 2f), 75f);
+            At("77 blog without translation", "Blog", new Vector3(4f, 1.7f, 7f), new Vector3(8.4f, 1.8f, 12.4f), 75f);
+            At("77 coherence without coherence", "Coherence", new Vector3(3.6f, 1.7f, -5.5f), new Vector3(-0.5f, 1.8f, 0f), 80f);
+            At("77 attention without attention", "Attention", new Vector3(2.5f, 2.2f, -4f), new Vector3(0f, 0.9f, 0f), 70f);
             At("72 night stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
 
             // The light rooms and the lab stand where they stood round the town's plaza, which is
@@ -190,6 +207,7 @@ namespace Wirenook.World.Editor
             DayNight dayNight = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<DayNight>(true)).First();
             Islands islands = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Islands>(true)).First();
             islands.Apply();
+            Mains mains = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Mains>(true)).First();
 
             const int width = 1600, height = 900;
             var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
@@ -200,6 +218,12 @@ namespace Wirenook.World.Editor
                 islands.Look(camera.transform.position);
                 int sky = islands.here >= 0 ? islands.skyOf[islands.here] : 0;
                 dayNight.Pose(sky == 0 ? camera.name.Contains("night") ? 1 : 0 : sky + 1);
+
+                // "without power" in a name: with that main cut off.
+                int cut = System.Array.FindIndex(WorldBuild.Supplies, supply => camera.name.Contains("without " + supply.name.ToLowerInvariant()));
+                mains.Pose(cut);
+                Shader.SetGlobalVector("_UdonFaults", new Vector4(cut == Mains.Power ? 1f : 0f, cut == Mains.Water ? 1f : 0f, cut == Mains.Translation ? 1f : 0f, cut == Mains.Attention ? 1f : 0f));
+                Shader.SetGlobalFloat("_UdonIncoherence", cut == Mains.Coherence ? 1f : 0f);
 
                 camera.targetTexture = target;
                 // Twice: the first render of a view is what makes Unity put its letters in the font's texture.
@@ -216,6 +240,9 @@ namespace Wirenook.World.Editor
                 written.Add(path);
             }
 
+            mains.Pose(-1);
+            Shader.SetGlobalVector("_UdonFaults", Vector4.zero);
+            Shader.SetGlobalFloat("_UdonIncoherence", 0f);
             dayNight.Pose(0);
             Object.DestroyImmediate(picture);
             target.Release();

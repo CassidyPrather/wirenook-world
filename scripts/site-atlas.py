@@ -7,6 +7,7 @@ Reads Packages/net.wirenook.world/Spec/site.json (scripts/site-pages.py writes i
 
 - Textures/site/reviews.png: a card for every review, in the spec's order, then a numeral for
   every year the reviews span; Textures/site/posts.png: a card for every post, in the spec's order.
+  Beside each, the same in lojban (-jbo), from Spec/jbo.json.
 - Spec/site-atlas.json: the grid of each picture, so the generator finds a card by its place in
   the spec (cell i is column i % columns, row i // columns, counted from the top).
 
@@ -108,15 +109,8 @@ def numeral(draw, x, y, w, h, year):
 EDGES = {"steam": "night-4", "goodreads": "wood", "vndb": "harbour", "blog": "violet"}
 
 
-def main():
-    with open(os.path.join(ROOT, "Spec", "site.json"), encoding="utf-8") as f:
-        site = json.load(f)
-    out = os.path.join(ROOT, "Textures", "site")
-    os.makedirs(out, exist_ok=True)
-    grids = {}
-
-    # Reviews: 256 x 112 cells, 16 across; the years after them.
-    reviews = site["reviews"]
+def reviews_picture(reviews, titles, path):
+    """Reviews: 256 x 112 cells, 16 across; the years after them."""
     years = sorted({r["date"][:4] for r in reviews})
     cw, ch, cols = 256, 112, 16
     count = len(reviews) + len(years)
@@ -130,16 +124,17 @@ def main():
         x, y = (i % cols) * cw, (i // cols) * ch
         rec = r.get("recommended")
         mark = "mint" if rec in (True, "true") else "pink" if rec in (False, "false") else None
-        card(draw, x, y, cw, ch, r["title"], r["date"], mark, (20, 14, 3), EDGES.get(r.get("site"), "violet"))
+        card(draw, x, y, cw, ch, titles[i], r["date"], mark, (20, 14, 3), EDGES.get(r.get("site"), "violet"))
     for j, year in enumerate(years):
         i = len(reviews) + j
         numeral(draw, (i % cols) * cw, (i // cols) * ch, cw, ch, year)
-    picture.save(os.path.join(out, "reviews.png"), optimize=True)
-    grids["reviews"] = {"columns": cols, "cellWidth": cw, "cellHeight": ch, "width": picture.width,
-                        "height": picture.height, "count": len(reviews), "years": years}
+    picture.save(path, optimize=True)
+    return {"columns": cols, "cellWidth": cw, "cellHeight": ch, "width": picture.width,
+            "height": picture.height, "count": len(reviews), "years": years}
 
-    # Posts: 512 x 160 cells, 4 across.
-    posts = site["posts"]
+
+def posts_picture(posts, titles, path):
+    """Posts: 512 x 160 cells, 4 across."""
     cw, ch, cols = 512, 160, 4
     rows = (len(posts) + cols - 1) // cols
     height = 1
@@ -149,10 +144,28 @@ def main():
     draw = ImageDraw.Draw(picture)
     for i, p in enumerate(posts):
         mark = {"cohost": "magenta", "reflections": "lavender"}.get(p.get("section"), "cyan")
-        card(draw, (i % cols) * cw, (i // cols) * ch, cw, ch, p["title"], p["date"], mark, (34, 22, 2))
-    picture.save(os.path.join(out, "posts.png"), optimize=True)
-    grids["posts"] = {"columns": cols, "cellWidth": cw, "cellHeight": ch, "width": picture.width,
-                      "height": picture.height, "count": len(posts), "years": []}
+        card(draw, (i % cols) * cw, (i // cols) * ch, cw, ch, titles[i], p["date"], mark, (34, 22, 2))
+    picture.save(path, optimize=True)
+    return {"columns": cols, "cellWidth": cw, "cellHeight": ch, "width": picture.width,
+            "height": picture.height, "count": len(posts), "years": []}
+
+
+def main():
+    with open(os.path.join(ROOT, "Spec", "site.json"), encoding="utf-8") as f:
+        site = json.load(f)
+    with open(os.path.join(ROOT, "Spec", "jbo.json"), encoding="utf-8") as f:
+        jbo = json.load(f)
+    out = os.path.join(ROOT, "Textures", "site")
+    os.makedirs(out, exist_ok=True)
+    reviews, posts = site["reviews"], site["posts"]
+    grids = {
+        "reviews": reviews_picture(reviews, [r["title"] for r in reviews], os.path.join(out, "reviews.png")),
+        "posts": posts_picture(posts, [p["title"] for p in posts], os.path.join(out, "posts.png")),
+    }
+    # The same cards in lojban, cell for cell, for while the world's translation is cut off.
+    reviews_picture(reviews, jbo["reviews"], os.path.join(out, "reviews-jbo.png"))
+    posts_picture(posts, jbo["posts"], os.path.join(out, "posts-jbo.png"))
+    years = grids["reviews"]["years"]
 
     with open(os.path.join(ROOT, "Spec", "site-atlas.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(grids, f, indent=2)

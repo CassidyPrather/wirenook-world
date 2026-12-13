@@ -16,6 +16,8 @@ Shader "Wirenook/World/Pane"
         _Scroll ("Texture scroll per second (xy)", Vector) = (0, 0, 0, 0)
         _LiftSlope ("Lift, by slope (0, or -1 when lifted)", Float) = 0
         _Lift ("Lift, in steps of the depth buffer (0: none; less lies over more)", Float) = 0
+        [NoScaleOffset] _Other ("The same picture, untranslated", 2D) = "white" {}
+        _Cells ("How many cards across and down (0: it is never untranslated)", Vector) = (0, 0, 0, 0)
         [Enum(UnityEngine.Rendering.CompareFunction)] _Where ("Where the stencil's 64 is (8: anywhere, 3: in the sky)", Float) = 8
     }
     SubShader
@@ -42,7 +44,8 @@ Shader "Wirenook/World/Pane"
             #pragma multi_compile_instancing
             #include "UnityCG.cginc"
 
-            sampler2D _MainTex;
+            sampler2D _MainTex, _Other;
+            float4 _Cells, _UdonFaults;
             float4 _MainTex_ST;
             float4 _Scroll;
             float _Cutoff;
@@ -82,7 +85,16 @@ Shader "Wirenook/World/Pane"
             fixed4 frag(v2f i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                fixed4 colour = tex2D(_MainTex, i.uv) * UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
+                fixed4 picture = tex2D(_MainTex, i.uv);
+                if (_Cells.x > 0.5)
+                {
+                    // The translation main: each card goes over in its own time (Mains.cs).
+                    fixed4 other = tex2Dgrad(_Other, i.uv, ddx(i.uv), ddy(i.uv));
+                    float2 cell = floor(i.uv * _Cells.xy);
+                    float turn = frac(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453) * 0.9 + 0.05;
+                    picture = lerp(picture, other, step(turn, _UdonFaults.z));
+                }
+                fixed4 colour = picture * UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
                 clip(colour.a - _Cutoff);
                 UNITY_APPLY_FOG(i.fogCoord, colour);
                 return colour;

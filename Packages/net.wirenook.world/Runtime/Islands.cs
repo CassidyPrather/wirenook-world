@@ -40,6 +40,8 @@ namespace Wirenook.World
         public Transform[] rooms;
         /// <summary>The page each room is, without the host: "/blog/".</summary>
         public string[] paths;
+        /// <summary>The same paths, for while nothing is translated (Mains).</summary>
+        public string[] pathsOther;
         /// <summary>Other pages that are in a room, and which room.</summary>
         public string[] alsoPaths;
         public int[] alsoRoom;
@@ -81,6 +83,9 @@ namespace Wirenook.World
         /// <summary>Where the visitor is: a room's number, <see cref="Offstage"/>, or -2 - g in the hall gate g began.</summary>
         [System.NonSerialized] public int here = -1000;
 
+        /// <summary>Goes up each time the map is laid anew.</summary>
+        [System.NonSerialized] public int changes;
+        private bool _other;
         private int[] _map, _arms;
         /// <summary>The tiles in front of gates that lead nowhere yet, and whether to leave those clear.</summary>
         private bool[] _keep;
@@ -278,6 +283,10 @@ namespace Wirenook.World
             string closed = bare == "/" ? "/" : bare + "/";
             for (int i = 0; i < paths.Length; i++)
                 if (paths[i] == closed || paths[i] == bare) return i;
+            // Whoever reads a URL off a gate while nothing is translated can type it as they read it.
+            if (pathsOther != null)
+                for (int i = 0; i < pathsOther.Length; i++)
+                    if (pathsOther[i] == closed || pathsOther[i] == bare) return i;
             for (int i = 0; i < alsoPaths.Length; i++)
                 if (alsoPaths[i] == closed || alsoPaths[i] == bare) return alsoRoom[i];
             return -1;
@@ -285,7 +294,16 @@ namespace Wirenook.World
 
         public string UrlOf(int room)
         {
-            return "https://wirenook.net" + paths[room];
+            return "https://wirenook.net" + (_other ? pathsOther[room] : paths[room]);
+        }
+
+        /// <summary>Whether the URLs over the gates are in the language everything falls back to when translation fails.</summary>
+        public void Speak(bool otherwise)
+        {
+            if (_other == otherwise || pathsOther == null || pathsOther.Length != paths.Length) return;
+            _other = otherwise;
+            for (int g = 0; g < gates.Length; g++)
+                if (gates[g] != null && other[g] >= 0) gates[g].Set(true, UrlOf(gateRoom[other[g]]));
         }
 
         // ---- the chart: what is on each tile ----
@@ -887,6 +905,7 @@ namespace Wirenook.World
         /// <summary>Puts every room where the map says, sets every gate, and draws the visitor's surroundings afresh.</summary>
         public void Apply()
         {
+            changes++;
             for (int i = 0; i < rooms.Length; i++) rooms[i].position = RoomAt(i);
             Chart();
             for (int g = 0; g < gates.Length; g++)

@@ -10,7 +10,9 @@ ClientSim) and [VRC Light Volumes](https://github.com/REDSIM/VRCLightVolumes)
 3.0.1. The world is the package `net.wirenook.world`; its interactive
 parts are built on the skill checks of
 [`net.wirenook.contacts`](https://github.com/CassidyPrather/contacts),
-referenced in place from `../contacts`.
+referenced in place from `../contacts`, and its machinery with
+[`net.wirenook.coherence`](https://github.com/CassidyPrather/wirenook-assets/tree/main/Packages/net.wirenook.coherence),
+from `../wirenook-assets`.
 
 On VRChat as `wrld_fb7e84be-3276-443d-bcb1-104d031144d5`, for PC,
 Android and iOS, since 2026-11-27: name `wirenook.net`, tags `author_tag_ai` and

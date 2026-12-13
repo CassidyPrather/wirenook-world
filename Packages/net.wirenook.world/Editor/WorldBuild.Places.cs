@@ -449,32 +449,5 @@ namespace Wirenook.World.Editor
         {
             Slab(kit, page, Floor(kit, "asphalt"), Floor(kit, "concrete"));
         }
-
-        // ---- the plant ----
-
-        private static void Power(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-        }
-
-        private static void Water(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-        }
-
-        private static void Translation(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-        }
-
-        private static void Coherence(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-        }
-
-        private static void Attention(WorldKit kit, GameObject page)
-        {
-            Slab(kit, page);
-        }
     }
 }

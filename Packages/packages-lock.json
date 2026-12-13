@@ -223,6 +223,12 @@
         "com.unity.ai.navigation": "1.1.5"
       }
     },
+    "net.wirenook.coherence": {
+      "version": "file:../../wirenook-assets/Packages/net.wirenook.coherence",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "net.wirenook.contacts": {
       "version": "file:../../contacts/Packages/net.wirenook.contacts",
       "depth": 0,

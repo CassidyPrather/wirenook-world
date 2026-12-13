@@ -18,6 +18,7 @@ Shader "Wirenook/World/Surface"
         _Bump ("Relief", Range(0, 3)) = 1
         _Sky ("How much sky it sees", Range(0, 1)) = 1
         _Lamp ("The light of a hall's lamps", Color) = (0, 0, 0, 0)
+        [Toggle] _Regards ("It turns to look at whoever looks at it", Float) = 0
         [Toggle] _Loose ("May be shuffled, to hide that it repeats", Float) = 0
         _CloudNoise ("Noise to shuffle it by", 2D) = "gray" {}
         _LiftSlope ("Lift, by slope (0, or -1 when lifted)", Float) = 0
@@ -30,20 +31,23 @@ Shader "Wirenook/World/Surface"
         Offset [_LiftSlope], [_Lift]
 
         CGPROGRAM
-        #pragma surface surf Polished vertex:vert fullforwardshadows nolightmap nodynlightmap nodirlightmap nometa noforwardadd
+        #pragma surface surf Polished vertex:vert fullforwardshadows addshadow nolightmap nodynlightmap nodirlightmap nometa noforwardadd
         #pragma target 3.0
         #include "WirenookSky.cginc"
+        #include "Packages/net.wirenook.coherence/Shaders/Coherence.cginc"
 
         sampler2D _MainTex, _Map;
         fixed4 _Color;
         half4 _Lamp;
-        float _Density, _Gloss, _Metal, _Bump, _Sky, _Loose;
+        float _Density, _Gloss, _Metal, _Bump, _Sky, _Loose, _Regards;
 
         struct Input
         {
             float3 worldPos;
             float3 facing;
             float3 tint;
+            float3 carved;  // where the stone is, however the statue has turned since
+            float3 cut;     // and which way it faced
         };
 
         struct Polished
@@ -87,6 +91,30 @@ Shader "Wirenook/World/Surface"
             UNITY_INITIALIZE_OUTPUT(Input, o);
             // A frame whose three axes are the world's, so a world normal written in surf comes
             // through the surface shader's own change of space unharmed.
+            o.carved = mul(unity_ObjectToWorld, float4(v.vertex.xyz, 1)).xyz;
+            o.cut = UnityObjectToWorldNormal(v.normal);
+            if (_Regards > 0.5)
+            {
+                // A statue keeps its face to you; with nothing left to pay attention with, its back.
+                // Between the eyes, so that both see it turned the same way.
+                #if defined(USING_STEREO_MATRICES)
+                float3 eye = (unity_StereoWorldSpaceCameraPos[0] + unity_StereoWorldSpaceCameraPos[1]) * 0.5;
+                #else
+                float3 eye = _WorldSpaceCameraPos;
+                #endif
+                float3 you = mul(unity_WorldToObject, float4(eye, 1)).xyz;
+                float angle = atan2(you.x, you.z) + _UdonFaults.w * 3.14159265;
+                float s, c;
+                sincos(angle, s, c);
+                v.vertex.xz = float2(v.vertex.x * c + v.vertex.z * s, v.vertex.z * c - v.vertex.x * s);
+                v.normal.xz = float2(v.normal.x * c + v.normal.z * s, v.normal.z * c - v.normal.x * s);
+            }
+            if (_UdonIncoherence > 0.001)
+            {
+                float3 slipped = mul(unity_ObjectToWorld, float4(v.vertex.xyz, 1)).xyz;
+                slipped += CoherenceSlip(slipped, _UdonIncoherence);
+                v.vertex.xyz = mul(unity_WorldToObject, float4(slipped, 1)).xyz;
+            }
             o.facing = UnityObjectToWorldNormal(v.normal);
             v.tangent = float4(mul((float3x3)unity_WorldToObject, Across(o.facing)), unity_WorldTransformParams.w);
             o.tint = v.color.rgb;
@@ -95,12 +123,14 @@ Shader "Wirenook/World/Surface"
         void surf(Input IN, inout Polished o)
         {
             float3 face = normalize(IN.facing);
-            float3 side = abs(face);
+            float3 side = abs(_Regards > 0.5 ? IN.cut : face);
             float2 uv;
             float3 along, up;
-            if (side.y >= side.x && side.y >= side.z) { uv = IN.worldPos.xz; along = float3(1, 0, 0); up = float3(0, 0, 1); }
-            else if (side.x >= side.z) { uv = IN.worldPos.zy; along = float3(0, 0, 1); up = float3(0, 1, 0); }
-            else { uv = IN.worldPos.xy; along = float3(1, 0, 0); up = float3(0, 1, 0); }
+            float3 spot = _Regards > 0.5 ? IN.carved : IN.worldPos;
+            if (_UdonIncoherence > 0.001) spot += CoherenceBoil(spot, _UdonIncoherence);
+            if (side.y >= side.x && side.y >= side.z) { uv = spot.xz; along = float3(1, 0, 0); up = float3(0, 0, 1); }
+            else if (side.x >= side.z) { uv = spot.zy; along = float3(0, 0, 1); up = float3(0, 1, 0); }
+            else { uv = spot.xy; along = float3(1, 0, 0); up = float3(0, 1, 0); }
             uv *= _Density;
             fixed3 colour, map;
             if (_Loose > 0.5)
@@ -127,6 +157,18 @@ Shader "Wirenook/World/Surface"
 
             o.Albedo = colour * _Color.rgb * IN.tint;
             float smooth = saturate((1 - map.b) * _Gloss);
+            float wet = 0;
+            if (_UdonFaults.y > 0.001 && face.y > 0.7)
+            {
+                // The water main: it comes up through the floor, in puddles that join.
+                float depth = tex2D(_CloudNoise, IN.worldPos.xz * 0.11).r + tex2D(_CloudNoise, IN.worldPos.zx * 0.43).r * 0.25;
+                wet = smoothstep(0.02, 0.1, _UdonFaults.y * 0.6 - depth);
+                float2 drop = sin(length(frac(IN.worldPos.xz * 0.5 + floor(_Time.y * 0.7) * 0.37) - 0.5) * 60 - _Time.y * 9);
+                o.Albedo *= lerp(float3(1, 1, 1), float3(0.34, 0.42, 0.5), wet);
+                smooth = lerp(smooth, 0.97, wet);
+                n = normalize(lerp(n, float3(drop.x * 0.02, 1, drop.x * 0.015), wet));
+            }
+            if (_UdonIncoherence > 0.001) o.Albedo = CoherenceMistake(o.Albedo, IN.worldPos, _UdonIncoherence);
             o.Gloss = smooth;
             o.Specular = smooth;
             o.Alpha = 1;
@@ -138,7 +180,7 @@ Shader "Wirenook/World/Surface"
             float3 bounce = reflect(-view, n);
             float3 sky = WirenookGradient(lerp(0.35, bounce.y, smooth));
             float3 own = lerp(float3(0.04, 0.04, 0.04), o.Albedo, _Metal);
-            o.Emission = sky * _Sky * smooth * (own + (1 - own) * edge * 0.85);
+            o.Emission = sky * _Sky * smooth * (own + (1 - own) * max(edge * 0.85, wet * 0.3));
 
             // In a hall: a lamp hangs in the middle of every tile, and a line of light runs along the
             // cornice at 3 m, thrown up at the vault and down the walls. Worked out, not cast: every
@@ -148,7 +190,7 @@ Shader "Wirenook/World/Surface"
             float lamp = (0.35 + 0.65 * saturate(dot(n, toLamp) / sqrt(away + 0.01))) * 5.0 / (5.0 + away);
             float above = IN.worldPos.y - 3.0;
             float cornice = above > 0 ? 0.75 / (1.0 + above * 1.1) : 0.5 / (1.0 + above * above * 1.4);
-            o.Emission += o.Albedo * _Lamp.rgb * (lamp + cornice);
+            o.Emission += o.Albedo * _Lamp.rgb * (lamp + cornice) * (1 - 0.94 * _UdonFaults.x);
 
             // Into the space the surface shader wants it in.
             float3 t = Across(face);

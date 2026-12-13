@@ -366,6 +366,16 @@ namespace Wirenook.World.Editor
             return name;
         }
 
+        /// <summary>A material like another but for what is changed on it after.</summary>
+        public Material Copy(string of, string name)
+        {
+            Material from = Mat(of), copy = Asset(name, from.shader);
+            copy.CopyPropertiesFromMaterial(from);
+            copy.enableInstancing = true;
+            EditorUtility.SetDirty(copy);
+            return copy;
+        }
+
         /// <summary>
         /// A palette colour with the props' pixel grain in it, for a surface that stands still.
         /// Returns the material's name, to hand to <see cref="Box"/> and the rest. With a lift it
@@ -578,6 +588,18 @@ namespace Wirenook.World.Editor
         /// </summary>
         public GameObject Words(GameObject parent, string name, string text, Vector3 position, float height, string colour = "ink",
             Vector3 angles = default, TextAnchor anchor = TextAnchor.MiddleCenter, int wrap = 0)
+        {
+            GameObject words = Written(parent, name, text, position, height, colour, angles, anchor, wrap);
+            string other = Otherwise?.Invoke(text);
+            if (other != null) Swaps(words, Written(parent, name + " Jbo", other, position, height, colour, angles, anchor, wrap));
+            return words;
+        }
+
+        /// <summary>What some words are while nothing is translated, or null if they stay as they are; and what is told of each pair.</summary>
+        public Func<string, string> Otherwise;
+        public Action<GameObject, GameObject> Swaps;
+
+        private GameObject Written(GameObject parent, string name, string text, Vector3 position, float height, string colour, Vector3 angles, TextAnchor anchor, int wrap)
         {
             if (_font == null)
             {

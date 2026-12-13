@@ -479,6 +479,170 @@ namespace Wirenook.World.UnityTests
             Assert.Less(Vector3.Distance(torch.transform.position, home), 0.1f, "left lying away from the camp, it goes back");
         }
 
+        // ---- gates, ways, panels and mains ----
+
+        /// <summary>The UdonBehaviour on that object that has a variable of that name.</summary>
+        private static UdonBehaviour Udon(string path, string variable)
+        {
+            GameObject found = GameObject.Find(path);
+            Assert.IsNotNull(found, "no object at " + path);
+            UdonBehaviour udon = found.GetComponents<UdonBehaviour>().FirstOrDefault(each => each.TryGetProgramVariable(variable, out object _));
+            Assert.IsNotNull(udon, $"nothing on {path} has a {variable}");
+            return udon;
+        }
+
+        private static T Value<T>(UdonBehaviour udon, string variable)
+        {
+            return (T)udon.GetProgramVariable(variable);
+        }
+
+        /// <summary>The number of the gate at that path, as the map counts them.</summary>
+        private static int GateAt(UdonBehaviour islands, string path)
+        {
+            var gates = (Component[])islands.GetProgramVariable("gates");
+            int index = Array.FindIndex(gates, gate => gate != null && gate.gameObject == GameObject.Find(path));
+            Assert.GreaterOrEqual(index, 0, "the map does not know " + path);
+            return index;
+        }
+
+        private static string BeyondOf(UdonBehaviour islands, int gate)
+        {
+            int far = Value<int[]>(islands, "other")[gate];
+            return far < 0 ? null : Value<string[]>(islands, "paths")[Value<int[]>(islands, "gateRoom")[far]];
+        }
+
+        private static void Type(string panel, string url)
+        {
+            var entry = GameObject.Find(panel + "/Screen/Entry").GetComponent<UnityEngine.UI.InputField>();
+            entry.text = url;
+            entry.onEndEdit.Invoke(url);
+        }
+
+        [UnityTest]
+        public IEnumerator APanelIsFrozenAndBrokenAndItsGateGoesWhereItIsTold()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return APanelIsFrozenAndBrokenAndItsGateGoesWhereItIsToldPlayed();
+        }
+
+        private static IEnumerator APanelIsFrozenAndBrokenAndItsGateGoesWhereItIsToldPlayed()
+        {
+            const string gatePath = "World/Index/Gates/Gate N1", panel = gatePath + "/Panel";
+            UdonBehaviour islands = Udon("World/Islands", "other"), chill = Check(panel + "/Chill"), check = Check(panel + "/Lock");
+            int gate = GateAt(islands, gatePath);
+            Assert.IsNull(BeyondOf(islands, gate), "the gate goes nowhere to begin with");
+            Assert.IsFalse(Shown(panel + "/Screen"), "and its screen is shut away");
+
+            GameObject blow = Loose(Centre(check), SkillTags.Damage, SkillTags.DamageBlunt);
+            yield return Seconds(1f);
+            Assert.AreNotEqual(SkillClock.Complete, State(check), "marble does not break for being hit");
+            UnityEngine.Object.Destroy(blow);
+
+            GameObject ice = Loose(Centre(chill), SkillTags.Cold, SkillTags.Freezer);
+            yield return Until(() => State(chill) == SkillClock.Complete, 6f);
+            Assert.AreEqual(SkillClock.Complete, State(chill), "it freezes");
+            UnityEngine.Object.Destroy(ice);
+            blow = Loose(Centre(check), SkillTags.Damage, SkillTags.DamageBlunt);
+            yield return Until(() => State(check) == SkillClock.Complete, 3f);
+            Assert.AreEqual(SkillClock.Complete, State(check), "frozen, it breaks");
+            yield return Until(() => Shown(panel + "/Screen"), 2f);
+            Assert.IsTrue(Shown(panel + "/Screen"));
+            Assert.IsFalse(Shown(panel + "/Cover"));
+            UnityEngine.Object.Destroy(blow);
+
+            // The secret room, which nothing in the world leads to.
+            Type(panel, "https://wirenook.net/adam-carpenter/");
+            yield return Until(() => BeyondOf(islands, gate) == "/adam-carpenter/", 10f);
+            Assert.AreEqual("/adam-carpenter/", BeyondOf(islands, gate));
+            Assert.AreEqual("https://wirenook.net/adam-carpenter/", GameObject.Find(gatePath + "/Url").GetComponent<UnityEngine.UI.Text>().text);
+            Assert.Less(GameObject.Find("World/Notice of Seizure").transform.position.y, 100f, "the room has come down onto the map");
+            yield return Until(() => !GameObject.Find(gatePath + "/Blocker").GetComponent<BoxCollider>().enabled, 2f);
+            Assert.IsFalse(GameObject.Find(gatePath + "/Blocker").GetComponent<BoxCollider>().enabled, "and the way is open");
+
+            // A page there is not.
+            Type(panel, "https://wirenook.net/nowhere/");
+            yield return Until(() => Shown(gatePath + "/Feeler"), 2f);
+            Assert.IsTrue(Shown(gatePath + "/Feeler"), "it feels about for it");
+            yield return Until(() => !Shown(gatePath + "/Feeler"), 8f);
+            Assert.IsFalse(Shown(gatePath + "/Feeler"));
+            Assert.AreEqual("/adam-carpenter/", BeyondOf(islands, gate), "and goes on going where it went");
+        }
+
+        [UnityTest]
+        public IEnumerator OnlyWhatCanBeSeenIsDrawn()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return OnlyWhatCanBeSeenIsDrawnPlayed();
+        }
+
+        private static bool Drawn(string path)
+        {
+            return GameObject.Find(path).GetComponentsInChildren<Renderer>().Any(renderer => renderer.enabled);
+        }
+
+        private static IEnumerator OnlyWhatCanBeSeenIsDrawnPlayed()
+        {
+            UdonBehaviour islands = Udon("World/Islands", "other");
+            yield return Until(() => Value<int>(islands, "here") == 0, 3f);
+            Assert.AreEqual(0, Value<int>(islands, "here"), "you arrive in the index");
+            Assert.IsTrue(Drawn("World/Index"));
+            Assert.IsFalse(Drawn("World/Blog"), "and the blog is round a corner");
+
+            Transform gate = GameObject.Find("World/Index/Gates/Gate N2").transform;
+            int way = -2 - GateAt(islands, "World/Index/Gates/Gate N2");
+            Networking.LocalPlayer.TeleportTo(gate.position + gate.forward * 20f + Vector3.up * 0.1f, gate.rotation);
+            yield return Until(() => Value<int>(islands, "here") <= -2, 3f);
+            Assert.AreEqual(way, Value<int>(islands, "here"), "twenty metres out of the gate is the hall to the blog");
+            Assert.IsFalse(Drawn("World/Index"), "from which no room can be seen");
+            Assert.IsFalse(Drawn("World/Blog"));
+
+            Transform blog = GameObject.Find("World/Blog").transform;
+            Networking.LocalPlayer.TeleportTo(blog.position + new Vector3(0f, 0.1f, -6f), Quaternion.identity);
+            yield return Until(() => Drawn("World/Blog"), 3f);
+            Assert.IsTrue(Drawn("World/Blog"));
+            Assert.IsFalse(Drawn("World/Index"));
+        }
+
+        [UnityTest]
+        public IEnumerator WhatABrokenMainDoesAndThatItMends()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return WhatABrokenMainDoesAndThatItMendsPlayed();
+        }
+
+        private static IEnumerator WhatABrokenMainDoesAndThatItMendsPlayed()
+        {
+            const string url = "World/Index/Gates/Gate N2/Url";
+            yield return Seconds(1f);
+            Assert.AreEqual(Vector4.zero, Shader.GetGlobalVector("_UdonFaults"), "everything runs to begin with");
+            Assert.AreEqual("https://wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
+
+            GameObject water = Loose(Centre(Check("World/Power/Weakness")), SkillTags.Water);
+            GameObject paint = Loose(Centre(Check("World/Translation/Weakness")), SkillTags.Dye);
+            GameObject ice = Loose(Centre(Check("World/Water/Weakness")), SkillTags.Cold);
+            GameObject hand = Loose(Centre(Check("World/Coherence/Weakness")), SkillTags.Hand);
+            GameObject lunch = Loose(Centre(Check("World/Attention/Weakness")), SkillTags.ConsumableFood);
+            yield return Until(() => Shader.GetGlobalVector("_UdonFaults") == Vector4.one && Shader.GetGlobalFloat("_UdonIncoherence") >= 1f, 12f);
+            Assert.AreEqual(Vector4.one, Shader.GetGlobalVector("_UdonFaults"), "power, water, translation and attention are all cut off");
+            Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonIncoherence"), "and nothing agrees with itself");
+            Assert.AreEqual("https://wirenook.net/karni/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text, "untranslated");
+            Assert.IsTrue(Shown("World/Power/Sparks"));
+            foreach (GameObject each in new[] { water, paint, ice, hand, lunch }) UnityEngine.Object.Destroy(each);
+
+            yield return Seconds(0.3f);
+            GameObject master = Loose(Centre(Check("World/Translation/Weakness")), SkillTags.GameMaster);
+            yield return Until(() => Shader.GetGlobalVector("_UdonFaults").z <= 0f, 10f);
+            UnityEngine.Object.Destroy(master);
+            Assert.AreEqual(0f, Shader.GetGlobalVector("_UdonFaults").z, "mended");
+            Assert.AreEqual("https://wirenook.net/blog/", GameObject.Find(url).GetComponent<UnityEngine.UI.Text>().text);
+        }
+
         // ---- helpers ----
 
         /// <summary>

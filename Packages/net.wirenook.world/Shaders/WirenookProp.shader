@@ -17,8 +17,9 @@ Shader "Wirenook/World/Prop"
         CGPROGRAM
         // Props are never lightmapped, and what a surface shader may pass from vertex to pixel is
         // counted (ten on a phone): the lightmap variants are left out and the rest is packed.
-        #pragma surface surf Lambert vertex:vert fullforwardshadows nolightmap nodynlightmap nodirlightmap nometa
+        #pragma surface surf Lambert vertex:vert fullforwardshadows addshadow nolightmap nodynlightmap nodirlightmap nometa
         #pragma target 3.0
+        #include "Packages/net.wirenook.coherence/Shaders/Coherence.cginc"
 
         sampler2D _MainTex;
         float _Density;
@@ -45,13 +46,19 @@ Shader "Wirenook/World/Prop"
             float2 uv = n.y >= n.x && n.y >= n.z ? placed.xz : (n.x >= n.z ? placed.zy : placed.xy);
             o.grain = float3(uv * _Density, v.texcoord.x);
             o.tint = v.color.rgb;
+            if (_UdonIncoherence > 0.001)
+            {
+                float3 world = mul(unity_ObjectToWorld, float4(v.vertex.xyz, 1)).xyz;
+                v.vertex.xyz = mul(unity_WorldToObject, float4(world + CoherenceSlip(world, _UdonIncoherence), 1)).xyz;
+                o.tint = CoherenceMistake(o.tint, world, _UdonIncoherence);
+            }
         }
 
         void surf(Input IN, inout SurfaceOutput o)
         {
             fixed3 colour = IN.tint * tex2D(_MainTex, IN.grain.xy).rgb;
             o.Albedo = colour * (1 - IN.grain.z);
-            o.Emission = colour * IN.grain.z * _Glow;
+            o.Emission = colour * IN.grain.z * _Glow * (1 - 0.88 * _UdonFaults.x); // nothing here glows by itself
             o.Alpha = 1;
         }
         ENDCG

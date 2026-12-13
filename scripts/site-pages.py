@@ -10,6 +10,10 @@ which is where it sits beside cass-avatar) and writes, for the generator:
             and for a post printed as a broadsheet, the furniture of its front page
   reviews   every review: path, title, date, site, verdict
 
+It writes Spec/jbo.json too, from the site's data/translations/jbo.toml: the pages' paths, the
+posts' titles and the world's other words in lojban, for while the world's translation is cut off.
+What the site has no translation of is quoted whole.
+
 Only titles, dates and addresses are copied, and a broadsheet's nameplate and
 headline: the world shows names, and the words of a page stay on the page. The file is committed, so the world builds
 without the website beside it; run this again when the site gains a page.
@@ -20,10 +24,12 @@ import json
 import os
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "Packages/net.wirenook.world/Spec/site.json"
+LOJBAN = ROOT / "Packages/net.wirenook.world/Spec/jbo.json"
 
 
 def front_matter(path):
@@ -74,6 +80,25 @@ PICTURES = {
     "grid-square": ("grid-square.png", 900, False),
     "volumetric-clouds": ("volumetric-clouds.png", 1024, False),
 }
+
+
+def quoted(name):
+    """How lojban quotes a name that is not lojban: "the thing named, in English, ..."."""
+    return f"la'o gy. {name} .gy"
+
+
+def lojban(site, posts, reviews):
+    """Writes Spec/jbo.json: pairs for the generator (JsonUtility reads no dictionaries), and a title for each post and review, in the spec's order."""
+    with open(site / "data/translations/jbo.toml", "rb") as handle:
+        known = tomllib.load(handle)
+    titles = known.get("posts", {})
+    out = {
+        "paths": [{"en": en, "jbo": jbo} for en, jbo in known.get("paths", {}).items()],
+        "words": [{"en": en, "jbo": jbo} for en, jbo in known.get("words", {}).items()],
+        "posts": [titles.get(post["path"].strip("/").split("/")[-1]) or quoted(post["title"]) for post in posts],
+        "reviews": [quoted(review["title"]) for review in reviews],
+    }
+    LOJBAN.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def copy_pictures(site):
@@ -159,6 +184,7 @@ def main():
     out = {"pages": pages, "posts": posts, "reviews": reviews}
     text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
     SPEC.write_text(text, encoding="utf-8", newline="\n")
+    lojban(site, posts, reviews)
     years = {}
     for review in reviews:
         years[review["date"][:4]] = years.get(review["date"][:4], 0) + 1

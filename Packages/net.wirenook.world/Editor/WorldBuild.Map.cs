@@ -265,6 +265,8 @@ namespace Wirenook.World.Editor
                 foreach ((int side, int slot) gate in room.Gates) gates.Add(BuildGate(kit, holder, room, gate));
             }
             islands.gates = gates.ToArray();
+            islands.pathsOther = _rooms.Select(room => LojbanPath(room.Path)).ToArray();
+            Panels(kit, islands);
             islands.pieces = BuildPieces(kit, world);
             islands.ways = kit.Node(world, "Ways").transform;
             islands.dayNight = dayNight;
