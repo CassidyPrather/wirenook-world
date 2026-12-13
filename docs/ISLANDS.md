@@ -177,7 +177,7 @@ there are.
 - **Post-processing** (PC only): a day and a night profile on layer 22, switched by
   `DayNight`. A switch in the hall of mirrors turns it off and on for whoever presses
   it, to compare an avatar with and without it.
-- **Size.** On 12 December the bundle is about 30 MB, on PC and on Quest.
+- **Size.** On 12 December the bundle is about 40 MB, on PC and on Quest.
   The limit this world keeps to is 100 MB, and 200 MB is the most there is. The yard is the
   first thing to go; the rest of the order is at the end of `docs/GATES.md`.
 

@@ -25,9 +25,10 @@
 #                               and send it to VRChat as the world Spec/world.json names
 #   scripts/world.sh live       what VRChat holds for that world
 #   scripts/world.sh publish    put the world in Community Labs (VRChat allows it about once a week)
+#   scripts/world.sh unlist     take the world out of the public lists; it stays up
 #
 # Nobody is signed in to VRChat in this project: it only ever runs in batch
-# mode. upload, live and publish therefore hand over to an editor that is
+# mode. upload, live, publish and unlist therefore hand over to an editor that is
 # signed in, the avatar project's (cass-avatar, where this repository is
 # mounted as modules/wirenook-world), through its bridge and
 # Assets/DevTools/WorldUpload there. WIRENOOK_BRIDGE names another bridge
@@ -137,6 +138,7 @@ case "$step" in
         ;;
     live) bridge Live "$(world_id)" ;;
     publish) bridge Publish "$(world_id)" ;;
+    unlist) bridge Unlist "$(world_id)" ;;
     all)
         for each in compile check validate test build; do
             echo "== $each"

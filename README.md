@@ -345,6 +345,7 @@ scripts/world.sh all        # compile, check, validate, test, build
 scripts/world.sh upload [pc|android|ios|all]   # build for the platform and send it to VRChat
 scripts/world.sh live       # what VRChat holds for the world
 scripts/world.sh publish    # put it in Community Labs; the owner's call
+scripts/world.sh unlist     # take it out of the public lists; it stays up
 scripts/unity-batch.sh Wirenook.World.Editor.WorldChecks.Census   # what the world asks to be drawn, counted
 ```
 
