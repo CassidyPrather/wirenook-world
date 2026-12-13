@@ -79,6 +79,14 @@ namespace Wirenook.World.Editor
             (string at, Vector3 offset, string colour, float intensity, float size)[] fires =
             {
                 ("Index/Camp", new Vector3(0f, 0.45f, 0f), "glow-warm", 30f, 0.25f),
+                // And what glows in the rooms, so that it falls on whoever stands by it.
+                ("Theater", new Vector3(-4.5f, 0.4f, 8f), "magenta", 16f, 0.3f), ("Theater", new Vector3(4.5f, 0.4f, 8f), "indigo", 26f, 0.3f),
+                ("Games", new Vector3(-4.5f, 2.9f, 2.5f), "magenta", 14f, 0.3f), ("Games", new Vector3(0f, 2.9f, 5f), "cyan", 12f, 0.3f), ("Games", new Vector3(4.5f, 2.9f, 2.5f), "orange", 16f, 0.3f),
+                ("Cohost", new Vector3(0f, 1.6f, 0f), "cohost-mango", 12f, 0.5f), ("Lazuli", new Vector3(0f, 0.3f, 1.5f), "blue", 18f, 0.3f),
+                ("Notice of Seizure", new Vector3(0f, 2.4f, 2f), "signal-blue", 22f, 0.3f), ("Notice of Seizure", new Vector3(0f, 1.2f, -4f), "glow-red", 8f, 0.3f),
+                ("Power", new Vector3(0f, 1.6f, 1f), "glow-orange", 26f, 0.35f), ("Water", new Vector3(0f, 1.6f, 1f), "signal-blue", 26f, 0.35f),
+                ("Translation", new Vector3(0f, 1.8f, 1f), "mint", 18f, 0.35f), ("Coherence", new Vector3(0f, 2f, 0f), "glow-cyan", 30f, 0.4f), ("Attention", new Vector3(0f, 1.3f, 0f), "magenta", 22f, 0.35f),
+                ("Steam", new Vector3(2.6f, 1f, 0.8f), "glow-orange", 12f, 0.3f),
             };
             MethodInfo sync = typeof(LightVolumeTools).Assembly.GetType("VRCLightVolumes.PointLightVolumeEditorUtility")
                 ?.GetMethod("Sync", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
@@ -89,9 +97,9 @@ namespace Wirenook.World.Editor
             {
                 Transform parent = world.transform.Find(fires[i].at);
                 if (parent == null) throw new InvalidOperationException("no " + fires[i].at + " for its fire's light");
-                GameObject node = kit.Node(parent.gameObject, "Fire Light", fires[i].offset);
+                GameObject node = kit.Node(parent.gameObject, i == 0 ? "Fire Light" : "Glow Light " + i, fires[i].offset);
                 var light = kit.Udon<PointLightVolumeInstance>(node);
-                light.IsDynamic = false;
+                light.IsDynamic = false; // a room is only ever moved while its lights are off
                 light.LightType = 0; // point
                 light.ProjectionMode = 0; // parametric
                 light.Projection = 0;

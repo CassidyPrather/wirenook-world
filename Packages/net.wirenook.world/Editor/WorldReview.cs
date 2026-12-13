@@ -85,7 +85,7 @@ namespace Wirenook.World.Editor
             At("42 blog wide", "Blog", new Vector3(-13f, 7f, -11f), new Vector3(2f, 0f, 3f), 80f);
             At("43 board games", "Board Games", new Vector3(6f, 1.7f, -1.5f), new Vector3(-6f, 1.2f, 2f), 80f);
             At("44 board games wide", "Board Games", new Vector3(15f, 6f, -10f), new Vector3(0f, 0f, 2f), 75f);
-            At("45 steam", "Steam", new Vector3(4f, 2f, 0f), new Vector3(-12f, 1.5f, 8f), 80f);
+            At("45 steam", "Steam", new Vector3(13.4f, 2f, -3f), new Vector3(0f, 1f, 1f), 80f);
             At("46 goodreads", "Goodreads", new Vector3(0f, 1.8f, -9.5f), new Vector3(0f, 1f, 4f), 80f);
             At("47 vndb", "Vndb", new Vector3(2f, 1.7f, -2f), new Vector3(-2.6f, 1.2f, 2.6f));
             At("48 moloch", "Moloch", new Vector3(-0.6f, 1.75f, -3.8f), new Vector3(0.6f, 1.1f, 2f), 75f);
@@ -132,6 +132,9 @@ namespace Wirenook.World.Editor
             At("79 cabbages without coherence", "Index", new Vector3(0f, 1.7f, 0f), new Vector3(4f, 7f, 9f), 80f);
             At("79 large", "Index", new Vector3(8f, 1.7f, 8f), new Vector3(8f + 6.2f, 3.4f, 8f + 7.9f), 50f);
             At("04 tool bench", "Index", new Vector3(9.9f, 1.75f, 11.5f), new Vector3(11.4f, 0.95f, 13.2f), 65f);
+            At("45b engine", "Steam", new Vector3(2.6f, 1.8f, -4.6f), new Vector3(5f, 1.2f, 0f), 65f);
+            At("46b heaps", "Goodreads", new Vector3(3.6f, 1.8f, -9f), new Vector3(-1f, 0.8f, 1f), 75f);
+            At("47b word box", "Vndb", new Vector3(6f, 1.7f, -2.2f), new Vector3(6f, 1.1f, 2.6f), 75f);
             At("72 night stalls", "VRChat", new Vector3(16f, 1.9f, 0f), new Vector3(-8f, 1.6f, 0f), 75f);
 
             // The light rooms and the lab stand where they stood round the town's plaza, which is

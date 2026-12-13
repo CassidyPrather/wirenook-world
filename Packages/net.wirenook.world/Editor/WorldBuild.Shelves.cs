@@ -316,6 +316,7 @@ namespace Wirenook.World.Editor
         {
             Slab(kit, page, Floor(kit, "terrazzo-night"), Floor(kit, "plate"));
             Racks(kit, page, "steam", Standing((-8f, 6.6f), (-2f, 6.6f), (12f, 6.6f), (-8f, -6.6f), (-2f, -6.6f), (12f, -6.6f)), 4, 3, "night-3", "grey-dark");
+            Engine(kit, page, new Vector3(5f, 0f, 0f), 18f);
             var pipes = new Shape();
             foreach (int side in new[] { -1, 1 })
             {
@@ -347,6 +348,10 @@ namespace Wirenook.World.Editor
             Slab(kit, page, Floor(kit, "carpet", "lilac-2"), Floor(kit, "parquet"));
             Racks(kit, page, "goodreads", Standing((-5f, 6.6f), (5f, 6.6f), (-5f, -6.6f), (5f, -6.6f)), 4, 3, "wood", "wood-dark");
             ReadingTable(kit, page, "Table", new Vector3(0f, 0f, 0f), 90f, 77u);
+            Heap(kit, page, "Heap North", new Vector3(-0.2f, 0f, 4.6f), 5u, 9, 1.15f);
+            Heap(kit, page, "Heap West", new Vector3(-5.4f, 0f, 1.1f), 8u, 3, 1.2f);
+            Heap(kit, page, "Heap South", new Vector3(0.6f, 0f, -4.4f), 12u, 6, 1f);
+            Heap(kit, page, "Heap East", new Vector3(5.2f, 0f, -1.6f), 15u, 3, 1.25f);
             foreach (float x in new[] { -9.6f, 9.6f })
                 foreach (float z in new[] { -7f, 7f })
                     Sofa(kit, page, $"Sofa {x} {z}", new Vector3(x, 0f, z), new Vector3(0f, x < 0f ? 270f : 90f, 0f));
@@ -357,6 +362,7 @@ namespace Wirenook.World.Editor
         {
             Slab(kit, page, Floor(kit, "marble-rose"), Floor(kit, "marble-navy"));
             Racks(kit, page, "vndb", new[] { (new Vector3(0f, 0f, 2.4f), 90f) }, 3, 1, "violet", "lilac-1");
+            WordBox(kit, page, new Vector3(6f, 0f, 2.6f));
         }
     }
 }

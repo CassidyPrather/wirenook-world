@@ -283,6 +283,7 @@ namespace Wirenook.World.Editor
 
             islands.skyThings = SkyThings(kit, world, out GameObject[] skyThingsOf).transform;
             islands.skyThingsOf = skyThingsOf;
+            Plants(kit);
             Fog(kit);
             islands.backstage = Backstage(kit, world, islands);
 
@@ -291,6 +292,8 @@ namespace Wirenook.World.Editor
             var lamps = new List<Light>();
             var shownFrom = new List<int> { 0 };
             var lampsFrom = new List<int> { 0 };
+            var glows = new List<GameObject>();
+            var glowsFrom = new List<int> { 0 };
             foreach (Room room in _rooms)
             {
                 // What can be carried goes where it is carried to, so it is left on; away from here the shell hides it.
@@ -299,11 +302,15 @@ namespace Wirenook.World.Editor
                 lamps.AddRange(room.Node.GetComponentsInChildren<Light>(true).Where(light => light.enabled && kit.Keeps(light) && light.lightmapBakeType != LightmapBakeType.Baked));
                 shownFrom.Add(shown.Count);
                 lampsFrom.Add(lamps.Count);
+                glows.AddRange(room.Node.GetComponentsInChildren<VRCLightVolumes.PointLightVolumeInstance>(true).Where(kit.Keeps).Select(light => light.gameObject));
+                glowsFrom.Add(glows.Count);
             }
             islands.shown = shown.ToArray();
             islands.shownFrom = shownFrom.ToArray();
             islands.lamps = lamps.ToArray();
             islands.lampsFrom = lampsFrom.ToArray();
+            islands.glows = glows.ToArray();
+            islands.glowsFrom = glowsFrom.ToArray();
             kit.Done(islands);
             EditorUtility.SetDirty(islands);
         }

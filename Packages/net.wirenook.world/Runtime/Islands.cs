@@ -56,6 +56,12 @@ namespace Wirenook.World
         public int[] shownFrom;
         public Light[] lamps;
         public int[] lampsFrom;
+        /// <summary>
+        /// The rooms' light volumes, which are switched by their objects: one that is off is off the manager's list,
+        /// and every avatar's shader has that much less to go through. Switched on, it lights from where it is then.
+        /// </summary>
+        public GameObject[] glows;
+        public int[] glowsFrom;
 
         [Header("Gates")]
         public Gate[] gates;
@@ -980,6 +986,8 @@ namespace Wirenook.World
                 if (shown[i] != null) shown[i].enabled = on;
             for (int i = lampsFrom[room]; i < lampsFrom[room + 1]; i++)
                 if (lamps[i] != null) lamps[i].enabled = on;
+            for (int i = glowsFrom[room]; i < glowsFrom[room + 1]; i++)
+                if (glows[i] != null) glows[i].SetActive(on);
             // The URLs are canvases, not renderers.
             for (int g = gatesFrom[room]; g < gatesFrom[room + 1]; g++)
                 if (gates[g] != null && gates[g].label != null) gates[g].label.gameObject.SetActive(on);

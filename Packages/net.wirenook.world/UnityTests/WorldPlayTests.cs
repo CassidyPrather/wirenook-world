@@ -109,7 +109,13 @@ namespace Wirenook.World.UnityTests
             Assert.AreEqual(2f, Shader.GetGlobalFloat("_UdonLightVolumeCount"), "the volume room's and the darkroom's");
             Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonLightVolumeEnabled"), "shaders are told light volumes are on");
             Assert.IsNotNull(Shader.GetGlobalTexture("_UdonLightVolume"), "the baked atlas is handed to shaders");
-            Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the campfire's light");
+            yield return Until(() => Shader.GetGlobalFloat("_UdonPointLightVolumeCount") == 1f, 3f);
+            Assert.AreEqual(1f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the campfire's light, and no other room's");
+
+            Transform games = GameObject.Find("World/Games").transform;
+            Networking.LocalPlayer.TeleportTo(games.position + Vector3.up * 0.1f, Quaternion.identity);
+            yield return Until(() => Shader.GetGlobalFloat("_UdonPointLightVolumeCount") == 3f, 3f);
+            Assert.AreEqual(3f, Shader.GetGlobalFloat("_UdonPointLightVolumeCount"), "the games' three, and not the campfire's");
         }
 
         // ---- a check, and what is sent about it ----
