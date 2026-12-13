@@ -44,6 +44,13 @@ batch() {
     scripts/unity-batch.sh "Wirenook.World.Editor.$1"
 }
 
+# The generator leaves behind what it made on the way and what it no longer asks for.
+# Without those, the files on disk are always the ones the scene uses.
+rebuild() {
+    batch WorldBuild.Rebuild
+    python scripts/prune-generated.py --delete
+}
+
 # One call to the signed-in editor. Its bridge works from its own repository.
 bridge() {
     local script="${WIRENOOK_BRIDGE:-../../scripts/unity-bridge.py}"
@@ -70,7 +77,7 @@ case "$step" in
         vrc-get resolve --project .
         ;;
     compile) batch WorldBuild.Compile ;;
-    rebuild) batch WorldBuild.Rebuild ;;
+    rebuild) rebuild ;;
     check)
         # Every file git tracks or would track, hashed before and after. (A file
         # deleted but not yet staged is still listed and cannot be hashed; skip it.)
@@ -80,7 +87,7 @@ case "$step" in
         }
         mkdir -p Logs
         snapshot > Logs/check-before.txt
-        batch WorldBuild.Rebuild
+        rebuild
         snapshot > Logs/check-after.txt
         if ! changed=$(diff Logs/check-before.txt Logs/check-after.txt); then
             echo "world: the rebuild changed files (commit them if the generator changed; otherwise something is not deterministic):" >&2

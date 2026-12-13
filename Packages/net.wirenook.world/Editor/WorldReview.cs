@@ -93,6 +93,7 @@ namespace Wirenook.World.Editor
             At("50 moloch country", "Moloch", new Vector3(-10f, 1.8f, -9f), new Vector3(2f, 2f, 2f), 80f);
             At("51 moloch hills", "Moloch", new Vector3(3.9f, 1.75f, 3.9f), new Vector3(12f, 2.4f, 14f), 75f);
             At("52 seized", "Notice of Seizure", new Vector3(1.5f, 1.7f, -9f), new Vector3(0f, 2.2f, 5f), 75f);
+            At("53b goat", "Cohost", new Vector3(3.2f, 1.7f, 5.6f), new Vector3(5f, 1.6f, 9f), 55f);
             At("53 cohost", "Cohost", new Vector3(-4f, 1.8f, -9.5f), new Vector3(0f, 1.8f, 0f), 80f);
             At("54 style", "Style", new Vector3(-9f, 2.6f, 4.4f), new Vector3(0f, 1.2f, 0f), 80f);
             At("55 games", "Games", new Vector3(-6f, 1.9f, -7f), new Vector3(0.5f, 1.4f, 2f), 80f);

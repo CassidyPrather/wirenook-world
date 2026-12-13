@@ -150,6 +150,16 @@ namespace Wirenook.World.Editor
             }
 
             EditorSceneManager.MarkSceneDirty(scene);
+            // The bake works out each point light's range and marks that done; a rebuild marks it undone again.
+            // The world works it out as it starts either way, so the scene always says undone, and stays the same file.
+            if (manager != null)
+                foreach (PointLightVolumeInstance light in manager.PointLightVolumeInstances)
+                {
+                    light.IsRangeDirty = true;
+                    UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(light);
+                    EditorUtility.SetDirty(light);
+                }
+
             if (!EditorSceneManager.SaveScene(scene, WorldBuild.ScenePath))
                 throw new InvalidOperationException("could not save " + WorldBuild.ScenePath);
             AssetDatabase.SaveAssets();

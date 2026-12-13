@@ -73,7 +73,9 @@ themselves after four minutes.
 | velvet | a painted keyhole | `Brush`, `Dye` |
 | utopiya | a scanner | `Head` |
 
-`WorldBuild.Panels.cs` builds them; `Console.cs` is the screen.
+`WorldBuild.Panels.cs` builds them; `Console.cs` is the screen. For anybody whose avatar sends
+no contacts, the torch and the bench of tools by the Index's fire send all of these
+(`WorldBuild.Tools.cs`); the scanner only wants a head.
 
 ## Mains
 
@@ -88,8 +90,8 @@ or are built with it.
 | Power | `/robots.txt` | the open cabinet: `Water`, `Wet` | lamps and whatever glows go dark |
 | Water | `/blog/feed.xml` (it is a feed) | the taped pipe: `Cold`, `Freezer` | puddles come up through every floor |
 | Translation | `/blog/index.json` | the drums of type: `Brush`, `Dye`, `Fire` | words, cards and URLs are in lojban |
-| Coherence | `/llms.txt` | the witness's line of sight: `Hand`, `Head`, `Shield` | the picture stops agreeing with itself, and some things show that otherwise do not |
-| Attention | `/sitemap.xml`, with a model of the map as it is now | the dish: anything `Consumable` | the statues that watch you turn their backs |
+| Coherence | `/llms.txt` | the witness's line of sight: `Hand`, `Head`, `Shield` | the picture stops agreeing with itself, and winter cabbages come indoors |
+| Attention | `/sitemap.xml`, with a model of the map as it is now | the dish: anything `Consumable` | the statues that watch you turn their backs, and four more large things stand in the sky |
 
 Each breaks for everybody, and mends itself after one or two minutes. `Mains.cs` follows
 the five checks and sets two shader globals, `_UdonFaults` (power, water, translation,

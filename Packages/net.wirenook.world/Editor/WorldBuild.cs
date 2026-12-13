@@ -41,7 +41,7 @@ namespace Wirenook.World.Editor
         /// <summary>The world's own UdonSharp behaviours. The skill checks bring theirs.</summary>
         private static readonly Type[] Behaviours = { typeof(TagLamps), typeof(Patrol), typeof(LocalSwitch), typeof(Seat), typeof(Walking), typeof(HomeTether), typeof(BadgeBounds), typeof(PedestalUse),
             typeof(DayNight), typeof(NightSwitch), typeof(Drifter), typeof(WinterCabbage), typeof(Quantum), typeof(Spin),
-            typeof(RangeLesson), typeof(BloodType), typeof(Islands), typeof(Gate), typeof(Mains), typeof(Console), typeof(MapModel), typeof(StyleBench), typeof(StylePress) };
+            typeof(RangeLesson), typeof(BloodType), typeof(Islands), typeof(Gate), typeof(Mains), typeof(Console), typeof(MapModel), typeof(StyleBench), typeof(StylePress), typeof(Whirl), typeof(Regard) };
 
         [MenuItem("Tools/Wirenook/Rebuild World")]
         private static void RebuildFromMenu()

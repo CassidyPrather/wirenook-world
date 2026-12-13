@@ -614,6 +614,28 @@ namespace Wirenook.World.UnityTests
         }
 
         [UnityTest]
+        public IEnumerator TheFeedGoesFasterWhenShoved()
+        {
+            OpenWorld();
+            yield return new EnterPlayMode();
+            yield return WaitForClientSim();
+            yield return TheFeedGoesFasterWhenShovedPlayed();
+        }
+
+        private static IEnumerator TheFeedGoesFasterWhenShovedPlayed()
+        {
+            const string solid = "World/Cohost/Feed/Solid";
+            UdonBehaviour feed = Udon(solid, "extra");
+            Assert.AreEqual(0f, Value<float>(feed, "extra"), "left alone, it only turns");
+            for (int i = 0; i < 8; i++) Press(solid);
+            yield return null;
+            float fast = Value<float>(feed, "extra");
+            Assert.That(fast, Is.GreaterThan(50f).And.LessThanOrEqualTo(70f), "eight shoves are as fast as it goes");
+            yield return Seconds(2f);
+            Assert.Less(Value<float>(feed, "extra"), fast * 0.75f, "and it slows down again");
+        }
+
+        [UnityTest]
         public IEnumerator OnlyWhatCanBeSeenIsDrawn()
         {
             OpenWorld();

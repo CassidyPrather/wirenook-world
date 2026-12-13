@@ -1,43 +1,56 @@
 # wirenook.net as islands
 
 The world, rewritten in December 2026: every area is a page of wirenook.net, and
-every page an island floating in the site's sky. This file says where each
-page is and how you get there. `docs/layout/LAYOUT.md` describes the town that
-came before; its rules on words, flicker and seams still hold.
+every page a room alone in its own sky. This file is the map: which page is which room,
+and what is in it. How gates, halls, panels and mains work is in `docs/GATES.md`.
+`docs/layout/LAYOUT.md` describes the town that came before; its rules on words, flicker
+and seams still hold.
 
-Coordinates are world metres: the Index's centre is the origin, +x east, +z north.
-The generator code is in `Packages/net.wirenook.world/Editor/WorldBuild.*.cs`.
+The generator is `Packages/net.wirenook.world/Editor/WorldBuild.*.cs`. The table of rooms
+is `Plan` in `WorldBuild.Map.cs`, with the links everybody arrives to below it.
 
 ## The map
 
-| Island | Site page | Where | How you get there | Code |
-| --- | --- | --- | --- | --- |
-| Index | `/` | origin, r 20 | where everyone arrives (south side, facing the pylon) | `WorldBuild.Site.cs` |
-| Blog | `/blog/` | north, (0, 2, 64), r 11 | bridge from the Index | `WorldBuild.Pages.cs` |
-| A post's island (48) | each post | in rings north of the blog, older further out and higher | its card in the blog's rack; the glowing pad takes you back | `WorldBuild.Pages.cs` |
-| Reviews | `/blog/reviews/` | a pier east from the blog, about 300 m | walk; a pad at the far end takes you back | `WorldBuild.Pages.cs` |
-| Theater | none yet (`/playlists/` is a draft) | south, (0, -1.5, -60), r 13 | bridge from the Index | `WorldBuild.Pages.cs` |
-| VRChat | `/vrchat/` | west, (-54, 0, 0), 40 x 16 | bridge from the Index | `WorldBuild.Site.cs` |
-| Утопия | `/arms-derby/`; `/omninet-elegy/` on the back of its wall | south of VRChat, (-56, 0, -34), 24 x 16 | bridge from VRChat | `WorldBuild.Utopiya.cs` |
-| Avatars | `/avatars/` | west of VRChat, (-108, 1, 0), r 17 | bridge from VRChat | `WorldBuild.Avatars.cs` |
-| Tests | only in VRChat | east, (70, 0, -1.5), 72 x 48 | bridge from the Index | `WorldBuild.Site.cs` |
-| Range | only in VRChat | (60, 2, -76), 32 x 16 | the pad on the Tests island, under the tester icon | `WorldBuild.Range.cs` |
-| Grill | the grill floating on the home page | north-west, up, (-40, 6, 40), r 6.5 | stepping stones from the Index; one is only there while somebody sees it | `WorldBuild.Site.cs` |
-| Notice of seizure | `/adam-carpenter/` | far off and low, (-150, -24, -170) | a door behind the theater's screen; no way back but stepping off | `WorldBuild.Pages.cs` |
+Where a room is depends on what has been dialled since; only the Index, the theater and the
+tests never move. A *secret* room has no gate to it until somebody types its URL.
 
-A wall nobody can see runs round every island's edge, with gaps only where a bridge
-leaves. Anyone who falls anyway respawns at the Index (`RespawnHeightY` -40).
+| Room | Page | What is in it | Code |
+| --- | --- | --- | --- |
+| Index | `/`, `/attendee-guide/`, `/webring-widget/` | the pylon over a window in the floor, the fire, a bench of tools, the guide, the poem | `.Site`, `.Tools` |
+| Blog | `/blog/` and every post without a room | the library: a card for each post, reading tables | `.Shelves` |
+| Board games, Steam, Goodreads, VNDB | `/blog/board-games/`, `/blog/reviews/…/` | a rack for each kind of review; a steam engine, heaps of books, an empty word box | `.Shelves`, `.Furnish` |
+| Moloch | `/blog/moloch/` | a morning in Texas, its front page on a stand | `.Places` |
+| Notice of seizure (secret) | `/adam-carpenter/` | the takedown | `.Places` |
+| Cohost | `/cohost/` | two drums with the posts of the era on them, which spin when shoved (`Whirl`); the goat has the knife | `.Places`, `.Toys` |
+| Press kit | `/style/` | a bench that gives a shape any surface, the brief, the palettes, the mark | `.Style` |
+| Games | `/games/` | an arcade, a cabinet for each game, a claw machine | `.Corners` |
+| Guestbook (secret) | `/guestbook/` | roadworks: the book is blank | `.Corners` |
+| Licences | `/licenses/` | the world's credits, the packages' and the avatars' | `.Corners` |
+| Theater | `/playlists/` (a draft) | the video player | `.Pages` |
+| VRChat | `/vrchat/` | a stall for each package | `.Site` |
+| Avatars | `/avatars/` | every public avatar on a pedestal | `.Avatars` |
+| Tests, Range | `/vrchat/tests/`, `/vrchat/range/` (only here) | light rooms, mirrors, sounds; the contact tester's lanes | `.Site`, `.Range` |
+| Утопия | `/arms-derby/`, `/omninet-elegy/` | the invitation, and the elegy behind it | `.Utopiya` |
+| Lazuli (secret) | `/lazuli-aether/` | the button that draws a blood type | `.Places` |
+| Yard (secret) | `/yard/` (only here) | somewhere to set down the tragedian's pieces | `.Yard` |
+| Five plants (secret) | `/robots.txt`, `/blog/feed.xml`, `/blog/index.json`, `/llms.txt`, `/sitemap.xml` | power, water, translation, coherence, attention | `.Mains` |
 
-`validate` checks that the islands reached on foot can be walked to. It bakes a
-navmesh from the scene's colliders for a person-sized walker, and asks for a path from
-the spawn to a spot on each (`WorldChecks.Walks`). A gap left in the wrong place
-fails the build. `Wirenook.World.Editor.WorldChecks.Reach` (through
-`scripts/unity-batch.sh`) prints how far each walk is.
+A wall nobody can see runs round every room's edge, with gaps only at its gates.
+`validate` walks the links everybody arrives to (`WorldChecks.Walks`), and fails if one
+cannot be walked.
+
+## The bench of tools
+
+Panels and plants open to contact tags, which an avatar may or may not send. So that
+nobody is left out, what is on the bench beyond the Index's fire sends them too: the
+torch (fire), a creamsicle (cold, and food), a mallet, scissors, a paintbrush, a fan and a
+watering can. With a head, that opens everything. Nothing says so.
 
 ## The sky
 
 - **Sky and night.** `Shaders/WirenookSky.shader`: the site's blue by day, the press
-  kit's night stage by night, a sea of cloud below the horizon. `DayNight` sets
+  kit's night stage by night, a sea of cloud below the horizon. A room can have a sky of
+  its own (`Skies` in `WorldBuild.Sky.cs`). `DayNight` sets
   `_UdonNight`, the sun and the ambient light for each visitor on their own. It
   starts from their local clock (night from 19:00 to 07:00), and the switch by the
   spawn turns it over. It also switches the day and night post-processing volumes
@@ -48,26 +61,35 @@ fails the build. `Wirenook.World.Editor.WorldChecks.Reach` (through
 - **What drifts by.** `Drifter`: the dithered Stanford bunny and the site's dithered
   pictures. Each crosses on the server's clock, so everyone sees the same thing at
   the same time.
-- **Winter cabbages.** `WinterCabbage`: three Calabi–Yau manifolds, degrees 3 to 5,
-  folding as they drift, high and far out where nobody walking can reach.
+- **Winter cabbages.** `WinterCabbage`: three Calabi–Yau manifolds, degrees 3 to 5, high
+  and far out where nobody walking can reach. Their shape is the Coherence Works kit's
+  (`Manifold.cginc`): all four dimensions are in the mesh, and the shader turns it through
+  the one that cannot be seen. `WirenookCabbage.shader` lacquers them with this sky.
   - Stare at one for 2.5 s and it dithers away.
   - Once it has been seen, it vanishes the moment it is not drawn.
   - Within a few metres it hums a dial tone: a landline with power and no line.
   - Touching one calls `touchedEvent` on `touched`, which is not wired to anything yet.
+  - While Coherence is cut, fourteen more are in the rooms.
+- **The large things.** `WirenookMonolith.shader`, after the idea in tokioflo's video loops:
+  a cluster of tall boxes whose faces are cut into thin columns, each drawn as one sample of
+  the sky behind it, pulled down its whole height, and dealt again a few times a second. Their
+  tops fade into the sky. One cluster is there for 47 seconds in every eleven minutes. Four
+  more are while Attention is cut.
+- **Fog.** `WirenookFog.shader`, in the rooms listed in `Fogs` (`WorldBuild.Weather.cs`). On
+  PC, twelve steps through a box of moving noise, stopped by the depth of what is in it; on
+  Quest and in mirrors, four flat sheets. It is ours, and not from the VRCLV Fog pack.
+- **Wind.** `WorldArt.Wind` makes a 24-second loop of filtered noise in gusts, and
+  everyone hears it everywhere, quietly.
 
 - **The quantum bunny.** `Quantum`: a small dithered bunny that is only ever where
   somebody last saw it. When nobody's eyes, camera or mirror has it in view, it moves
-  to one of six spots on other islands. Keeping it in one place takes a watcher.
-- **Wind.** `WorldArt.Wind` makes a 24-second loop of filtered noise in gusts, and
-  everyone hears it everywhere, quietly. The only other sounds are the fires and
-  the cabbages.
+  to one of six spots in other rooms. Keeping it in one place takes a watcher.
 
-## The Index
+## Plants
 
-The home page's things, life size: the pylon and spinning icosahedron, the logo
-card, the campfire, the sofas, the night switch, Pearsall's webring button (a
-portal to the Strange Pear world), and the Ozymandias poem that the home page's
-"Index" panel opens on, on a tablet at the north-west edge.
+`Plants` in `WorldBuild.Furnish.cs` puts a few pots round the edge of each room in its table,
+wherever nothing solid stands and no gate opens, so a room that changes finds them new
+places. They are leaves only: the press kit says never flowers.
 
 ## Themed islands
 
@@ -79,71 +101,80 @@ the furniture of a broadsheet's front page (its `newsprint-head`).
   (nameplate, motto, folio line, headline, deck, byline, as the post gives them), and
   loose pages that blow across every couple of minutes. Everyone sees them at the same
   time. The seizure notice behind the theater, `/adam-carpenter/`, is the same story.
-- **cohost** (the 25 posts in `content/blog/cohost/`, which the site prints in
+- **cohost** (the posts in `content/blog/cohost/`, which the site prints in
   `assets/cohost.css`). The site's blog feed drifts into cohost's look and out again over
   `blog.archiveFade` (8) posts at the era's ends (`layouts/partials/blog/drift.html`), and
-  so do the islands, newest first. Each lectern blends from violet to cohost's cherry, and
-  each floor turns cohost's warm off-white once its post is more than halfway in. In the
-  blog's rack, each card has a plate behind it that blends the same way. The
-  site's feed counts reviews too and the islands don't, so the ramp lands a little
-  differently. `ArchiveFade` in `WorldBuild.Pages.cs` follows hugo.toml by hand.
-- **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): an island
-  of its own. The pages' black, with a grid underfoot that stays still, and on the wall
-  behind the page a grid that drifts as the page's background does. The page is a black
-  panel with its crimson heading and the grey block of the invitation, in the page's own
-  words and colours, unlit. The back of the wall faces out toward the theater and carries
-  the elegy's heading and its first word. The site lists the elegy nowhere either. The
-  grid is drawn here, not copied: the site's `grid-bg.png` is GPL-3.0, derived from
+  in the library each card has a plate behind it that blends the same way. The site's feed
+  counts reviews too, so the ramp lands a little differently. `ArchiveFade` in
+  `WorldBuild.Pages.cs` follows hugo.toml by hand.
+- **lancer** (`/arms-derby/`, `/omninet-elegy/`, `static/lancer/utopiya.css`): the pages'
+  black, with a grid underfoot that stays still, and on the wall behind the page a grid that
+  drifts as the page's background does. The page is a black panel with its crimson heading and
+  the grey block of the invitation, in the page's own words and colours, unlit. The back of the
+  wall carries the elegy's heading and its first word. The site lists the elegy nowhere either.
+  The grid is drawn here, not copied: the site's `grid-bg.png` is GPL-3.0, derived from
   COMP/CON.
+
+## Which posts
+
+The site can be read dry. `scripts/site-pages.py --mode` takes the same choice here:
+
+| Mode | What is carried |
+| --- | --- |
+| `wet` (as it is now) | everything |
+| `mild` | everything without a `mood` in its front matter |
+| `dry` | only what the site marks `dry` |
+
+A post's `mood` and `author` are copied into `Spec/site.json` where it has them. None does yet.
+Run `site-atlas.py` and a rebuild afterwards; the racks lay themselves out for however many
+there are.
 
 ## Performance
 
-- **Culling.** `WorldBuild.Cull` gives each compact cluster on an island (16 m or
-  smaller: a pedestal, a stall, a sofa, a lane) an LOD group that stops drawing it
-  below 1.5% of the screen's height. That is about a metre at sixty metres. Things
-  that act on being seen, mirrors and the video player are left out. Past 600 m the
-  reference camera's far clip culls everything else.
-- **Light.** Light probes sit on a grid of about 10 m over each island, at foot and head
-  height, with finer grids in the light rooms. Light volumes are only in the volume
-  room and the darkroom. Point light volumes at the campfire and the grill give their
-  warm light to avatars whose shaders read light volumes. `scripts/world.sh bake` measures them; run it again
-  whenever an island moves.
+- **Rooms.** Only the room somebody is in is drawn, or the hall; two where a straight bridge
+  joins them (`Islands.Show`). Its lights go with it, point light volumes included, so an
+  avatar's shader goes through no more than a few.
+- **Culling.** `WorldBuild.Cull` gives each compact cluster in a room (16 m or
+  smaller) an LOD group that stops drawing it below 1.5% of the screen's height. That is
+  about a metre at sixty metres. Things that act on being seen, mirrors and the video player
+  are left out.
+- **Light.** Light probes sit on a grid of about 10 m over each room, at foot and head
+  height, with finer grids in the light rooms. Baked light volumes are only in the volume
+  room and the darkroom. Point light volumes (`FireLights`) at the campfire and at whatever
+  glows give their colour to avatars whose shaders read light volumes.
+  `scripts/world.sh bake` measures the baked ones.
 - **Quest.** `WIRENOOK_TARGET=Android scripts/world.sh build` builds the bundle with
   nobody signed in. The theater's screen has its own shader
   (`WirenookVideoScreen.shader`), because USharpVideo's does not compile for GLES3.
 - **Post-processing** (PC only): a day and a night profile on layer 22, switched by
   `DayNight`. A switch in the hall of mirrors turns it off and on for whoever presses
   it, to compare an avatar with and without it.
-- **What it asks to draw** (`Wirenook.World.Editor.WorldChecks.Census`, 9 December):
-  1196 mesh renderers as the world starts, 149 of them words, 90,503 triangles, 124
-  materials in 220 kinds of mesh and material (what GPU instancing draws in one go),
-  and 4 realtime lights, 1 with shadows. Words are a mesh each and are not instanced.
-  These are counts from the scene, not a measurement in a client: the frame rate on
-  Quest with 48 post islands in view is still to be seen.
+- **Size.** On 12 December the bundle is about 30 MB, on PC and on Quest.
+  The limit this world keeps to is 100 MB, and 200 MB is the most there is. The yard is the
+  first thing to go; the rest of the order is at the end of `docs/GATES.md`.
 
 ## Couplings with the site
 
 Some pages are in one and missing from the other, on purpose:
 
-- Only in the world: the tests, the range, the grill's island, the winter cabbages.
-- Only on the site so far: `/guestbook/`, `/style/` (press kit),
-  `/apartment/`, `/webring-widget/`, `/cohost/`. Each could become an island, or
-  stay a page the world only hints at.
-- The seized page has no link back on the site, and no way back in the world.
+- Only in the world: the tests, the range, the yard, the winter cabbages.
+- Only on the site so far: `/apartment/`.
+- The plants stand at addresses the site uses for files.
 - `/attendee-guide/` stands beside the spawn, where a big event arrives. Its steps are
   in the page's words; the page's screenshots are VRChat's and are not carried, so the
   steps that led into one end with a full stop instead of a colon.
-- `/licenses/` is a board at the VRChat island's west end: the page's title and first
-  sentence, the world's source, and whose work it carries under what terms. The credits
-  are read from `CREDITS.md` as the world is built, so a line added there appears there.
-- `/lazuli-aether/`, which the site lists nowhere, is behind the VRChat island's north
-  row of stalls: its heading, its hello, and its button, which draws a blood type with
-  the page's own weights for whoever presses it (`BloodType`).
+- `/licenses/`: the world's credits are read from `CREDITS.md` as the world is built, so a
+  line added there appears there. The packages' and the avatars' come from `Spec/credits.json`,
+  which `scripts/site-credits.py` writes from their repositories.
+- `/style/`: the brief and the palettes are the page's own (`data/press_kit.toml`).
+- The lojban is the site's (`data/translations/jbo.toml`).
 
 ## Open questions for Cassidy
 
-- Text on the islands is the site's own titles and dates only. Any label beyond
+- Text in the rooms is the site's own titles and dates only. Any label beyond
   that needs your words.
+- Which posts get a `mood`, and which an `author`.
+- The lojban is a draft that nobody who speaks it has read.
 - The theater has the player (USharpVideo, as in the apartment). It has no
   playlists yet, because `data/playlists.toml` on the site has no ids
   (see `docs/vrc-tv.md` there).
@@ -151,4 +182,3 @@ Some pages are in one and missing from the other, on purpose:
   does not carry a file we may not relicense. Whether VRChat's image loader
   accepts `raw.githubusercontent.com` without "Allow Untrusted URLs" needs a test
   in the client.
-- The yard (`WorldBuild.Yard.cs`) is no longer built. Keep it, move it, or delete it?

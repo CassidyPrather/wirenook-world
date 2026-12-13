@@ -2,8 +2,7 @@
 """Deletes the meshes and materials the world builder made that nothing uses any more.
 
 WorldKit writes a file for each mesh and material it makes, and never knows which of an older
-build's it no longer asks for. Run this after `scripts/world.sh rebuild`, before a commit. It
-reads the scene, and every asset and prefab in the package, for the files they name.
+build's it no longer asks for. `scripts/world.sh rebuild` ends with it. It reads the scene, and every asset and prefab in the package, for the files they name.
 
     python scripts/prune-generated.py          # say what is unused
     python scripts/prune-generated.py --delete # and delete it

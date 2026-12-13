@@ -30,7 +30,9 @@ post-processing to night for whoever presses it.
 get there and which file builds it. It also covers the themed islands, the
 couplings with the site, and the open questions. The pages' titles, dates
 and words come from `Spec/site.json`, which `scripts/site-pages.py` reads
-out of the site's repository.
+out of the site's repository (`--mode mild` or `--mode dry` for fewer of
+them), and the packages' and avatars' credits from `Spec/credits.json`,
+which `scripts/site-credits.py` gathers.
 
 The world was rewritten as islands on 8 and 9 December 2026. Some of what
 follows still describes the plaza world before it: the night plaza and its
@@ -252,9 +254,10 @@ fade to light probes over a quarter of a metre.
 
 ## The yard
 
-*Before the islands.* `Editor/WorldBuild.Yard.cs` is kept but no longer
-built. Whether it comes back, as an island of its own, is an open
-question in docs/ISLANDS.md.
+The yard is a room of its own at `/yard/`, and no gate leads there until
+somebody dials it. It is the first thing to cut if the download gets too
+big (docs/ISLANDS.md). How it was reached before the islands is no longer
+so; what is in it is.
 
 The `tragedian` and `tragedian-crypt` avatars set things down
 in the world by pointing at it: zones, a pause, a barricade, a pendulum, a
@@ -415,7 +418,7 @@ Bar(kit, stand, "Bar", thaw, new Vector3(0f, 0.75f, -0.52f), 0.8f);
   again under Unity's own NUnit.
 - **`scripts/world.sh validate`, `build`**: the scene against the SDK's
   blocking checks, and the SDK's exporter producing the `.vrcw`.
-- **`scripts/world.sh review`**: 49 stills for looking at, and `WorldChecks.Census` for counting.
+- **`scripts/world.sh review`**: some 120 stills for looking at, and `WorldChecks.Census` for counting.
 
 What no test reaches: an avatar's own contacts (ClientSim's player has
 none, so that the dungeon refuses an avatar's tester is tested by how its

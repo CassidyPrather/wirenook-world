@@ -367,8 +367,8 @@ namespace Wirenook.World.Editor
             axle.Prism(24, Vector3.up * 3.75f, 2f, 2.2f, 0.3f, "cohost-cherry");
             axle.Prism(24, Vector3.up * 2.03f, 2.05f, 2.05f, 0.08f, "cohost-white");
             kit.Drawn(middle, "Axle", axle.Save("cohost-axle"), kit.PropMaterial(), Vector3.zero).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
-            Solid(kit, middle, "Solid", Vector3.up * 2f, new Vector3(3.4f, 4f, 3.4f));
             const int drums = 2, rows = 2;
+            var feed = new Transform[drums];
             int perDrum = Mathf.CeilToInt(order.Length / (float)drums), perRow = Mathf.Max(6, Mathf.CeilToInt(perDrum / (float)rows));
             float round = perRow * 2.15f / (Mathf.PI * 2f);
             for (int d = 0; d < drums; d++)
@@ -390,17 +390,24 @@ namespace Wirenook.World.Editor
                 }
                 kit.Drawn(drum, "Frame", frame.Save("cohost-drum-" + d), kit.PropMaterial(), Vector3.zero).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
                 kit.Drawn(drum, "Cards", cards.Save("cohost-cards-" + d), cardSkin, Vector3.zero).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
-                var spin = kit.Udon<Spin>(drum);
-                spin.degrees = new Vector3(0f, d == 0 ? 2.2f : -1.6f, 0f);
-                kit.Done(spin);
+                feed[d] = drum.transform;
             }
+            // A feed goes faster the more it is shoved, and throws things about.
+            ParticleSystem bits = kit.Motes(middle, "Bits", "cohost-mango", Vector3.up * 4.2f, true, new Vector3(42f, 1.4f, 0f), 2.6f, 7f, 0.16f, 120, 0f, 0.3f);
+            ParticleSystem.MainModule falling = bits.main;
+            falling.gravityModifier = 0.7f;
+            Whirl scroll = Shoved(kit, middle, "Solid", "Scroll", Vector3.up * 2f, new Vector3(3.4f, 4f, 3.4f), feed, new[] { new Vector3(0f, 2.2f, 0f), new Vector3(0f, -1.6f, 0f) });
+            scroll.burst = bits;
+            kit.Done(scroll, "Scroll");
+            Goat(kit, page, new Vector3(5f, 0f, 9f), 248f);
 
             // Cubes inside cubes, turning through each other: what CSS was never for.
             foreach ((Vector3 at, int n) in new[] { (new Vector3(-7.4f, 0f, -7.4f), 0), (new Vector3(7.4f, 0f, 7.4f), 1), (new Vector3(-7.4f, 0f, 7.4f), 2), (new Vector3(7.4f, 0f, -7.4f), 3) })
             {
                 GameObject toy = kit.Node(page, "Crime " + n, at);
                 kit.Tube(toy, "Foot", kit.Grain("cohost-plum"), Vector3.up * 0.2f, new Vector3(0.7f, 0.4f, 0.7f));
-                Solid(kit, toy, "Solid", Vector3.up * 0.8f, new Vector3(1f, 1.6f, 1f));
+                var layers = new Transform[5];
+                var rates = new Vector3[5];
                 string[] colours = { "cohost-cherry", "cohost-mango", "cohost-strawberry", "cohost-white", "cohost-plum" };
                 for (int layer = 0; layer < 5; layer++)
                 {
@@ -414,10 +421,13 @@ namespace Wirenook.World.Editor
                             Strut(wire, Corner(i), Corner(i | 1 << axis), 0.05f, colours[(layer + n) % 5], 0.25f);
                         }
                     GameObject cube = kit.Drawn(toy, "Layer " + layer, wire.Save($"cohost-cube-{n}-{layer}"), kit.PropMaterial(), Vector3.up * 1.6f);
-                    var spin = kit.Udon<Spin>(cube);
-                    spin.degrees = new Vector3((n == 1 ? 12f : 0f) + layer * 3f, (n % 2 == 0 ? 1f : -1f) * (10f + layer * 9f), n == 2 ? layer * 8f : 0f);
-                    kit.Done(spin);
+                    layers[layer] = cube.transform;
+                    rates[layer] = new Vector3((n == 1 ? 12f : 0f) + layer * 3f, (n % 2 == 0 ? 1f : -1f) * (10f + layer * 9f), n == 2 ? layer * 8f : 0f);
                 }
+                Whirl whirl = Shoved(kit, toy, "Solid", "Spin", Vector3.up * 1.2f, new Vector3(1.1f, 2.4f, 1.1f), layers, rates);
+                whirl.shove = 4f;
+                whirl.most = 24f;
+                kit.Done(whirl, "Spin");
             }
         }
     }
