@@ -1,7 +1,7 @@
-// What drifts by in the sky, drawn as the website draws its floating pictures (the dithered grill,
-// the dithered bunny): a few flat tones laid down by an ordered dither in screen pixels, shadow to
-// light, from how the surface faces a light of its own. _Fade dissolves it in the same dither.
-Shader "Wirenook/World/Dither"
+// What drifts by in the sky, and the quantum bunny: three tones, shadow, the thing's own and light,
+// from how the surface faces a light of its own, each running smoothly into the next. The website
+// dithers its pictures of them. In a headset a dither in screen pixels crawls, and makes people sick.
+Shader "Wirenook/World/Tones"
 {
     Properties
     {
@@ -10,8 +10,6 @@ Shader "Wirenook/World/Dither"
         _Light ("Light tone", Color) = (0.84, 0.98, 1, 1)
         _NightShadow ("Shadow tone by night", Color) = (0.02, 0.02, 0.08, 1)
         _NightLight ("Light tone by night", Color) = (0.45, 0.4, 0.95, 1)
-        _Pixel ("Screen pixels to a dither cell", Float) = 2
-        _Fade ("Fade (0 whole, 1 gone)", Range(0, 1)) = 0
         _LightDir ("Light direction (world)", Vector) = (0.4, 0.8, -0.3, 0)
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
         [Enum(UnityEngine.Rendering.CompareFunction)] _Where ("Where the stencil's 64 is (8: anywhere, 3: in the sky)", Float) = 8
@@ -24,7 +22,7 @@ Shader "Wirenook/World/Dither"
             ReadMask 64
             Comp [_Where]
         }
-        Tags { "RenderType" = "TransparentCutout" "Queue" = "AlphaTest" }
+        Tags { "RenderType" = "Opaque" "Queue" = "AlphaTest" }
         Cull [_Cull]
 
         Pass
@@ -37,7 +35,6 @@ Shader "Wirenook/World/Dither"
             #include "UnityCG.cginc"
 
             float4 _Color, _Shadow, _Light, _NightShadow, _NightLight, _LightDir;
-            float _Pixel, _Fade;
             float _UdonNight;
 
             struct appdata
@@ -54,7 +51,6 @@ Shader "Wirenook/World/Dither"
                 float3 world : TEXCOORD0;
                 float3 normal : TEXCOORD1;
                 float4 color : COLOR;
-                float4 screen : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -67,35 +63,19 @@ Shader "Wirenook/World/Dither"
                 o.world = mul(unity_ObjectToWorld, v.vertex).xyz;
                 o.normal = UnityObjectToWorldNormal(v.normal);
                 o.color = v.color * _Color;
-                o.screen = ComputeScreenPos(o.pos);
                 return o;
-            }
-
-            // The 4 x 4 Bayer matrix, as thresholds from 0 to 1.
-            float Bayer(float2 cell)
-            {
-                int2 c = int2(fmod(cell, 4.0));
-                int i = c.x + c.y * 4;
-                float m[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
-                return (m[i] + 0.5) / 16.0;
             }
 
             fixed4 frag(v2f i, fixed facing : VFACE) : SV_Target
             {
-                float2 pixel = i.screen.xy / max(i.screen.w, 1e-5) * _ScreenParams.xy;
-                float threshold = Bayer(floor(pixel / max(_Pixel, 1.0)));
-                clip(threshold - _Fade * 1.001);
-
                 float3 n = normalize(i.normal) * (facing > 0 ? 1 : -1);
                 float lit = dot(n, normalize(_LightDir.xyz));
-                // Three bands, shadow, the thing's own colour, light, with the dither between each.
                 float level = saturate(lit * 0.5 + 0.5) * 2.0;
-                float band = floor(level + threshold - 0.5 + 0.5);
                 float night = saturate(_UdonNight);
                 float3 shadow = lerp(_Shadow.rgb, _NightShadow.rgb, night);
                 float3 light = lerp(_Light.rgb, _NightLight.rgb, night);
                 float3 own = i.color.rgb * lerp(1.0, 0.45, night);
-                float3 colour = band < 0.5 ? shadow : (band < 1.5 ? own : light);
+                float3 colour = level < 1.0 ? lerp(shadow, own, level) : lerp(own, light, level - 1.0);
                 return fixed4(colour, 1);
             }
             ENDCG

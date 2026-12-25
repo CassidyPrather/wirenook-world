@@ -86,14 +86,14 @@ watering can. With a head, that opens everything. Nothing says so.
 - **The sky window.** The Index's middle is a window onto the sky below.
   `WirenookSkyWindow.shader` marks the stencil, and `WirenookAbyss.shader` draws
   clouds and stars only where the mark is.
-- **What drifts by.** `Drifter`: the dithered Stanford bunny and the site's dithered
+- **What drifts by.** `Drifter`: the Stanford bunny and the site's dithered
   pictures. Each crosses on the server's clock, so everyone sees the same thing at
   the same time.
 - **Winter cabbages.** `WinterCabbage`: three Calabi–Yau manifolds, degrees 3 to 5, high
   and far out where nobody walking can reach. Their shape is the Coherence Works kit's
   (`Manifold.cginc`): all four dimensions are in the mesh, and the shader turns it through
   the one that cannot be seen. `WirenookCabbage.shader` lacquers them with this sky.
-  - Stare at one for 2.5 s and it dithers away.
+  - Stare at one for 2.5 s and it fades away.
   - Once it has been seen, it vanishes the moment it is not drawn.
   - Within a few metres it hums a dial tone: a landline with power and no line.
   - Touching one calls `touchedEvent` on `touched`, which is not wired to anything yet.
@@ -109,7 +109,7 @@ watering can. With a head, that opens everything. Nothing says so.
 - **Wind.** `WorldArt.Wind` makes a 24-second loop of filtered noise in gusts, and
   everyone hears it everywhere, quietly.
 
-- **The quantum bunny.** `Quantum`: a small dithered bunny that is only ever where
+- **The quantum bunny.** `Quantum`: a small bunny that is only ever where
   somebody last saw it. When nobody's eyes, camera or mirror has it in view, it moves
   to one of six spots in other rooms. Keeping it in one place takes a watcher.
 

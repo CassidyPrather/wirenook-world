@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: dither-sky
+  m_Name: tones-sky
   m_Shader: {fileID: 4800000, guid: 79e94f153faf34e4595855425f51ad6e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -26,9 +26,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
-    - _Fade: 0
     - _Manifold: 0
-    - _Pixel: 2
     - _Rate: 0.25
     - _Sway: 35
     - _Turn: 45

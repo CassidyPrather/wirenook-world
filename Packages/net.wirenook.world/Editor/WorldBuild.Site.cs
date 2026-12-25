@@ -175,22 +175,21 @@ namespace Wirenook.World.Editor
 
         /// <summary>
         /// Every now and then something floats by in the sky, drawn as the site draws what floats in
-        /// its sky (dithered): the Stanford bunny, the home page's pictures (the grill, Poly Bunyn,
+        /// its sky: the Stanford bunny, the home page's pictures (the grill, Poly Bunyn,
         /// the grid cone and square). Each crosses on a clock of its own, the same for everyone.
         /// </summary>
         private static void Drifters(WorldKit kit, GameObject things)
         {
             GameObject sky = kit.Node(things, "Drifting");
-            Material dither = kit.Shaded("dither", "Wirenook/World/Dither");
-            dither.SetColor("_Shadow", WorldArt.Colour("indigo"));
-            dither.SetColor("_Light", WorldArt.Colour("ice"));
-            dither.SetFloat("_Pixel", 2f);
-            dither.SetFloat("_Cull", (float)CullMode.Back);
-            dither.renderQueue = (int)RenderQueue.AlphaTest;
-            EditorUtility.SetDirty(dither);
+            Material tones = kit.Shaded("tones", "Wirenook/World/Tones");
+            tones.SetColor("_Shadow", WorldArt.Colour("indigo"));
+            tones.SetColor("_Light", WorldArt.Colour("ice"));
+            tones.SetFloat("_Cull", (float)CullMode.Back);
+            tones.renderQueue = (int)RenderQueue.AlphaTest;
+            EditorUtility.SetDirty(tones);
             // The same, for what is beyond the shell.
-            Material far = kit.Shaded("dither-sky", "Wirenook/World/Dither");
-            far.CopyPropertiesFromMaterial(dither);
+            Material far = kit.Shaded("tones-sky", "Wirenook/World/Tones");
+            far.CopyPropertiesFromMaterial(tones);
             InSky(far);
 
             // The bunny, the one in the round.
@@ -338,7 +337,7 @@ namespace Wirenook.World.Editor
         };
 
         /// <summary>
-        /// A little dithered bunny that is only ever where somebody last saw it: unwatched (by
+        /// A little bunny that is only ever where somebody last saw it: unwatched (by
         /// anyone's eyes, a camera or a mirror), it goes to another room. Keeping it in one place
         /// takes a watcher, or a camera left looking at it.
         /// </summary>
@@ -356,7 +355,7 @@ namespace Wirenook.World.Editor
             GameObject figure = kit.Node(body, "Figure", Vector3.zero, default, Vector3.one * 0.25f);
             kit.Get<MeshFilter>(figure).sharedMesh = WorldProps.Get("stanford-bunny");
             MeshRenderer shown = kit.Get<MeshRenderer>(figure);
-            shown.sharedMaterial = kit.Shaded("dither", "Wirenook/World/Dither");
+            shown.sharedMaterial = kit.Shaded("tones", "Wirenook/World/Tones");
             var quantum = kit.Udon<Quantum>(holder);
             quantum.body = body.transform;
             quantum.shown = shown;

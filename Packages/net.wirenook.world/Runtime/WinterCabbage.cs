@@ -9,7 +9,7 @@ namespace Wirenook.World
     /// <see cref="Drifter"/> does, and is not to be looked at. For each person on their own:
     ///
     /// - looked at straight on (within <see cref="gaze"/> degrees of where the head faces) for
-    ///   <see cref="stare"/> seconds, it dithers away over <see cref="fade"/> seconds and is gone;
+    ///   <see cref="stare"/> seconds, it fades away over <see cref="fade"/> seconds and is gone;
     /// - once seen, the moment nothing draws it any more (the person looks away, and no mirror or
     ///   camera has it), it is gone at once;
     /// - gone, it stays gone until its next crossing.
